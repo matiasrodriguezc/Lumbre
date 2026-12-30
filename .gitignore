@@ -48,3 +48,6 @@ ios/Packages/*/Package.resolved
 
 # Worktrees de agentes
 .claude/worktrees/
+
+# Material de estudio (transcripciones de la playlist, 246 MB)
+fuentes/

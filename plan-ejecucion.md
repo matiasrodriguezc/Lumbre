@@ -250,6 +250,13 @@ Salen de una lista de ideas revisada el 2026-10-17; las elegidas están en `plan
 Lo demás de la versión 1.1 en adelante (F9) se planifica aparte después del lanzamiento. Si falta tiempo, se recorta en el orden de `plan.md` §4.
 
 ---
+- [ ] **94. Logo del cuervo**
+  Decidido el 2026-12-30: el logo pasa a ser un cuervo de Nueva Caledonia de perfil, negro, con el ojo en `spark` (borrador en `design/exploraciones/opciones-cuervo/`, `cuervo-final-*.svg`). Pasarlo a `design/system/logo/` y a `generar.py`, armar la versión larga con el wordmark (pasado a curvas), rehacer los exportes de ícono de iOS (claro, dark, tinted) y Android (adaptive, monochrome), el ícono de la app, la tarjeta para compartir y el splash, y mover la neurona a `anteriores/`. Probar el ícono solo con 5 personas sin contexto (que se lea como cuervo a 29 px).
+  Listo cuando: el ícono nuevo está en la app de iOS y en las fichas de tienda, y el test con personas está hecho.
+- [ ] **95. Vocabulario Hallazgos**
+  Decidido el 2026-12-30: neurona → hallazgo, Red → Colección, Circuitos → Proyectos; la chispa se queda (ver `plan.md` §3). Hoy el vocabulario viejo aparece en unas 1.400 líneas: String Catalogs de iOS (≈400), `design/` (≈930, con `copy.json`, la guía de identidad y las piezas), web, fichas de tienda, legales y prompts del backend. Cuidar el género ("el hallazgo guardado"). Repensar las piezas del mundo neuronal (red dormida, sinapsis del reveal, íconos de pestañas `tab-red` y `tab-circuitos`). En el código, las APIs y la base no se renombra nada. Flag: a decidir, porque es copy en todas las pantallas.
+  Necesita: paso 94.
+  Listo cuando: ninguna pantalla, push, widget, ficha de tienda ni prompt usa neurona, Red o Circuitos para el usuario.
 
 ## Te toca a vos
 

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Opciones de logo</title>
+<style>
+  :root { --surface:#1a1a1b; --plate-d:#3a3a3c; --plate-l:#dcdbd8; --ink:#ecebe8; --muted:#a3a29e; --line:#2f2f31; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--surface); color:var(--ink); font-family:"Helvetica Neue", Arial, sans-serif; padding:40px 32px 64px; }
+  h1 { font-family:"Bodoni 72", Didot, Georgia, serif; font-weight:400; font-size:36px; margin:0 0 8px; }
+  p.intro { color:var(--muted); margin:0 0 40px; font-size:15px; line-height:22px; max-width:640px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:40px 32px; }
+  .opt { border-top:1px solid var(--line); padding-top:16px; }
+  .head { display:flex; align-items:baseline; gap:12px; margin-bottom:6px; }
+  .letter { font-family:"Bodoni 72", Didot, Georgia, serif; font-size:28px; }
+  .name { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .desc { color:var(--muted); font-size:14px; line-height:20px; margin:0 0 16px; min-height:40px; }
+  .plates { display:flex; gap:12px; align-items:flex-end; }
+  .plate { display:flex; align-items:center; justify-content:center; border-radius:22%; }
+  .d { background:var(--plate-d); } .l { background:var(--plate-l); }
+  .big { width:150px; height:150px; } .big img { width:150px; }
+  .sm { width:44px; height:44px; } .sm img { width:44px; }
+</style>
+</head>
+<body>
+<h1>Opciones de logo</h1>
+<p class="intro">Arriba, las nuevas (G a J), basadas en tu dibujo de neurona: dendritas que se ramifican y axón hacia abajo. Abajo, las seis anteriores. Todas en estilo mancha: negro sólido sobre la placa gris oscura y gris clara. El punto fucsia es la sinapsis, el "cruce". Cada opción se muestra en tamaño grande y en tamaño de ícono.</p>
+<div class="grid" id="grid"></div>
+<script>
+  var opts = [
+    ["G", "Ramificada", "Siete troncos como en tu dibujo, cada uno se abre en dos ramas redondeadas. Axón fino hacia abajo que termina en la sinapsis fucsia."],
+    ["H", "Ramificada fina", "Igual que G pero con un segundo nivel de ramas: la más fiel a tu dibujo. Pierde detalle en tamaño chico."],
+    ["I", "Núcleo", "Ramas simples y el núcleo como un hueco en el cuerpo, con el nucléolo en fucsia en el centro. Con el mismo axón que G."],
+    ["J", "Ramificada mancha", "Troncos más gordos y cortos, uniones muy fundidas. Mezcla tu dibujo con la idea de mancha."],
+    ["A", "Clásica", "Cuerpo redondo, cinco dendritas cortas (dos con ramitas) y un axón largo que termina en bulbo."],
+    ["B", "Mínima", "Cuerpo grande, tres dendritas gordas y un axón corto. La más simple y la que mejor se ve chica."],
+    ["C", "Mancha pura", "Lóbulos muy cortos y fundidos entre sí, casi una gota. La más cercana a tu referencia."],
+    ["D", "Vertical", "Dendritas arriba como una copa y el axón cayendo hacia abajo hasta el punto."],
+    ["E", "Bipolar", "Horizontal, con dendritas en los dos extremos, como tu referencia, pero leída como neurona."],
+    ["F", "Piramidal", "Como una neurona de la corteza: dendrita larga hacia arriba con ramas y axón curvo."]
+  ];
+  var g = document.getElementById('grid');
+  opts.forEach(function (o) {
+    var k = o[0];
+    var el = document.createElement('section');
+    el.className = 'opt';
+    el.innerHTML =
+      '<div class="head"><span class="letter">' + k + '</span><span class="name">' + o[1] + '</span></div>' +
+      '<p class="desc">' + o[2] + '</p>' +
+      '<div class="plates">' +
+        '<div class="plate d big"><img src="opcion-' + k + '.svg?v=' + Date.now() + '" alt=""></div>' +
+        '<div class="plate l big"><img src="opcion-' + k + '.svg?v=' + Date.now() + '" alt=""></div>' +
+        '<div class="plate d sm"><img src="opcion-' + k + '.svg?v=' + Date.now() + '" alt=""></div>' +
+      '</div>';
+    g.appendChild(el);
+  });
+</script>
+</body>
+</html>

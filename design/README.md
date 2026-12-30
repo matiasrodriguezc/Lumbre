@@ -16,6 +16,7 @@ Todo lo visual y el copy de Lumbre. Las reglas (color, tipografía, voz, mundo n
 | `test/` | Kit del test con 5 personas: guion (`guion.md`), el ícono solo (`icono.html`) y la planilla (`resultados.csv`) | 15 · MAT-224, MAT-210 |
 | `shared/` | Base de los mockups: `maqueta.css` (teléfono, barras, sheets, piezas), `maqueta.js` (tema, plataforma, neuronas chicas), `arte.js` (los SVG de la identidad, generado por `arte.py`) y `plantilla.html` | — |
 | `propuestas/` | Propuestas de diseño anteriores | — |
+| `exploraciones/` | Exploraciones de símbolo (diciembre de 2026): neuronas tipo mancha, razorbill, pulpo, ave pergolera y cuervo, con el cuervo elegido en `opciones-cuervo/final.html` | 94 |
 
 ## Cómo ver los mockups
 

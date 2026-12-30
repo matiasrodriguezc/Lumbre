@@ -32,6 +32,7 @@ La app se llama **Lumbre**. Lo que genera cada día se llama **chispa**. De la c
 ## 3. Identidad visual
 
 ### Logo
+- **Cambio de símbolo (decidido el 2026-12-30):** el logo pasa a ser un **cuervo de Nueva Caledonia** de perfil, en negro sólido, con el ojo en `spark`. Es el ave que dobla una ramita para hacerse un gancho: usar algo para lo que no era, que es el puente de una chispa. Borrador en `design/exploraciones/opciones-cuervo/` (`cuervo-final-*.svg`, vista en `final.html`). Falta: pasarlo a `design/system/logo/`, la versión larga con el wordmark, los exportes de ícono y el test con 5 personas. El vocabulario de la interfaz también cambia (ver "Mundo neuronal"). Lo que sigue en esta sección describe la neurona, que queda como logo anterior.
 - Una neurona plana en "facetado orgánico": soma, cinco dendritas y un axón largo que termina en tres botones. Ramas que se afinan, uniones blandas y contorno en tramos rectos.
 - La historia: cada idea que guardás es una neurona y todas juntas son tu red; la chispa es la sinapsis que se enciende entre dos que nunca se habían tocado.
 - Dos versiones: larga (wordmark, splash, web) y compacta, con el axón curvado para llenar un cuadrado (ícono, avatares, favicon).
@@ -42,6 +43,7 @@ La app se llama **Lumbre**. Lo que genera cada día se llama **chispa**. De la c
 - Versiones anteriores descartadas: estrella de cuatro puntas (época Chispa), dos llamas cruzadas, filamento con red de nodos y filamento con espiral. Quedan en `design/system/logo/anteriores/`.
 
 ### Mundo neuronal
+- **Vocabulario nuevo (decidido el 2026-12-30), por el cambio al cuervo:** lo que se guarda es un **hallazgo** (antes neurona), donde viven es tu **Colección** (antes Red) y los proyectos son **Proyectos** (antes Circuitos). La **chispa** se queda. El cuervo junta lo que encuentra: la metáfora pasa de la neurona a la curaduría. En el código no se renombra nada. Ojo con el género: "hallazgo" es masculino ("guardado", "el hallazgo"). Se aplica en el paso 95; hasta entonces la app sigue con el vocabulario de abajo, y las piezas visuales (red dormida, sinapsis, íconos de pestañas) se repiensan ahí.
 - Toda la identidad sale de la misma metáfora, y se ve y se dice. Vocabulario de la interfaz (decidido el 2026-10-13): la unidad que se guarda es una **neurona** (antes concepto), la sección donde viven es la **Red** (antes Bóveda), los proyectos son **Circuitos** y la **chispa** se mantiene: es la sinapsis que se enciende entre dos neuronas. Destilar pasa a llamarse **conceptualizar** (decidido el 2026-10-17; visualmente sigue siendo un impulso). En el código, las APIs y la base los nombres técnicos no cambian (`concepts`, `projects`, `vault`).
 - Piezas: la sinapsis (dos terminales con la estrella en el hueco) entre los conceptos de la chispa; la red de neuronas dormidas como fondo de splash, onboarding, Hoy, tarjeta para compartir y estados vacíos; el pulso como indicador de carga al conceptualizar; y el reveal contado como sinapsis.
 - Sin colores nuevos: dormida `surface-alt`, conexión `border`, encendida `ink`, impulso `info-text`, sinapsis `spark`.
@@ -83,6 +85,7 @@ Reglas clave (decidido el 2026-10-13, reemplaza a Sunset Nebula):
 - **Conceptualización automática (Pro, con 3 a 5 pruebas por mes en free):** la IA lee links, imágenes, PDFs y audios largos y saca de 1 a 3 conceptos.
 - **Categorías propias** (decisión del 27/9/2026): cada usuario arranca sin categorías y las crea al guardar conceptos. La app le sugiere las que ya tiene, y "Economía", "economia" y "ECONOMÍA" cuentan como la misma. Hasta 50 por usuario. Por debajo, cada categoría se asocia a un dominio de la lista cerrada (ver §5), que es lo que usa el emparejamiento.
 - **Chispa diaria:** 1 gratis por día, generada de noche, notificada a la hora elegida. Guardar 3 conceptos nuevos da 1 chispa extra, hasta 2 extra por día.
+- **Chispa híbrida** (decidido el 2026-12-30, ver `docs/propuestas-diseno-nuevo.md`): la chispa sigue llegando escrita por la IA, pero el reveal suma 1 o 2 preguntas que empujan a apropiarse de la idea, y guardarla pide una línea propia ("¿qué harías vos con esto?"). Va con el prompt de chispa (paso 30) y detrás de un flag.
 - **Feedback "No me sirve":** con motivo (obvia, irrelevante, ya la tuve), ajusta los próximos emparejamientos.
 - **Tarjeta para compartir:** imagen vertical con la chispa y la marca, para historias. Es el loop de crecimiento.
 - **Widget:** chispa del día y captura rápida (WidgetKit y Glance).

@@ -3,6 +3,8 @@
 - `plan-maestro.html`: plan visual. Abrir en el navegador.
 - `analytics.md`: métrica norte, métricas de soporte y catálogo de eventos para iOS, Android, backend y web.
 - `entrevistas/`: guía, reclutamiento y plantilla de síntesis de las 12 entrevistas de F0. En `simuladas/` está la ronda de ensayo con personas sintéticas (no es evidencia).
+- `diseno-app.md`: diseño de una app de creatividad armado a partir de Young y de 191 videos sobre creatividad y dirección creativa (diciembre de 2026). Fuente de las propuestas, no del producto.
+- `propuestas-diseno-nuevo.md`: cruce de ese diseño con `plan.md`: qué se adopta, qué se adapta y qué choca. Decisiones tomadas el 2026-12-30.
 - `backlog.csv`: export del backlog. La fuente viva es Linear, proyecto Lumbre.
 
 ## Kits por paso de `plan-ejecucion.md`
