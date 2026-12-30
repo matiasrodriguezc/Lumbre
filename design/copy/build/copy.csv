@@ -336,6 +336,9 @@ planificador.room.realist_desc_v3,Planificador,Lo primero que tiene que pasar y 
 planificador.room.instinct_desc,Planificador,"En una línea, qué te parece tu idea, antes de cualquier crítica.","In one line, what you think of your idea, before any critique.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
 planificador.room.critic_desc_v3,Planificador,"Tres preguntas, de a una. Pregunta, no dictamina.","Three questions, one at a time. It asks; it doesn't rule.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
 planificador.room.plan_desc_v3,Planificador,"El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás.","The dream, the plan in five steps, the three holes, your instinct and the room you skip.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.principles.title,Planificador,Ya planificaste tres ideas,You've planned three ideas,,,ambas,app,"Principios propios (paso 101), flag own_principles."
+planificador.principles.body,Planificador,¿Con qué criterio decidís si una idea vale la pena? Escribí dos o tres principios y el planificador los va a usar para preguntarte.,How do you decide whether an idea is worth it? Write two or three principles and the planner will use them to ask you questions.,,,ambas,app,"Principios propios (paso 101), flag own_principles."
+planificador.principles.write,Planificador,Escribirlos,Write them,,,ambas,app,"Principios propios (paso 101), flag own_principles."
 capturar.title,Capturar,Nuevo hallazgo,New discovery,,,ambas,app,
 capturar.type,Capturar,Tipo,Type,,,ambas,app,
 capturar.kind.text,Capturar,Texto,Text,,,ambas,app,Tipo de captura y tipo de fuente en la Colección.
@@ -545,6 +548,12 @@ perfil.delete.type_to_confirm,Perfil y ajustes,"Para confirmar, escribí %@","To
 perfil.delete.word_a11y,Perfil y ajustes,Palabra de confirmación,Confirmation word,,,ambas,app,
 perfil.delete.button,Perfil y ajustes,Borrar mi cuenta,Delete my account,,,ambas,app,
 perfil.delete.failed,Perfil y ajustes,No se pudo borrar la cuenta,We couldn't delete the account,,,ambas,app,
+perfil.principles.title,Perfil y ajustes,Tus principios,Your principles,,,ambas,app,"Principios propios (paso 101), flag own_principles."
+perfil.principles.empty,Perfil y ajustes,Sin escribir,Not written yet,,,ambas,app,"Principios propios (paso 101), flag own_principles."
+perfil.principles.intro,Perfil y ajustes,"Dos o tres frases con las que decidís si una idea vale la pena. El planificador las usa para preguntarte, nunca para decidir por vos.","Two or three sentences you use to decide whether an idea is worth it. The planner uses them to ask you questions, never to decide for you.",,,ambas,app,"Principios propios (paso 101), flag own_principles."
+perfil.principles.field,Perfil y ajustes,Principio %lld,Principle %lld,,,ambas,app,"Principios propios (paso 101), flag own_principles."
+perfil.principles.example,Perfil y ajustes,Por ejemplo: «Nada que no pueda explicar en una frase» o «Primero lo que se puede probar esta semana».,"For example: ""Nothing I can't explain in one sentence"" or ""First, what I can test this week.""",,,ambas,app,"Principios propios (paso 101), flag own_principles."
+perfil.principles.limit,Perfil y ajustes,Hasta %lld caracteres.,Up to %lld characters.,,,ambas,app,"Principios propios (paso 101), flag own_principles."
 paywall.subtitle,Paywall,Más chispas por día y un plan para cada idea.,More sparks a day and a plan for every idea.,,,ambas,app,
 paywall.benefit.sparks,Paywall,"Hasta 10 chispas por día, y elegís qué hallazgos se conectan","Up to 10 sparks a day, and you choose which discoveries connect",,,ambas,app,
 paywall.benefit.distill,Paywall,"Conceptualización automática de links, fotos y PDFs","Automatic conceptualization of links, photos and PDFs",,,ambas,app,

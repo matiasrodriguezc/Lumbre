@@ -352,6 +352,9 @@
     <string name="planificador_room_instinct_desc">In one line, what you think of your idea, before any critique.</string>
     <string name="planificador_room_critic_desc_v3">Three questions, one at a time. It asks; it doesn\'t rule.</string>
     <string name="planificador_room_plan_desc_v3">The dream, the plan in five steps, the three holes, your instinct and the room you skip.</string>
+    <string name="planificador_principles_title">You\'ve planned three ideas</string>
+    <string name="planificador_principles_body">How do you decide whether an idea is worth it? Write two or three principles and the planner will use them to ask you questions.</string>
+    <string name="planificador_principles_write">Write them</string>
     <!-- Capturar -->
     <string name="capturar_title">New discovery</string>
     <string name="capturar_type">Type</string>
@@ -569,6 +572,12 @@
     <string name="perfil_delete_word_a11y">Confirmation word</string>
     <string name="perfil_delete_button">Delete my account</string>
     <string name="perfil_delete_failed">We couldn\'t delete the account</string>
+    <string name="perfil_principles_title">Your principles</string>
+    <string name="perfil_principles_empty">Not written yet</string>
+    <string name="perfil_principles_intro">Two or three sentences you use to decide whether an idea is worth it. The planner uses them to ask you questions, never to decide for you.</string>
+    <string name="perfil_principles_field">Principle %d</string>
+    <string name="perfil_principles_example">For example: \"Nothing I can\'t explain in one sentence\" or \"First, what I can test this week.\"</string>
+    <string name="perfil_principles_limit">Up to %d characters.</string>
     <!-- Paywall -->
     <string name="paywall_subtitle">More sparks a day and a plan for every idea.</string>
     <string name="paywall_benefit_sparks">Up to 10 sparks a day, and you choose which discoveries connect</string>

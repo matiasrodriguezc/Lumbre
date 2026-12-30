@@ -2130,6 +2130,17 @@
         }
       }
     },
+    "Dos o tres frases con las que decidís si una idea vale la pena. El planificador las usa para preguntarte, nunca para decidir por vos." : {
+      "comment" : "Principios propios (paso 101), flag own_principles. [perfil.principles.intro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two or three sentences you use to decide whether an idea is worth it. The planner uses them to ask you questions, never to decide for you."
+          }
+        }
+      }
+    },
     "Dónde la guardás" : {
       "comment" : "[chispa.save.where]",
       "localizations" : {
@@ -2753,6 +2764,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scan page"
+          }
+        }
+      }
+    },
+    "Escribirlos" : {
+      "comment" : "Principios propios (paso 101), flag own_principles. [planificador.principles.write]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write them"
           }
         }
       }
@@ -3394,6 +3416,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Discoveries"
+          }
+        }
+      }
+    },
+    "Hasta %lld caracteres." : {
+      "comment" : "Principios propios (paso 101), flag own_principles. [perfil.principles.limit]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to %lld characters."
           }
         }
       }
@@ -5545,6 +5578,17 @@
         }
       }
     },
+    "Por ejemplo: «Nada que no pueda explicar en una frase» o «Primero lo que se puede probar esta semana»." : {
+      "comment" : "Principios propios (paso 101), flag own_principles. [perfil.principles.example]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example: \"Nothing I can't explain in one sentence\" or \"First, what I can test this week.\""
+          }
+        }
+      }
+    },
     "Post" : {
       "comment" : "[planificador.lens.post]",
       "localizations" : {
@@ -5618,6 +5662,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principle"
+          }
+        }
+      }
+    },
+    "Principio %lld" : {
+      "comment" : "Principios propios (paso 101), flag own_principles. [perfil.principles.field]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principle %lld"
           }
         }
       }
@@ -6317,6 +6372,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not set"
+          }
+        }
+      }
+    },
+    "Sin escribir" : {
+      "comment" : "Principios propios (paso 101), flag own_principles. [perfil.principles.empty]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not written yet"
           }
         }
       }
@@ -7246,6 +7312,17 @@
         }
       }
     },
+    "Tus principios" : {
+      "comment" : "Principios propios (paso 101), flag own_principles. [perfil.principles.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your principles"
+          }
+        }
+      }
+    },
     "Términos" : {
       "comment" : "[paywall.terms]",
       "localizations" : {
@@ -7587,6 +7664,17 @@
         }
       }
     },
+    "Ya planificaste tres ideas" : {
+      "comment" : "Principios propios (paso 101), flag own_principles. [planificador.principles.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've planned three ideas"
+          }
+        }
+      }
+    },
     "Ya tengo cuenta" : {
       "comment" : "[comun.have_account]",
       "localizations" : {
@@ -7732,6 +7820,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sign out?"
+          }
+        }
+      }
+    },
+    "¿Con qué criterio decidís si una idea vale la pena? Escribí dos o tres principios y el planificador los va a usar para preguntarte." : {
+      "comment" : "Principios propios (paso 101), flag own_principles. [planificador.principles.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How do you decide whether an idea is worth it? Write two or three principles and the planner will use them to ask you questions."
           }
         }
       }

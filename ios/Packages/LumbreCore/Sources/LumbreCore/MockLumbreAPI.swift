@@ -10,9 +10,11 @@ public final class MockLumbreAPI: LumbreAPI {
     /// `plan` pisa el plan del perfil de prueba (por ejemplo, `.pro` para probar el planificador).
     /// `runwayDays` pisa los días de pares buenos de Hoy (por ejemplo, 3 para ver el aviso de pocas combinaciones).
     /// `missedSparks` suma cuatro diarias de días anteriores sin abrir, para probar el repaso de "Volver sin culpa".
-    public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false) {
+    /// `plannedIdeas` arranca con esa cantidad de ideas con plan, para ver el pedido de principios propios.
+    public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false,
+                plannedIdeas: Int = 0) {
         self.latency = latency
-        store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks)
+        store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks, plannedIdeas: plannedIdeas)
     }
 
     // MARK: Sesión y perfil
@@ -115,6 +117,11 @@ public final class MockLumbreAPI: LumbreAPI {
     public func bridgeTopics() async throws -> BridgeTopics? {
         try await wait()
         return await store.bridgeTopics()
+    }
+
+    public func plannedIdeasCount() async throws -> Int {
+        try await wait()
+        return await store.plannedIdeasCount()
     }
 
     public func recentSparks() async throws -> [Spark] {
@@ -283,6 +290,7 @@ private actor MockStore {
     var sparks: [Spark]
     var projects: [Project]
     var messages: [Spark.ID: [PlannerMessage]] = [:]
+    let plannedIdeasBase: Int
     var extrasUsedToday = 0
     var capturesToday = 0
     /// Notas importadas (cupo `import`: 50 en total en free e invitado; Pro no tiene tope).
@@ -298,8 +306,9 @@ private actor MockStore {
         return MockData.bridgeTopics(concepts: concepts, sparks: sparks)
     }
 
-    init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false) {
+    init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false, plannedIdeas: Int = 0) {
         runwayOverride = runwayDays
+        plannedIdeasBase = plannedIdeas
         let state = Self.initialState(onboarded: onboarded)
         (profile, categories, concepts, sparks, projects, messages) = state
         if let plan { profile = Self.profile(state.0, with: plan) }
@@ -332,7 +341,16 @@ private actor MockStore {
             let role = String(value.trimmingCharacters(in: .whitespacesAndNewlines).prefix(200))
             profile.creativeRole = role.isEmpty ? nil : role
         }
+        if let value = update.principles { profile.principles = ProfileUpdate.cleanPrinciples(value) }
+        if update.markPrinciplesAsked { profile.principlesAsked = true }
         return profile
+    }
+
+    /// Como `planned_ideas_count()`: guardadas con al menos una respuesta del planificador (más las de `-mockPlannedIdeas`).
+    func plannedIdeasCount() -> Int {
+        plannedIdeasBase + sparks.filter { spark in
+            spark.status == .saved && (messages[spark.id] ?? []).contains { $0.role == .assistant }
+        }.count
     }
 
     /// Crear cuenta: el mismo usuario pasa a free y conserva todo. Entrar: la cuenta de prueba (Ana), ya con su red.
@@ -341,7 +359,7 @@ private actor MockStore {
         case .createAccount:
             profile = Profile(creativeProfiles: profile.creativeProfiles, sparkTime: profile.sparkTime, timezone: profile.timezone,
                               locale: profile.locale, plan: profile.plan == .guest ? .free : profile.plan, email: email, isOnboarded: profile.isOnboarded,
-                              creativeRole: profile.creativeRole)
+                              creativeRole: profile.creativeRole, principles: profile.principles, principlesAsked: profile.principlesAsked)
         case .signIn:
             reset(onboarded: true)
             profile = Profile(creativeProfiles: profile.creativeProfiles, sparkTime: profile.sparkTime, timezone: profile.timezone,
@@ -355,7 +373,8 @@ private actor MockStore {
     }
 
     private static func profile(_ profile: Profile, with plan: Plan) -> Profile {
-        Profile(creativeProfiles: profile.creativeProfiles, sparkTime: profile.sparkTime, timezone: profile.timezone, locale: profile.locale, plan: plan, email: plan == .guest ? nil : (profile.email ?? "ana@lumbre.test"), isOnboarded: profile.isOnboarded, creativeRole: profile.creativeRole)
+        Profile(creativeProfiles: profile.creativeProfiles, sparkTime: profile.sparkTime, timezone: profile.timezone, locale: profile.locale, plan: plan, email: plan == .guest ? nil : (profile.email ?? "ana@lumbre.test"), isOnboarded: profile.isOnboarded, creativeRole: profile.creativeRole,
+                principles: profile.principles, principlesAsked: profile.principlesAsked)
     }
 
     func credits() -> [Credit] {

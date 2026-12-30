@@ -28,6 +28,9 @@ struct PlannerView: View {
     @State private var reportingMessage: PlannerMessage?
     @State private var didReport = false
     @State private var didTrackOpen = false
+    /// Ideas con plan (paso 101): con 3, se piden los principios propios una sola vez.
+    @State private var plannedIdeas = 0
+    @State private var isWritingPrinciples = false
     @FocusState private var isComposing: Bool
 
     private static let bottomID = "bottom"
@@ -54,6 +57,14 @@ struct PlannerView: View {
             }
         }
         .onDisappear { streamTask?.cancel() }
+        .sheet(isPresented: $isWritingPrinciples, onDismiss: {
+            isComposing = false
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        }) {
+            NavigationStack {
+                PrinciplesEditor(source: "prompt") { isWritingPrinciples = false }
+            }
+        }
         .confirmationDialog(
             "Reportar esta respuesta",
             isPresented: Binding(get: { reportingMessage != nil }, set: { if !$0 { reportingMessage = nil } }),
@@ -94,6 +105,13 @@ struct PlannerView: View {
                         ChatBubble(role: .planner, text: visible.isEmpty ? "…" : visible, isStreaming: true)
                             .accessibilityLabel(visible.isEmpty ? Text("El planificador está escribiendo") : Text(visible))
                     }
+                    if showsPrinciplesPrompt {
+                        PrinciplesPromptCard(plannedIdeas: plannedIdeas) {
+                            isWritingPrinciples = true
+                        } onDismiss: {
+                            dismissPrinciplesPrompt()
+                        }
+                    }
                     if let inlineError {
                         ActionNotice(text: "\(inlineError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
                     }
@@ -118,6 +136,8 @@ struct PlannerView: View {
             .onAppear { scrollToBottom(proxy, animated: false) }
             .onChange(of: messages.count) { scrollToBottom(proxy) }
             .onChange(of: pending?.answer) { scrollToBottom(proxy, animated: false) }
+            // El pedido de principios llega después de cargar el hilo: que se vea.
+            .onChange(of: showsPrinciplesPrompt) { _, shows in if shows { scrollToBottom(proxy) } }
             .safeAreaInset(edge: .bottom) { composer }
         }
     }
@@ -397,6 +417,30 @@ struct PlannerView: View {
         }
     }
 
+    // MARK: Principios propios
+
+    /// Después de 3 ideas con plan, una sola vez, fuera de los cuartos del método (nunca a mitad de una pregunta).
+    private var showsPrinciplesPrompt: Bool {
+        guard FeatureFlag.ownPrinciples.isEnabled, let profile = appModel.profile,
+              profile.principles.isEmpty, !profile.principlesAsked,
+              plannedIdeas >= 3, pending == nil, messages.last?.role == .assistant else { return false }
+        return currentRoom == nil || currentRoom == .plan
+    }
+
+    private func refreshPlannedIdeas() async {
+        guard FeatureFlag.ownPrinciples.isEnabled, appModel.profile?.principlesAsked == false else { return }
+        if let count = try? await api.plannedIdeasCount() { plannedIdeas = count }
+    }
+
+    private func dismissPrinciplesPrompt() {
+        Analytics.track(.principlesDismissed(plannedIdeas: plannedIdeas))
+        Task {
+            if let profile = try? await api.updateProfile(ProfileUpdate(markPrinciplesAsked: true)) {
+                appModel.setProfile(profile)
+            }
+        }
+    }
+
     // MARK: Lentes
 
     private var usesLenses: Bool { FeatureFlag.plannerLenses.isEnabled }
@@ -525,6 +569,7 @@ struct PlannerView: View {
         }
         isLoading = false
         await loadCredits()
+        await refreshPlannedIdeas()
     }
 
     private func loadCredits() async {
@@ -604,6 +649,7 @@ struct PlannerView: View {
         }
         pending = nil
         await loadCredits()
+        await refreshPlannedIdeas()
     }
 
     private func report(_ message: PlannerMessage, reason: ReportReason) {

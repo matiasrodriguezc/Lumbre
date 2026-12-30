@@ -9,6 +9,9 @@ public protocol LumbreAPI: Sendable {
     /// Perfil del usuario de la sesión. Si no hay sesión, entra como invitado.
     func profile() async throws -> Profile
     func updateProfile(_ update: ProfileUpdate) async throws -> Profile
+    /// Ideas con plan (`planned_ideas_count()`): chispas guardadas con al menos una respuesta del planificador.
+    /// Con 3, Lumbre pide los principios propios (paso 101).
+    func plannedIdeasCount() async throws -> Int
     /// Cupos del plan efectivo (`credit_status()`).
     func credits() async throws -> [Credit]
     /// Cierra la sesión en este dispositivo.
@@ -169,6 +172,9 @@ public enum LumbreAPIError: LocalizedError, Equatable {
 extension LumbreAPI {
     /// Por defecto no hay temas puente (dobles de los tests).
     public func bridgeTopics() async throws -> BridgeTopics? { nil }
+
+    /// Por defecto, ninguna idea con plan (dobles de los tests).
+    public func plannedIdeasCount() async throws -> Int { 0 }
 
     /// Chat libre del planificador (planner.v1).
     public func sendPlannerMessage(sparkID: Spark.ID, text: String, mode: PlannerMode) -> AsyncThrowingStream<String, Error> {

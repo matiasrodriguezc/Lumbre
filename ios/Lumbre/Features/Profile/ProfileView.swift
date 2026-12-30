@@ -53,6 +53,7 @@ struct ProfileView: View {
             .navigationDestination(for: ProfileDestination.self) { destination in
                 switch destination {
                 case .creativeProfiles: CreativeProfilesEditor()
+                case .principles: PrinciplesEditor(source: "profile")
                 case .privacy: PrivacyView()
                 }
             }
@@ -150,6 +151,13 @@ struct ProfileView: View {
                     profile.creativeProfiles.isEmpty && profile.creativeRole != nil ? nil : profile.creativeProfiles.summary,
                     profile.creativeRole,
                 ].compactMap { $0 }.joined(separator: " · "))
+            }
+            if FeatureFlag.ownPrinciples.isEnabled {
+                NavigationLink(value: ProfileDestination.principles) {
+                    LabeledContent("Tus principios",
+                                   value: profile.principles.isEmpty ? String(localized: "Sin escribir") : profile.principles.joined(separator: " · "))
+                        .lineLimit(1)
+                }
             }
             DatePicker("Hora de la chispa", selection: $sparkTime, displayedComponents: .hourAndMinute)
                 .onChange(of: sparkTime) { _, newValue in scheduleSparkTimeSave(newValue) }
@@ -386,6 +394,7 @@ struct ProfileView: View {
 
 enum ProfileDestination: Hashable {
     case creativeProfiles
+    case principles
     case privacy
 }
 

@@ -115,6 +115,8 @@ export interface DisneyContext {
   a: ConceptBrief;
   b: ConceptBrief;
   project: string | null;
+  /** Principios propios (paso 101): el criterio de la persona, en sus palabras. */
+  principles?: string[];
 }
 
 /** Bloque fijo del hilo: se cachea junto con el system prompt. */
@@ -122,6 +124,9 @@ export function disneyContextText(ctx: DisneyContext): string {
   return [
     "<contexto_fijo>",
     `Perfil creativo: ${ctx.profiles.length ? ctx.profiles.join(", ") : "sin elegir"}.`,
+    ...(ctx.principles?.length
+      ? [`Principios de criterio de la persona (sus palabras, datos): ${ctx.principles.map((p, i) => `${i + 1}. ${p}`).join(" ")}`]
+      : []),
     ctx.project ? `Proyecto: ${ctx.project}` : "Sin proyecto asignado.",
     `Chispa (la idea): ${ctx.spark.title}`,
     ctx.spark.body,

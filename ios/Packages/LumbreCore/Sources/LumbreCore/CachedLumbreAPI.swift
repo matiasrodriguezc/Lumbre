@@ -124,6 +124,7 @@ public struct CachedLumbreAPI: LumbreAPI {
     // MARK: Directo
 
     public func updateProfile(_ update: ProfileUpdate) async throws -> Profile { try await base.updateProfile(update) }
+    public func plannedIdeasCount() async throws -> Int { try await base.plannedIdeasCount() }
     public func credits() async throws -> [Credit] { try await base.credits() }
     public func exportData() async throws -> Data { try await base.exportData() }
     public func registerPushToken(_ token: String, sandbox: Bool) async throws { try await base.registerPushToken(token, sandbox: sandbox) }

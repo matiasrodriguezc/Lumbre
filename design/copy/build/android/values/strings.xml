@@ -412,6 +412,12 @@
     <string name="planificador_room_critic_desc_v3">Tres preguntas, de a una. Pregunta, no dictamina.</string>
     <!-- Planificador v3 (paso 100), flag planner_v3. -->
     <string name="planificador_room_plan_desc_v3">El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás.</string>
+    <!-- Principios propios (paso 101), flag own_principles. -->
+    <string name="planificador_principles_title">Ya planificaste tres ideas</string>
+    <!-- Principios propios (paso 101), flag own_principles. -->
+    <string name="planificador_principles_body">¿Con qué criterio decidís si una idea vale la pena? Escribí dos o tres principios y el planificador los va a usar para preguntarte.</string>
+    <!-- Principios propios (paso 101), flag own_principles. -->
+    <string name="planificador_principles_write">Escribirlos</string>
     <!-- Capturar -->
     <string name="capturar_title">Nuevo hallazgo</string>
     <string name="capturar_type">Tipo</string>
@@ -641,6 +647,18 @@
     <string name="perfil_delete_word_a11y">Palabra de confirmación</string>
     <string name="perfil_delete_button">Borrar mi cuenta</string>
     <string name="perfil_delete_failed">No se pudo borrar la cuenta</string>
+    <!-- Principios propios (paso 101), flag own_principles. -->
+    <string name="perfil_principles_title">Tus principios</string>
+    <!-- Principios propios (paso 101), flag own_principles. -->
+    <string name="perfil_principles_empty">Sin escribir</string>
+    <!-- Principios propios (paso 101), flag own_principles. -->
+    <string name="perfil_principles_intro">Dos o tres frases con las que decidís si una idea vale la pena. El planificador las usa para preguntarte, nunca para decidir por vos.</string>
+    <!-- Principios propios (paso 101), flag own_principles. -->
+    <string name="perfil_principles_field">Principio %d</string>
+    <!-- Principios propios (paso 101), flag own_principles. -->
+    <string name="perfil_principles_example">Por ejemplo: «Nada que no pueda explicar en una frase» o «Primero lo que se puede probar esta semana».</string>
+    <!-- Principios propios (paso 101), flag own_principles. -->
+    <string name="perfil_principles_limit">Hasta %d caracteres.</string>
     <!-- Paywall -->
     <string name="paywall_subtitle">Más chispas por día y un plan para cada idea.</string>
     <string name="paywall_benefit_sparks">Hasta 10 chispas por día, y elegís qué hallazgos se conectan</string>

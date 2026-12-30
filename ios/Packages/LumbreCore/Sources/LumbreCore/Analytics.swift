@@ -57,6 +57,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
     // Planificador, proyectos y export
     case plannerOpened(entry: String)
     case plannerLensUsed(lens: PlannerLens, mode: PlannerMode, method: PlannerMethod)
+    /// Principios propios: `source` es `prompt` (el pedido después de 3 ideas con plan) o `profile`.
+    case principlesPromptShown(plannedIdeas: Int)
+    case principlesSaved(count: Int, source: String)
+    case principlesDismissed(plannedIdeas: Int)
     case markdownExported(object: String)
     // Pro
     case paywallShown(trigger: String, variant: String)
@@ -109,6 +113,9 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .sparkOriginOpened: "spark_origin_opened"
         case .plannerOpened: "planner_opened"
         case .plannerLensUsed: "planner_lens_used"
+        case .principlesPromptShown: "principles_prompt_shown"
+        case .principlesSaved: "principles_saved"
+        case .principlesDismissed: "principles_dismissed"
         case .markdownExported: "markdown_exported"
         case .paywallShown: "paywall_shown"
         case .paywallDismissed: "paywall_dismissed"
@@ -199,6 +206,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["entry": .string(entry)]
         case let .plannerLensUsed(lens, mode, method):
             ["lens": .string(lens.rawValue), "mode": .string(mode.rawValue), "method": .string(method.rawValue)]
+        case let .principlesPromptShown(plannedIdeas), let .principlesDismissed(plannedIdeas):
+            ["planned_ideas": .int(plannedIdeas)]
+        case let .principlesSaved(count, source):
+            ["count": .int(count), "source": .string(source)]
         case let .markdownExported(object):
             ["object": .string(object)]
         case let .paywallShown(trigger, variant):
@@ -370,6 +381,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Planificador v3 (paso 100): núcleo de la idea, versiones opuestas, "Tu opinión" antes del Crítico, un Crítico
     /// que pregunta y las lentes "Probarla en 3 lugares" y "Presentarla". Necesita `planner_disney` para el método.
     case plannerV3 = "planner_v3"
+    /// Principios propios (paso 101): se piden después de 3 ideas con plan, se editan en el perfil y van al planificador.
+    case ownPrinciples = "own_principles"
 
     public var defaultValue: Bool { true }
 

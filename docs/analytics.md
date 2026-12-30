@@ -174,6 +174,9 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `planner_opened` | A | `entry`: `spark_detail`, `project` | Abre el planificador (con o sin Pro) |
 | `planner_message_sent` | S | `mode`: `quick`, `deep`; `suggestion`: `backlog`, `devil_advocate`, `stack`, `none`; `method`: `free`, `disney`, `disney_v3`; `room`: `dreamer`, `realist`, `instinct`, `critic`, `plan`, `none`; `lens`: `business_model`, `plot`, `post`, `three_places`, `pitch`, `none` | Se procesa un mensaje |
 | `planner_lens_used` | A | `lens`: `business_model`, `plot`, `post`, `three_places`, `pitch`; `mode`: `quick`, `deep`; `method`: `free`, `disney`, `disney_v3` | Toca una lente del planificador y el pedido sale (con el consentimiento para la IA; flag `planner_lenses`) |
+| `principles_prompt_shown` | A | `planned_ideas` | El planificador pide los principios propios (una sola vez, flag `own_principles`) |
+| `principles_saved` | A | `count`; `source`: `prompt`, `profile` | Guarda sus principios (nunca el texto) |
+| `principles_dismissed` | A | `planned_ideas` | Toca "Ahora no" en el pedido de principios |
 | `quota_reached` | S | `kind`: `capture`, `distill`, `spark_extra`, `planner`, `planner_deep` | `consume_credit()` devuelve false |
 | `markdown_exported` | A | `object`: `spark`, `project` | Exporta a Markdown |
 | `project_created` | S | `from`: `spark`, `manual` | Crea un proyecto (tablero en 1.1) |

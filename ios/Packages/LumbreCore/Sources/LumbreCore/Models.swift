@@ -47,11 +47,17 @@ public struct Profile: Hashable, Sendable {
     public var isOnboarded: Bool
     /// Rol propio, en sus palabras (`profiles.creative_role`): contexto para las chispas y el planificador.
     public var creativeRole: String?
+    /// Principios de criterio, en sus palabras (`profiles.principles`, paso 101): hasta 3, de hasta 140 caracteres.
+    public var principles: [String]
+    /// Lumbre ya los pidió (`profiles.principles_asked_at`): no se vuelven a pedir.
+    public var principlesAsked: Bool
 
     public init(creativeProfiles: [CreativeProfile], sparkTime: SparkTime, timezone: String, locale: String, plan: Plan, email: String?,
-                isOnboarded: Bool, creativeRole: String? = nil) {
+                isOnboarded: Bool, creativeRole: String? = nil, principles: [String] = [], principlesAsked: Bool = false) {
         self.creativeProfiles = creativeProfiles
         self.creativeRole = creativeRole
+        self.principles = principles
+        self.principlesAsked = principlesAsked
         self.sparkTime = sparkTime
         self.timezone = timezone
         self.locale = locale
@@ -74,15 +80,32 @@ public struct ProfileUpdate: Sendable, Equatable {
     public var completeOnboarding: Bool
     /// Rol propio: nil no lo toca; vacío lo borra. Hasta 200 caracteres.
     public var creativeRole: String?
+    /// Principios: nil no los toca; se guardan sin los vacíos, hasta 3 de hasta 140 caracteres.
+    public var principles: [String]?
+    /// true marca que Lumbre ya los pidió (los haya escrito o no).
+    public var markPrinciplesAsked: Bool
 
     public init(creativeProfiles: [CreativeProfile]? = nil, sparkTime: SparkTime? = nil, timezone: String? = nil, locale: String? = nil,
-                completeOnboarding: Bool = false, creativeRole: String? = nil) {
+                completeOnboarding: Bool = false, creativeRole: String? = nil, principles: [String]? = nil, markPrinciplesAsked: Bool = false) {
         self.creativeProfiles = creativeProfiles
         self.creativeRole = creativeRole
+        self.principles = principles
+        self.markPrinciplesAsked = markPrinciplesAsked
         self.sparkTime = sparkTime
         self.timezone = timezone
         self.locale = locale
         self.completeOnboarding = completeOnboarding
+    }
+}
+
+extension ProfileUpdate {
+    /// Los principios como se guardan: sin espacios en los bordes, sin vacíos, hasta 3 de hasta 140 caracteres.
+    public static func cleanPrinciples(_ principles: [String]) -> [String] {
+        principles
+            .map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).prefix(140)) }
+            .filter { !$0.isEmpty }
+            .prefix(3)
+            .map { $0 }
     }
 }
 

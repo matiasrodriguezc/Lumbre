@@ -10,6 +10,8 @@
 // - `method: "disney_v3"` (flag planner_v3 en la app, paso 100) usa planner.v3: el mismo método con el núcleo de la
 //   idea al abrir, versiones opuestas, "Tu opinión" antes del Crítico y un Crítico que pregunta (dos fijas y una del
 //   banco, elegida por hilo). El estado suma lo que la persona dijo en "Tu opinión".
+// - Principios propios (paso 101): si la persona los escribió, van al contexto fijo de todos los métodos como datos.
+//   En el v3, la tercera pregunta del Crítico es sobre uno de ellos y la síntesis dice con cuáles encaja la idea.
 // - `lens` (flag planner_lenses en la app): modelo de negocio, trama, post y, desde planner_lens.v2, probarla en
 //   3 lugares y presentarla. Suma el pedido con su formato después del prefijo cacheado, con la chispa delimitada
 //   como datos. Sirve con todos los métodos.
@@ -44,7 +46,7 @@ import type { ChatMessage, CompletionRequest } from "../_shared/ai/types.ts";
 import { loadSpark } from "../_shared/data.ts";
 import { ApiError, describeError, handler, readJson, sseResponse } from "../_shared/http.ts";
 import { logModeration, moderate } from "../_shared/moderation.ts";
-import { creativeProfiles } from "../_shared/sparks.ts";
+import { creativeProfiles, criterionPrinciples } from "../_shared/sparks.ts";
 import { asPromptData } from "../_shared/text.ts";
 import {
   admin,
@@ -165,7 +167,8 @@ Deno.serve(handler("planner", async (req) => {
     disney = roomState(rows);
     if (v3) instinct = instinctOf(rows);
   }
-  const criticQuestion = criticBankQuestion(thread.id);
+  const principles = await criterionPrinciples(user.id);
+  const criticQuestion = criticBankQuestion(thread.id, principles);
 
   const { error: insertError } = await admin().from("planner_messages")
     .insert({ thread_id: thread.id, user_id: user.id, role: "user", content: message, mode });
@@ -187,6 +190,7 @@ Deno.serve(handler("planner", async (req) => {
     a,
     b,
     project: spark.project_name ? asPromptData(spark.project_name) : null,
+    principles,
   };
   const system: CompletionRequest["system"] = disney
     ? [
@@ -222,7 +226,7 @@ Deno.serve(handler("planner", async (req) => {
       b,
       project: context.project,
       ...(disney ? { disney } : {}),
-      ...(v3 ? { v3: { criticQuestion, instinct } } : {}),
+      ...(v3 ? { v3: { criticQuestion, instinct, principles } } : {}),
       ...(lens ? { lens } : {}),
     },
   };

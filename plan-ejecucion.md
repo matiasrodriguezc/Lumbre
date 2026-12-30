@@ -281,7 +281,7 @@ Lo demás de la versión 1.1 en adelante (F9) se planifica aparte después del l
 - [ ] **100b. Planificador v3 con el modelo real** · MAT-331 · necesita H1
   Correr los 5 hilos de prueba con Claude (no con el proveedor local) y revisar que respeten una pregunta por mensaje, que el Crítico no dictamine y que "Tu opinión" no se saltee. Ajustar el prompt si hace falta.
   Listo cuando: 5 hilos reales respetan las reglas del prompt.
-- [ ] **101. Principios propios** · MAT-334 · flag `own_principles`
+- [x] **101. Principios propios** · MAT-334 · flag `own_principles` · ✅ 2026-12-30: columnas `profiles.principles` (hasta 3, 140 caracteres) y `principles_asked_at`, y `planned_ideas_count()`; el planificador los suma al contexto, una pregunta del Crítico los usa y la síntesis agrega "Tus principios"; en iOS, pedido en el planificador después de 3 ideas con plan y fila "Tus principios" en el perfil. 72 tests de Deno y 157 de LumbreCore; probado en el simulador. El test pgTAP `18_principios_propios.sql` está escrito pero no corrió (sin Docker; CI frenado por H13).
   Decidido el 2026-12-30. Después de guardar 3 ideas con plan, Lumbre le pide al usuario 2 o 3 principios de criterio; se editan en el perfil y entran en los prompts del planificador y del resumen semanal. Mismo criterio para todo lo que se le pregunta: intereses, principios y restricciones se piden cuando sirven, nunca el primer día.
   Necesita: paso 100.
   Listo cuando: los principios se guardan, se editan y cambian las preguntas del Crítico.

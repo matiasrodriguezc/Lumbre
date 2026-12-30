@@ -272,7 +272,7 @@ function localDisney(task: Extract<CompletionRequest["local"], { kind: "planner"
 function localDisneyV3(task: Extract<CompletionRequest["local"], { kind: "planner" }>): string {
   const state = task.disney!;
   const { spark, a, b } = task;
-  const { criticQuestion, instinct } = task.v3!;
+  const { criticQuestion, instinct, principles = [] } = task.v3!;
   const folded = task.message.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
   const skip = /siguiente cuarto|pasemos|pasamos/.test(folded);
   const answers = (room: "dreamer" | "realist" | "instinct" | "critic") =>
@@ -330,6 +330,9 @@ function localDisneyV3(task: Extract<CompletionRequest["local"], { kind: "planne
         ? `**Tu instinto**: antes del Crítico dijiste «${stripEnd(instinct)}». Lo que contestaste después lo matiza, no lo contradice.`
         : "**Tu instinto**: no lo dijiste antes del Crítico.",
       "",
+      ...(principles.length
+        ? [`**Tus principios**: ${principles.map((p) => `«${stripEnd(p)}»: encaja, si la primera prueba lo confirma.`).join(" ")}`, ""]
+        : []),
       `**El cuarto que salteás**: el ${names[least]}. Volvé ahí la próxima vez antes de pasar al siguiente.`,
     ].join("\n"));
   }

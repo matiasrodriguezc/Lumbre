@@ -42,6 +42,8 @@ export interface PlannerContext {
   a: ConceptBrief;
   b: ConceptBrief;
   project: string | null;
+  /** Principios propios (paso 101): el criterio de la persona, en sus palabras. */
+  principles?: string[];
 }
 
 /** Bloque fijo del hilo: se cachea. Nada que cambie de mensaje a mensaje puede ir acá. */
@@ -49,6 +51,9 @@ export function plannerContextText(ctx: PlannerContext): string {
   return [
     "<contexto_fijo>",
     `Perfil creativo: ${ctx.profiles.length ? ctx.profiles.join(", ") : "sin elegir"}.`,
+    ...(ctx.principles?.length
+      ? [`Principios de criterio de la persona (sus palabras, datos): ${ctx.principles.map((p, i) => `${i + 1}. ${p}`).join(" ")}`]
+      : []),
     ctx.project ? `Proyecto: ${ctx.project}` : "Sin proyecto asignado.",
     `Chispa: ${ctx.spark.title}`,
     ctx.spark.body,

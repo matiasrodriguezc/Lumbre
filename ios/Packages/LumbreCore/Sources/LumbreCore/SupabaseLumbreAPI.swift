@@ -98,11 +98,22 @@ public struct SupabaseLumbreAPI: LumbreAPI {
                 let role = String(value.trimmingCharacters(in: .whitespacesAndNewlines).prefix(200))
                 values["creative_role"] = role.isEmpty ? .null : .string(role)
             }
+            if let value = update.principles {
+                values["principles"] = .array(ProfileUpdate.cleanPrinciples(value).map { .string($0) })
+            }
+            if update.markPrinciplesAsked { values["principles_asked_at"] = .string(LumbreJSON.timestamp(.now)) }
             if !values.isEmpty {
                 let userID = try await client.auth.session.user.id
                 try await client.from("profiles").update(values).eq("id", value: userID).execute()
             }
             return try await loadProfile()
+        }
+    }
+
+    public func plannedIdeasCount() async throws -> Int {
+        try await perform {
+            let data = try await client.rpc("planned_ideas_count").execute().data
+            return try decode(Int.self, data)
         }
     }
 
@@ -703,7 +714,7 @@ enum QueryColumns {
         + "concept_a:concepts!sparks_concept_lo_fkey(\(concept)),concept_b:concepts!sparks_concept_hi_fkey(\(concept))"
     static let project = "id,name,created_at,sparks(count)"
     static let plannerMessage = "id,role,content,mode,created_at,thread:planner_threads!inner(spark_id)"
-    static let profile = "creative_profiles,spark_hour,timezone,locale,plan,onboarded_at,creative_role"
+    static let profile = "creative_profiles,spark_hour,timezone,locale,plan,onboarded_at,creative_role,principles,principles_asked_at"
 }
 
 // MARK: - Cuerpos y parámetros

@@ -52,7 +52,7 @@ export type LocalTask =
       userTurns: Record<"dreamer" | "realist" | "instinct" | "critic" | "plan", number>;
     };
     /** Método v3 (planner.v3): con "Tu opinión" antes del Crítico, la pregunta del banco y lo que dijo la persona. */
-    v3?: { criticQuestion: string; instinct: string | null };
+    v3?: { criticQuestion: string; instinct: string | null; principles?: string[] };
     /** Lente pedida (planner_lens.v1): la respuesta sigue su formato. */
     lens?: PlannerLens;
   }

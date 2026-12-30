@@ -29,6 +29,16 @@ export async function creativeProfiles(userId: string): Promise<string[]> {
   return role ? [...profiles, `rol propio «${asPromptData(role.slice(0, 200))}»`] : profiles;
 }
 
+/**
+ * Principios de criterio de la persona (paso 101): hasta 3, en sus palabras. Van al contexto del planificador
+ * delimitados como datos, sin < ni >.
+ */
+export async function criterionPrinciples(userId: string): Promise<string[]> {
+  const { data } = await admin().from("profiles").select("principles").eq("id", userId).maybeSingle();
+  const principles = (data?.principles as string[] | null | undefined) ?? [];
+  return principles.map((p) => asPromptData(p.trim().slice(0, 140))).filter(Boolean).slice(0, 3);
+}
+
 export interface CreatedSpark {
   id: string | null;
   pair: PickedPair;

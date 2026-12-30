@@ -292,6 +292,8 @@ struct ProfileRowDTO: Decodable, Sendable {
     let plan: String
     let onboardedAt: Date?
     let creativeRole: String?
+    let principles: [String]?
+    let principlesAskedAt: Date?
 
     func model(email: String?, isAnonymous: Bool) -> Profile {
         Profile(
@@ -302,7 +304,9 @@ struct ProfileRowDTO: Decodable, Sendable {
             plan: isAnonymous ? .guest : Plan(rawValue: plan) ?? .free,
             email: isAnonymous ? nil : email,
             isOnboarded: onboardedAt != nil,
-            creativeRole: creativeRole
+            creativeRole: creativeRole,
+            principles: principles ?? [],
+            principlesAsked: principlesAskedAt != nil
         )
     }
 }
@@ -317,6 +321,9 @@ struct ProfileDTO: Codable, Sendable {
     let email: String?
     let isOnboarded: Bool
     let creativeRole: String?
+    // Opcionales: la caché de antes del paso 101 no los tiene.
+    let principles: [String]?
+    let principlesAsked: Bool?
 
     init(_ model: Profile) {
         creativeProfiles = model.creativeProfiles.map(\.rawValue)
@@ -327,6 +334,8 @@ struct ProfileDTO: Codable, Sendable {
         email = model.email
         isOnboarded = model.isOnboarded
         creativeRole = model.creativeRole
+        principles = model.principles
+        principlesAsked = model.principlesAsked
     }
 
     var model: Profile {
@@ -338,7 +347,9 @@ struct ProfileDTO: Codable, Sendable {
             plan: Plan(rawValue: plan) ?? .guest,
             email: email,
             isOnboarded: isOnboarded,
-            creativeRole: creativeRole
+            creativeRole: creativeRole,
+            principles: principles ?? [],
+            principlesAsked: principlesAsked ?? false
         )
     }
 }
