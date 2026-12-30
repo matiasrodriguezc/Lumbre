@@ -51,6 +51,12 @@ public protocol LumbreAPI: Sendable {
     /// Temas puente de la semana (Pro, `POST /bridge-topics`): nil si no hay dos dominios fuertes y poco cruzados,
     /// si no es Pro o si no aceptó la IA. Pide a la IA una vez por semana como mucho; después devuelve la misma.
     func bridgeTopics() async throws -> BridgeTopics?
+    /// Resumen semanal (`POST /weekly-summary`, flag `weekly_summary`): nil si en la semana guardó menos de 2 chispas,
+    /// si es invitado o si no aceptó la IA. La primera llamada lo anota para las push de resumen y seguimiento.
+    func weeklySummary() async throws -> WeeklySummary?
+    /// La pregunta de seguimiento vencida ("¿hiciste algo con esto?"), si hay.
+    func pendingFollowup() async throws -> IdeaFollowup?
+    func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws
     /// Chispas anteriores, de la más nueva a la más vieja.
     func recentSparks() async throws -> [Spark]
     func spark(id: Spark.ID) async throws -> Spark
@@ -172,6 +178,11 @@ public enum LumbreAPIError: LocalizedError, Equatable {
 extension LumbreAPI {
     /// Por defecto no hay temas puente (dobles de los tests).
     public func bridgeTopics() async throws -> BridgeTopics? { nil }
+
+    /// Por defecto no hay resumen semanal ni seguimiento (dobles de los tests).
+    public func weeklySummary() async throws -> WeeklySummary? { nil }
+    public func pendingFollowup() async throws -> IdeaFollowup? { nil }
+    public func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws {}
 
     /// Por defecto, ninguna idea con plan (dobles de los tests).
     public func plannedIdeasCount() async throws -> Int { 0 }

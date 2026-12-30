@@ -69,8 +69,12 @@ enum AppEnvironment {
         let missed = arguments.contains("-mockMissed")
         // `-mockPlannedIdeas`: arranca con 3 ideas con plan, para ver el pedido de principios propios en el planificador.
         let planned = arguments.contains("-mockPlannedIdeas") ? 3 : 0
-        if arguments.contains("-mockPro") { return MockLumbreAPI(plan: .pro, runwayDays: runway, missedSparks: missed, plannedIdeas: planned) }
-        if arguments.contains("-mock") { return MockLumbreAPI(runwayDays: runway, missedSparks: missed, plannedIdeas: planned) }
+        // `-mockWeekly`: resumen semanal con las chispas guardadas y una pregunta de seguimiento en Hoy.
+        let weekly = arguments.contains("-mockWeekly")
+        if arguments.contains("-mockPro") {
+            return MockLumbreAPI(plan: .pro, runwayDays: runway, missedSparks: missed, plannedIdeas: planned, weekly: weekly)
+        }
+        if arguments.contains("-mock") { return MockLumbreAPI(runwayDays: runway, missedSparks: missed, plannedIdeas: planned, weekly: weekly) }
         return nil
     }
 

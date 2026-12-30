@@ -230,6 +230,22 @@ hoy.pending_a11y,Hoy,Chispa por encender,Spark waiting to be lit,,,ambas,app,
 hoy.status.saved_in,Hoy,Guardada en “%@”,Saved in “%@”,,,ambas,app,Estado de una chispa en Anteriores. %@ es el proyecto.
 hoy.status.discarded,Hoy,Marcaste que no te sirve,You marked it as not useful,,,ambas,app,
 hoy.empty.few_concepts_again,Hoy,"Guardá algunos hallazgos más, de temas distintos, para que Lumbre encienda la próxima chispa.",Save a few more discoveries on different topics so Lumbre can light your next spark.,,,ambas,app,
+hoy.weekly.title,Hoy,Tu semana,Your week,,,ambas,app,Tarjeta del resumen semanal en Hoy (domingo a sábado) y título del detalle.
+hoy.weekly.intro,Hoy,Guardaste %lld chispas. La que conviene seguir esta semana:,You saved %lld sparks. The one worth following this week:,,,ambas,app,Siempre son 2 o más.
+hoy.weekly.compare,Hoy,Comparar las %lld chispas,Compare the %lld sparks,,,ambas,app,Botón que abre las cuatro preguntas para cada chispa. Siempre son 2 o más.
+hoy.weekly.detail_intro,Hoy,Cuatro preguntas del oficio para cada chispa que guardaste. Sin puntajes: la decisión es tuya.,Four craft questions for each spark you saved. No scores: the call is yours.,,,ambas,app,
+hoy.weekly.recommended,Hoy,La que conviene seguir,The one worth following,,,ambas,app,Etiqueta sobre la chispa recomendada en el detalle.
+hoy.weekly.q_insight,Hoy,¿Hay insight o es una observación?,"Is there an insight, or is it an observation?",,,ambas,app,
+hoy.weekly.q_idea,Hoy,¿Es una idea o una ejecución?,Is it an idea or an execution?,,,ambas,app,
+hoy.weekly.q_pieces,Hoy,¿Da para muchas piezas?,Does it give you many pieces?,,,ambas,app,
+hoy.weekly.q_distinct,Hoy,¿Se distingue de lo que ya existe?,Does it stand out from what already exists?,,,ambas,app,
+hoy.followup.title,Hoy,Una pregunta rápida,A quick question,,,ambas,app,"Seguimiento de una idea con plan, a los 7 y 21 días. Sin culpa."
+hoy.followup.question,Hoy,¿Hiciste algo con «%@»?,Did you do anything with “%@”?,,,ambas,app,%@ es el título de la chispa.
+hoy.followup.done,Hoy,"Sí, hice algo","Yes, I did something",,,ambas,app,
+hoy.followup.not_yet,Hoy,Todavía no,Not yet,,,ambas,app,
+hoy.followup.dropped,Hoy,La dejo,I'm letting it go,,,ambas,app,Cierra la idea: no se vuelve a preguntar.
+hoy.followup.noted,Hoy,Anotado.,Noted.,,,ambas,app,
+hoy.followup.noted_again,Hoy,Anotado. Te volvemos a preguntar en dos semanas.,Noted. We'll ask again in two weeks.,,,ambas,app,"Después de ""Todavía no"" en la primera pregunta."
 reveal.ready_extra,Reveal de la chispa,Tu chispa extra está lista,Your extra spark is ready,,,ambas,app,También el aviso push si una extra se genera en segundo plano.
 reveal.about_to_connect,Reveal de la chispa,Dos hallazgos tuyos de mundos distintos están por conectarse.,Two of your discoveries from different worlds are about to connect.,,,ambas,app,
 reveal.ignite,Reveal de la chispa,Encender la chispa,Light the spark,,,ambas,app,Botón principal negro con el punto rosa.

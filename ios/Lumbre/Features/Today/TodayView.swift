@@ -25,6 +25,9 @@ struct TodayView: View {
     /// Temas puente (Pro, flag `bridge_topics`): solo cuando quedan pocos pares buenos.
     @State private var bridge: BridgeTopics?
     @State private var trackedBridge: BridgeTopics.ID?
+    /// Resumen semanal y seguimiento de ideas con plan (flag `weekly_summary`).
+    @State private var weekly: WeeklySummary?
+    @State private var followup: IdeaFollowup?
     /// Volver sin culpa: las chispas del repaso quedan fijas desde que aparece, para que al dejar pasar una no entre
     /// otra más vieja y el repaso termine. Las que no entraron siguen en Anteriores.
     @State private var catchUpIDs: [Spark.ID]?
@@ -91,6 +94,22 @@ struct TodayView: View {
             if today.conceptCount >= 4 {
                 bridgeCard
             }
+        }
+
+        if let followup {
+            FollowupCard(followup: followup) { answer in
+                try await api.answerFollowup(id: followup.id, answer: answer)
+                Task {
+                    // "Anotado" queda un momento y la tarjeta se va.
+                    try? await Task.sleep(for: .seconds(3))
+                    withAnimation { self.followup = nil }
+                }
+            }
+            .id(followup.id)
+        }
+        if let weekly {
+            WeeklySummaryCard(summary: weekly) { id in path.append(.detail(id)) }
+                .id(weekly.id)
         }
 
         let missed = missedSparks(excluding: today)
@@ -319,6 +338,20 @@ struct TodayView: View {
         }
     }
 
+    /// El resumen de la semana y la pregunta de seguimiento vencida. Si fallan, Hoy sigue sin ellos.
+    private func loadWeekly() async {
+        guard FeatureFlag.weeklySummary.isEnabled else {
+            weekly = nil
+            followup = nil
+            return
+        }
+        async let summary = try? api.weeklySummary()
+        async let pending = try? api.pendingFollowup()
+        let (loadedSummary, loadedFollowup) = await (summary, pending)
+        weekly = loadedSummary ?? nil
+        followup = loadedFollowup ?? nil
+    }
+
     private func needsMoreNotice(showsCapture: Bool) -> some View {
         HStack(alignment: .top, spacing: Space.s3) {
             Image(systemName: "tray.and.arrow.down")
@@ -457,6 +490,7 @@ struct TodayView: View {
                 if !missed.isEmpty { catchUpIDs = missed.map(\.id) }
             }
             await loadBridge(loaded)
+            await loadWeekly()
         } catch {
             loadError = error
         }

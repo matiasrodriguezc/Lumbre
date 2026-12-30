@@ -61,6 +61,13 @@ public enum AnalyticsEvent: Sendable, Equatable {
     case principlesPromptShown(plannedIdeas: Int)
     case principlesSaved(count: Int, source: String)
     case principlesDismissed(plannedIdeas: Int)
+    /// Resumen semanal (flag `weekly_summary`): la tarjeta se vio en Hoy, se abrió el detalle, y desde el detalle se
+    /// abrió una chispa (`recommended`: si era la recomendada). La respuesta al seguimiento la manda el servidor
+    /// (`idea_followup_answered`).
+    case weeklySummaryShown(sparks: Int)
+    case weeklySummaryOpened(sparks: Int)
+    case weeklySummarySparkOpened(recommended: Bool)
+    case ideaFollowupShown(attempt: Int)
     case markdownExported(object: String)
     // Pro
     case paywallShown(trigger: String, variant: String)
@@ -116,6 +123,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .principlesPromptShown: "principles_prompt_shown"
         case .principlesSaved: "principles_saved"
         case .principlesDismissed: "principles_dismissed"
+        case .weeklySummaryShown: "weekly_summary_shown"
+        case .weeklySummaryOpened: "weekly_summary_opened"
+        case .weeklySummarySparkOpened: "weekly_summary_spark_opened"
+        case .ideaFollowupShown: "idea_followup_shown"
         case .markdownExported: "markdown_exported"
         case .paywallShown: "paywall_shown"
         case .paywallDismissed: "paywall_dismissed"
@@ -210,6 +221,12 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["planned_ideas": .int(plannedIdeas)]
         case let .principlesSaved(count, source):
             ["count": .int(count), "source": .string(source)]
+        case let .weeklySummaryShown(sparks), let .weeklySummaryOpened(sparks):
+            ["sparks": .int(sparks)]
+        case let .weeklySummarySparkOpened(recommended):
+            ["recommended": .bool(recommended)]
+        case let .ideaFollowupShown(attempt):
+            ["attempt": .int(attempt)]
         case let .markdownExported(object):
             ["object": .string(object)]
         case let .paywallShown(trigger, variant):
@@ -383,6 +400,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case plannerV3 = "planner_v3"
     /// Principios propios (paso 101): se piden después de 3 ideas con plan, se editan en el perfil y van al planificador.
     case ownPrinciples = "own_principles"
+    /// Resumen semanal con elección y seguimiento (paso 102): tarjeta del domingo en Hoy y "¿hiciste algo con esto?".
+    case weeklySummary = "weekly_summary"
 
     public var defaultValue: Bool { true }
 

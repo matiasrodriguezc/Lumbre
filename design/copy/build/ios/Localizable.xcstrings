@@ -735,6 +735,28 @@
         }
       }
     },
+    "Anotado." : {
+      "comment" : "[hoy.followup.noted]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noted."
+          }
+        }
+      }
+    },
+    "Anotado. Te volvemos a preguntar en dos semanas." : {
+      "comment" : "Después de \"Todavía no\" en la primera pregunta. [hoy.followup.noted_again]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noted. We'll ask again in two weeks."
+          }
+        }
+      }
+    },
     "Anotar una idea en ${applicationName}" : {
       "comment" : "[siri.phrase_save_3]",
       "localizations" : {
@@ -1494,6 +1516,17 @@
         }
       }
     },
+    "Comparar las %lld chispas" : {
+      "comment" : "Botón que abre las cuatro preguntas para cada chispa. Siempre son 2 o más. [hoy.weekly.compare]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare the %lld sparks"
+          }
+        }
+      }
+    },
     "Compartir" : {
       "comment" : "[chispa.share]",
       "localizations" : {
@@ -1996,6 +2029,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current room: %@"
+          }
+        }
+      }
+    },
+    "Cuatro preguntas del oficio para cada chispa que guardaste. Sin puntajes: la decisión es tuya." : {
+      "comment" : "[hoy.weekly.detail_intro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Four craft questions for each spark you saved. No scores: the call is yours."
           }
         }
       }
@@ -3551,6 +3595,17 @@
         }
       }
     },
+    "Guardaste %lld chispas. La que conviene seguir esta semana:" : {
+      "comment" : "Siempre son 2 o más. [hoy.weekly.intro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You saved %lld sparks. The one worth following this week:"
+          }
+        }
+      }
+    },
     "Guardaste mucho de %@ y de %@, pero casi nunca se cruzaron. Para leer y unirlos:" : {
       "comment" : "[red.bridge.body]",
       "localizations" : {
@@ -4175,6 +4230,17 @@
         }
       }
     },
+    "La dejo" : {
+      "comment" : "Cierra la idea: no se vuelve a preguntar. [hoy.followup.dropped]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I'm letting it go"
+          }
+        }
+      }
+    },
     "La idea es muy larga: dejala en 600 caracteres o menos." : {
       "comment" : "[siri.too_long]",
       "localizations" : {
@@ -4226,6 +4292,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next one tomorrow at %@"
+          }
+        }
+      }
+    },
+    "La que conviene seguir" : {
+      "comment" : "Etiqueta sobre la chispa recomendada en el detalle. [hoy.weekly.recommended]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The one worth following"
           }
         }
       }
@@ -7200,6 +7277,17 @@
         }
       }
     },
+    "Sí, hice algo" : {
+      "comment" : "[hoy.followup.done]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes, I did something"
+          }
+        }
+      }
+    },
     "Síntesis" : {
       "comment" : "[planificador.room.synthesis]",
       "localizations" : {
@@ -7585,6 +7673,17 @@
         }
       }
     },
+    "Todavía no" : {
+      "comment" : "[hoy.followup.not_yet]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not yet"
+          }
+        }
+      }
+    },
     "Todavía no hay hallazgos" : {
       "comment" : "[comun.no_neurons_title]",
       "localizations" : {
@@ -7904,6 +8003,17 @@
         }
       }
     },
+    "Tu semana" : {
+      "comment" : "Tarjeta del resumen semanal en Hoy (domingo a sábado) y título del detalle. [hoy.weekly.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your week"
+          }
+        }
+      }
+    },
     "Tu sesión se cerró" : {
       "comment" : "Estado error.session_expired (Título). Ver design/estados/README.md. [estados.session_expired_titulo]",
       "localizations" : {
@@ -8087,6 +8197,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "An Obsidian folder"
+          }
+        }
+      }
+    },
+    "Una pregunta rápida" : {
+      "comment" : "Seguimiento de una idea con plan, a los 7 y 21 días. Sin culpa. [hoy.followup.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A quick question"
           }
         }
       }
@@ -8586,6 +8707,17 @@
         }
       }
     },
+    "¿Da para muchas piezas?" : {
+      "comment" : "[hoy.weekly.q_pieces]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does it give you many pieces?"
+          }
+        }
+      }
+    },
     "¿Descartar este borrador?" : {
       "comment" : "[capturar.draft.discard_q]",
       "localizations" : {
@@ -8604,6 +8736,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Which category?"
+          }
+        }
+      }
+    },
+    "¿Es una idea o una ejecución?" : {
+      "comment" : "[hoy.weekly.q_idea]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is it an idea or an execution?"
+          }
+        }
+      }
+    },
+    "¿Hay insight o es una observación?" : {
+      "comment" : "[hoy.weekly.q_insight]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is there an insight, or is it an observation?"
+          }
+        }
+      }
+    },
+    "¿Hiciste algo con «%@»?" : {
+      "comment" : "%@ es el título de la chispa. [hoy.followup.question]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you do anything with “%@”?"
           }
         }
       }
@@ -8692,6 +8857,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What did you like?"
+          }
+        }
+      }
+    },
+    "¿Se distingue de lo que ya existe?" : {
+      "comment" : "[hoy.weekly.q_distinct]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does it stand out from what already exists?"
           }
         }
       }

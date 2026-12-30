@@ -278,6 +278,30 @@
     <string name="hoy_status_saved_in">Guardada en “%s”</string>
     <string name="hoy_status_discarded">Marcaste que no te sirve</string>
     <string name="hoy_empty_few_concepts_again">Guardá algunos hallazgos más, de temas distintos, para que Lumbre encienda la próxima chispa.</string>
+    <!-- Tarjeta del resumen semanal en Hoy (domingo a sábado) y título del detalle. -->
+    <string name="hoy_weekly_title">Tu semana</string>
+    <!-- Siempre son 2 o más. -->
+    <string name="hoy_weekly_intro">Guardaste %d chispas. La que conviene seguir esta semana:</string>
+    <!-- Botón que abre las cuatro preguntas para cada chispa. Siempre son 2 o más. -->
+    <string name="hoy_weekly_compare">Comparar las %d chispas</string>
+    <string name="hoy_weekly_detail_intro">Cuatro preguntas del oficio para cada chispa que guardaste. Sin puntajes: la decisión es tuya.</string>
+    <!-- Etiqueta sobre la chispa recomendada en el detalle. -->
+    <string name="hoy_weekly_recommended">La que conviene seguir</string>
+    <string name="hoy_weekly_q_insight">¿Hay insight o es una observación?</string>
+    <string name="hoy_weekly_q_idea">¿Es una idea o una ejecución?</string>
+    <string name="hoy_weekly_q_pieces">¿Da para muchas piezas?</string>
+    <string name="hoy_weekly_q_distinct">¿Se distingue de lo que ya existe?</string>
+    <!-- Seguimiento de una idea con plan, a los 7 y 21 días. Sin culpa. -->
+    <string name="hoy_followup_title">Una pregunta rápida</string>
+    <!-- %@ es el título de la chispa. -->
+    <string name="hoy_followup_question">¿Hiciste algo con «%s»?</string>
+    <string name="hoy_followup_done">Sí, hice algo</string>
+    <string name="hoy_followup_not_yet">Todavía no</string>
+    <!-- Cierra la idea: no se vuelve a preguntar. -->
+    <string name="hoy_followup_dropped">La dejo</string>
+    <string name="hoy_followup_noted">Anotado.</string>
+    <!-- Después de "Todavía no" en la primera pregunta. -->
+    <string name="hoy_followup_noted_again">Anotado. Te volvemos a preguntar en dos semanas.</string>
     <!-- Reveal de la chispa -->
     <!-- También el aviso push si una extra se genera en segundo plano. -->
     <string name="reveal_ready_extra">Tu chispa extra está lista</string>

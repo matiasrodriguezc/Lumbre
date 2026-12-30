@@ -9,6 +9,7 @@ import { localSpark } from "./providers/local.ts";
 import { DISTILL_SCHEMA, DISTILL_SYSTEM, DISTILL_VERSION, DOMAIN_SLUGS, type DistillInput, distillUserText } from "./prompts/distill.v1.ts";
 import { BRIDGE_SCHEMA, BRIDGE_SYSTEM, BRIDGE_VERSION, type BridgeInput, bridgeUserText } from "./prompts/bridge.v1.ts";
 import { SPARK_SCHEMA, SPARK_SYSTEM, SPARK_VERSION, sparkUserText } from "./prompts/spark.v1.ts";
+import { WEEKLY_SCHEMA, WEEKLY_SYSTEM, WEEKLY_VERSION, type WeeklyInput, weeklyUserText } from "./prompts/weekly.v1.ts";
 import { SUMMARY_SYSTEM, SUMMARY_VERSION } from "./prompts/planner.v1.ts";
 import { SUMMARY_DISNEY_SYSTEM, SUMMARY_DISNEY_VERSION } from "./prompts/planner.v2.ts";
 import { AIError, type BatchItem, type CompletionRequest, type ConceptBrief, type ContentPart } from "./types.ts";
@@ -229,4 +230,70 @@ export async function suggestBridgeTopics(input: BridgeInput, userId: string, ai
   });
   const topics = await checkBridgeTopics(result.json, [input.a.name, input.b.name]);
   return { topics, model: result.model, promptVersion: BRIDGE_VERSION };
+}
+
+// ---------------------------------------------------------------
+// Resumen semanal (paso 102)
+// ---------------------------------------------------------------
+export interface WeeklyAnswers {
+  id: string;
+  insight: string;
+  idea: string;
+  pieces: string;
+  distinct: string;
+}
+
+export interface WeeklySummaryContent {
+  sparks: WeeklyAnswers[];
+  recommendation: { id: string; reasons: string[] };
+}
+
+export interface WeeklySummaryResult extends WeeklySummaryContent {
+  model: string;
+  promptVersion: string;
+}
+
+// Un puntaje con forma de número: "8/10", "7 de 10", "90%", estrellas. El resumen compara con palabras.
+const SCORE = /\b\d+(?:[.,]\d+)?\s*(?:\/|de|out of)\s*\d+\b|\d+\s*%|★|⭐/i;
+
+/**
+ * Valida y limpia la respuesta del modelo: una entrada por chispa de la lista (en su orden), las cuatro respuestas
+ * sin puntajes, y una recomendación que sea una de esas chispas con 2 o 3 razones. Si no alcanza, lanza.
+ */
+export async function checkWeeklySummary(json: unknown, sparkIds: string[]): Promise<WeeklySummaryContent> {
+  const raw = json as { sparks?: unknown; recommendation?: { id?: unknown; reasons?: unknown } } | null;
+  const answer = (value: unknown) => typeof value === "string" && !SCORE.test(value) ? clip(value, 200) : "";
+  const byId = new Map<string, WeeklyAnswers>();
+  for (const item of Array.isArray(raw?.sparks) ? raw.sparks as Array<Record<string, unknown>> : []) {
+    if (typeof item?.id !== "string" || !sparkIds.includes(item.id) || byId.has(item.id)) continue;
+    const entry = { id: item.id, insight: answer(item.insight), idea: answer(item.idea), pieces: answer(item.pieces), distinct: answer(item.distinct) };
+    if (!entry.insight || !entry.idea || !entry.pieces || !entry.distinct) continue;
+    byId.set(item.id, entry);
+  }
+  const sparks = sparkIds.map((id) => byId.get(id)).filter((e): e is WeeklyAnswers => !!e);
+  const recommended = typeof raw?.recommendation?.id === "string" ? raw.recommendation.id : "";
+  const reasons = (Array.isArray(raw?.recommendation?.reasons) ? raw.recommendation.reasons : [])
+    .map(answer).filter(Boolean).slice(0, 3);
+  if (sparks.length < 2 || !byId.has(recommended) || reasons.length < 2) throw new AIError("fatal", "weekly_summary_invalid");
+  const check = await moderate([...sparks.flatMap((e) => [e.insight, e.idea, e.pieces, e.distinct]), ...reasons].join(" "));
+  logModeration("weekly_summary", "output", check);
+  if (check.flagged) throw new AIError("fatal", "weekly_summary_moderated");
+  return { sparks, recommendation: { id: recommended, reasons } };
+}
+
+/** Pide el resumen semanal (weekly.v1) y lo valida. Los errores suben: la función devuelve el cupo si corresponde. */
+export async function summarizeWeek(input: WeeklyInput, userId: string, ai: AIGateway = gateway()): Promise<WeeklySummaryResult> {
+  const result = await ai.complete({
+    feature: "weekly_summary",
+    userId,
+    tier: "fast",
+    promptVersion: WEEKLY_VERSION,
+    system: [{ text: WEEKLY_SYSTEM, cache: true }],
+    messages: [{ role: "user", content: weeklyUserText(input) }],
+    maxTokens: 1500,
+    jsonSchema: WEEKLY_SCHEMA as unknown as Record<string, unknown>,
+    local: { kind: "weekly", sparks: input.sparks.map((s) => ({ id: s.id, title: s.title })), principles: input.principles, locale: input.locale },
+  });
+  const content = await checkWeeklySummary(result.json, input.sparks.map((s) => s.id));
+  return { ...content, model: result.model, promptVersion: WEEKLY_VERSION };
 }

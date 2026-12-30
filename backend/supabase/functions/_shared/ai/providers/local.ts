@@ -399,6 +399,38 @@ export function localBridge(task: Extract<CompletionRequest["local"], { kind: "b
 }
 
 // ---------------------------------------------------------------
+// Resumen semanal (weekly.v1)
+// ---------------------------------------------------------------
+/**
+ * Sin modelo: respuestas de plantilla que hacen la pregunta en vez de contestarla, y recomienda la más reciente.
+ * Con principios, la primera razón nombra el primero.
+ */
+export function localWeekly(task: Extract<CompletionRequest["local"], { kind: "weekly" }>) {
+  const en = task.locale === "en";
+  const sparks = task.sparks.map((s) => ({
+    id: s.id,
+    insight: en
+      ? `Check whether "${clip(s.title, 60)}" names something people feel and nobody says, or only describes it.`
+      : `Fijate si «${clip(s.title, 60)}» nombra algo que la gente siente y nadie dice, o solo lo describe.`,
+    idea: en
+      ? "If it fits in one sentence and works in more than one format, it's an idea; if not, it's one execution."
+      : "Si entra en una frase y funciona en más de un formato, es una idea; si no, es una ejecución.",
+    pieces: en ? "It could be a post, a short talk and a prototype." : "Podría ser un post, una charla corta y un prototipo.",
+    distinct: en
+      ? "Search for it before you start: it could be mistaken for something that already exists in that field."
+      : "Buscala antes de arrancar: se podría confundir con algo que ya existe en ese campo.",
+  }));
+  const first = task.sparks[0];
+  const reasons = [
+    task.principles.length
+      ? (en ? `It fits your principle "${clip(task.principles[0], 80)}".` : `Va con tu principio «${clip(task.principles[0], 80)}».`)
+      : (en ? "It's the most recent one: it's still fresh." : "Es la más reciente: todavía la tenés fresca."),
+    en ? "It gives you the most pieces to try this week." : "Es la que más piezas te da para probar esta semana.",
+  ];
+  return { sparks, recommendation: { id: first?.id ?? "", reasons } };
+}
+
+// ---------------------------------------------------------------
 // Proveedor
 // ---------------------------------------------------------------
 function respond(req: CompletionRequest): string {
@@ -414,6 +446,8 @@ function respond(req: CompletionRequest): string {
       return localSummary(task);
     case "bridge":
       return JSON.stringify(localBridge(task));
+    case "weekly":
+      return JSON.stringify(localWeekly(task));
   }
 }
 

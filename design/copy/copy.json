@@ -290,7 +290,23 @@
         {"id": "hoy.pending_a11y", "es": "Chispa por encender", "en": "Spark waiting to be lit"},
         {"id": "hoy.status.saved_in", "es": "Guardada en “%@”", "en": "Saved in “%@”", "note": "Estado de una chispa en Anteriores. %@ es el proyecto."},
         {"id": "hoy.status.discarded", "es": "Marcaste que no te sirve", "en": "You marked it as not useful"},
-        {"id": "hoy.empty.few_concepts_again", "es": "Guardá algunos hallazgos más, de temas distintos, para que Lumbre encienda la próxima chispa.", "en": "Save a few more discoveries on different topics so Lumbre can light your next spark."}
+        {"id": "hoy.empty.few_concepts_again", "es": "Guardá algunos hallazgos más, de temas distintos, para que Lumbre encienda la próxima chispa.", "en": "Save a few more discoveries on different topics so Lumbre can light your next spark."},
+        {"id": "hoy.weekly.title", "es": "Tu semana", "en": "Your week", "note": "Tarjeta del resumen semanal en Hoy (domingo a sábado) y título del detalle."},
+        {"id": "hoy.weekly.intro", "es": "Guardaste %lld chispas. La que conviene seguir esta semana:", "en": "You saved %lld sparks. The one worth following this week:", "note": "Siempre son 2 o más."},
+        {"id": "hoy.weekly.compare", "es": "Comparar las %lld chispas", "en": "Compare the %lld sparks", "note": "Botón que abre las cuatro preguntas para cada chispa. Siempre son 2 o más."},
+        {"id": "hoy.weekly.detail_intro", "es": "Cuatro preguntas del oficio para cada chispa que guardaste. Sin puntajes: la decisión es tuya.", "en": "Four craft questions for each spark you saved. No scores: the call is yours."},
+        {"id": "hoy.weekly.recommended", "es": "La que conviene seguir", "en": "The one worth following", "note": "Etiqueta sobre la chispa recomendada en el detalle."},
+        {"id": "hoy.weekly.q_insight", "es": "¿Hay insight o es una observación?", "en": "Is there an insight, or is it an observation?"},
+        {"id": "hoy.weekly.q_idea", "es": "¿Es una idea o una ejecución?", "en": "Is it an idea or an execution?"},
+        {"id": "hoy.weekly.q_pieces", "es": "¿Da para muchas piezas?", "en": "Does it give you many pieces?"},
+        {"id": "hoy.weekly.q_distinct", "es": "¿Se distingue de lo que ya existe?", "en": "Does it stand out from what already exists?"},
+        {"id": "hoy.followup.title", "es": "Una pregunta rápida", "en": "A quick question", "note": "Seguimiento de una idea con plan, a los 7 y 21 días. Sin culpa."},
+        {"id": "hoy.followup.question", "es": "¿Hiciste algo con «%@»?", "en": "Did you do anything with “%@”?", "note": "%@ es el título de la chispa."},
+        {"id": "hoy.followup.done", "es": "Sí, hice algo", "en": "Yes, I did something"},
+        {"id": "hoy.followup.not_yet", "es": "Todavía no", "en": "Not yet"},
+        {"id": "hoy.followup.dropped", "es": "La dejo", "en": "I'm letting it go", "note": "Cierra la idea: no se vuelve a preguntar."},
+        {"id": "hoy.followup.noted", "es": "Anotado.", "en": "Noted."},
+        {"id": "hoy.followup.noted_again", "es": "Anotado. Te volvemos a preguntar en dos semanas.", "en": "Noted. We'll ask again in two weeks.", "note": "Después de \"Todavía no\" en la primera pregunta."}
       ]
     },
     {

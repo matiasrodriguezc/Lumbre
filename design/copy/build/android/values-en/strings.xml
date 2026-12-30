@@ -243,6 +243,22 @@
     <string name="hoy_status_saved_in">Saved in “%s”</string>
     <string name="hoy_status_discarded">You marked it as not useful</string>
     <string name="hoy_empty_few_concepts_again">Save a few more discoveries on different topics so Lumbre can light your next spark.</string>
+    <string name="hoy_weekly_title">Your week</string>
+    <string name="hoy_weekly_intro">You saved %d sparks. The one worth following this week:</string>
+    <string name="hoy_weekly_compare">Compare the %d sparks</string>
+    <string name="hoy_weekly_detail_intro">Four craft questions for each spark you saved. No scores: the call is yours.</string>
+    <string name="hoy_weekly_recommended">The one worth following</string>
+    <string name="hoy_weekly_q_insight">Is there an insight, or is it an observation?</string>
+    <string name="hoy_weekly_q_idea">Is it an idea or an execution?</string>
+    <string name="hoy_weekly_q_pieces">Does it give you many pieces?</string>
+    <string name="hoy_weekly_q_distinct">Does it stand out from what already exists?</string>
+    <string name="hoy_followup_title">A quick question</string>
+    <string name="hoy_followup_question">Did you do anything with “%s”?</string>
+    <string name="hoy_followup_done">Yes, I did something</string>
+    <string name="hoy_followup_not_yet">Not yet</string>
+    <string name="hoy_followup_dropped">I\'m letting it go</string>
+    <string name="hoy_followup_noted">Noted.</string>
+    <string name="hoy_followup_noted_again">Noted. We\'ll ask again in two weeks.</string>
     <!-- Reveal de la chispa -->
     <string name="reveal_ready_extra">Your extra spark is ready</string>
     <string name="reveal_about_to_connect">Two of your discoveries from different worlds are about to connect.</string>

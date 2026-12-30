@@ -11,7 +11,8 @@ export type Feature =
   | "embed"
   | "search"
   | "classify"
-  | "bridge_topics";
+  | "bridge_topics"
+  | "weekly_summary";
 
 export type ContentPart =
   | { type: "text"; text: string; cache?: boolean }
@@ -58,7 +59,9 @@ export type LocalTask =
   }
   | { kind: "summary"; previous: string | null; messages: Array<{ role: string; content: string }> }
   /** Temas puente (bridge.v1): los dos dominios por slug y nombre. */
-  | { kind: "bridge"; a: { slug: string; name: string }; b: { slug: string; name: string }; locale: "es" | "en" };
+  | { kind: "bridge"; a: { slug: string; name: string }; b: { slug: string; name: string }; locale: "es" | "en" }
+  /** Resumen semanal (weekly.v1): las chispas guardadas de la semana y los principios de la persona. */
+  | { kind: "weekly"; sparks: Array<{ id: string; title: string }>; principles: string[]; locale: "es" | "en" };
 
 export type PlannerPreset = "backlog" | "devils_advocate" | "stack";
 

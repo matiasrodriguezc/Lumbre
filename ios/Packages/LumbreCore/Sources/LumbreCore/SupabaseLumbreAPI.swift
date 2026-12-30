@@ -222,6 +222,26 @@ public struct SupabaseLumbreAPI: LumbreAPI {
         }
     }
 
+    public func weeklySummary() async throws -> WeeklySummary? {
+        try await perform {
+            let envelope: WeeklyEnvelopeDTO = try await functions.call("weekly-summary", body: EmptyBody(), timeout: 60)
+            return envelope.summary?.model
+        }
+    }
+
+    public func pendingFollowup() async throws -> IdeaFollowup? {
+        try await perform {
+            let data = try await client.rpc("pending_followup").execute().data
+            return try decode([IdeaFollowupDTO].self, data).first?.model
+        }
+    }
+
+    public func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws {
+        try await perform {
+            _ = try await client.rpc("answer_followup", params: AnswerFollowupParams(p_id: id, p_answer: answer.rawValue)).execute()
+        }
+    }
+
     public func revealSpark(id: Spark.ID) async throws {
         try await perform {
             // Solo una pendiente pasa a vista: si ya se guardó o descartó, no se toca.

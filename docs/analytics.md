@@ -177,6 +177,14 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `principles_prompt_shown` | A | `planned_ideas` | El planificador pide los principios propios (una sola vez, flag `own_principles`) |
 | `principles_saved` | A | `count`; `source`: `prompt`, `profile` | Guarda sus principios (nunca el texto) |
 | `principles_dismissed` | A | `planned_ideas` | Toca "Ahora no" en el pedido de principios |
+| `weekly_summary_generated` | S | `sparks` | Se generó el resumen de la semana (una vez por semana como mucho, flag `weekly_summary`) |
+| `weekly_summary_notification_sent` | S | — | Se mandó la push del resumen (domingo, a la hora de la chispa) |
+| `weekly_summary_shown` | A | `sparks` | La tarjeta del resumen se vio en Hoy |
+| `weekly_summary_opened` | A | `sparks` | Abre "Comparar" (las cuatro preguntas para cada chispa) |
+| `weekly_summary_spark_opened` | A | `recommended` | Abre una chispa desde el resumen (si era la recomendada) |
+| `idea_followup_notification_sent` | S | `attempt`: `1`, `2` | Se mandó la push de seguimiento (7 y 21 días después de la primera respuesta del planificador) |
+| `idea_followup_shown` | A | `attempt` | La pregunta "¿Hiciste algo con esto?" se vio en Hoy |
+| `idea_followup_answered` | S | `answer`: `done`, `not_yet`, `dropped`; `attempt`; `days_after_plan` | Responde el seguimiento. `done` sobre ideas con plan es la métrica de §13 de `plan.md` |
 | `quota_reached` | S | `kind`: `capture`, `distill`, `spark_extra`, `planner`, `planner_deep` | `consume_credit()` devuelve false |
 | `markdown_exported` | A | `object`: `spark`, `project` | Exporta a Markdown |
 | `project_created` | S | `from`: `spark`, `manual` | Crea un proyecto (tablero en 1.1) |

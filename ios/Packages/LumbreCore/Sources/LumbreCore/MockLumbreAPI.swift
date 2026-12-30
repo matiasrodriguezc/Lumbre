@@ -12,9 +12,10 @@ public final class MockLumbreAPI: LumbreAPI {
     /// `missedSparks` suma cuatro diarias de días anteriores sin abrir, para probar el repaso de "Volver sin culpa".
     /// `plannedIdeas` arranca con esa cantidad de ideas con plan, para ver el pedido de principios propios.
     public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false,
-                plannedIdeas: Int = 0) {
+                plannedIdeas: Int = 0, weekly: Bool = false) {
         self.latency = latency
-        store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks, plannedIdeas: plannedIdeas)
+        store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks, plannedIdeas: plannedIdeas,
+                          weekly: weekly)
     }
 
     // MARK: Sesión y perfil
@@ -112,6 +113,21 @@ public final class MockLumbreAPI: LumbreAPI {
     public func requestSpark(pick: (Concept.ID, Concept.ID)?) async throws -> Spark {
         try await Task.sleep(for: latency * 3)
         return try await store.extraSpark(pick: pick)
+    }
+
+    public func weeklySummary() async throws -> WeeklySummary? {
+        try await wait()
+        return await store.weeklySummary()
+    }
+
+    public func pendingFollowup() async throws -> IdeaFollowup? {
+        try await wait()
+        return await store.pendingFollowup()
+    }
+
+    public func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws {
+        try await wait()
+        await store.answerFollowup(id: id)
     }
 
     public func bridgeTopics() async throws -> BridgeTopics? {
@@ -306,13 +322,33 @@ private actor MockStore {
         return MockData.bridgeTopics(concepts: concepts, sparks: sparks)
     }
 
-    init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false, plannedIdeas: Int = 0) {
+    /// Resumen semanal y seguimiento de prueba (`-mockWeekly`): el resumen sale de las chispas guardadas y hay una
+    /// pregunta de seguimiento sobre la más reciente hasta que se responde.
+    let weeklyEnabled: Bool
+    var followupAnswered = false
+
+    func weeklySummary() -> WeeklySummary? {
+        guard weeklyEnabled, aiConsent != false, !profile.isGuest else { return nil }
+        return MockData.weeklySummary(saved: sparks.filter { $0.status == .saved }, principles: profile.principles)
+    }
+
+    func pendingFollowup() -> IdeaFollowup? {
+        guard weeklyEnabled, !followupAnswered, let spark = sparks.first(where: { $0.status == .saved }) else { return nil }
+        return IdeaFollowup(id: UUID(uuidString: "D0000000-0000-4000-8000-000000000001")!, sparkID: spark.id, sparkTitle: spark.title, attempt: 1)
+    }
+
+    func answerFollowup(id: IdeaFollowup.ID) { followupAnswered = true }
+
+    init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false, plannedIdeas: Int = 0, weekly: Bool = false) {
         runwayOverride = runwayDays
         plannedIdeasBase = plannedIdeas
+        weeklyEnabled = weekly
         let state = Self.initialState(onboarded: onboarded)
         (profile, categories, concepts, sparks, projects, messages) = state
         if let plan { profile = Self.profile(state.0, with: plan) }
         if onboarded && missedSparks { sparks += MockData.missedSparks }
+        // El resumen necesita al menos 2 chispas guardadas en la semana.
+        if onboarded && weekly { sparks.append(MockData.weeklySavedSpark) }
     }
 
     func reset(onboarded: Bool) {
@@ -726,6 +762,17 @@ public enum MockData {
             createdAt: daysAgo(2)
         ),
     ]
+
+    /// Una segunda chispa guardada en la semana (`-mockWeekly`), para que el resumen tenga dos para comparar.
+    public static let weeklySavedSpark = Spark(
+        conceptA: concepts[0],
+        conceptB: concepts[2],
+        title: t("Escasez × ciclones", "Scarcity × cyclones"),
+        body: t("Un taller que abre solo cuando se juntan diez personas: la espera arma la comunidad antes del primer encuentro.", "A workshop that only opens once ten people sign up: the wait builds the community before the first meeting."),
+        status: .saved,
+        scheduledFor: Calendar.current.startOfDay(for: daysAgo(3)),
+        createdAt: daysAgo(3)
+    )
 
     /// Diarias de días anteriores que nunca se abrieron (`-mockMissed`): cuatro, para ver que el repaso muestra tres.
     public static let missedSparks: [Spark] = [

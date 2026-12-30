@@ -287,6 +287,42 @@ paths:
           description: Más de 60 pedidos por hora (`rate_limited`; provisorio, LUMBRE_BRIDGE_PER_HOUR)
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
 
+  /weekly-summary:
+    post:
+      summary: Resumen semanal con elección (free y Pro, flag weekly_summary)
+      description: |
+        Compara las chispas guardadas en los 7 días que terminan el domingo (zona del usuario) con cuatro preguntas
+        del oficio (insight, idea o ejecución, piezas, qué la distingue) y recomienda cuál seguir, con 2 o 3 razones
+        y sin puntajes. Se genera una vez por semana y se devuelve guardado hasta el sábado. Descuenta
+        `weekly_summary` (1 por día); si la IA falla antes de responder, devuelve el cupo.
+        La primera llamada marca `profiles.weekly_summary_since`: desde ahí llegan las push de resumen (domingo, a la
+        hora de la chispa) y de seguimiento (a los 7 y 21 días de la primera respuesta del planificador).
+        `summary` es null para invitados, sin consentimiento para la IA, con menos de 2 chispas guardadas en la
+        semana, con el cupo del día usado o si la IA falló. El seguimiento se lee y se responde por PostgREST:
+        `rpc/pending_followup` y `rpc/answer_followup` (`done`, `not_yet`, `dropped`).
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: El resumen de la semana, o null
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [summary]
+                properties:
+                  summary:
+                    oneOf:
+                      - $ref: '#/components/schemas/WeeklySummary'
+                      - type: 'null'
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '429':
+          description: Más de 60 pedidos por hora (`rate_limited`; provisorio, LUMBRE_WEEKLY_PER_HOUR)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
   /dev-plan:
     post:
       summary: Solo desarrollo local — cambia el plan del usuario sin pasar por la tienda
@@ -515,6 +551,35 @@ components:
           items: { $ref: '#/components/schemas/Spark' }
         runway_days: { type: integer, description: "Días de pares buenos que quedan; con menos de 7 la app pide capturar más" }
         concept_count: { type: integer }
+
+    WeeklySummary:
+      type: object
+      required: [id, week_of, sparks, recommendation, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        week_of: { type: string, format: date, description: "El domingo que cierra la semana" }
+        sparks:
+          type: array
+          minItems: 2
+          maxItems: 7
+          description: Solo las que siguen guardadas, de la más reciente a la más vieja
+          items:
+            type: object
+            required: [spark_id, title, insight, idea, pieces, distinct]
+            properties:
+              spark_id: { type: string, format: uuid }
+              title: { type: string }
+              insight: { type: string, maxLength: 200, description: "¿Hay insight o es una observación?" }
+              idea: { type: string, maxLength: 200, description: "¿Es una idea o una ejecución?" }
+              pieces: { type: string, maxLength: 200, description: "¿Da para muchas piezas?" }
+              distinct: { type: string, maxLength: 200, description: "¿Se distingue de lo que ya existe?" }
+        recommendation:
+          type: object
+          required: [spark_id, reasons]
+          properties:
+            spark_id: { type: string, format: uuid }
+            reasons: { type: array, minItems: 2, maxItems: 3, items: { type: string, maxLength: 200 } }
+        created_at: { type: string, format: date-time }
 
     BridgeTopics:
       type: object

@@ -422,6 +422,9 @@ verify_jwt = true
 [functions.bridge-topics]
 verify_jwt = true
 
+[functions.weekly-summary]
+verify_jwt = true
+
 [functions.dev-plan]
 verify_jwt = true
 
