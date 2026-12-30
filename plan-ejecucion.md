@@ -257,6 +257,37 @@ Lo demás de la versión 1.1 en adelante (F9) se planifica aparte después del l
   Decidido el 2026-12-30: neurona → hallazgo, Red → Colección, Circuitos → Proyectos; la chispa se queda (ver `plan.md` §3). Hoy el vocabulario viejo aparece en unas 1.400 líneas: String Catalogs de iOS (≈400), `design/` (≈930, con `copy.json`, la guía de identidad y las piezas), web, fichas de tienda, legales y prompts del backend. Cuidar el género ("el hallazgo guardado"). Repensar las piezas del mundo neuronal (red dormida, sinapsis del reveal, íconos de pestañas `tab-red` y `tab-circuitos`). En el código, las APIs y la base no se renombra nada. Flag: a decidir, porque es copy en todas las pantallas.
   Necesita: paso 94.
   Listo cuando: ninguna pantalla, push, widget, ficha de tienda ni prompt usa neurona, Red o Circuitos para el usuario.
+- [ ] **96. Volver sin culpa** · flag `return_no_guilt`
+  Decidido el 2026-12-30 (ver `docs/propuestas-diseno-nuevo.md`). Hoy muestra las chispas que no viste, hasta 3, y ofrece una versión de 5 minutos; ningún texto, push ni widget habla de días perdidos. Sumar a `design/system/README.md` la regla de voz "no prometer ciencia que no hay" y revisar con ella el copy de la app, la landing y las fichas. En la captura, preguntar "¿qué te gustó?" en lugar de pedir solo la idea.
+  Listo cuando: volver después de 4 días muestra hasta 3 chispas sin ningún reproche, y el copy pasó la revisión de voz.
+- [ ] **97. "No me sirve" más fino** · flag `too_far_reason`
+  Sumar el motivo "demasiado lejos" y usarlo para calibrar la banda de distancia por usuario. A evaluar en el mismo paso: que una chispa marcada como "obvia" pueda volver como neurona con su motivo (banco de descartes).
+  Listo cuando: el motivo nuevo se guarda, mueve la banda y aparece en PostHog.
+- [ ] **98. Chispa híbrida y operadores** · flags `spark_hybrid`, `spark_operators`
+  Decidido el 2026-12-30. Prompt `spark.v2`: además del título y el cuerpo, devuelve el operador (de una lista cerrada de 12 recetas de 3 pasos: transportar, chocar, cambiar la escala, imponer un límite y otras) y 1 o 2 preguntas que empujan a apropiarse de la idea. El reveal las muestra y guardar pide una línea propia ("¿qué harías vos con esto?"). La tarjeta para compartir sigue mostrando la chispa escrita.
+  Necesita: paso 30 (prompt de chispa evaluado).
+  Listo cuando: `spark.v2` iguala o supera a `spark.v1` en "sorprende" y "sirve" con el harness del paso 29, y el reveal con preguntas está en iOS.
+- [ ] **99. Modo problema con brief y "Estoy trabado"** · flag `problem_mode`
+  Decidido el 2026-12-30: se adelanta de la 1.1 y sale de la lista de recorte. Brief corto: problema obligatorio; objetivo, público y restricciones opcionales y editables. Las chispas pedidas con brief cruzan un concepto cercano al problema con uno lejano (a probar contra la banda normal). "Estoy trabado" es la entrada rápida: pregunta qué frena y ofrece un cruce o una consigna concreta. Pro; en free, 1 "Estoy trabado" por semana en `plan_limits`. Incluye la variante de anclar una neurona.
+  Necesita: paso 98.
+  Listo cuando: un usuario Pro escribe un problema y recibe chispas aplicadas a él, y la comparación cercano-lejano contra la banda normal está medida.
+- [ ] **100. Planificador v3** · flag `planner_v3`
+  Decidido el 2026-12-30. Prompt `planner.v3` sobre el método Disney: primer mensaje con el núcleo de la idea (en una frase, el insight, qué tomó de cada concepto); antes del Crítico, el usuario dice en una línea qué le parece; el Crítico pregunta en vez de dictaminar, una pregunta por turno, con dos fijas (¿insight u observación? ¿responde al problema?) y un banco del oficio; el Soñador suma "dos versiones opuestas". Lentes nuevas: "probarla en 3 lugares" y "presentarla" (ensayo de objeciones e historia en 5 líneas).
+  Listo cuando: el planificador v3 está en iOS detrás del flag y 5 hilos de prueba respetan una pregunta por turno.
+- [ ] **101. Principios propios** · flag `own_principles`
+  Decidido el 2026-12-30. Después de guardar 3 ideas con plan, Lumbre le pide al usuario 2 o 3 principios de criterio; se editan en el perfil y entran en los prompts del planificador y del resumen semanal. Mismo criterio para todo lo que se le pregunta: intereses, principios y restricciones se piden cuando sirven, nunca el primer día.
+  Necesita: paso 100.
+  Listo cuando: los principios se guardan, se editan y cambian las preguntas del Crítico.
+- [ ] **102. Resumen semanal con elección y seguimiento** · flag `weekly_summary`
+  Decidido el 2026-12-30; es el resumen semanal de la 1.1. Compara las chispas guardadas de la semana con preguntas fijas del oficio (¿hay insight? ¿es idea o ejecución? ¿da para muchas piezas? ¿se distingue de lo que ya existe?) y recomienda cuál seguir, con razones y sin puntajes. Seguimiento: push en las fechas del plan del planificador ("¿hiciste algo con esto?"), que deja de preguntar tras 2 silencios seguidos. Las respuestas alimentan la métrica nueva de §13.
+  Necesita: paso 100 (planes con fechas).
+  Listo cuando: el resumen llega una vez por semana con una recomendación y el seguimiento registra respuestas en PostHog.
+- [ ] **103. Prueba del planificador en free** · flag `free_planner_trial`
+  Decidido el 2026-12-30: un hilo de unos 10 mensajes, una sola vez, en `plan_limits`. Antes de usarlo, la app avisa que es la prueba; al querer un segundo, se ofrece Pro.
+  Listo cuando: un usuario free puede abrir un hilo, el segundo lleva al paywall y el evento de conversión está en PostHog.
+- [ ] **104. Segunda chance en el onboarding** · flag `onboarding_retry`
+  Decidido el 2026-12-30: si la primera chispa del onboarding no sirve, se pueden pedir 2 más sin gastar cupo.
+  Listo cuando: marcar "No me sirve" en la primera chispa ofrece otra, hasta 2, sin tocar el cupo diario.
 
 ## Te toca a vos
 

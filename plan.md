@@ -110,6 +110,17 @@ Agregado el 2026-10-17 (ver `plan-ejecucion.md`, bloque J):
 - **Temas puente:** cuando la Red tiene mucho de dos mundos que casi no se cruzan, Lumbre sugiere temas para leer que los unan. Solo temas, nunca artículos ni links (la IA los inventaría). Solo Pro (decidido el 2026-10-17).
 - **Swipe en el reveal:** en el modal, a la derecha guarda y a la izquierda abre "No me sirve" con su motivo. Los botones siguen y es lo que usa VoiceOver.
 
+Agregado el 2026-12-30, del diseño hecho a partir de Young y de 191 videos sobre creatividad (ver `docs/propuestas-diseno-nuevo.md` y `plan-ejecucion.md`, pasos 96 a 104):
+- **Volver sin culpa:** sin avisos de días perdidos ni rachas; al volver, Hoy muestra las chispas que no viste (hasta 3) y ofrece una versión de 5 minutos. Regla de voz: no prometer ciencia que no hay (decir si algo viene de un estudio, de la práctica o es una apuesta).
+- **"No me sirve" más fino:** suma el motivo "demasiado lejos" para calibrar la banda de distancia.
+- **Operadores en la chispa:** cada chispa trae la forma de combinar los dos conceptos (transportar, chocar, cambiar la escala, imponer un límite y otras de una lista cerrada), junto con la chispa híbrida.
+- **Modo problema con brief:** problema obligatorio y objetivo, público y restricciones opcionales; un concepto cercano al problema y otro lejano (a probar). **"Estoy trabado"** es la entrada rápida: pregunta qué frena y ofrece un cruce o una consigna. Sale de la lista de recorte.
+- **Planificador v3:** el usuario dice qué le parece su idea antes de la crítica; el Crítico pregunta en vez de dictaminar, una pregunta por turno, con dos fijas (¿hay un insight o es una observación? ¿responde al problema?); lentes nuevas "probarla en 3 lugares" y "presentarla" (objeciones e historia en 5 líneas); el Soñador suma "dos versiones opuestas".
+- **Principios propios:** el usuario escribe 2 o 3 principios de criterio y el planificador y la elección los usan. Lumbre conoce al usuario de a poco: intereses, principios y restricciones se piden cuando sirven, nunca el primer día.
+- **Resumen semanal con elección y seguimiento:** compara las chispas guardadas de la semana con preguntas del oficio y recomienda cuál seguir, con razones y sin puntajes; y pregunta en las fechas del plan si llevaste alguna idea a la práctica (deja de preguntar tras 2 silencios).
+- **Prueba del planificador en free:** un hilo de unos 10 mensajes, una sola vez. El segundo es el momento de ofrecer Pro.
+- **Segunda chance en el onboarding:** si la primera chispa no sirve, se pueden pedir 2 más sin costo.
+
 ### Versión 2.0
 - Grafo de conceptos (Pro).
 - Reenvío de email y extensión de navegador.
@@ -118,7 +129,7 @@ Agregado el 2026-10-17 (ver `plan-ejecucion.md`, bloque J):
 - Lumbre para equipos.
 
 ### Recorte si falta tiempo (en este orden)
-Grafo, proyectos con tablero, exports a terceros, modo problema. No se tocan: onboarding, captura, chispa diaria con push, bóveda, paywall + planificador y la tarjeta para compartir.
+Grafo, proyectos con tablero, exports a terceros. El modo problema salió de esta lista el 2026-12-30. No se tocan: onboarding, captura, chispa diaria con push, bóveda, paywall + planificador y la tarjeta para compartir.
 
 ### Formatos que no se soportan
 Archivos de video subidos (caros, y el valor está en el audio) y formatos de oficina (Word, PowerPoint).
@@ -232,7 +243,7 @@ Las apps son clientes finos: ninguna clave de IA vive en el binario. Kotlin Mult
 | Conceptualización automática | 3–5 pruebas por mes | Uso justo: 300/mes |
 | Chispas | 1 por día + hasta 2 ganadas | Hasta 10 por día, con modos elegir y problema |
 | Red (neuronas guardadas) | Ilimitada | Ilimitada |
-| Planificador | — | 300 mensajes/mes (60 de plan profundo) |
+| Planificador | 1 prueba de unos 10 mensajes (desde el 2026-12-30) | 300 mensajes/mes (60 de plan profundo) |
 | Circuitos | 1 | Ilimitados |
 | Export | Markdown | Markdown, Notion, Linear, GitHub |
 
@@ -327,6 +338,7 @@ Supuesto: 1 dev, unas 20 horas por semana. Cada fase tiene un criterio de salida
 | Inicia la prueba de Pro | ≥ 8% de activos |
 | Prueba a pago | ≥ 40% |
 | Chispas con "No me sirve" | ≤ 25% |
+| Ideas con plan que el usuario dice haber llevado a la práctica (desde el 2026-12-30, ver paso 102) | A definir con la beta |
 | Costo de IA por usuario activo mensual | ≤ US$ 0,15 |
 
 ## 14. Riesgos

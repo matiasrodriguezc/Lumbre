@@ -112,6 +112,24 @@ Estas dos definen el resto. Hasta que las decidas, las filas que dependen de ell
 
 ---
 
+## Estado (2026-12-30)
+
+Las propuestas "Adoptar" y "Adaptar" pasaron a `plan.md` (§4, §8 y §13) y a `plan-ejecucion.md` como pasos 96 a 104. Correspondencia:
+
+| Paso | Qué toma de este documento |
+|---|---|
+| 96 | Volver sin culpa (D27), chispas sin ver hasta 3 (D16), no prometer ciencia (D33), "¿qué te gustó?" en la captura (D19) |
+| 97 | Motivo "demasiado lejos"; banco de descartes (D25), a evaluar |
+| 98 | Chispa híbrida (decisión 1), operadores (D23), línea propia al guardar (D29) |
+| 99 | Modo problema con brief (D13, D15), cercano y lejano (D28), "Estoy trabado" (D21) |
+| 100 | Instinto antes de la crítica (D30), Crítico con preguntas (D24), lentes nuevas y dos versiones opuestas (D10), núcleo común (D9) |
+| 101 | Principios propios (D26), conocer al usuario de a poco (D32) |
+| 102 | Elección con preguntas del oficio (D14), seguimiento de ideas en práctica (D20) y su métrica |
+| 103 | Un desarrollo gratis en free |
+| 104 | Tres cruces el primer día (D4), adaptado como segunda chance |
+
+No pasaron: la galería pública (choca) y lo marcado "para después".
+
 ## Orden sugerido
 
 Lo barato y compatible primero; lo que depende de tus decisiones, después.
@@ -123,7 +141,7 @@ Lo barato y compatible primero; lo que depende de tus decisiones, después.
 5. **Con el resumen semanal (1.1):** elección entre ideas y seguimiento de ideas en práctica.
 6. **Después de decidir 1 y 2:** el formato de la chispa, el modo problema con brief y "Estoy trabado", y lo que se haga con el símbolo.
 
-Si te sirve, después paso los puntos 1 a 5 a pasos nuevos del bloque J de `plan-ejecucion.md` (94 en adelante), con su flag cada uno.
+Hecho el 2026-12-30: ver "Estado".
 
 ---
 
