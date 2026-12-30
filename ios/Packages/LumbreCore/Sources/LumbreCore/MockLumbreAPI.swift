@@ -239,6 +239,8 @@ public final class MockLumbreAPI: LumbreAPI {
                     await store.appendMessage(sparkID: sparkID, role: .user, content: text, mode: mode)
                     let reply = if let lens {
                         MockData.lensReply(lens, mode: mode)
+                    } else if method == .disneyV3 {
+                        MockData.disneyV3Reply(history: history, to: text, threadID: sparkID.uuidString)
                     } else if method == .disney {
                         MockData.disneyReply(history: history, to: text)
                     } else {
@@ -774,6 +776,9 @@ public enum MockData {
             return mark(.critic, "Segunda: ¿qué puede salir mal?")
         case .critic where !skip && answers(.critic) == 2:
             return mark(.critic, "Última: ¿quién odiaría esto, y por qué?")
+        case .instinct:
+            // Solo del método v3; en el v2 no hay marca de este cuarto, pero si aparece sigue al Crítico.
+            return mark(.critic, "Pasamos al cuarto del Crítico. Primera pregunta: ¿qué le falta a esto?")
         case .critic:
             let least = [PlannerRoom.dreamer, .realist, .critic].min { (turns[$0] ?? 0) < (turns[$1] ?? 0) } ?? .dreamer
             let names: [PlannerRoom: String] = [.dreamer: "Soñador", .realist: "Realista", .critic: "Crítico"]
@@ -782,8 +787,8 @@ public enum MockData {
 
             **El plan**:
             1. Esta semana: probar la versión más chica con 3 personas.
-            2. Armar el mecanismo central con la primera neurona.
-            3. Sumar la segunda como el detalle que lo hace distinto.
+            2. Armar el mecanismo central con el primer hallazgo.
+            3. Sumar el segundo como el detalle que lo hace distinto.
             4. Medir si vuelven solos.
             5. Decidir qué se corta y qué crece.
 
@@ -799,24 +804,134 @@ public enum MockData {
         }
     }
 
-    /// Las lentes con el formato de planner_lens.v1 (mismos títulos que el proveedor local del backend).
+    /// Las dos preguntas fijas del Crítico v3 y el banco del oficio (las mismas que planner.v3 en el backend).
+    static let criticFixed = [
+        "¿Esto tiene un insight, una verdad que la gente siente y nadie dice, o es una observación?",
+        "¿Responde a un problema real de alguien, y de quién?",
+    ]
+    static let criticBank = [
+        "¿Qué la hace distinta de lo que ya hace su categoría?",
+        "¿Se puede contar en una frase a alguien que no sabe nada del tema?",
+        "¿Da para muchas piezas o se agota en una?",
+        "¿A quién le consultarías antes de seguir, y qué te diría?",
+        "¿En qué momento puede decepcionar a quien la prueba?",
+        "¿Qué parte podrías sacar y seguiría funcionando?",
+        "¿Qué tendría que ser cierto para que funcione?",
+    ]
+
+    /// El método v3 sin modelo, con la misma lógica que el proveedor local del backend: núcleo de la idea, Soñador con
+    /// empujón y versiones opuestas, Realista en dos preguntas, "Tu opinión" (no se saltea) y el Crítico con dos fijas
+    /// y una del banco. La síntesis retoma lo que dijo la persona en "Tu opinión".
+    static func disneyV3Reply(history: [PlannerMessage], to text: String, threadID: String) -> String {
+        var current: PlannerRoom?
+        var turns: [PlannerRoom: Int] = [:]
+        var lastCounted: PlannerRoom?
+        var instinctPending: String?
+        var instinct: String?
+        var asked = false
+        for message in history {
+            if message.role == .assistant {
+                if message.lens != nil {
+                    if let lastCounted { turns[lastCounted, default: 0] -= 1 }
+                    lastCounted = nil
+                    continue
+                }
+                lastCounted = nil
+                if let pending = instinctPending, message.room != .instinct { instinct = pending }
+                instinctPending = nil
+                asked = message.room == .instinct
+                current = message.room ?? current
+            } else {
+                if let current {
+                    turns[current, default: 0] += 1
+                    lastCounted = current
+                }
+                if asked { instinctPending = message.content }
+            }
+        }
+        let folded = text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        let skip = ["siguiente cuarto", "pasemos", "pasamos"].contains { folded.contains($0) }
+        func answers(_ room: PlannerRoom) -> Int { (turns[room] ?? 0) + (current == room ? 1 : 0) }
+        func mark(_ room: PlannerRoom, _ body: String) -> String { "[[room:\(room.rawValue)]]\n\n" + body }
+        let askInstinct = mark(.instinct, "Antes de pasar al Crítico: en una línea, ¿qué te parece tu idea, así como te sale?")
+        // Estable por hilo, como criticBankQuestion en el backend (hashValue cambia en cada arranque: no sirve).
+        let bank = criticBank[threadID.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFF } % criticBank.count]
+
+        switch current {
+        case nil:
+            return mark(.dreamer, """
+            **La idea en una frase**: un podcast que baja una capa de la ciudad por episodio.
+            **El insight**: Por ahora es una observación: cada ciudad guarda capas de historia bajo el asfalto.
+            **Qué toma de cada hallazgo**: del primero, que lo de abajo explica lo de arriba; del segundo, que contar por capítulos retiene.
+
+            Entramos al cuarto del Soñador. Si esto funcionara por completo, sin presupuesto ni nadie que diga que no, ¿cómo se vería un día cualquiera de quien lo usa?
+            """)
+        case .dreamer where !skip && answers(.dreamer) == 1:
+            return mark(.dreamer, "Me encanta. Ahora más grande: si en vez de unas pocas personas lo usara todo un país, ¿qué parte se volvería enorme?")
+        case .dreamer where !skip && answers(.dreamer) == 2:
+            return mark(.dreamer, "Ahora dos versiones opuestas que cambien una sola cosa, por ejemplo para quién es: ¿cómo sería la versión para chicos y cómo la versión para expertos?")
+        case .dreamer:
+            return mark(.realist, "Pasamos al cuarto del Realista. Para que pase, ¿qué es lo primero que tiene que ocurrir, con qué gente y con qué plata?")
+        case .realist where !skip && answers(.realist) == 1:
+            return mark(.realist, "Bajemos eso a esta semana: ¿qué podés hacer con lo que ya tenés para que arranque?")
+        case .realist:
+            return askInstinct
+        case .instinct where skip:
+            return askInstinct
+        case .instinct:
+            return mark(.critic, "Gracias. Pasamos al cuarto del Crítico. Primera pregunta: \(criticFixed[0])")
+        case .critic where !skip && answers(.critic) == 1:
+            return mark(.critic, "Segunda: \(criticFixed[1])")
+        case .critic where !skip && answers(.critic) == 2:
+            return mark(.critic, "Última: \(bank)")
+        case .critic:
+            let least = [PlannerRoom.dreamer, .realist, .critic].min { (turns[$0] ?? 0) < (turns[$1] ?? 0) } ?? .dreamer
+            let names: [PlannerRoom: String] = [.dreamer: "Soñador", .realist: "Realista", .critic: "Crítico"]
+            let instinctLine = instinct.map {
+                "**Tu instinto**: antes del Crítico dijiste «\($0.trimmingCharacters(in: .whitespacesAndNewlines))». Lo que contestaste después lo matiza, no lo contradice."
+            } ?? "**Tu instinto**: no lo dijiste antes del Crítico."
+            return mark(.plan, """
+            **El sueño**: que esta chispa sea algo que todos usan sin pensarlo.
+
+            **El plan**:
+            1. Esta semana: probar la versión más chica con 3 personas.
+            2. Armar el mecanismo central con el primer hallazgo.
+            3. Sumar el segundo como el detalle que lo hace distinto.
+            4. Medir si vuelven solos.
+            5. Decidir qué se corta y qué crece.
+
+            **Los tres agujeros**:
+            - Todavía no está claro el insight. Arreglo: escuchar a cinco personas antes de construir.
+            - No está claro de quién es el problema. Arreglo: elegir una sola persona y diseñar para ella.
+            - La pregunta del banco quedó abierta. Arreglo: volver a ella después de la primera prueba.
+
+            \(instinctLine)
+
+            **El cuarto que salteás**: el \(names[least] ?? "Soñador"). Volvé ahí la próxima vez antes de pasar al siguiente.
+            """)
+        case .plan:
+            return mark(.plan, "Elegí una sola cosa del plan para esta semana y medí si cambia algo.")
+        }
+    }
+
+    /// Las lentes con el formato de planner_lens.v2 (mismos títulos que el proveedor local del backend).
     static func lensReply(_ lens: PlannerLens, mode: PlannerMode) -> String {
         let body = switch lens {
         case .businessModel: """
-            **Para quién**: quien hoy resuelve a mano lo que toca la primera neurona y lo sufre cada semana.
+            **Para quién**: quien hoy resuelve a mano lo que toca el primer hallazgo y lo sufre cada semana.
             **El problema**: hay algo valioso en esa idea y hoy no hay una forma simple de aprovecharlo.
-            **La propuesta**: esta chispa, una forma de usar eso con la regla de la segunda neurona.
-            **Por qué estos dos hallazgos**: una pone el mecanismo y la otra el detalle que lo hace distinto. Juntas son difíciles de copiar.
+            **La propuesta**: esta chispa, una forma de usar eso con la regla del segundo hallazgo.
+            **Por qué estos dos hallazgos**: uno pone el mecanismo y el otro el detalle que lo hace distinto. Juntos son difíciles de copiar.
             **Cómo llega**: una comunidad donde ya estén esas personas, un contenido que muestre el cruce y el boca a boca de las primeras diez.
             **Cómo cobra**: suscripción mensual que paga quien lo usa. Precio: supuesto a validar.
             **Qué cuesta**: tu tiempo para armar la primera versión y para hablar con las primeras personas.
             **El experimento**: ofrecerlo a cinco personas esta semana, a mano, y ver si alguna paga o deja una seña.
             """
         case .plot: """
-            **Logline**: alguien que vive según la primera neurona descubre la segunda y tiene que elegir entre las dos antes de perder lo que más quiere.
+            **Logline**: alguien que vive según el primer hallazgo descubre el segundo y tiene que elegir entre los dos antes de perder lo que más quiere.
             **El mundo**: un lugar chico, hoy, donde todos hacen las cosas como siempre.
             **Protagonista**: quiere que todo siga igual; necesita, aunque no lo sepa, que algo cambie.
-            **El conflicto**: la regla de la segunda neurona choca con todo lo que conoce.
+            **El conflicto**: la regla del segundo hallazgo choca con todo lo que conoce.
             **Tres actos**:
             1. Planteo: la vida ordenada y la primera grieta.
             2. Confrontación: prueba la regla nueva y le sale caro.
@@ -838,8 +953,27 @@ public enum MockData {
             - Dos ideas que no tenían nada que ver, y una tercera que no puedo dejar de pensar.
             - ¿Qué pasa si mirás un podcast con los ojos de un arqueólogo?
             """
+        case .threePlaces: """
+            **Lugar 1**: un producto. La chispa como algo que se usa todos los días; lo del primer hallazgo es lo que se toca.
+            **Lugar 2**: un evento. Una noche donde la gente vive la regla del segundo hallazgo en el cuerpo, no en una pantalla.
+            **Lugar 3**: una pieza de contenido. Una serie corta que muestra el cruce con un caso por semana.
+            **Dónde se sostiene mejor**: en el evento la idea sigue siendo la misma sin forzarla; en el producto se achica a una función. Si solo funcionara en uno, sería una ejecución y no una idea.
+            """
+        case .pitch: """
+            **La historia en 5 líneas**:
+            1. Había una vez gente que vivía según el primer hallazgo.
+            2. Todos los días hacían lo mismo, aunque algo no cerraba.
+            3. Hasta que un día alguien probó la regla del segundo hallazgo.
+            4. Por eso nació esta chispa.
+            5. Hasta que finalmente lo raro pasó a ser lo normal.
+            **Las tres objeciones**:
+            - «Ya existe algo parecido.» Respuesta: lo que existe toma uno de los dos hallazgos; esto toma los dos.
+            - «¿Quién lo pide?» Respuesta: todavía es un supuesto a validar con cinco personas esta semana.
+            - «Sale caro.» Respuesta: la primera versión se hace a mano, sin construir nada.
+            **La frase para cerrar**: lo que pasa cuando dos ideas que no tenían nada que ver se cruzan.
+            """
         }
-        let deep = mode == .deep && lens != .post
+        let deep = mode == .deep && lens != .post && lens != .pitch
             ? "\n\nPara la versión larga: elegí una sola pieza de esto y bajala a una prueba de esta semana."
             : ""
         return "[[lens:\(lens.rawValue)]]\n\n" + body + deep

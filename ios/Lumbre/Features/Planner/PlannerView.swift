@@ -76,7 +76,7 @@ struct PlannerView: View {
                 LazyVStack(alignment: .leading, spacing: Space.s3) {
                     header
                     if usesDisney && (!messages.isEmpty || pending != nil) {
-                        RoomStepper(current: currentRoom)
+                        RoomStepper(current: currentRoom, rooms: PlannerRoom.steps(for: method))
                             .padding(.bottom, Space.s2)
                     }
                     if isLoading {
@@ -358,6 +358,11 @@ struct PlannerView: View {
 
     private var usesDisney: Bool { FeatureFlag.disneyPlanner.isEnabled }
 
+    /// Método v3 (paso 100): núcleo de la idea, versiones opuestas, "Tu opinión" y un Crítico que pregunta.
+    private var usesV3: Bool { usesDisney && FeatureFlag.plannerV3.isEnabled }
+
+    private var method: PlannerMethod { usesDisney ? (usesV3 ? .disneyV3 : .disney) : .free }
+
     /// Cuarto de la última respuesta con marca (o de la que está llegando).
     private var currentRoom: PlannerRoom? {
         if let pending, let room = PlannerRoom.split(pending.answer).room { return room }
@@ -383,6 +388,8 @@ struct PlannerView: View {
             (String(localized: "No sé cuánta plata"), String(localized: "Todavía no sé cuánta plata haría falta.")),
             (String(localized: "Pasemos al Crítico"), String(localized: "Pasemos al siguiente cuarto: el Crítico.")),
         ]
+        // "Tu opinión" es una línea propia: sin atajos.
+        case .instinct: return []
         case .critic: return [
             (String(localized: "Pasemos a la síntesis"), String(localized: "Pasemos al siguiente cuarto: la síntesis.")),
         ]
@@ -399,11 +406,11 @@ struct PlannerView: View {
     /// Con el método y el hilo vacío, están en la intro (`lensIntro`).
     private var composerLenses: [PlannerLens] {
         guard usesLenses else { return [] }
-        guard usesDisney else { return PlannerLens.allCases }
+        guard usesDisney else { return PlannerLens.offered }
         switch currentRoom {
-        case nil: return messages.isEmpty ? [] : PlannerLens.allCases
-        case .plan: return PlannerLens.allCases
-        case .dreamer, .realist, .critic: return []
+        case nil: return messages.isEmpty ? [] : PlannerLens.offered
+        case .plan: return PlannerLens.offered
+        case .dreamer, .realist, .instinct, .critic: return []
         }
     }
 
@@ -412,7 +419,9 @@ struct PlannerView: View {
             Text("O mirala con una lente")
                 .font(.headline)
                 .foregroundStyle(Palette.ink)
-            Text("Un modelo de negocio, una trama o un post, cada uno con su formato.")
+            Text(usesV3
+                 ? "Un modelo de negocio, una trama, un post, tres lugares donde probarla o cómo presentarla, cada uno con su formato."
+                 : "Un modelo de negocio, una trama o un post, cada uno con su formato.")
                 .font(.callout)
                 .foregroundStyle(Palette.inkMuted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -425,7 +434,7 @@ struct PlannerView: View {
     }
 
     private var lensIntroButtons: some View {
-        ForEach(PlannerLens.allCases, id: \.self) { lens in
+        ForEach(PlannerLens.offered, id: \.self) { lens in
             Button {
                 send(lens.prompt, lens: lens)
             } label: {
@@ -445,11 +454,21 @@ struct PlannerView: View {
             Text("Vamos a pasar esta chispa por el método de Walt Disney. No se entra al cuarto siguiente hasta terminar el actual.")
                 .font(.callout)
                 .foregroundStyle(Palette.inkMuted)
-            VStack(alignment: .leading, spacing: 0) {
-                roomLine("Soñador", "Cómo se ve si funciona por completo, sin presupuesto ni reglas. Y después, más grande.")
-                roomLine("Realista", "Los pasos, la gente, la plata y lo primero que tiene que pasar.")
-                roomLine("Crítico", "Qué falta, qué puede salir mal y quién lo odiaría.")
-                roomLine("Síntesis", "El sueño en una frase, el plan en cinco pasos, los tres agujeros y el cuarto que salteás.")
+            if usesV3 {
+                VStack(alignment: .leading, spacing: 0) {
+                    roomLine("Soñador", "Cómo se ve si funciona por completo. Después, más grande, y dos versiones opuestas.")
+                    roomLine("Realista", "Lo primero que tiene que pasar y lo que podés hacer esta semana.")
+                    roomLine("Tu opinión", "En una línea, qué te parece tu idea, antes de cualquier crítica.")
+                    roomLine("Crítico", "Tres preguntas, de a una. Pregunta, no dictamina.")
+                    roomLine("Síntesis", "El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás.")
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 0) {
+                    roomLine("Soñador", "Cómo se ve si funciona por completo, sin presupuesto ni reglas. Y después, más grande.")
+                    roomLine("Realista", "Los pasos, la gente, la plata y lo primero que tiene que pasar.")
+                    roomLine("Crítico", "Qué falta, qué puede salir mal y quién lo odiaría.")
+                    roomLine("Síntesis", "El sueño en una frase, el plan en cinco pasos, los tres agujeros y el cuarto que salteás.")
+                }
             }
             Button {
                 send(String(localized: "Empecemos por el Soñador."))
@@ -522,7 +541,7 @@ struct PlannerView: View {
             appModel.presentAIConsent()
             return
         }
-        let method: PlannerMethod = usesDisney ? .disney : .free
+        let method = method
         if let lens {
             Analytics.track(.plannerLensUsed(lens: lens, mode: mode, method: method))
         }
@@ -636,12 +655,13 @@ extension PlannerPreset {
     .preferredColorScheme(.light)
 }
 
-/// Los cuatro pasos del método colgados de un axón: los hechos en negro, el actual es una neurona con el núcleo rosa.
+/// Los pasos del método colgados de un axón: los hechos en negro, el actual es una neurona con el núcleo rosa.
+/// Con el método v3 son cinco: suma "Tu opinión" antes del Crítico.
 private struct RoomStepper: View {
     let current: PlannerRoom?
+    let rooms: [PlannerRoom]
 
     var body: some View {
-        let rooms = PlannerRoom.allCases
         let index = current.flatMap { rooms.firstIndex(of: $0) }
         HStack(alignment: .top, spacing: 0) {
             ForEach(Array(rooms.enumerated()), id: \.offset) { i, room in
@@ -681,6 +701,8 @@ extension PlannerLens {
         case .businessModel: String(localized: "Modelo de negocio")
         case .plot: String(localized: "Trama")
         case .post: String(localized: "Post")
+        case .threePlaces: String(localized: "Probarla en 3 lugares")
+        case .pitch: String(localized: "Presentarla")
         }
     }
 
@@ -690,6 +712,8 @@ extension PlannerLens {
         case .businessModel: String(localized: "Convertí esta chispa en un modelo de negocio.")
         case .plot: String(localized: "Convertí esta chispa en una trama.")
         case .post: String(localized: "Convertí esta chispa en un post.")
+        case .threePlaces: String(localized: "Probá esta chispa en tres lugares distintos.")
+        case .pitch: String(localized: "Ayudame a presentar esta chispa.")
         }
     }
 }
@@ -699,6 +723,7 @@ extension PlannerRoom {
         switch self {
         case .dreamer: String(localized: "Soñador")
         case .realist: String(localized: "Realista")
+        case .instinct: String(localized: "Tu opinión")
         case .critic: String(localized: "Crítico")
         case .plan: String(localized: "Plan")
         }

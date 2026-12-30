@@ -390,6 +390,28 @@
     <string name="planificador_lens_label">Lente: %s</string>
     <string name="planificador_lens_intro_title">O mirala con una lente</string>
     <string name="planificador_lens_intro_body">Un modelo de negocio, una trama o un post, cada uno con su formato.</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_lens_three_places">Probarla en 3 lugares</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_lens_three_places_msg">Probá esta chispa en tres lugares distintos.</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_lens_pitch">Presentarla</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_lens_pitch_msg">Ayudame a presentar esta chispa.</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_lens_intro_body_v3">Un modelo de negocio, una trama, un post, tres lugares donde probarla o cómo presentarla, cada uno con su formato.</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_room_instinct">Tu opinión</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_room_dreamer_desc_v3">Cómo se ve si funciona por completo. Después, más grande, y dos versiones opuestas.</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_room_realist_desc_v3">Lo primero que tiene que pasar y lo que podés hacer esta semana.</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_room_instinct_desc">En una línea, qué te parece tu idea, antes de cualquier crítica.</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_room_critic_desc_v3">Tres preguntas, de a una. Pregunta, no dictamina.</string>
+    <!-- Planificador v3 (paso 100), flag planner_v3. -->
+    <string name="planificador_room_plan_desc_v3">El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás.</string>
     <!-- Capturar -->
     <string name="capturar_title">Nuevo hallazgo</string>
     <string name="capturar_type">Tipo</string>

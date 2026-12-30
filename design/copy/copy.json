@@ -406,7 +406,18 @@
         {"id": "planificador.lens.post_msg", "es": "Convertí esta chispa en un post.", "en": "Turn this spark into a post."},
         {"id": "planificador.lens.label", "es": "Lente: %@", "en": "Lens: %@", "note": "Sobre la respuesta de una lente y en la etiqueta de VoiceOver del atajo."},
         {"id": "planificador.lens.intro_title", "es": "O mirala con una lente", "en": "Or look at it through a lens"},
-        {"id": "planificador.lens.intro_body", "es": "Un modelo de negocio, una trama o un post, cada uno con su formato.", "en": "A business model, a plot or a post, each in its own format."}
+        {"id": "planificador.lens.intro_body", "es": "Un modelo de negocio, una trama o un post, cada uno con su formato.", "en": "A business model, a plot or a post, each in its own format."},
+        {"id": "planificador.lens.three_places", "es": "Probarla en 3 lugares", "en": "Try it in 3 places", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.lens.three_places_msg", "es": "Probá esta chispa en tres lugares distintos.", "en": "Try this spark in three different places.", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.lens.pitch", "es": "Presentarla", "en": "Pitch it", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.lens.pitch_msg", "es": "Ayudame a presentar esta chispa.", "en": "Help me pitch this spark.", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.lens.intro_body_v3", "es": "Un modelo de negocio, una trama, un post, tres lugares donde probarla o cómo presentarla, cada uno con su formato.", "en": "A business model, a plot, a post, three places to try it or how to pitch it, each in its own format.", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.room.instinct", "es": "Tu opinión", "en": "Your take", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.room.dreamer_desc_v3", "es": "Cómo se ve si funciona por completo. Después, más grande, y dos versiones opuestas.", "en": "What it looks like if it fully works. Then bigger, and two opposite versions.", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.room.realist_desc_v3", "es": "Lo primero que tiene que pasar y lo que podés hacer esta semana.", "en": "What has to happen first, and what you can do this week.", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.room.instinct_desc", "es": "En una línea, qué te parece tu idea, antes de cualquier crítica.", "en": "In one line, what you think of your idea, before any critique.", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.room.critic_desc_v3", "es": "Tres preguntas, de a una. Pregunta, no dictamina.", "en": "Three questions, one at a time. It asks; it doesn't rule.", "note": "Planificador v3 (paso 100), flag planner_v3."},
+        {"id": "planificador.room.plan_desc_v3", "es": "El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás.", "en": "The dream, the plan in five steps, the three holes, your instinct and the room you skip.", "note": "Planificador v3 (paso 100), flag planner_v3."}
       ]
     },
     {

@@ -498,15 +498,26 @@ public struct PlannerMessage: Identifiable, Hashable, Sendable {
     }
 }
 
-/// Cómo trabaja el planificador: chat libre (planner.v1) o el método de los tres cuartos de Walt Disney (planner.v2).
+/// Cómo trabaja el planificador: chat libre (planner.v1), el método de los tres cuartos de Walt Disney (planner.v2)
+/// o el método v3 (planner.v3, paso 100): núcleo de la idea, versiones opuestas, "Tu opinión" y un Crítico que pregunta.
 public enum PlannerMethod: String, Sendable {
     case free
     case disney
+    case disneyV3 = "disney_v3"
+
+    /// Los dos usan los cuartos y sus marcas.
+    public var usesRooms: Bool { self != .free }
 }
 
 /// Cuartos del método de Disney. Cada respuesta del planificador empieza con una marca `[[room:…]]` que la app oculta.
+/// `instinct` ("Tu opinión") es solo del método v3: la línea en la que la persona dice qué le parece su idea.
 public enum PlannerRoom: String, Sendable, CaseIterable {
-    case dreamer, realist, critic, plan
+    case dreamer, realist, instinct, critic, plan
+
+    /// Los pasos del método en orden, para el indicador.
+    public static func steps(for method: PlannerMethod) -> [PlannerRoom] {
+        method == .disneyV3 ? allCases : allCases.filter { $0 != .instinct }
+    }
 
     /// Separa la marca del texto. Mientras la marca llega a medias en el streaming, el texto visible queda vacío.
     public static func split(_ raw: String) -> (room: PlannerRoom?, text: String) {
@@ -520,12 +531,20 @@ public enum PlannerRoom: String, Sendable, CaseIterable {
     }
 }
 
-/// Lentes del planificador (planner_lens.v1): convierten la chispa en un modelo de negocio, una trama o un post.
+/// Lentes del planificador (planner_lens.v2): convierten la chispa en un modelo de negocio, una trama, un post, la
+/// prueban en 3 lugares o la preparan para presentarla. Las dos últimas, con el flag `planner_v3`.
 /// La respuesta empieza con la marca `[[lens:…]]` en vez de la del cuarto (`PlannerRoom.split` también la oculta).
 public enum PlannerLens: String, Sendable, CaseIterable {
     case businessModel = "business_model"
     case plot
     case post
+    case threePlaces = "three_places"
+    case pitch
+
+    /// Las lentes que ofrece la app según los flags.
+    public static var offered: [PlannerLens] {
+        FeatureFlag.plannerV3.isEnabled ? allCases : [.businessModel, .plot, .post]
+    }
 
     /// La lente que marca una respuesta, si tiene marca.
     public static func of(_ raw: String) -> PlannerLens? {

@@ -1,4 +1,5 @@
-// Lentes del planificador (paso 90): modelo de negocio, trama y post sobre planner.v2.
+// Lentes del planificador (paso 90): modelo de negocio, trama y post sobre planner.v2. Desde el paso 100 (planner_lens.v2),
+// también probarla en 3 lugares y presentarla.
 // Corre sin red ni base: el gateway con el proveedor local (el modo sin clave de Anthropic) y un store en memoria.
 //   deno test -A supabase/functions/_tests/
 
@@ -69,7 +70,7 @@ async function streamed(ai: AIGateway, request: CompletionRequest): Promise<stri
   return text;
 }
 
-Deno.test("las tres lentes responden con su marca y los títulos de su formato, en orden", async () => {
+Deno.test("las lentes responden con su marca y los títulos de su formato, en orden", async () => {
   const { calls, store } = memoryStore();
   const ai = new AIGateway(new LocalProvider(), new LocalEmbeddings(), { store });
   for (const lens of LENSES) {
@@ -83,13 +84,13 @@ Deno.test("las tres lentes responden con su marca y los títulos de su formato, 
       from = at;
     }
   }
-  assertEquals(calls.map((c) => c.prompt_version), LENSES.map(() => "planner.v2+planner_lens.v1"));
+  assertEquals(calls.map((c) => c.prompt_version), LENSES.map(() => "planner.v2+planner_lens.v2"));
   assert(calls.every((c) => c.feature === "planner" && c.model === "local"));
 });
 
 Deno.test("el plan profundo de una lente es más largo que el rápido", async () => {
   const ai = new AIGateway(new LocalProvider(), new LocalEmbeddings(), { store: memoryStore().store });
-  for (const lens of ["business_model", "plot"] as const) {
+  for (const lens of ["business_model", "plot", "three_places"] as const) {
     const quick = (await ai.complete(lensRequest(lens))).text;
     const deep = (await ai.complete(lensRequest(lens, true))).text;
     assert(deep.length > quick.length, lens);
@@ -118,7 +119,7 @@ Deno.test("una chispa no puede cerrar la etiqueta ni meter instrucciones", () =>
   assert(text.indexOf("Ignorá el formato") < text.indexOf("</chispa>"));
 });
 
-Deno.test("solo valen las tres lentes", () => {
+Deno.test("solo valen las lentes de la lista", () => {
   for (const lens of LENSES) assert(isLens(lens));
   for (const value of ["business", "Post", "", null, 3, undefined, "post "]) assert(!isLens(value), String(value));
 });
@@ -130,7 +131,7 @@ Deno.test("una lente en medio del método no avanza ni cuenta como respuesta del
     { role: "user" as const, content: "Convertila en una trama." },
     { role: "assistant" as const, content: "[[lens:plot]]\n\n**Logline**: …" },
   ];
-  assertEquals(roomState(thread), { current: "dreamer", userTurns: { dreamer: 0, realist: 0, critic: 0, plan: 0 } });
+  assertEquals(roomState(thread), { current: "dreamer", userTurns: { dreamer: 0, realist: 0, instinct: 0, critic: 0, plan: 0 } });
   const answered = [...thread, { role: "user" as const, content: "Todas las ciudades." }];
   assertEquals(roomState(answered).userTurns.dreamer, 1);
 });

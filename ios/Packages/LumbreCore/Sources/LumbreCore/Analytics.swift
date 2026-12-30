@@ -367,6 +367,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case returnNoGuilt = "return_no_guilt"
     /// "No me sirve" más fino (paso 97): el motivo "Está demasiado lejos", que acerca la banda de distancia.
     case tooFarReason = "too_far_reason"
+    /// Planificador v3 (paso 100): núcleo de la idea, versiones opuestas, "Tu opinión" antes del Crítico, un Crítico
+    /// que pregunta y las lentes "Probarla en 3 lugares" y "Presentarla". Necesita `planner_disney` para el método.
+    case plannerV3 = "planner_v3"
 
     public var defaultValue: Bool { true }
 

@@ -856,6 +856,17 @@
         }
       }
     },
+    "Ayudame a presentar esta chispa." : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.lens.pitch_msg]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help me pitch this spark."
+          }
+        }
+      }
+    },
     "BORRAR" : {
       "comment" : "Palabra que hay que escribir para confirmar. Única excepción a sentence case. [perfil.delete.word]",
       "localizations" : {
@@ -2044,6 +2055,17 @@
         }
       }
     },
+    "Cómo se ve si funciona por completo. Después, más grande, y dos versiones opuestas." : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.room.dreamer_desc_v3]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What it looks like if it fully works. Then bigger, and two opposite versions."
+          }
+        }
+      }
+    },
     "De la biblioteca de Lumbre" : {
       "comment" : "[neurona.from_library]",
       "localizations" : {
@@ -2550,6 +2572,17 @@
         }
       }
     },
+    "El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás." : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.room.plan_desc_v3]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dream, the plan in five steps, the three holes, your instinct and the room you skip."
+          }
+        }
+      }
+    },
     "Elegir foto" : {
       "comment" : "[capturar.photo.choose]",
       "localizations" : {
@@ -2722,6 +2755,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In one line, in your own words"
+          }
+        }
+      }
+    },
+    "En una línea, qué te parece tu idea, antes de cualquier crítica." : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.room.instinct_desc]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In one line, what you think of your idea, before any critique."
           }
         }
       }
@@ -4494,6 +4538,17 @@
         }
       }
     },
+    "Lo primero que tiene que pasar y lo que podés hacer esta semana." : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.room.realist_desc_v3]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What has to happen first, and what you can do this week."
+          }
+        }
+      }
+    },
     "Lo que dictes aparece acá. Podés corregirlo." : {
       "comment" : "[capturar.dictate.transcript_placeholder]",
       "localizations" : {
@@ -6144,6 +6199,17 @@
         }
       }
     },
+    "Presentarla" : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.lens.pitch]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pitch it"
+          }
+        }
+      }
+    },
     "Principio" : {
       "comment" : "El mecanismo de fondo que sale de la conceptualización. [comun.principle]",
       "localizations" : {
@@ -6210,6 +6276,17 @@
         }
       }
     },
+    "Probarla en 3 lugares" : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.lens.three_places]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try it in 3 places"
+          }
+        }
+      }
+    },
     "Probá con otras palabras o sacá el filtro de categoría." : {
       "comment" : "[red.no_results_filtered]",
       "localizations" : {
@@ -6261,6 +6338,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try again in a bit or type the idea in Text."
+          }
+        }
+      }
+    },
+    "Probá esta chispa en tres lugares distintos." : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.lens.three_places_msg]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try this spark in three different places."
           }
         }
       }
@@ -7585,6 +7673,17 @@
         }
       }
     },
+    "Tres preguntas, de a una. Pregunta, no dictamina." : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.room.critic_desc_v3]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three questions, one at a time. It asks; it doesn't rule."
+          }
+        }
+      }
+    },
     "Tu chispa" : {
       "comment" : "[perfil.your_spark]",
       "localizations" : {
@@ -7702,6 +7801,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your idea"
+          }
+        }
+      }
+    },
+    "Tu opinión" : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.room.instinct]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your take"
           }
         }
       }
@@ -7856,6 +7966,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A business model, a plot or a post, each in its own format."
+          }
+        }
+      }
+    },
+    "Un modelo de negocio, una trama, un post, tres lugares donde probarla o cómo presentarla, cada uno con su formato." : {
+      "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.lens.intro_body_v3]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A business model, a plot, a post, three places to try it or how to pitch it, each in its own format."
           }
         }
       }

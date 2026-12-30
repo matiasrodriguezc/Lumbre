@@ -25,6 +25,8 @@ import Testing
         (PlannerLens.businessModel, ["Para quién", "El problema", "La propuesta", "Por qué estos dos hallazgos", "Cómo llega", "Cómo cobra", "Qué cuesta", "El experimento"]),
         (PlannerLens.plot, ["Logline", "El mundo", "Protagonista", "El conflicto", "Tres actos", "El giro", "Primera escena"]),
         (PlannerLens.post, ["Gancho", "El post", "Cierre", "Otros dos ganchos"]),
+        (PlannerLens.threePlaces, ["Lugar 1", "Lugar 2", "Lugar 3", "Dónde se sostiene mejor"]),
+        (PlannerLens.pitch, ["La historia en 5 líneas", "Las tres objeciones", "La frase para cerrar"]),
     ])
     func mockAnswersEachLensWithItsFormat(lens: PlannerLens, sections: [String]) async throws {
         let api = MockLumbreAPI(latency: .zero, plan: .pro)

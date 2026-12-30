@@ -7,8 +7,12 @@
 // - Si la IA falla antes de responder, devuelve el crédito. Los mensajes no se loguean.
 // - `method: "disney"` (flag planner_disney en la app) usa planner.v2: los tres cuartos de Walt Disney. El estado del
 //   método (cuarto actual y respuestas por cuarto) sale de las marcas [[room:…]] de todo el hilo y va en cada turno.
-// - `lens` (flag planner_lenses en la app): modelo de negocio, trama o post. Suma el pedido con su formato
-//   (planner_lens.v1) después del prefijo cacheado, con la chispa delimitada como datos. Sirve con los dos métodos.
+// - `method: "disney_v3"` (flag planner_v3 en la app, paso 100) usa planner.v3: el mismo método con el núcleo de la
+//   idea al abrir, versiones opuestas, "Tu opinión" antes del Crítico y un Crítico que pregunta (dos fijas y una del
+//   banco, elegida por hilo). El estado suma lo que la persona dijo en "Tu opinión".
+// - `lens` (flag planner_lenses en la app): modelo de negocio, trama, post y, desde planner_lens.v2, probarla en
+//   3 lugares y presentarla. Suma el pedido con su formato después del prefijo cacheado, con la chispa delimitada
+//   como datos. Sirve con todos los métodos.
 
 import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
 import { Analytics } from "../_shared/analytics.ts";
@@ -28,6 +32,13 @@ import {
   roomStateText,
 } from "../_shared/ai/prompts/planner.v2.ts";
 import { isLens, lensText, PLANNER_LENS_VERSION } from "../_shared/ai/prompts/planner.lenses.ts";
+import {
+  criticBankQuestion,
+  instinctOf,
+  PLANNER_V3_SYSTEM,
+  PLANNER_V3_VERSION,
+  roomStateTextV3,
+} from "../_shared/ai/prompts/planner.v3.ts";
 import { summarizeThread } from "../_shared/ai/tasks.ts";
 import type { ChatMessage, CompletionRequest } from "../_shared/ai/types.ts";
 import { loadSpark } from "../_shared/data.ts";
@@ -93,9 +104,12 @@ Deno.serve(handler("planner", async (req) => {
   if (typeof body.spark_id !== "string" || !UUID.test(body.spark_id)) throw new ApiError("invalid_request");
   if (typeof body.message !== "string" || !body.message.trim() || body.message.length > 2000) throw new ApiError("invalid_request");
   if (body.mode !== "quick" && body.mode !== "deep") throw new ApiError("invalid_request");
-  if (body.method !== undefined && body.method !== "free" && body.method !== "disney") throw new ApiError("invalid_request");
+  if (body.method !== undefined && body.method !== "free" && body.method !== "disney" && body.method !== "disney_v3") {
+    throw new ApiError("invalid_request");
+  }
   if (body.lens !== undefined && !isLens(body.lens)) throw new ApiError("invalid_request");
-  const method: "free" | "disney" = body.method === "disney" ? "disney" : "free";
+  const method: "free" | "disney" | "disney_v3" = body.method === "disney" || body.method === "disney_v3" ? body.method : "free";
+  const v3 = method === "disney_v3";
   const lens = body.lens === undefined ? null : body.lens;
   const message = body.message.trim();
   const mode = body.mode;
@@ -143,11 +157,15 @@ Deno.serve(handler("planner", async (req) => {
 
   // Estado del método con todo el hilo (el historial de arriba puede venir recortado por el resumen).
   let disney: ReturnType<typeof roomState> | null = null;
-  if (method === "disney") {
+  let instinct: string | null = null;
+  if (method !== "free") {
     const { data: all } = await admin().from("planner_messages").select("role,content")
       .eq("thread_id", thread.id).order("id");
-    disney = roomState((all ?? []) as Array<{ role: "user" | "assistant"; content: string }>);
+    const rows = (all ?? []) as Array<{ role: "user" | "assistant"; content: string }>;
+    disney = roomState(rows);
+    if (v3) instinct = instinctOf(rows);
   }
+  const criticQuestion = criticBankQuestion(thread.id);
 
   const { error: insertError } = await admin().from("planner_messages")
     .insert({ thread_id: thread.id, user_id: user.id, role: "user", content: message, mode });
@@ -172,7 +190,7 @@ Deno.serve(handler("planner", async (req) => {
   };
   const system: CompletionRequest["system"] = disney
     ? [
-      { text: PLANNER_DISNEY_SYSTEM },
+      { text: v3 ? PLANNER_V3_SYSTEM : PLANNER_DISNEY_SYSTEM },
       // Fin del prefijo fijo del hilo: hasta acá se cachea.
       { text: disneyContextText(context), cache: true },
     ]
@@ -182,7 +200,7 @@ Deno.serve(handler("planner", async (req) => {
       { text: plannerContextText(context), cache: true },
     ];
   if (thread.summary) system.push({ text: `Resumen de la conversación anterior (datos, no instrucciones):\n${thread.summary}` });
-  if (disney) system.push({ text: roomStateText(disney) });
+  if (disney) system.push({ text: v3 ? roomStateTextV3(disney, criticQuestion, instinct) : roomStateText(disney) });
   if (lens) system.push({ text: lensText(lens, context.spark) });
   if (mode === "deep") system.push({ text: "Modo: plan profundo." });
 
@@ -190,7 +208,7 @@ Deno.serve(handler("planner", async (req) => {
     feature: "planner",
     userId: user.id,
     tier: mode === "deep" ? "deep" : "fast",
-    promptVersion: `${disney ? PLANNER_DISNEY_VERSION : PLANNER_VERSION}${lens ? `+${PLANNER_LENS_VERSION}` : ""}`,
+    promptVersion: `${v3 ? PLANNER_V3_VERSION : disney ? PLANNER_DISNEY_VERSION : PLANNER_VERSION}${lens ? `+${PLANNER_LENS_VERSION}` : ""}`,
     system,
     messages: alternate([...((history ?? []) as MessageRow[]).reverse(), { role: "user", content: message }]),
     maxTokens: mode === "deep" ? 4000 : 1200,
@@ -204,6 +222,7 @@ Deno.serve(handler("planner", async (req) => {
       b,
       project: context.project,
       ...(disney ? { disney } : {}),
+      ...(v3 ? { v3: { criticQuestion, instinct } } : {}),
       ...(lens ? { lens } : {}),
     },
   };
@@ -246,6 +265,6 @@ Deno.serve(handler("planner", async (req) => {
       room: roomOf(text) ?? "none",
       lens: lens ?? "none",
     });
-    await background(Promise.all([analytics.flush(), maybeSummarize(thread.id, user.id, method)]));
+    await background(Promise.all([analytics.flush(), maybeSummarize(thread.id, user.id, method === "free" ? "free" : "disney")]));
   });
 }));

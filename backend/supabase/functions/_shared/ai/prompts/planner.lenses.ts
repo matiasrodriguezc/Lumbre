@@ -1,5 +1,6 @@
-// Lentes del planificador, versión 1 (paso 90, flag planner_lenses en la app): convierten la chispa en un modelo de
-// negocio, una trama o un post. Cada lente es un pedido con su formato de salida que va como bloque variable después
+// Lentes del planificador (paso 90, flag planner_lenses en la app): convierten la chispa en un modelo de
+// negocio, una trama o un post. La versión 2 (paso 100, flag planner_v3 en la app) suma "probarla en 3 lugares"
+// (dónde aparecería la idea) y "presentarla" (historia en 5 líneas y ensayo de objeciones). Cada lente es un pedido con su formato de salida que va como bloque variable después
 // del prefijo cacheado del hilo (planner.v2 con el método de Disney, planner.v1 en el chat libre).
 //
 // La respuesta empieza con la marca [[lens:…]] en vez de la del cuarto: la app la oculta y el estado del método no la
@@ -9,14 +10,14 @@ import type { PlannerLens } from "../types.ts";
 
 export type { PlannerLens };
 
-export const PLANNER_LENS_VERSION = "planner_lens.v1";
-export const LENSES: PlannerLens[] = ["business_model", "plot", "post"];
+export const PLANNER_LENS_VERSION = "planner_lens.v2";
+export const LENSES: PlannerLens[] = ["business_model", "plot", "post", "three_places", "pitch"];
 
 export function isLens(value: unknown): value is PlannerLens {
   return typeof value === "string" && (LENSES as string[]).includes(value);
 }
 
-const LENS_MARKER = /^\s*\[\[lens:(business_model|plot|post)\]\]/;
+const LENS_MARKER = /^\s*\[\[lens:(business_model|plot|post|three_places|pitch)\]\]/;
 
 /** La lente que marca una respuesta del planificador, si tiene marca. */
 export function lensOf(text: string): PlannerLens | null {
@@ -29,12 +30,16 @@ export const LENS_SECTIONS: Record<PlannerLens, string[]> = {
   business_model: ["Para quién", "El problema", "La propuesta", "Por qué estos dos hallazgos", "Cómo llega", "Cómo cobra", "Qué cuesta", "El experimento"],
   plot: ["Logline", "El mundo", "Protagonista", "El conflicto", "Tres actos", "El giro", "Primera escena"],
   post: ["Gancho", "El post", "Cierre", "Otros dos ganchos"],
+  three_places: ["Lugar 1", "Lugar 2", "Lugar 3", "Dónde se sostiene mejor"],
+  pitch: ["La historia en 5 líneas", "Las tres objeciones", "La frase para cerrar"],
 };
 
 const LENS_NAMES: Record<PlannerLens, string> = {
   business_model: "Modelo de negocio",
   plot: "Trama",
   post: "Post",
+  three_places: "Probarla en 3 lugares",
+  pitch: "Presentarla",
 };
 
 const LENS_FORMATS: Record<PlannerLens, string> = {
@@ -63,6 +68,15 @@ Los dos hallazgos tienen que mover la historia, no decorarla.`,
 **Cierre**: una pregunta o una invitación para quien lo lee.
 **Otros dos ganchos**: dos alternativas a la primera línea, para probar.
 Sin emojis ni hashtags de relleno. No inventes anécdotas, datos ni cifras que la persona no contó.`,
+  three_places: `Probá la idea en tres lugares distintos donde podría aparecer (un producto, un evento, una pieza, un servicio, un espacio físico, una campaña: lo que encaje con su perfil), para ver si es una idea o una sola ejecución. Con estos títulos en negrita, en este orden:
+**Lugar 1**, **Lugar 2** y **Lugar 3**: cada uno con el nombre del lugar y, en dos oraciones, cómo se vería la idea ahí y qué cambia.
+**Dónde se sostiene mejor**: en cuál de los tres la idea sigue siendo la misma sin forzarla, y qué dice eso de la idea. Si solo funciona en uno, decilo: puede ser una ejecución y no una idea.
+Los tres lugares tienen que ser bien distintos entre sí.`,
+  pitch: `Prepará a la persona para presentar la idea a alguien que decide (un cliente, un equipo, un socio). Con estos títulos en negrita, en este orden:
+**La historia en 5 líneas**: cinco líneas numeradas: 1. Había una vez… (cómo son las cosas hoy), 2. Todos los días… (lo que se repite), 3. Hasta que un día… (la chispa), 4. Por eso… (lo que cambia), 5. Hasta que finalmente… (cómo queda el mundo).
+**Las tres objeciones**: las tres objeciones más probables de quien escucha, cada una con una línea para responderla sin ponerse a la defensiva.
+**La frase para cerrar**: una sola frase que deje la idea en la cabeza de quien escucha.
+No inventes datos ni resultados: si hace falta un número, escribilo como supuesto a validar.`,
 };
 
 /**

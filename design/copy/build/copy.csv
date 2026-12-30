@@ -325,6 +325,17 @@ planificador.lens.post_msg,Planificador,Convertí esta chispa en un post.,Turn t
 planificador.lens.label,Planificador,Lente: %@,Lens: %@,,,ambas,app,Sobre la respuesta de una lente y en la etiqueta de VoiceOver del atajo.
 planificador.lens.intro_title,Planificador,O mirala con una lente,Or look at it through a lens,,,ambas,app,
 planificador.lens.intro_body,Planificador,"Un modelo de negocio, una trama o un post, cada uno con su formato.","A business model, a plot or a post, each in its own format.",,,ambas,app,
+planificador.lens.three_places,Planificador,Probarla en 3 lugares,Try it in 3 places,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.lens.three_places_msg,Planificador,Probá esta chispa en tres lugares distintos.,Try this spark in three different places.,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.lens.pitch,Planificador,Presentarla,Pitch it,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.lens.pitch_msg,Planificador,Ayudame a presentar esta chispa.,Help me pitch this spark.,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.lens.intro_body_v3,Planificador,"Un modelo de negocio, una trama, un post, tres lugares donde probarla o cómo presentarla, cada uno con su formato.","A business model, a plot, a post, three places to try it or how to pitch it, each in its own format.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.room.instinct,Planificador,Tu opinión,Your take,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.room.dreamer_desc_v3,Planificador,"Cómo se ve si funciona por completo. Después, más grande, y dos versiones opuestas.","What it looks like if it fully works. Then bigger, and two opposite versions.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.room.realist_desc_v3,Planificador,Lo primero que tiene que pasar y lo que podés hacer esta semana.,"What has to happen first, and what you can do this week.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.room.instinct_desc,Planificador,"En una línea, qué te parece tu idea, antes de cualquier crítica.","In one line, what you think of your idea, before any critique.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.room.critic_desc_v3,Planificador,"Tres preguntas, de a una. Pregunta, no dictamina.","Three questions, one at a time. It asks; it doesn't rule.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.room.plan_desc_v3,Planificador,"El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás.","The dream, the plan in five steps, the three holes, your instinct and the room you skip.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
 capturar.title,Capturar,Nuevo hallazgo,New discovery,,,ambas,app,
 capturar.type,Capturar,Tipo,Type,,,ambas,app,
 capturar.kind.text,Capturar,Texto,Text,,,ambas,app,Tipo de captura y tipo de fuente en la Colección.

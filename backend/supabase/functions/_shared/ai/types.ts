@@ -47,7 +47,12 @@ export type LocalTask =
     b: ConceptBrief;
     project: string | null;
     /** Método de los tres cuartos (planner.v2): estado del hilo antes de este mensaje. */
-    disney?: { current: "dreamer" | "realist" | "critic" | "plan" | null; userTurns: Record<"dreamer" | "realist" | "critic" | "plan", number> };
+    disney?: {
+      current: "dreamer" | "realist" | "instinct" | "critic" | "plan" | null;
+      userTurns: Record<"dreamer" | "realist" | "instinct" | "critic" | "plan", number>;
+    };
+    /** Método v3 (planner.v3): con "Tu opinión" antes del Crítico, la pregunta del banco y lo que dijo la persona. */
+    v3?: { criticQuestion: string; instinct: string | null };
     /** Lente pedida (planner_lens.v1): la respuesta sigue su formato. */
     lens?: PlannerLens;
   }
@@ -58,7 +63,7 @@ export type LocalTask =
 export type PlannerPreset = "backlog" | "devils_advocate" | "stack";
 
 /** Lentes del planificador: modelo de negocio, trama y post (prompts/planner.lenses.ts). */
-export type PlannerLens = "business_model" | "plot" | "post";
+export type PlannerLens = "business_model" | "plot" | "post" | "three_places" | "pitch";
 
 export interface CompletionRequest {
   feature: Feature;

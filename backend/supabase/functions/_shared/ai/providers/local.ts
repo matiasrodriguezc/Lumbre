@@ -6,9 +6,11 @@
 // - Chispa: "A × B" y 1–2 oraciones que cruzan los principios con plantillas elegidas por hash del par.
 // - Planificador: plantilla según el atajo (backlog, abogado del diablo, stack) o genérica, en streaming.
 //   Con el método de los tres cuartos, recorre Soñador, Realista y Crítico según el estado del hilo y cierra con la síntesis.
-//   Con una lente (modelo de negocio, trama, post), responde con su formato y la marca [[lens:…]].
+//   Con una lente (modelo de negocio, trama, post, 3 lugares, presentarla), responde con su formato y la marca [[lens:…]].
+//   Con el método v3, sigue el flujo de planner.v3: núcleo, versiones opuestas, "Tu opinión" y Crítico que pregunta.
 
 import { clip, firstSentence, fnv1a, wordCount } from "../../text.ts";
+import { CRITIC_FIXED } from "../prompts/planner.v3.ts";
 import {
   type ChatProvider,
   type CompletionRequest,
@@ -98,6 +100,7 @@ export function localSpark(a: ConceptBrief, b: ConceptBrief) {
 // ---------------------------------------------------------------
 export function localPlanner(task: Extract<CompletionRequest["local"], { kind: "planner" }>): string {
   if (task.lens) return localLens(task);
+  if (task.disney && task.v3) return localDisneyV3(task);
   if (task.disney) return localDisney(task);
   const { spark, a, b, project, deep } = task;
   const where = project ? ` dentro de «${project}»` : "";
@@ -184,6 +187,28 @@ function localLens(task: Extract<CompletionRequest["local"], { kind: "planner" }
         "- Dos ideas que no tenían nada que ver, y una tercera que no puedo dejar de pensar.",
         `- ¿Qué pasa si mirás «${shortTitle(b.title)}» con los ojos de «${shortTitle(a.title)}»?`,
       ]);
+    case "three_places":
+      return mark([
+        `**Lugar 1**: un producto. «${spark.title}» como algo que se usa todos los días; lo de «${a.title}» es lo que se toca.`,
+        `**Lugar 2**: un evento. Una noche donde la gente vive la regla de «${b.title}» en el cuerpo, no en una pantalla.`,
+        "**Lugar 3**: una pieza de contenido. Una serie corta que muestra el cruce con un caso por semana.",
+        "**Dónde se sostiene mejor**: en el evento la idea sigue siendo la misma sin forzarla; en el producto se achica a una función. Si solo funcionara en uno, sería una ejecución y no una idea.",
+        ...(deep ? ["", "Probá el lugar más débil primero: si ahí también aguanta, la idea es más grande de lo que parece."] : []),
+      ]);
+    case "pitch":
+      return mark([
+        "**La historia en 5 líneas**:",
+        `1. Había una vez gente que vivía según «${a.title}».`,
+        "2. Todos los días hacían lo mismo, aunque algo no cerraba.",
+        `3. Hasta que un día alguien probó la regla de «${b.title}».`,
+        `4. Por eso nació «${spark.title}».`,
+        "5. Hasta que finalmente lo raro pasó a ser lo normal.",
+        "**Las tres objeciones**:",
+        "- «Ya existe algo parecido.» Respuesta: lo que existe toma uno de los dos hallazgos; esto toma los dos.",
+        "- «¿Quién lo pide?» Respuesta: todavía es un supuesto a validar con cinco personas esta semana.",
+        "- «Sale caro.» Respuesta: la primera versión se hace a mano, sin construir nada.",
+        `**La frase para cerrar**: «${spark.title}»: lo que pasa cuando «${shortTitle(a.title)}» se cruza con «${shortTitle(b.title)}».`,
+      ]);
   }
 }
 
@@ -233,6 +258,77 @@ function localDisney(task: Extract<CompletionRequest["local"], { kind: "planner"
       "- Falta saber quién lo pide hoy. Arreglo: hablar con cinco personas antes de construir.",
       "- Puede salir caro. Arreglo: hacerlo a mano la primera vez.",
       "- Lo odiarían quienes viven del sistema actual. Arreglo: sumarlos como aliados desde el paso 1.",
+      "",
+      `**El cuarto que salteás**: el ${names[least]}. Volvé ahí la próxima vez antes de pasar al siguiente.`,
+    ].join("\n"));
+  }
+  return mark("plan", `Sobre «${spark.title}»: elegí una sola cosa del plan para esta semana y medí si cambia algo.`);
+}
+
+/**
+ * Método v3 sin modelo (planner.v3): núcleo de la idea al abrir, Soñador con empujón y versiones opuestas, Realista
+ * en dos preguntas, "Tu opinión" y un Crítico que pregunta (dos fijas y la del banco). Una pregunta por mensaje.
+ */
+function localDisneyV3(task: Extract<CompletionRequest["local"], { kind: "planner" }>): string {
+  const state = task.disney!;
+  const { spark, a, b } = task;
+  const { criticQuestion, instinct } = task.v3!;
+  const folded = task.message.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const skip = /siguiente cuarto|pasemos|pasamos/.test(folded);
+  const answers = (room: "dreamer" | "realist" | "instinct" | "critic") =>
+    state.userTurns[room] + (state.current === room ? 1 : 0);
+  const mark = (room: string, text: string) => `[[room:${room}]]\n\n${text}`;
+  const toInstinct = () => mark("instinct", "Antes de pasar al Crítico: en una línea, ¿qué te parece tu idea, así como te sale?");
+
+  if (!state.current) {
+    return mark("dreamer", [
+      `**La idea en una frase**: ${stripEnd(spark.body || spark.title)}.`,
+      `**El insight**: Por ahora es una observación: ${lowerFirst(stripEnd(a.thesis))}.`,
+      `**Qué toma de cada hallazgo**: de «${a.title}», ${lowerFirst(core(a))}; de «${b.title}», ${lowerFirst(core(b))}.`,
+      "",
+      "Entramos al cuarto del Soñador. Si esto funcionara por completo, sin presupuesto ni nadie que diga que no, ¿cómo se vería un día cualquiera de quien lo usa?",
+    ].join("\n"));
+  }
+  if (state.current === "dreamer") {
+    const n = answers("dreamer");
+    if (!skip && n === 1) return mark("dreamer", `Me encanta. Ahora más grande: si en vez de unas pocas personas lo usara todo un país, ¿qué parte de «${a.title}» se volvería enorme?`);
+    if (!skip && n === 2) return mark("dreamer", "Ahora dos versiones opuestas que cambien una sola cosa, por ejemplo para quién es: ¿cómo sería la versión para chicos y cómo la versión para expertos?");
+    return mark("realist", "Pasamos al cuarto del Realista. Para que pase, ¿qué es lo primero que tiene que ocurrir, con qué gente y con qué plata?");
+  }
+  if (state.current === "realist") {
+    if (!skip && answers("realist") === 1) return mark("realist", "Bajemos eso a esta semana: ¿qué podés hacer con lo que ya tenés para que arranque?");
+    return toInstinct();
+  }
+  if (state.current === "instinct") {
+    // "Tu opinión" no se saltea: un pedido de pasar sin darla vuelve a pedirla.
+    if (skip) return toInstinct();
+    return mark("critic", `Gracias. Pasamos al cuarto del Crítico. Primera pregunta: ${CRITIC_FIXED[0]}`);
+  }
+  if (state.current === "critic") {
+    const n = answers("critic");
+    if (!skip && n === 1) return mark("critic", `Segunda: ${CRITIC_FIXED[1]}`);
+    if (!skip && n === 2) return mark("critic", `Última: ${criticQuestion}`);
+    const least = (["dreamer", "realist", "critic"] as const)
+      .reduce((min, room) => (state.userTurns[room] < state.userTurns[min] ? room : min), "dreamer" as "dreamer" | "realist" | "critic");
+    const names = { dreamer: "Soñador", realist: "Realista", critic: "Crítico" };
+    return mark("plan", [
+      `**El sueño**: «${spark.title}» como algo que todos usan sin pensarlo.`,
+      "",
+      "**El plan**:",
+      "1. Esta semana: probar la versión más chica con 3 personas.",
+      `2. Armar el mecanismo central con lo de «${a.title}».`,
+      `3. Sumar lo de «${b.title}» como el detalle que lo hace distinto.`,
+      "4. Medir si vuelven solos.",
+      "5. Decidir qué se corta y qué crece.",
+      "",
+      "**Los tres agujeros**:",
+      "- Todavía no está claro el insight. Arreglo: escuchar a cinco personas antes de construir.",
+      "- No está claro de quién es el problema. Arreglo: elegir una sola persona y diseñar para ella.",
+      "- La pregunta del banco quedó abierta. Arreglo: volver a ella después de la primera prueba.",
+      "",
+      instinct
+        ? `**Tu instinto**: antes del Crítico dijiste «${stripEnd(instinct)}». Lo que contestaste después lo matiza, no lo contradice.`
+        : "**Tu instinto**: no lo dijiste antes del Crítico.",
       "",
       `**El cuarto que salteás**: el ${names[least]}. Volvé ahí la próxima vez antes de pasar al siguiente.`,
     ].join("\n"));

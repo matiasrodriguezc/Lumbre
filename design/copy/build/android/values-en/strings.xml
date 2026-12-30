@@ -341,6 +341,17 @@
     <string name="planificador_lens_label">Lens: %s</string>
     <string name="planificador_lens_intro_title">Or look at it through a lens</string>
     <string name="planificador_lens_intro_body">A business model, a plot or a post, each in its own format.</string>
+    <string name="planificador_lens_three_places">Try it in 3 places</string>
+    <string name="planificador_lens_three_places_msg">Try this spark in three different places.</string>
+    <string name="planificador_lens_pitch">Pitch it</string>
+    <string name="planificador_lens_pitch_msg">Help me pitch this spark.</string>
+    <string name="planificador_lens_intro_body_v3">A business model, a plot, a post, three places to try it or how to pitch it, each in its own format.</string>
+    <string name="planificador_room_instinct">Your take</string>
+    <string name="planificador_room_dreamer_desc_v3">What it looks like if it fully works. Then bigger, and two opposite versions.</string>
+    <string name="planificador_room_realist_desc_v3">What has to happen first, and what you can do this week.</string>
+    <string name="planificador_room_instinct_desc">In one line, what you think of your idea, before any critique.</string>
+    <string name="planificador_room_critic_desc_v3">Three questions, one at a time. It asks; it doesn\'t rule.</string>
+    <string name="planificador_room_plan_desc_v3">The dream, the plan in five steps, the three holes, your instinct and the room you skip.</string>
     <!-- Capturar -->
     <string name="capturar_title">New discovery</string>
     <string name="capturar_type">Type</string>

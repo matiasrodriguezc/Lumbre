@@ -227,16 +227,21 @@ paths:
                 mode: { type: string, enum: [quick, deep] }
                 method:
                   type: string
-                  enum: [free, disney]
+                  enum: [free, disney, disney_v3]
                   default: free
-                  description: "disney: método de los tres cuartos (prompt planner.v2, flag planner_disney en la app)"
+                  description: |
+                    disney: método de los tres cuartos (prompt planner.v2, flag planner_disney en la app).
+                    disney_v3: el mismo método con el núcleo de la idea al abrir, versiones opuestas, "Tu opinión"
+                    (marca `[[room:instinct]]`) antes del Crítico y un Crítico que pregunta (prompt planner.v3, flag
+                    planner_v3 en la app).
                 lens:
                   type: string
-                  enum: [business_model, plot, post]
+                  enum: [business_model, plot, post, three_places, pitch]
                   description: |
-                    Lente (planner_lens.v1, flag planner_lenses en la app): la respuesta convierte la chispa en un modelo
-                    de negocio, una trama o un post, con su formato. Empieza con la marca `[[lens:…]]` y no avanza
-                    los cuartos del método. Sirve con los dos métodos.
+                    Lente (planner_lens.v2, flags planner_lenses y planner_v3 en la app): la respuesta convierte la chispa
+                    en un modelo de negocio, una trama, un post, la prueba en 3 lugares o la presentación (historia en
+                    5 líneas y objeciones), con su formato. Empieza con la marca `[[lens:…]]` y no avanza los cuartos
+                    del método. Sirve con todos los métodos.
       responses:
         '200':
           description: Stream de eventos
