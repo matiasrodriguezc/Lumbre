@@ -1,5 +1,5 @@
 {
-  "originHash" : "853f11899d1a476f60b28369db81bd1f237e85d2f772e5480b481db86e14f998",
+  "originHash" : "aeea595a9ef52200819a000ad2b54b1d36be58941dd7a804b7f0c52f488a128d",
   "pins" : [
     {
       "identity" : "supabase-swift",
@@ -53,6 +53,15 @@
       "state" : {
         "revision" : "bff4b6903cdc99dda49649dd52f46c11cfd3ed50",
         "version" : "1.8.0"
+      }
+    },
+    {
+      "identity" : "swift-issue-reporting",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/pointfreeco/swift-issue-reporting",
+      "state" : {
+        "revision" : "b23bb4493c439d3e05152bc167014235ba3d47fc",
+        "version" : "2.1.2"
       }
     },
     {
