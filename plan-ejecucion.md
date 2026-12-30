@@ -250,7 +250,11 @@ Salen de una lista de ideas revisada el 2026-10-17; las elegidas están en `plan
 Lo demás de la versión 1.1 en adelante (F9) se planifica aparte después del lanzamiento. Si falta tiempo, se recorta en el orden de `plan.md` §4.
 
 ---
-- [ ] **94. Logo del cuervo** · MAT-325
+- [x] **94a. Logo del cuervo en el sistema y en la app** · MAT-325 · ✅ 2026-12-30: el cuervo en `generar.py` (silueta del borrador, ojo calado de radio 3,4), `lumbre-mark.svg`, `lumbre-mark-compacto.svg`, lockups con el wordmark (el ojo calado junto al punto), `lumbre-app-icon.svg` al 80% y mono; exportes de iOS (claro, dark, tinted) en el AppIcon y de Android; `LumbreMark` dibuja el cuervo (`NeuralArt.markCrow`) y el punto del splash sale del ojo; tarjeta para compartir con el cuervo a 96 pt; la neurona en `logo/anteriores/lumbre-neurona-*` y vigente en `MiniNeuron` y la sinapsis hasta el paso 95. Sin flag: el ícono no se puede gatear. LumbreDesign pasa el chequeo de tipos; falta verlo en el simulador (Xcode sin configurar en esta Mac). La web no se tocó.
+- [ ] **94b. Cuervo en el simulador, las fichas y con personas** · MAT-325 · Necesita: 94a y Xcode configurado.
+  Ver el ícono, el splash y la tarjeta para compartir en el simulador. Rehacer las capturas de tienda si muestran la neurona, subir `playstore-512.png` a Play y el ícono de App Store con la próxima build, y sumar el cuervo a la web (`web/scripts/sync-assets.sh`, sin publicar sin avisar). Probar el ícono solo con 5 personas sin contexto (que se lea como cuervo a 29 px).
+  Listo cuando: el ícono nuevo se ve bien en el simulador y está en las fichas de tienda, y el test con personas está hecho.
+- ~~**94. Logo del cuervo** · MAT-325~~ (partido en 94a y 94b el 2026-12-30)
   Decidido el 2026-12-30: el logo pasa a ser un cuervo de Nueva Caledonia de perfil, negro, con el ojo en `spark` (borrador en `design/exploraciones/opciones-cuervo/`, `cuervo-final-*.svg`). Pasarlo a `design/system/logo/` y a `generar.py`, armar la versión larga con el wordmark (pasado a curvas), rehacer los exportes de ícono de iOS (claro, dark, tinted) y Android (adaptive, monochrome), el ícono de la app, la tarjeta para compartir y el splash, y mover la neurona a `anteriores/`. Probar el ícono solo con 5 personas sin contexto (que se lea como cuervo a 29 px).
   Listo cuando: el ícono nuevo está en la app de iOS y en las fichas de tienda, y el test con personas está hecho.
 - [ ] **95. Vocabulario Hallazgos** · MAT-326

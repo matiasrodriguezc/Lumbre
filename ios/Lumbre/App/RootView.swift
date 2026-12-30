@@ -127,7 +127,7 @@ private struct SplashView: View {
     @State private var textFrame: CGRect = .zero
     @ScaledMetric(relativeTo: .largeTitle) private var dotSize: CGFloat = 8
 
-    private static let markWidth: CGFloat = 150
+    private static let markWidth: CGFloat = 104
     /// Recorrido: quieto, baja (0,30 → 0,62 s), corre escribiendo (0,62 → 1,25 s) y llega.
     private static let hold = 0.30, dropEnd = 0.62, writeEnd = 1.25, duration = 1.4
 
@@ -153,7 +153,7 @@ private struct SplashView: View {
         } else {
             VStack(spacing: Space.s4) {
                 if neuralIdentity {
-                    LumbreMark(.long).frame(width: Self.markWidth)
+                    LumbreMark().frame(width: Self.markWidth)
                 }
                 Wordmark()
             }
@@ -166,7 +166,7 @@ private struct SplashView: View {
         let drop = ease(progress(t, from: Self.hold, to: Self.dropEnd))
         let write = ease(progress(t, from: Self.dropEnd, to: Self.writeEnd))
         return VStack(spacing: Space.s4) {
-            LumbreMark(.long).frame(width: Self.markWidth)
+            LumbreMark().frame(width: Self.markWidth)
             Text(verbatim: "Lumbre")
                 .lumbreDisplay(.sparkHero)
                 .foregroundStyle(Palette.ink)
@@ -187,9 +187,9 @@ private struct SplashView: View {
         .splashBackground(neuralIdentity: true)
     }
 
-    /// El punto: del núcleo del símbolo al final del nombre, achicándose al tamaño del punto del wordmark.
+    /// El punto: del ojo del cuervo al final del nombre, achicándose al tamaño del punto del wordmark.
     private func dot(drop: Double, write: Double) -> some View {
-        let mark = LumbreMark.longNucleus(width: Self.markWidth)
+        let mark = LumbreMark.eye(width: Self.markWidth)
         let markTop: CGFloat = textFrame.minY - Space.s4 - mark.height
         let markLeft: CGFloat = textFrame.midX - Self.markWidth / 2
         let nucleus = CGPoint(x: markLeft + mark.center.x, y: markTop + mark.center.y)

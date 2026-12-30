@@ -67,12 +67,12 @@ Paleta "Gris neurona": casi monocroma, con un solo color. Sale del logo: una neu
 
 ## Logo
 
-- El símbolo es una neurona plana: soma, cinco dendritas y un axón largo que termina en tres botones. Cada idea guardada es una neurona; la chispa es lo que pasa cuando dos se conectan.
-- Dos versiones. **Largo** (`lumbre-mark.svg`): horizontal, con el axón hacia el wordmark; para wordmark, splash y web; mínimo 64px de ancho. **Compacto** (`lumbre-mark-compacto.svg`): el axón se curva hacia abajo para llenar un cuadrado; para ícono, avatares, favicon y notificaciones; mínimo 24px.
-- Ícono de app: el compacto en `neuron` (negro) sobre `gray`, en cuadrado a sangre (cada sistema aplica su máscara), con el núcleo en `spark`. `lumbre-app-icon-mono.svg` es la base para tinted (iOS) y monochrome (Android).
-- Wordmark: "Lumbre" en Fraunces 600 con SOFT 100, en `ink`, seguido de un punto `spark`. El punto es parte de la marca. La neurona va en `ink`, sin núcleo rosa, para que el punto sea el único.
+- El símbolo es un **cuervo de Nueva Caledonia** de perfil, mirando a la izquierda, negro y plano, con el ojo en `spark` (decidido el 2026-12-30, `plan.md` §3). Es el ave que dobla un alambre para hacer un gancho: usa un material para algo que no era, como cada chispa. La neurona anterior quedó en `logo/anteriores/lumbre-neurona-*` y sigue viva en el mundo neuronal de la app hasta el paso 95.
+- Dos versiones. **Símbolo** (`lumbre-mark.svg`, 120×106): para wordmark, splash y web; mínimo 24px de alto. **En cuadrado** (`lumbre-mark-compacto.svg`): el mismo cuervo centrado en 100×100; para avatares, favicon y notificaciones.
+- Ícono de app: el cuervo en `neuron` (negro) sobre `gray`, al 80% del lado, en cuadrado a sangre (cada sistema aplica su máscara), con el ojo en `spark`. `lumbre-app-icon-mono.svg` (ojo calado) es la base para tinted (iOS) y monochrome (Android).
+- Wordmark: "Lumbre" en Fraunces 600 con SOFT 100, en `ink`, seguido de un punto `spark`. El punto es parte de la marca. Junto al wordmark el cuervo va en `ink` con el ojo calado, para que el punto sea el único rosa.
 - El símbolo de marca va en ícono, splash y wordmark. Dentro de la app, la chispa (feature) se representa con la estrella de cuatro puntas y, en el momento chispa, con la sinapsis.
-- Validar el ícono solo, sin wordmark, con personas sin contexto: que se lea como neurona (y no como estrella de mar o insecto) a 29px.
+- Validar el ícono solo, sin wordmark, con personas sin contexto: que se lea como cuervo (y no como paloma o pingüino) a 29px.
 
 ## Mundo neuronal
 

@@ -114,36 +114,31 @@ private struct NeuralLayers: View {
 
 // MARK: Símbolo
 
-/// El símbolo de marca: la neurona. Largo para el wordmark y el splash; compacto para espacios cuadrados.
-/// No es un ícono de interfaz.
+/// El símbolo de marca: el cuervo de Nueva Caledonia, con el ojo calado (plan.md §3, decidido el 2026-12-30).
+/// Para el splash, el wordmark y compartir. No es un ícono de interfaz.
 public struct LumbreMark: View {
-    public enum Variant: Sendable { case long, compact }
+    let showsEye: Bool
 
-    let variant: Variant
-    let showsNucleus: Bool
-
-    /// `showsNucleus` pinta el núcleo en `spark`. Solo si no hay otro magenta protagonista cerca (con el wordmark, no).
-    public init(_ variant: Variant = .long, showsNucleus: Bool = false) {
-        self.variant = variant
-        self.showsNucleus = showsNucleus
+    /// `showsEye` pinta el ojo en `spark`. Solo si no hay otro magenta protagonista cerca (con el wordmark, no).
+    public init(showsEye: Bool = false) {
+        self.showsEye = showsEye
     }
 
-    /// El núcleo del símbolo largo dibujado a `width` de ancho: centro (desde la esquina de arriba a la izquierda),
+    /// El ojo del cuervo dibujado a `width` de ancho: centro (desde la esquina de arriba a la izquierda),
     /// radio y alto del símbolo. Para animar el punto rosa que sale de ahí (el splash).
-    public static func longNucleus(width: CGFloat) -> (center: CGPoint, radius: CGFloat, height: CGFloat) {
-        let art = NeuralArt.markLong
+    public static func eye(width: CGFloat) -> (center: CGPoint, radius: CGFloat, height: CGFloat) {
+        let art = NeuralArt.markCrow
         let scale = width / art.size.width
-        let c = NeuralAnchors.markLongNucleus
-        return (CGPoint(x: c.x * scale, y: c.y * scale), 8 * scale, art.size.height * scale)
+        let c = NeuralAnchors.markCrowEye
+        return (CGPoint(x: c.x * scale, y: c.y * scale), NeuralAnchors.markCrowEyeRadius * scale, art.size.height * scale)
     }
 
     public var body: some View {
-        let art = variant == .long ? NeuralArt.markLong : NeuralArt.markCompact
+        let art = NeuralArt.markCrow
         ZStack {
             NeuralLayers(art: art)
-            if showsNucleus {
-                NeuralDot(center: variant == .long ? NeuralAnchors.markLongNucleus : NeuralAnchors.markCompactNucleus,
-                          radius: variant == .long ? 8 : 5.2, canvas: art.size)
+            if showsEye {
+                NeuralDot(center: NeuralAnchors.markCrowEye, radius: NeuralAnchors.markCrowEyeRadius, canvas: art.size)
                     .fill(Palette.spark)
             }
         }
@@ -511,8 +506,8 @@ extension View {
 #Preview("Identidad neuronal") {
     ScrollView {
         VStack(spacing: Space.s6) {
-            LumbreMark(.long, showsNucleus: true).frame(width: 200)
-            LumbreMark(.compact).frame(width: 96)
+            LumbreMark(showsEye: true).frame(width: 140)
+            LumbreMark().frame(width: 96)
             HStack(spacing: Space.s4) {
                 Synapse(.apart)
                 Synapse(.reaching)

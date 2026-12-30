@@ -1,4 +1,4 @@
-"""Genera la identidad neuronal de Lumbre: logo, ícono, sinapsis, red e ilustraciones.
+"""Genera la identidad de Lumbre: el cuervo (logo e ícono) y el mundo neuronal (sinapsis, red e ilustraciones).
 
 Uso (requiere shapely 2, fonttools, uharfbuzz y pillow):
     python3 -m venv /tmp/lumbre-venv && /tmp/lumbre-venv/bin/pip install shapely fonttools uharfbuzz pillow
@@ -132,6 +132,46 @@ def neuron_compact():
         taper([(72, 77), (86, 74), (96, 68)], 6, 3.2),
     ]
     return organic(parts, 2.6, 0.75), c
+
+
+# El cuervo de Nueva Caledonia, de perfil y mirando a la izquierda (plan.md §3, decidido el 2026-12-30).
+# Borrador en design/exploraciones/opciones-cuervo/. Lienzo de 120.
+CROW = ("M12 40 C20 37 30 33 38 31 C42 24 52 21 60 25 C66 29 68 36 70 44 "
+        "C76 56 84 66 92 76 L112 96 L106 101 L86 86 C80 92 74 96 66 98 "
+        "C52 98 44 88 42 76 C41 64 42 54 44 47 C38 44 30 43 22 42 C18 42 14 41 12 40 Z")
+CROW_EYE, CROW_EYE_R = (51, 32), 3.4
+
+
+def sample_path(d, steps=24):
+    """Polilínea de un path SVG con M, L, C y Z en absoluto."""
+    toks = re.findall(r"[MLCZ]|-?\d+(?:\.\d+)?", d)
+    pts, cmd, i = [], None, 0
+    while i < len(toks):
+        if toks[i] in "MLCZ":
+            cmd = toks[i]
+            i += 1
+            continue
+        if cmd == "C":
+            p0 = pts[-1]
+            p1, p2, p3 = [(float(toks[i + j]), float(toks[i + j + 1])) for j in (0, 2, 4)]
+            for k in range(1, steps + 1):
+                t = k / steps
+                u = 1 - t
+                pts.append(tuple(u ** 3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t ** 3 * e
+                                 for a, b, c, e in zip(p0, p1, p2, p3)))
+            i += 6
+        else:
+            pts.append((float(toks[i]), float(toks[i + 1])))
+            i += 2
+    return pts
+
+
+def crow():
+    """El cuervo del logo: silueta, patas y el ojo calado. Devuelve (forma con el ojo hueco, centro del ojo)."""
+    body = Polygon(sample_path(CROW)).buffer(0)
+    legs = [taper([(59.5, 97.5), (59.5, 108.5)], 3, 3), taper([(66.5, 97), (66.5, 108.5)], 3, 3)]
+    g = organic([body, *legs], 1.0, 0.04)
+    return g.difference(Point(CROW_EYE).buffer(CROW_EYE_R, 16)), CROW_EYE
 
 
 def synapse():
@@ -303,8 +343,9 @@ def save_png(img, path, opaque=False):
     print("escrito", path.relative_to(REPO))
 
 
-def export_icons(comp_g, comp_c):
-    """iOS 1024 (gris, dark, tinted) y Android adaptive (foreground y monochrome por densidad)."""
+def export_icons(comp_g, comp_c, eye_r, fill=0.78):
+    """iOS 1024 (gris, dark, tinted) y Android adaptive (foreground y monochrome por densidad).
+    comp_g es el símbolo con el ojo calado; el ojo va en spark en las versiones a color."""
     import json
 
     from shapely.affinity import affine_transform
@@ -312,12 +353,12 @@ def export_icons(comp_g, comp_c):
     def placed(scale, dx, dy):
         m = [scale, 0, 0, scale, dx, dy]
         neuron = affine_transform(comp_g, m)
-        nucleus = affine_transform(Point(comp_c).buffer(5.4, 16), m)
+        nucleus = affine_transform(Point(comp_c).buffer(eye_r, 16), m)
         return neuron, nucleus
 
-    # iOS: la neurona ocupa el 78% del cuadrado, igual que lumbre-app-icon.svg.
+    # iOS: el símbolo ocupa `fill` del lado mayor del cuadrado, igual que lumbre-app-icon.svg.
     minx, miny, maxx, maxy = comp_g.bounds
-    k = 1024 * 0.78 / max(maxx - minx, maxy - miny)
+    k = 1024 * fill / max(maxx - minx, maxy - miny)
     neuron, nucleus = placed(k, 512 - (minx + maxx) / 2 * k, 512 - (miny + maxy) / 2 * k)
     ios = EXPORTS / "ios"
     icons = {
@@ -356,7 +397,7 @@ def export_icons(comp_g, comp_c):
     (res / "values/ic_launcher_background.xml").write_text(
         f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">{GRAY}</color>\n</resources>\n')
     # Ícono de Google Play: 512 a sangre, con la misma proporción que iOS.
-    k = 512 * 0.78 / max(maxx - minx, maxy - miny)
+    k = 512 * fill / max(maxx - minx, maxy - miny)
     neuron, nucleus = placed(k, 256 - cx * k, 256 - cy * k)
     save_png(raster(512, [(neuron, rgba(NEURON)), (nucleus, rgba(SPARK))], rgba(GRAY)), EXPORTS / "android/playstore-512.png", True)
 
@@ -534,51 +575,73 @@ def main():
 
     # Símbolo largo (logo) y compacto (ícono), sueltos.
     tx, ty, s = fit(long_g, (242, 131), 6)
-    long_d = path_d(long_g, tx, ty, s)
     long_nucleus = ((long_c[0] + tx) * s, (long_c[1] + ty) * s)
     art["markLong"] = (242, 131, [("active", moved(long_g, tx, ty, s))])
     extras["markLongNucleus"] = f"CGPoint(x: {long_nucleus[0]:.1f}, y: {long_nucleus[1]:.1f})"
-    write(LOGO / "lumbre-mark.svg", svg(242, 131, f'<path d="{long_d}" fill="{NEURON}"/>'))
     tx, ty, s = fit(comp_g, (100, 100), 4)
     comp_d = path_d(comp_g, tx, ty, s)
     comp_nucleus = ((comp_c[0] + tx) * s, (comp_c[1] + ty) * s)
     art["markCompact"] = (100, 100, [("active", moved(comp_g, tx, ty, s))])
     extras["markCompactNucleus"] = f"CGPoint(x: {comp_nucleus[0]:.1f}, y: {comp_nucleus[1]:.1f})"
-    write(LOGO / "lumbre-mark-compacto.svg", svg(100, 100, f'<path d="{comp_d}" fill="{NEURON}"/>'))
 
-    # Ícono de app: compacto negro al 78% sobre gris, núcleo spark. Monocromo para tinted y Android.
-    k, off = 7.98, 113
-    icon_body = (f'<rect width="1024" height="1024" fill="{GRAY}"/><g transform="translate({off},{off}) scale({k})">'
-                 f'<path d="{comp_d}" fill="{NEURON}"/>'
-                 f'<circle cx="{comp_nucleus[0]:.1f}" cy="{comp_nucleus[1]:.1f}" r="5.2" fill="{SPARK}"/></g>')
+    # El logo es el cuervo (desde el 2026-12-30). La neurona larga y la compacta siguen para el mundo neuronal
+    # (MiniNeuron, sinapsis, estados); sus SVG de logo quedaron en logo/anteriores/lumbre-neurona-*.
+    crow_g, crow_eye = crow()
+
+    def eye_at(tx, ty, s, cls=None, fill=SPARK):
+        paint = f'class="{cls}"' if cls else f'fill="{fill}"'
+        return (f'<circle {paint} cx="{(crow_eye[0] + tx) * s:.1f}" cy="{(crow_eye[1] + ty) * s:.1f}" '
+                f'r="{CROW_EYE_R * s:.1f}"/>')
+
+    # Símbolo suelto (120×106) y en cuadrado (100×100). El ojo calado; en los archivos de logo, relleno en spark.
+    tx, ty, s = fit(crow_g, (120, 106), 4)
+    crow_d, crow_eye_svg = path_d(crow_g, tx, ty, s), eye_at(tx, ty, s)
+    crow_eye_cls = eye_at(tx, ty, s, cls="n-spark")
+    art["markCrow"] = (120, 106, [("active", moved(crow_g, tx, ty, s))])
+    extras["markCrowEye"] = f"CGPoint(x: {(crow_eye[0] + tx) * s:.1f}, y: {(crow_eye[1] + ty) * s:.1f})"
+    extras["markCrowEyeRadius"] = f"CGFloat({CROW_EYE_R * s:.2f})"
+    write(LOGO / "lumbre-mark.svg", svg(120, 106, f'<path d="{crow_d}" fill="{NEURON}" fill-rule="evenodd"/>{crow_eye_svg}'))
+    tx, ty, s = fit(crow_g, (100, 100), 4)
+    crow_sq_d = path_d(crow_g, tx, ty, s)
+    write(LOGO / "lumbre-mark-compacto.svg",
+          svg(100, 100, f'<path d="{crow_sq_d}" fill="{NEURON}" fill-rule="evenodd"/>{eye_at(tx, ty, s)}'))
+
+    # Ícono de app: el cuervo negro al 80% sobre gris, con el ojo en spark. Monocromo (ojo calado) para tinted y Android.
+    tx, ty, s = fit(crow_g, (1024, 1024), 1024 * 0.1)
+    icon_d = path_d(crow_g, tx, ty, s)
+    icon_body = (f'<rect width="1024" height="1024" fill="{GRAY}"/>'
+                 f'<path d="{icon_d}" fill="{NEURON}" fill-rule="evenodd"/>{eye_at(tx, ty, s)}')
     write(LOGO / "lumbre-app-icon.svg", svg(1024, 1024, icon_body))
-    write(LOGO / "lumbre-app-icon-mono.svg", svg(1024, 1024,
-          f'<g transform="translate({off},{off}) scale({k})"><path d="{comp_d}" fill="#000"/></g>'))
+    write(LOGO / "lumbre-app-icon-mono.svg", svg(1024, 1024, f'<path d="{icon_d}" fill="#000" fill-rule="evenodd"/>'))
     frag["icon"] = svg(1024, 1024, icon_body)
 
-    # Wordmark: neurona + "Lumbre." en curvas.
-    wm_glyphs, wm_width = wordmark("Lumbre.", 150, 405, 282)
-    lw = round(405 + wm_width + 60)
+    # Wordmark: cuervo + "Lumbre." en curvas. En el lockup el ojo va calado: el único rosa es el punto final.
+    minx, miny, maxx, maxy = crow_g.bounds
+    lk = 190 / (maxy - miny)
+    lock_tx, lock_ty = 50 / lk - minx, 137 / lk - miny
+    lock_d = path_d(crow_g, lock_tx, lock_ty, lk)
+    wm_x = round(50 + (maxx - minx) * lk + 44)
+    wm_glyphs, wm_width = wordmark("Lumbre.", 150, wm_x, 282)
+    lw = round(wm_x + wm_width + 60)
 
     def lockup(bg, ink):
         return svg(lw, 460, f'<rect width="{lw}" height="460" fill="{bg}"/>'
-                   f'<g transform="translate(50,141) scale(1.35)"><path d="{long_d}" fill="{ink}"/></g>'
+                   f'<path d="{lock_d}" fill="{ink}" fill-rule="evenodd"/>'
                    + wordmark_svg(wm_glyphs, ink))
 
     solo, width = wordmark("Lumbre.", 100, 8, 100)
     write(LOGO / "lumbre-wordmark.svg", svg(round(width + 16), 128, wordmark_svg(solo, NEURON)))
-    export_icons(comp_g, comp_c)
+    export_icons(crow_g, crow_eye, CROW_EYE_R, fill=0.80)
     write(LOGO / "lumbre-logo-dark.svg", lockup(GRAPHITE, BONE))
     write(LOGO / "lumbre-logo-light.svg", lockup(GRAY, NEURON))
     frag["lockup-dark"], frag["lockup-light"] = lockup(GRAPHITE, BONE), lockup(GRAY, NEURON)
-    frag["mark"] = svg(242, 131, f'<path class="n-active" d="{long_d}"/>')
-    frag["mark-compact"] = svg(100, 100, f'<path class="n-active" d="{comp_d}"/>')
+    frag["mark"] = svg(120, 106, f'<path class="n-active" fill-rule="evenodd" d="{crow_d}"/>')
+    frag["mark-compact"] = svg(100, 100, f'<path class="n-active" fill-rule="evenodd" d="{crow_sq_d}"/>')
     nuc = f'<circle class="n-spark" cx="{comp_nucleus[0]:.1f}" cy="{comp_nucleus[1]:.1f}" r="7"/>'
     frag["mini"] = svg(100, 100, f'<path class="n-active" d="{comp_d}"/>').replace("<svg ", '<svg class="mini" ', 1)
     frag["mini-lit"] = svg(100, 100, f'<path class="n-active" d="{comp_d}"/>{nuc}').replace("<svg ", '<svg class="mini" ', 1)
     frag["mini-dim"] = frag["mini"].replace('class="mini"', 'class="mini mini-dim"', 1)
-    frag["mark-nucleus"] = svg(242, 131, f'<path class="n-active" d="{long_d}"/>'
-                               f'<circle class="n-spark" cx="{long_nucleus[0]:.1f}" cy="{long_nucleus[1]:.1f}" r="8"/>')
+    frag["mark-nucleus"] = svg(120, 106, f'<path class="n-active" fill-rule="evenodd" d="{crow_d}"/>{crow_eye_cls}')
 
     # Sinapsis: el conector de la chispa.
     sl, sr = synapse()

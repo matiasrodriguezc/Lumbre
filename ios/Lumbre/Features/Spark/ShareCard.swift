@@ -106,7 +106,7 @@ struct ShareCardView: View {
             Spacer(minLength: m.signatureGap)
 
             HStack(alignment: .center, spacing: 24) {
-                LumbreMark(.long).frame(width: 150)
+                LumbreMark().frame(width: 96)
                 HStack(alignment: .lastTextBaseline, spacing: 6) {
                     Text(verbatim: "Lumbre")
                         .font(Font(LumbreFont.uiDisplay(.title1, size: 72) as CTFont))
