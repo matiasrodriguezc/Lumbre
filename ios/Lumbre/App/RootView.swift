@@ -292,8 +292,8 @@ extension MainTabsView {
     func tabLabel(_ tab: AppTab) -> some View {
         switch tab {
         case .today: Label { Text("Hoy") } icon: { SectionIcon(.today) }
-        case .vault: Label { Text("Red") } icon: { SectionIcon(.network) }
-        case .projects: Label { Text("Circuitos") } icon: { SectionIcon(.circuit) }
+        case .vault: Label { Text("Colección") } icon: { SectionIcon(.network) }
+        case .projects: Label { Text("Proyectos") } icon: { SectionIcon(.circuit) }
         case .profile: Label("Perfil", systemImage: neuralIdentity ? "brain.head.profile" : "person.crop.circle")
         case .capture: Label("Capturar", systemImage: "plus")
         }

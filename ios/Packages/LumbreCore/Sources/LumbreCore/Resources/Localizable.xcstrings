@@ -12,13 +12,13 @@
         }
       }
     },
-    "Con el plan gratis tenés un circuito. Con Pro, todos los que quieras." : {
+    "Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras." : {
       "comment" : "[comun.free_one_circuit]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The free plan has one circuit. With Pro, as many as you want."
+            "value" : "The free plan has one project. With Pro, as many as you want."
           }
         }
       }
@@ -56,13 +56,13 @@
         }
       }
     },
-    "Guardá un par de neuronas más para tener material que conectar." : {
+    "Guardá un par de hallazgos más para tener material que conectar." : {
       "comment" : "[errores.api.need_more]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save a couple more neurons so there's something to connect."
+            "value" : "Save a couple more discoveries so there's something to connect."
           }
         }
       }
@@ -155,13 +155,13 @@
         }
       }
     },
-    "Todavía no hay ideas en este circuito." : {
+    "Todavía no hay ideas en este proyecto." : {
       "comment" : "Va dentro del Markdown exportado. [circuitos.export_empty]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "There are no ideas in this circuit yet."
+            "value" : "There are no ideas in this project yet."
           }
         }
       }
@@ -188,13 +188,13 @@
         }
       }
     },
-    "Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Red › Categorías." : {
+    "Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Colección › Categorías." : {
       "comment" : "[errores.api.too_many_categories]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You already have 50 categories, the maximum. Pick one you have or delete one from Network › Categories."
+            "value" : "You already have 50 categories, the maximum. Pick one you have or delete one from Collection › Categories."
           }
         }
       }

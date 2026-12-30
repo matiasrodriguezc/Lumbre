@@ -70,11 +70,11 @@ final class ShareModel {
             switch try await ExternalCapture.submit(request) {
             case .sent:
                 LumbreShared.lastCategory = request.category
-                phase = .done(String(localized: "Neurona guardada"))
+                phase = .done(String(localized: "Hallazgo guardado"))
                 return true
             case .queued:
                 LumbreShared.lastCategory = request.category
-                phase = .done(String(localized: "Guardada. Se suma a tu Red cuando abras Lumbre."))
+                phase = .done(String(localized: "Guardado. Se suma a tu colección cuando abras Lumbre."))
                 return true
             case .rejected(let error):
                 errorMessage = error.errorDescription ?? String(localized: "No pudimos guardarla. Probá de nuevo.")

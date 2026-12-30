@@ -75,7 +75,7 @@ struct ProfileView: View {
                 Button("Cerrar sesión", role: .destructive) { Task { await signOut() } }
             } message: {
                 if appModel.isGuest {
-                    Text("Usás Lumbre como invitado: si cerrás sesión, perdés tus neuronas, chispas y circuitos.")
+                    Text("Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, chispas y proyectos.")
                 } else {
                     Text("Tus ideas quedan guardadas en tu cuenta. Vas a poder volver a entrar cuando quieras.")
                 }
@@ -438,7 +438,7 @@ private struct CreditRow: View {
         case .sparkExtra: "Chispas extra de hoy"
         case .planner: "Planificador este mes"
         case .plannerDeep: "Planes profundos este mes"
-        case .projects: "Circuitos"
+        case .projects: "Proyectos"
         case .importNotes: "Notas para importar"
         }
     }

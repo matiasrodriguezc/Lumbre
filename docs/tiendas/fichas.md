@@ -26,16 +26,16 @@ Decisiones de esta ficha (provisorias, ver el final):
 Las buenas ideas casi nunca son nuevas del todo: son dos ideas que ya existían, de mundos distintos, que se cruzan. Lumbre hace ese cruce por vos, todos los días, con lo que vos guardás.
 
 GUARDÁ LO QUE TE INSPIRA
-Una frase, un link, una nota de voz, una captura o la página de un libro. Desde Lumbre o desde cualquier app con Compartir. Cada cosa que guardás se vuelve una neurona: una idea en una línea, con su principio y su fuente.
+Una frase, un link, una nota de voz, una captura o la página de un libro. Desde Lumbre o desde cualquier app con Compartir. Cada cosa que guardás se vuelve un hallazgo: una idea en una línea, con su principio y su fuente.
 
 CADA MAÑANA, UNA CHISPA
-A la hora que elijas, dos de tus neuronas de mundos distintos se conectan y salta una chispa: una idea concreta que no se te habría ocurrido mirando cada una por separado. Semáforos × code review. Fermentación × borradores. Vacunas × objeciones de venta.
+A la hora que elijas, dos de tus hallazgos de mundos distintos se conectan y salta una chispa: una idea concreta que no se te habría ocurrido mirando cada una por separado. Semáforos × code review. Fermentación × borradores. Vacunas × objeciones de venta.
 
 NI OBVIA NI DISPARATADA
 Lumbre no junta las ideas más parecidas (eso da obviedades) ni las más lejanas (eso da disparates). Busca la distancia justa para vos, y aprende cada vez que tocás "No me sirve".
 
-TU RED DE IDEAS
-Todas tus neuronas en un lugar, con búsqueda por significado: buscá "cosas que se ordenan solas" y encontrá la nota de hormigas que guardaste hace meses.
+TU COLECCIÓN DE IDEAS
+Todos tus hallazgos en un lugar, con búsqueda por significado: buscá "cosas que se ordenan solas" y encontrá la nota de hormigas que guardaste hace meses.
 
 DE LA CHISPA AL PLAN (PRO)
 El planificador te ayuda a bajar una chispa a tierra en tres cuartos: el del soñador, donde la pensás en grande; el del realista, donde armás el plan; y el del crítico, donde le buscás los agujeros. Termina en cinco pasos y uno para esta semana.
@@ -48,13 +48,13 @@ GRATIS
 · Una chispa por día, más hasta dos que ganás guardando ideas
 · Red ilimitada con búsqueda
 · Algunas conceptualizaciones automáticas de links, imágenes y PDFs por mes
-· Un circuito y export a Markdown
+· Un proyecto y export a Markdown
 
 LUMBRE PRO
 · Conceptualización automática de links, imágenes y PDFs
 · Hasta 10 chispas por día
 · Planificador
-· Circuitos sin límite
+· Proyectos sin límite
 
 Pro se cobra por mes o por año (el anual incluye 7 días de prueba). El pago se hace con tu cuenta de Apple y la suscripción se renueva sola al mismo precio, salvo que la canceles al menos 24 horas antes del fin del período. La administrás y la cancelás desde los ajustes de tu cuenta de Apple.
 
@@ -90,16 +90,16 @@ Largo: unos 2.450 caracteres (en inglés, 2.330).
 Good ideas are rarely brand new: they're two existing ideas, from different worlds, that meet. Lumbre makes that connection for you, every day, from what you save.
 
 SAVE WHAT INSPIRES YOU
-A quote, a link, a voice note, a screenshot or a book page. From Lumbre or from any app with Share. Everything you save becomes a neuron: one idea in one line, with its principle and its source.
+A quote, a link, a voice note, a screenshot or a book page. From Lumbre or from any app with Share. Everything you save becomes a discovery: one idea in one line, with its principle and its source.
 
 A SPARK EVERY MORNING
-At the time you choose, two of your neurons from different worlds connect and a spark lights up: a concrete idea you wouldn't have had looking at each one alone. Traffic lights × code review. Fermentation × first drafts. Vaccines × sales objections.
+At the time you choose, two of your discoveries from different worlds connect and a spark lights up: a concrete idea you wouldn't have had looking at each one alone. Traffic lights × code review. Fermentation × first drafts. Vaccines × sales objections.
 
 NOT OBVIOUS, NOT RANDOM
 Lumbre doesn't pair your most similar ideas (that's obvious) or your most distant ones (that's nonsense). It looks for the right distance for you, and learns every time you tap "Not useful".
 
-YOUR NETWORK OF IDEAS
-All your neurons in one place, with search by meaning: search "things that organize themselves" and find the note about ants you saved months ago.
+YOUR COLLECTION OF IDEAS
+All your discoveries in one place, with search by meaning: search "things that organize themselves" and find the note about ants you saved months ago.
 
 FROM SPARK TO PLAN (PRO)
 The planner helps you ground a spark in three rooms: the dreamer's, where you think big; the realist's, where you make the plan; and the critic's, where you look for the holes. It ends with five steps and one for this week.
@@ -110,15 +110,15 @@ Developers looking for their next project, creators who need topics, founders, a
 FREE
 · Unlimited text and voice capture
 · One spark a day, plus up to two you earn by saving ideas
-· Unlimited network with search
+· Unlimited collection with search
 · A few automatic distillations of links, images and PDFs per month
-· One circuit and Markdown export
+· One project and Markdown export
 
 LUMBRE PRO
 · Automatic conceptualization of links, images and PDFs
 · Up to 10 sparks a day
 · Planner
-· Unlimited circuits
+· Unlimited projects
 
 Pro is billed monthly or yearly (the yearly plan includes a 7-day free trial). Payment is charged to your Apple Account and the subscription renews automatically at the same price unless cancelled at least 24 hours before the end of the period. Manage or cancel it in your Apple Account settings.
 
@@ -165,7 +165,7 @@ Terms: https://[DOMAIN]/terms
 | Etiquetas | Productividad, Notas, Creatividad (las que ofrezca Play) |
 | Email de contacto | soporte@[DOMINIO] |
 | Sitio web | `https://[DOMINIO]` |
-| Gráfico de funciones (1024×500) | La sinapsis encendida entre dos neuronas sobre gris, con "Una chispa nueva cada mañana". Se arma en el paso 86 |
+| Gráfico de funciones (1024×500) | La sinapsis encendida entre dos hallazgos sobre gris, con "Una chispa nueva cada mañana". Se arma en el paso 86 |
 
 ---
 

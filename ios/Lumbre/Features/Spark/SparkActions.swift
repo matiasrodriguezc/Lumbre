@@ -153,7 +153,7 @@ struct SparkActions: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Palette.ink)
                     .underline()
-                    .accessibilityLabel("Mover a otro circuito")
+                    .accessibilityLabel("Mover a otro proyecto")
             }
             Spacer(minLength: 0)
         }

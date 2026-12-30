@@ -1,6 +1,6 @@
 # Lumbre
 
-App de creatividad por recombinación (idea stacking) para iOS y Android. Cada mañana, dos neuronas (ideas guardadas) de dominios distintos de la red del usuario se conectan y salta una chispa. Vocabulario de la interfaz: neurona, Red, Circuitos y chispa (ver `plan.md` §3).
+App de creatividad por recombinación (idea stacking) para iOS y Android. Cada mañana, dos hallazgos (ideas guardadas) de dominios distintos de la colección del usuario se conectan y salta una chispa. Vocabulario de la interfaz: hallazgo, Colección, Proyectos y chispa; en inglés discovery, Collection, Projects y spark (ver `plan.md` §3). En el código siguen los nombres técnicos (`concepts`, `vault`, `projects`).
 
 ## Fuentes de verdad
 

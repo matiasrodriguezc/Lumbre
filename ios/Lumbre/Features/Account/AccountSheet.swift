@@ -89,7 +89,7 @@ struct AccountSheet: View {
                 .accessibilityAddTraits(.isHeader)
                 .fixedSize(horizontal: false, vertical: true)
             Text(purpose == .createAccount
-                 ? "Tu red queda a salvo aunque cambies o pierdas el teléfono. Todo lo que guardaste como invitado pasa a tu cuenta."
+                 ? "Tu colección queda a salvo aunque cambies o pierdas el teléfono. Todo lo que guardaste como invitado pasa a tu cuenta."
                  : "Te mandamos un código a tu email, sin contraseñas. Si todavía no tenés cuenta, la creamos con ese email.")
                 .font(.body)
                 .foregroundStyle(Palette.inkMuted)

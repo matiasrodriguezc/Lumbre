@@ -28,13 +28,13 @@
     <string name="comun_something_wrong_retry">Algo salió mal. Probá de nuevo.</string>
     <!-- Botón + flotante y accesos para guardar una idea. -->
     <string name="comun_capture">Capturar</string>
-    <string name="comun_capture_neurons">Capturar neuronas</string>
+    <string name="comun_capture_neurons">Capturar hallazgos</string>
     <string name="comun_change_category">Cambiar categoría</string>
     <string name="comun_category">Categoría</string>
     <!-- Accesibilidad. %@ es el nombre de la categoría. -->
     <string name="comun_category_label">Categoría: %s</string>
     <string name="comun_title">Título</string>
-    <!-- La idea de la neurona en una frase. -->
+    <!-- La idea del hallazgo en una frase. -->
     <string name="comun_thesis">Tesis</string>
     <!-- El mecanismo de fondo que sale de la conceptualización. -->
     <string name="comun_principle">Principio</string>
@@ -68,23 +68,23 @@
     <string name="comun_report">Reportar</string>
     <string name="comun_report_thanks">Gracias por avisar. La vamos a revisar.</string>
     <string name="comun_report_detail">La revisamos y ajustamos lo que genera Lumbre.</string>
-    <!-- Ideas (chispas guardadas) en un circuito. -->
+    <!-- Ideas (chispas guardadas) en un proyecto. -->
     <plurals name="comun_ideas_count">
         <item quantity="one">%d idea</item>
         <item quantity="other">%d ideas</item>
     </plurals>
-    <string name="comun_no_neurons_title">Todavía no hay neuronas</string>
+    <string name="comun_no_neurons_title">Todavía no hay hallazgos</string>
     <string name="comun_no_neurons_body">Guardá una frase, un link o una nota de voz para tener material que conectar.</string>
     <string name="comun_nothing_here">Nada por acá</string>
-    <string name="comun_new_circuit">Nuevo circuito</string>
-    <string name="comun_circuit_name">Nombre del circuito</string>
-    <string name="comun_delete_circuit">Borrar circuito</string>
-    <string name="comun_delete_circuit_q">¿Borrar este circuito?</string>
-    <string name="comun_delete_circuit_body">Sus ideas quedan guardadas, sin circuito.</string>
-    <string name="comun_free_one_circuit">Con el plan gratis tenés un circuito. Con Pro, todos los que quieras.</string>
+    <string name="comun_new_circuit">Nuevo proyecto</string>
+    <string name="comun_circuit_name">Nombre del proyecto</string>
+    <string name="comun_delete_circuit">Borrar proyecto</string>
+    <string name="comun_delete_circuit_q">¿Borrar este proyecto?</string>
+    <string name="comun_delete_circuit_body">Sus ideas quedan guardadas, sin proyecto.</string>
+    <string name="comun_free_one_circuit">Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.</string>
     <!-- Hoy, el reveal y el aviso push. -->
     <string name="comun_spark_ready_daily">Tu chispa de hoy está lista</string>
-    <string name="comun_spark_ready_body">Dos neuronas de tu red se conectaron. Entrá a ver qué chispa salió.</string>
+    <string name="comun_spark_ready_body">Dos hallazgos de tu colección se conectaron. Entrá a ver qué chispa salió.</string>
     <string name="comun_see_pro">Ver Lumbre Pro</string>
     <string name="comun_meet_pro">Conocé Lumbre Pro</string>
     <!-- Onboarding y Perfil. -->
@@ -92,10 +92,10 @@
     <!-- Navegación y arranque -->
     <!-- Pestaña y título de pantalla. -->
     <string name="nav_today">Hoy</string>
-    <!-- Pestaña y título: todas las neuronas del usuario (antes Bóveda). -->
-    <string name="nav_network">Red</string>
-    <!-- Pestaña y título: los proyectos. -->
-    <string name="nav_circuits">Circuitos</string>
+    <!-- Pestaña y título: todos los hallazgos del usuario (antes Red; antes Bóveda). -->
+    <string name="nav_network">Colección</string>
+    <!-- Pestaña y título: los proyectos (antes Circuitos). -->
+    <string name="nav_circuits">Proyectos</string>
     <string name="nav_profile">Perfil</string>
     <!-- Accesibilidad del splash. -->
     <string name="nav_loading">Lumbre, cargando</string>
@@ -103,7 +103,7 @@
     <string name="nav_tagline">Donde se encienden las ideas</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_start">Empezar</string>
-    <string name="onboarding_welcome_body">Guardá lo que te inspira. Cada mañana, dos de tus neuronas se conectan y salta una chispa.</string>
+    <string name="onboarding_welcome_body">Guardá lo que te inspira. Cada mañana, dos de tus hallazgos se conectan y salta una chispa.</string>
     <string name="onboarding_welcome_example_a11y">Ejemplo: onda verde de semáforos por code review</string>
     <string name="onboarding_welcome_example_cat_a">Urbanismo</string>
     <string name="onboarding_welcome_example_a">Onda verde de semáforos</string>
@@ -120,21 +120,21 @@
     <string name="onboarding_progress">Paso %1$d de %2$d</string>
     <string name="onboarding_profile_title">¿Qué querés crear?</string>
     <string name="onboarding_profile_subtitle">Elegí hasta dos. Lo podés cambiar cuando quieras.</string>
-    <string name="onboarding_seeds_title">Tus primeras neuronas</string>
-    <string name="onboarding_seeds_subtitle">Algo que leíste, viste o pensaste. Cada idea que guardás es una neurona, y con estas sale tu primera chispa.</string>
+    <string name="onboarding_seeds_title">Tus primeros hallazgos</string>
+    <string name="onboarding_seeds_subtitle">Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primera chispa.</string>
     <string name="onboarding_seeds_tip">Mejor si son de temas distintos: así se conectan mundos lejanos. Podés dictarlas con el micrófono del teclado.</string>
     <string name="onboarding_seeds_fewer_ok">Con tres la primera chispa sale mejor, pero podés seguir y sumar más después.</string>
-    <string name="onboarding_seeds_save_one">Guardar neurona y seguir</string>
-    <string name="onboarding_seeds_save_many">Guardar %d neuronas y seguir</string>
-    <string name="onboarding_seeds_idea_n">Neurona %d</string>
+    <string name="onboarding_seeds_save_one">Guardar hallazgo y seguir</string>
+    <string name="onboarding_seeds_save_many">Guardar %d hallazgos y seguir</string>
+    <string name="onboarding_seeds_idea_n">Hallazgo %d</string>
     <!-- Femenino: la idea. También estado de una chispa guardada. -->
     <string name="onboarding_seeds_saved">Guardada</string>
     <string name="onboarding_seeds_placeholder">Algo que leíste, viste o pensaste</string>
     <string name="onboarding_seeds_category_placeholder">Ej.: Urbanismo</string>
-    <string name="onboarding_seeds_category_n">Categoría de la neurona %d</string>
+    <string name="onboarding_seeds_category_n">Categoría del hallazgo %d</string>
     <string name="onboarding_seeds_suggested">Categorías sugeridas</string>
     <string name="onboarding_hour_title">¿A qué hora querés tu chispa?</string>
-    <string name="onboarding_hour_subtitle">Todos los días, a esta hora, dos de tus neuronas se conectan y salta una chispa.</string>
+    <string name="onboarding_hour_subtitle">Todos los días, a esta hora, dos de tus hallazgos se conectan y salta una chispa.</string>
     <string name="onboarding_hour_tip">La mayoría la elige a la mañana, antes de arrancar el día. La podés cambiar en Perfil.</string>
     <string name="onboarding_push_title">Te avisamos cuando esté lista</string>
     <string name="onboarding_push_subtitle">Un aviso por día, a la hora que elegiste. Nada más.</string>
@@ -144,6 +144,7 @@
     <!-- Accesibilidad de la vista previa del push. -->
     <string name="onboarding_push_sample">Ejemplo de aviso</string>
     <string name="onboarding_save_failed">No pudimos guardar tu perfil</string>
+    <string name="onboarding_seeds_skip_hint">Podés guardar tus primeros hallazgos cuando quieras, desde Capturar.</string>
     <!-- Perfiles creativos y ejemplos -->
     <string name="perfiles_software">Software y apps</string>
     <string name="perfiles_software_desc">Productos, features y arquitectura</string>
@@ -183,7 +184,7 @@
     <!-- Cuenta e invitado -->
     <string name="cuenta_create_title">Creá tu cuenta</string>
     <string name="cuenta_signin_title">Entrá a tu cuenta</string>
-    <string name="cuenta_create_body">Tu red queda a salvo aunque cambies o pierdas el teléfono. Todo lo que guardaste como invitado pasa a tu cuenta.</string>
+    <string name="cuenta_create_body">Tu colección queda a salvo aunque cambies o pierdas el teléfono. Todo lo que guardaste como invitado pasa a tu cuenta.</string>
     <string name="cuenta_signin_body">Te mandamos un código a tu email, sin contraseñas. Si todavía no tenés cuenta, la creamos con ese email.</string>
     <string name="cuenta_email">Email</string>
     <string name="cuenta_soon_providers">Pronto también con Apple y Google.</string>
@@ -206,17 +207,17 @@
     <string name="cuenta_banner_title">Creá tu cuenta para no perder tus ideas</string>
     <string name="cuenta_banner_body">Hoy usás Lumbre como invitado. Con una cuenta, tus ideas quedan a salvo si cambiás o perdés el teléfono.</string>
     <string name="cuenta_signout_q">¿Cerrar sesión?</string>
-    <string name="cuenta_signout_guest">Usás Lumbre como invitado: si cerrás sesión, perdés tus neuronas, chispas y circuitos.</string>
+    <string name="cuenta_signout_guest">Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, chispas y proyectos.</string>
     <string name="cuenta_signout_account">Tus ideas quedan guardadas en tu cuenta. Vas a poder volver a entrar cuando quieras.</string>
     <string name="cuenta_account">Cuenta</string>
     <!-- Hoja que aparece cuando un invitado toca algo que necesita cuenta (ver design/prototipo/invitado.md). -->
     <string name="cuenta_gate_title">Esto es con cuenta</string>
-    <string name="cuenta_gate_spark_extra">Las chispas extra se ganan guardando neuronas, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.</string>
-    <string name="cuenta_gate_distill">Conceptualizar lee links, fotos y PDFs y saca las neuronas por vos. Con una cuenta gratis tenés pruebas todos los meses.</string>
+    <string name="cuenta_gate_spark_extra">Las chispas extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.</string>
+    <string name="cuenta_gate_distill">Conceptualizar lee links, fotos y PDFs y saca los hallazgos por vos. Con una cuenta gratis tenés pruebas todos los meses.</string>
     <string name="cuenta_gate_planner">El planificador es parte de Lumbre Pro, y Pro va con una cuenta. Creala primero: lo que guardaste pasa con vos.</string>
     <string name="cuenta_gate_pro">Para suscribirte a Lumbre Pro necesitás una cuenta, así Pro te sigue a cualquier teléfono.</string>
-    <string name="cuenta_gate_limit">Llegaste a las 10 neuronas de hoy como invitado. Con una cuenta gratis guardás hasta 30 por día.</string>
-    <string name="cuenta_nudge_after_spark">Tu primera chispa ya está. Creá tu cuenta para que tu red no dependa de este teléfono.</string>
+    <string name="cuenta_gate_limit">Llegaste a los 10 hallazgos de hoy como invitado. Con una cuenta gratis guardás hasta 30 por día.</string>
+    <string name="cuenta_nudge_after_spark">Tu primera chispa ya está. Creá tu cuenta para que tu colección no dependa de este teléfono.</string>
     <string name="cuenta_nudge_later">Más tarde</string>
     <!-- Botón secundario de la bienvenida (propuesta en design/prototipo/invitado.md: reemplaza a "Ya tengo cuenta"). -->
     <string name="cuenta_entry">Crear cuenta o entrar</string>
@@ -224,7 +225,7 @@
     <string name="cuenta_google">Continuar con Google</string>
     <string name="cuenta_or_email">o con tu email</string>
     <!-- Toast al crear la cuenta desde invitado. -->
-    <string name="cuenta_created">Listo: tu red ya está en tu cuenta</string>
+    <string name="cuenta_created">Listo: tu colección ya está en tu cuenta</string>
     <string name="cuenta_email_label">Tu email</string>
     <!-- Hoy -->
     <string name="hoy_also_today">También hoy</string>
@@ -235,10 +236,10 @@
     <!-- Contador cuando la chispa de hoy ya se encendió (widget y Hoy). Hoy solo está en el preview del componente. -->
     <string name="hoy_meter_lit">Chispa de hoy encendida</string>
     <plurals name="hoy_meter_earn">
-        <item quantity="one">Guardá %d neurona para ganar 1 extra</item>
-        <item quantity="other">Guardá %d neuronas para ganar 1 extra</item>
+        <item quantity="one">Guardá %d hallazgo para ganar 1 extra</item>
+        <item quantity="other">Guardá %d hallazgos para ganar 1 extra</item>
     </plurals>
-    <string name="hoy_meter_earn_a11y">%1$d de %2$d neuronas para la próxima chispa extra</string>
+    <string name="hoy_meter_earn_a11y">%1$d de %2$d hallazgos para la próxima chispa extra</string>
     <string name="hoy_refill_today">Se recarga hoy a las %s</string>
     <string name="hoy_refill_tomorrow">Se recarga mañana a las %s</string>
     <!-- %1 es el día de la semana ("martes"), %2 la hora. -->
@@ -251,25 +252,26 @@
     <string name="hoy_extra_one_left">Te queda 1 chispa extra hoy.</string>
     <string name="hoy_extra_many_left">Te quedan %d chispas extra hoy.</string>
     <string name="hoy_extra_used_pro">Ya usaste las chispas extra de hoy. Mañana tenés más.</string>
-    <string name="hoy_extra_how_free">Cada 3 neuronas que guardás hoy ganás una chispa extra, hasta 2 por día.</string>
+    <string name="hoy_extra_how_free">Cada 3 hallazgos que guardás hoy ganás una chispa extra, hasta 2 por día.</string>
     <string name="hoy_extra_pro_upsell">Con Pro, hasta 10 por día</string>
-    <string name="hoy_extra_guest">Creá tu cuenta para ganar chispas extra guardando neuronas.</string>
+    <string name="hoy_extra_guest">Creá tu cuenta para ganar chispas extra guardando hallazgos.</string>
     <string name="hoy_runway_title">Te quedan pocas combinaciones nuevas</string>
-    <string name="hoy_runway_body">Guardá algunas neuronas más para que las chispas sigan sorprendiendo.</string>
+    <string name="hoy_runway_body">Guardá algunos hallazgos más para que las chispas sigan sorprendiendo.</string>
     <string name="hoy_used_title">Ya usaste la chispa de hoy</string>
     <string name="hoy_used_discarded">Marcaste que esta no te sirve. Con eso elegimos mejor la de mañana.</string>
     <string name="hoy_empty_no_material">Todavía no hay material para conectar</string>
     <string name="hoy_empty_no_pair">Hoy no encontramos un buen par</string>
-    <string name="hoy_empty_no_material_body">Guardá algunas neuronas de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa.</string>
-    <string name="hoy_empty_no_pair_body">Guardá neuronas de otros temas. Las conexiones entre mundos distintos dan las mejores chispas.</string>
+    <string name="hoy_empty_no_material_body">Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa.</string>
+    <string name="hoy_empty_no_pair_body">Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan las mejores chispas.</string>
     <string name="hoy_pending_a11y">Chispa por encender</string>
-    <!-- Estado de una chispa en Anteriores. %@ es el circuito. -->
+    <!-- Estado de una chispa en Anteriores. %@ es el proyecto. -->
     <string name="hoy_status_saved_in">Guardada en “%s”</string>
     <string name="hoy_status_discarded">Marcaste que no te sirve</string>
+    <string name="hoy_empty_few_concepts_again">Guardá algunos hallazgos más, de temas distintos, para que Lumbre encienda la próxima chispa.</string>
     <!-- Reveal de la chispa -->
     <!-- También el aviso push si una extra se genera en segundo plano. -->
     <string name="reveal_ready_extra">Tu chispa extra está lista</string>
-    <string name="reveal_about_to_connect">Dos neuronas tuyas de mundos distintos están por conectarse.</string>
+    <string name="reveal_about_to_connect">Dos hallazgos tuyos de mundos distintos están por conectarse.</string>
     <!-- Botón principal negro con el punto rosa. -->
     <string name="reveal_ignite">Encender la chispa</string>
     <!-- Hint de accesibilidad. -->
@@ -277,7 +279,7 @@
     <!-- En el widget va debajo de "Chispa de hoy": no tiene que repetirlo. -->
     <string name="reveal_panel_daily">Tu chispa de hoy</string>
     <string name="reveal_panel_extra">Tu chispa extra</string>
-    <!-- Lo que anuncia VoiceOver al revelar. Título, cuerpo, neurona A, categoría A, neurona B, categoría B. -->
+    <!-- Lo que anuncia VoiceOver al revelar. Título, cuerpo, hallazgo A, categoría A, hallazgo B, categoría B. -->
     <string name="reveal_a11y_summary">Chispa: %1$s. %2$s Combina %3$s, de %4$s, con %5$s, de %6$s.</string>
     <!-- Chispa: acciones, detalle, guardar y compartir -->
     <string name="chispa_share">Compartir</string>
@@ -292,14 +294,14 @@
     <string name="chispa_report_dangerous">Es peligrosa</string>
     <string name="chispa_report_wrong">Dice algo falso</string>
     <string name="chispa_report_other">Otro motivo</string>
-    <string name="chispa_move_circuit">Mover a otro circuito</string>
+    <string name="chispa_move_circuit">Mover a otro proyecto</string>
     <string name="chispa_detail_title">Chispa</string>
-    <string name="chispa_the_two">Las dos neuronas</string>
-    <string name="chispa_open_neuron_hint">Abre la neurona en tu red</string>
-    <string name="chispa_save_no_circuit">Sin circuito</string>
+    <string name="chispa_the_two">Los dos hallazgos</string>
+    <string name="chispa_open_neuron_hint">Abre el hallazgo en tu colección</string>
+    <string name="chispa_save_no_circuit">Sin proyecto</string>
     <string name="chispa_save_no_circuit_body">Queda en tus ideas guardadas</string>
     <string name="chispa_save_where">Dónde la guardás</string>
-    <string name="chispa_save_another">Crear otro circuito</string>
+    <string name="chispa_save_another">Crear otro proyecto</string>
     <string name="chispa_save_move_title">Mover idea</string>
     <string name="chispa_share_title">Tarjeta para compartir</string>
     <string name="chispa_share_image">Compartir imagen</string>
@@ -308,10 +310,12 @@
     <string name="chispa_share_failed">No pudimos armar la imagen. Probá de nuevo.</string>
     <!-- Nombre del archivo que se comparte. -->
     <string name="chispa_share_filename">Lumbre-chispa.png</string>
+    <!-- Cambia el proyecto elegido al guardar la chispa. -->
+    <string name="chispa_save_change_project">Cambiar</string>
     <!-- Planificador -->
     <string name="planificador_report_reply">Reportar esta respuesta</string>
     <string name="planificador_typing">El planificador está escribiendo</string>
-    <string name="planificador_circuit">Circuito: %s</string>
+    <string name="planificador_circuit">Proyecto: %s</string>
     <string name="planificador_intro">Preguntá lo que quieras sobre esta idea o elegí un atajo: un backlog para arrancar, un abogado del diablo o el stack que usarías.</string>
     <string name="planificador_copy">Copiar</string>
     <string name="planificador_input">Escribí o preguntá…</string>
@@ -375,9 +379,9 @@
     <string name="planificador_lens_intro_title">O mirala con una lente</string>
     <string name="planificador_lens_intro_body">Un modelo de negocio, una trama o un post, cada uno con su formato.</string>
     <!-- Capturar -->
-    <string name="capturar_title">Nueva neurona</string>
+    <string name="capturar_title">Nuevo hallazgo</string>
     <string name="capturar_type">Tipo</string>
-    <!-- Tipo de captura y tipo de fuente en la Red. -->
+    <!-- Tipo de captura y tipo de fuente en la Colección. -->
     <string name="capturar_kind_text">Texto</string>
     <string name="capturar_kind_voice">Voz</string>
     <string name="capturar_kind_link">Link</string>
@@ -395,10 +399,10 @@
     <string name="capturar_char_count">%d de 600 caracteres</string>
     <string name="capturar_looks_like_link">Parece un link. Guardalo como link para que quede la fuente.</string>
     <string name="capturar_switch_to_link">Pasar a Link</string>
-    <string name="capturar_save">Guardar neurona</string>
-    <string name="capturar_saved">Neurona guardada</string>
+    <string name="capturar_save">Guardar hallazgo</string>
+    <string name="capturar_saved">Hallazgo guardado</string>
     <string name="capturar_distilling">Conceptualizando…</string>
-    <string name="capturar_distilling_body">Lumbre lee el contenido y saca las neuronas. Puede tardar unos segundos.</string>
+    <string name="capturar_distilling_body">Lumbre lee el contenido y saca los hallazgos. Puede tardar unos segundos.</string>
     <string name="capturar_no_idea_found">No pudimos sacar una idea de esto. Escribí qué idea te deja y lo guardamos con tus palabras.</string>
     <string name="capturar_no_idea_found_short">No pudimos sacar una idea de esto. Escribí qué idea te deja.</string>
     <string name="capturar_offline_queued">Guardado sin conexión: lo mandamos cuando vuelva</string>
@@ -438,7 +442,7 @@
     <string name="capturar_pdf_failed">No pudimos abrir ese PDF. Probá con otro.</string>
     <string name="capturar_pdf_too_big">El PDF pesa más de 20 MB. Probá con uno más liviano o escaneá solo las páginas que te importan.</string>
     <string name="capturar_trials_checking">Revisando tus pruebas…</string>
-    <string name="capturar_trials_what">Lumbre lee el contenido y saca de 1 a 3 neuronas.</string>
+    <string name="capturar_trials_what">Lumbre lee el contenido y saca de 1 a 3 hallazgos.</string>
     <string name="capturar_trials_used">Usaste las pruebas de este mes. Escribí qué idea te deja esto y lo guardamos igual.</string>
     <string name="capturar_trials_guest">La conceptualización es con cuenta. Creala desde Perfil y probala gratis.</string>
     <string name="capturar_trials_one_left">Te queda 1 prueba este mes.</string>
@@ -459,35 +463,35 @@
     <string name="capturar_category_placeholder">Por ejemplo: Marketing</string>
     <string name="capturar_category_or_new">O escribí una nueva</string>
     <string name="capturar_category_will_create">Se crea la categoría “%s”</string>
-    <string name="capturar_category_none_yet">Todavía no tenés categorías: se crean a medida que guardás neuronas.</string>
+    <string name="capturar_category_none_yet">Todavía no tenés categorías: se crean a medida que guardás hallazgos.</string>
     <string name="capturar_category_move_failed">No se pudo mover</string>
     <string name="capturar_draft_unsure_one">Lumbre no está del todo seguro de esta idea. Revisala antes de guardarla.</string>
     <string name="capturar_draft_unsure_many">Lumbre no está del todo seguro de estas ideas. Revisalas antes de guardarlas.</string>
-    <string name="capturar_draft_title">Revisá la neurona</string>
+    <string name="capturar_draft_title">Revisá el hallazgo</string>
     <string name="capturar_draft_discard_q">¿Descartar este borrador?</string>
-    <string name="capturar_draft_discard_body">La neurona no se guarda en tu red.</string>
+    <string name="capturar_draft_discard_body">El hallazgo no se guarda en tu colección.</string>
     <string name="capturar_draft_save_changes">Guardar cambios</string>
-    <string name="capturar_draft_saved_many">Guardamos %d neuronas</string>
-    <string name="capturar_draft_saved_many_body">Salieron de lo que capturaste. Ya están en tu red.</string>
+    <string name="capturar_draft_saved_many">Guardamos %d hallazgos</string>
+    <string name="capturar_draft_saved_many_body">Salieron de lo que capturaste. Ya están en tu colección.</string>
     <string name="capturar_draft_saved_raw">Lo guardamos sin conceptualizar</string>
     <string name="capturar_draft_saved_raw_body">Usaste las pruebas de conceptualización de este mes. Con Lumbre Pro conceptualizás links, fotos y PDFs sin límite.</string>
-    <!-- Red -->
+    <!-- Colección -->
     <string name="red_search">Buscar ideas, no palabras</string>
     <string name="red_categories">Categorías</string>
     <string name="red_drafts_title">Borradores para confirmar</string>
     <string name="red_drafts_body">Lumbre no estaba del todo seguro de estas ideas. Abrilas y confirmalas o corregilas.</string>
-    <string name="red_neurons">Neuronas</string>
+    <string name="red_neurons">Hallazgos</string>
     <string name="red_bridge_title">Temas puente</string>
     <string name="red_bridge_body">Guardaste mucho de %1$s y de %2$s, pero casi nunca se cruzaron. Para leer y unirlos:</string>
     <string name="red_bridge_search">Buscar en la web</string>
     <string name="red_bridge_copied">Copiado</string>
     <string name="red_bridge_hint">Buscar el tema en la web o copiarlo</string>
-    <string name="red_empty_category">Esta categoría no tiene neuronas</string>
-    <string name="red_empty_category_body">Elegí otra o mirá todas las neuronas.</string>
+    <string name="red_empty_category">Esta categoría no tiene hallazgos</string>
+    <string name="red_empty_category_body">Elegí otra o mirá todos los hallazgos.</string>
     <string name="red_no_results_semantic">Probá con otras palabras: la búsqueda entiende ideas, no solo coincidencias.</string>
     <string name="red_no_results_filtered">Probá con otras palabras o sacá el filtro de categoría.</string>
     <string name="red_searching">Buscando ideas parecidas…</string>
-    <string name="red_open_neuron_hint">Abre la neurona</string>
+    <string name="red_open_neuron_hint">Abre el hallazgo</string>
     <!-- Chip de filtro: todas las categorías. -->
     <string name="red_all">Todos</string>
     <string name="red_filter_category">Filtrar por categoría</string>
@@ -500,27 +504,27 @@
     <string name="red_source_link">De un link</string>
     <string name="red_source_image">Imagen</string>
     <string name="red_source_audio">Audio</string>
-    <!-- Fuente de una neurona que nació de una chispa guardada (flag spark_neuron) -->
+    <!-- Fuente de un hallazgo que nació de una chispa guardada (flag spark_neuron) -->
     <string name="red_source_spark">Nació de una chispa</string>
     <string name="red_draft_prefix">Borrador · </string>
     <string name="red_cat_none_title">Todavía no tenés categorías</string>
-    <string name="red_cat_none_body">Se crean a medida que guardás neuronas.</string>
+    <string name="red_cat_none_body">Se crean a medida que guardás hallazgos.</string>
     <string name="red_cat_rename_title">Renombrar categoría</string>
     <string name="red_cat_name">Nombre</string>
-    <string name="red_cat_rename_note">El cambio se ve en todas sus neuronas.</string>
+    <string name="red_cat_rename_note">El cambio se ve en todos sus hallazgos.</string>
     <string name="red_cat_delete_q">¿Borrar “%s”?</string>
     <string name="red_cat_delete">Borrar categoría</string>
-    <string name="red_cat_delete_empty">No tiene neuronas.</string>
-    <string name="red_cat_delete_one">Su neurona queda sin categoría. No se borra.</string>
-    <string name="red_cat_delete_many">Sus %d neuronas quedan sin categoría. No se borran.</string>
+    <string name="red_cat_delete_empty">No tiene hallazgos.</string>
+    <string name="red_cat_delete_one">Su hallazgo queda sin categoría. No se borra.</string>
+    <string name="red_cat_delete_many">Sus %d hallazgos quedan sin categoría. No se borran.</string>
     <string name="red_cat_change_failed">No se pudo cambiar</string>
-    <string name="red_cat_one_neuron">1 neurona</string>
-    <string name="red_cat_many_neurons">%d neuronas</string>
+    <string name="red_cat_one_neuron">1 hallazgo</string>
+    <string name="red_cat_many_neurons">%d hallazgos</string>
     <string name="red_cat_options">Opciones de %s</string>
-    <!-- Detalle de neurona -->
-    <string name="neurona_delete_q">¿Borrar esta neurona?</string>
-    <string name="neurona_delete">Borrar neurona</string>
-    <string name="neurona_delete_body">Sale de tu red y de las próximas chispas. No se puede deshacer.</string>
+    <!-- Detalle de hallazgo -->
+    <string name="neurona_delete_q">¿Borrar este hallazgo?</string>
+    <string name="neurona_delete">Borrar hallazgo</string>
+    <string name="neurona_delete_body">Sale de tu colección y de las próximas chispas. No se puede deshacer.</string>
     <string name="neurona_saved_on">Guardado el %s</string>
     <string name="neurona_distilled">Conceptualizado por Lumbre</string>
     <string name="neurona_from_library">De la biblioteca de Lumbre</string>
@@ -529,31 +533,31 @@
     <string name="neurona_open_link_hint">Abre el link en el navegador</string>
     <string name="neurona_excerpt_a11y">Fragmento subrayado: %s</string>
     <string name="neurona_sparks">Chispas donde aparece</string>
-    <string name="neurona_no_sparks">Todavía no se conectó con otra neurona. Cuando aparezca en una chispa, la vas a ver acá.</string>
+    <string name="neurona_no_sparks">Todavía no se conectó con otro hallazgo. Cuando aparezca en una chispa, la vas a ver acá.</string>
     <string name="neurona_open_spark_hint">Abre la chispa</string>
     <string name="neurona_origin_spark">Ver la chispa original</string>
-    <string name="neurona_origin_spark_hint">Abre la chispa de la que nació esta neurona</string>
+    <string name="neurona_origin_spark_hint">Abre la chispa de la que nació este hallazgo</string>
     <string name="neurona_combine">Combinar con…</string>
-    <string name="neurona_combine_body">Elegí otra neurona y Lumbre enciende una chispa con las dos.</string>
-    <string name="neurona_combine_pro">Con Lumbre Pro elegís qué neuronas se conectan.</string>
+    <string name="neurona_combine_body">Elegí otro hallazgo y Lumbre enciende una chispa con los dos.</string>
+    <string name="neurona_combine_pro">Con Lumbre Pro elegís qué hallazgos se conectan.</string>
     <string name="neurona_thesis_limit">La tesis puede tener hasta 600 caracteres.</string>
     <string name="neurona_principle_locked">El principio lo saca la conceptualización y no se edita.</string>
-    <string name="neurona_edit_title">Editar neurona</string>
+    <string name="neurona_edit_title">Editar hallazgo</string>
     <string name="neurona_try_other_words">Probá con otras palabras.</string>
-    <string name="neurona_filter">Filtrar neuronas</string>
+    <string name="neurona_filter">Filtrar hallazgos</string>
     <string name="neurona_ignite_failed">No se pudo encender</string>
     <string name="neurona_all_sparks_used">Ya pediste todas las chispas de hoy. Mañana podés seguir.</string>
-    <!-- Circuitos -->
-    <string name="circuitos_empty_title">Todavía no hay circuitos</string>
-    <string name="circuitos_empty_body">Un circuito junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla.</string>
-    <string name="circuitos_create">Crear circuito</string>
-    <string name="circuitos_save_failed">No pudimos guardar el circuito</string>
-    <string name="circuitos_rename_title">Renombrar circuito</string>
-    <string name="circuitos_detail_empty_title">Todavía no hay ideas en este circuito</string>
-    <string name="circuitos_detail_empty_body">Cuando guardes una chispa, elegí este circuito para sumarla.</string>
+    <!-- Proyectos -->
+    <string name="circuitos_empty_title">Todavía no hay proyectos</string>
+    <string name="circuitos_empty_body">Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla.</string>
+    <string name="circuitos_create">Crear proyecto</string>
+    <string name="circuitos_save_failed">No pudimos guardar el proyecto</string>
+    <string name="circuitos_rename_title">Renombrar proyecto</string>
+    <string name="circuitos_detail_empty_title">Todavía no hay ideas en este proyecto</string>
+    <string name="circuitos_detail_empty_body">Cuando guardes una chispa, elegí este proyecto para sumarla.</string>
     <string name="circuitos_detail_go_today">Ir a Hoy</string>
     <!-- Va dentro del Markdown exportado. -->
-    <string name="circuitos_export_empty">Todavía no hay ideas en este circuito.</string>
+    <string name="circuitos_export_empty">Todavía no hay ideas en este proyecto.</string>
     <!-- Perfil y ajustes -->
     <string name="perfil_subscription">Suscripción</string>
     <string name="perfil_pro_pitch">Hasta 10 chispas por día, conceptualización automática y el planificador</string>
@@ -589,14 +593,14 @@
     <string name="perfil_theme_system">Como el sistema</string>
     <string name="perfil_creative_subtitle">Elegí hasta dos. Son la lente con la que se eligen y escriben tus chispas.</string>
     <string name="perfil_ai_title">Chispas y conceptualización con IA</string>
-    <string name="perfil_ai_body">Para conceptualizar tus ideas y encender las chispas, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar neuronas, pero no se conceptualizan ni se encienden chispas, y el planificador no responde.</string>
+    <string name="perfil_ai_body">Para conceptualizar tus ideas y encender las chispas, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se encienden chispas, y el planificador no responde.</string>
     <string name="perfil_export">Exportar mis datos</string>
-    <string name="perfil_export_body">Un archivo JSON con tu perfil, categorías, neuronas, chispas, circuitos y conversaciones del planificador.</string>
+    <string name="perfil_export_body">Un archivo JSON con tu perfil, categorías, hallazgos, chispas, proyectos y conversaciones del planificador.</string>
     <string name="perfil_delete_body">Borra tu cuenta y todo lo que guardaste. No se puede deshacer.</string>
     <!-- Palabra que hay que escribir para confirmar. Única excepción a sentence case. -->
     <string name="perfil_delete_word">BORRAR</string>
     <string name="perfil_delete_cant_undo">Esto no se puede deshacer</string>
-    <string name="perfil_delete_what">Se borran tu cuenta, tus neuronas, chispas, circuitos y conversaciones del planificador, en todos tus dispositivos.</string>
+    <string name="perfil_delete_what">Se borran tu cuenta, tus hallazgos, chispas, proyectos y conversaciones del planificador, en todos tus dispositivos.</string>
     <string name="perfil_delete_subscription">Borrar la cuenta no cancela tu suscripción a Pro. Cancelala en Google Play &gt; Pagos y suscripciones &gt; Suscripciones.</string>
     <string name="perfil_delete_export_first">Si querés quedarte con una copia, exportá tus datos antes.</string>
     <string name="perfil_delete_type_to_confirm">Para confirmar, escribí %s</string>
@@ -605,10 +609,10 @@
     <string name="perfil_delete_failed">No se pudo borrar la cuenta</string>
     <!-- Paywall -->
     <string name="paywall_subtitle">Más chispas por día y un plan para cada idea.</string>
-    <string name="paywall_benefit_sparks">Hasta 10 chispas por día, y elegís qué neuronas se conectan</string>
+    <string name="paywall_benefit_sparks">Hasta 10 chispas por día, y elegís qué hallazgos se conectan</string>
     <string name="paywall_benefit_distill">Conceptualización automática de links, fotos y PDFs</string>
     <string name="paywall_benefit_planner">Planificador para bajar cada idea a tareas</string>
-    <string name="paywall_benefit_circuits">Circuitos ilimitados</string>
+    <string name="paywall_benefit_circuits">Proyectos ilimitados</string>
     <string name="paywall_loading">Cargando los precios</string>
     <string name="paywall_monthly_trial">%1$s por mes · %2$d días gratis</string>
     <string name="paywall_monthly_equiv">%s por mes</string>
@@ -646,12 +650,12 @@
     <string name="errores_load_failed">No se pudo cargar</string>
     <string name="errores_later">Algo salió mal. Probá de nuevo en un rato.</string>
     <string name="errores_api_quota">Llegaste al límite de hoy. Mañana podés seguir.</string>
-    <string name="errores_api_too_many_categories">Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Red › Categorías.</string>
+    <string name="errores_api_too_many_categories">Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Colección › Categorías.</string>
     <string name="errores_api_invalid_thesis">La idea tiene que tener entre 1 y 600 caracteres.</string>
     <string name="errores_api_invalid_category">La categoría tiene que tener entre 1 y 40 caracteres.</string>
     <string name="errores_api_no_idea">No pudimos sacar una idea de esto. ¿Qué idea te deja?</string>
     <string name="errores_api_pro_only">Esto es parte de Lumbre Pro.</string>
-    <string name="errores_api_need_more">Guardá un par de neuronas más para tener material que conectar.</string>
+    <string name="errores_api_need_more">Guardá un par de hallazgos más para tener material que conectar.</string>
     <string name="errores_api_account_required">Creá tu cuenta para usar esto.</string>
     <string name="errores_api_offline">Sin conexión. Lo guardamos y lo mandamos cuando vuelva.</string>
     <string name="errores_api_invalid_email">Revisá el email: no parece válido.</string>
@@ -669,7 +673,7 @@
     <!-- Estado empty.hoy_sin_permiso (Principal). Ver design/estados/README.md. -->
     <string name="estados_hoy_sin_permiso_principal">Revisar el permiso</string>
     <!-- Estado error.not_found (Título). Ver design/estados/README.md. -->
-    <string name="estados_not_found_titulo">Esto ya no está en tu red</string>
+    <string name="estados_not_found_titulo">Esto ya no está en tu colección</string>
     <!-- Estado error.not_found (Cuerpo). Ver design/estados/README.md. -->
     <string name="estados_not_found_cuerpo">Puede que se haya borrado desde otro dispositivo.</string>
     <!-- Estado error.not_found (Secundaria). Ver design/estados/README.md. -->
@@ -689,7 +693,7 @@
     <!-- Estado error.session_expired (Título). Ver design/estados/README.md. -->
     <string name="estados_session_expired_titulo">Tu sesión se cerró</string>
     <!-- Estado error.session_expired (Cuerpo). Ver design/estados/README.md. -->
-    <string name="estados_session_expired_cuerpo">Entrá de nuevo con tu email para seguir. Tus neuronas, chispas y circuitos están guardados en tu cuenta.</string>
+    <string name="estados_session_expired_cuerpo">Entrá de nuevo con tu email para seguir. Tus hallazgos, chispas y proyectos están guardados en tu cuenta.</string>
     <!-- Estado offline.banner (Cuerpo). Ver design/estados/README.md. -->
     <string name="estados_banner_cuerpo">Ves lo último que se cargó. Lo que captures se guarda y se manda cuando vuelva.</string>
     <!-- Estado offline.extra_spark (Nota). Ver design/estados/README.md. -->
@@ -737,19 +741,19 @@
     <!-- Estado inaccessible.unsupported_format (Aviso). Ver design/estados/README.md. -->
     <string name="estados_unsupported_format_aviso">Lumbre no lee archivos de Word, PowerPoint ni videos. Guardá un PDF o el link, o escribí qué idea te deja.</string>
     <!-- Versión que usa la app (AIConsent.swift) para empty.hoy_sin_permiso. -->
-    <string name="estados_hoy_sin_permiso_app_body">Las chispas usan IA para conectar tus neuronas. Para encenderlas necesitamos tu permiso.</string>
-    <string name="estados_hoy_sin_permiso_meanwhile">Mientras tanto, podés seguir guardando neuronas.</string>
+    <string name="estados_hoy_sin_permiso_app_body">Las chispas usan IA para conectar tus hallazgos. Para encenderlas necesitamos tu permiso.</string>
+    <string name="estados_hoy_sin_permiso_meanwhile">Mientras tanto, podés seguir guardando hallazgos.</string>
     <!-- Widget -->
     <!-- Nombre del widget en la galería y encabezado en la pantalla bloqueada. -->
     <string name="widget_spark_name">Chispa de hoy</string>
     <!-- Descripción en la galería de widgets. -->
-    <string name="widget_spark_description">Las dos neuronas que se conectaron hoy y la chispa que salió.</string>
+    <string name="widget_spark_description">Los dos hallazgos que se conectaron hoy y la chispa que salió.</string>
     <!-- Nombre del widget de captura, su texto y el botón del widget grande. También título corto del atajo. -->
     <string name="widget_capture_name">Guardar una idea</string>
     <!-- Descripción del widget de captura en la galería. -->
-    <string name="widget_capture_description">Abre Capturar para sumar una neurona a tu Red.</string>
+    <string name="widget_capture_description">Abre Capturar para sumar un hallazgo a tu colección.</string>
     <!-- Debajo de "Guardar una idea" en el widget de captura chico: una sola línea. -->
-    <string name="widget_capture_hint">Va directo a tu Red</string>
+    <string name="widget_capture_hint">Va directo a tu colección</string>
     <!-- Control del Centro de control (iOS 18) y título del App Intent que abre Capturar. -->
     <string name="widget_control_capture">Capturar en Lumbre</string>
     <!-- Chispa sin encender: título del widget e inline de pantalla bloqueada. -->
@@ -776,11 +780,11 @@
     <string name="widget_no_data_body">Abrí Lumbre para ver la chispa del día</string>
     <!-- Con el feature flag apagado. -->
     <string name="widget_unavailable">Pronto en Lumbre</string>
-    <string name="widget_no_material_body">Guardá neuronas de temas distintos.</string>
+    <string name="widget_no_material_body">Guardá hallazgos de temas distintos.</string>
     <string name="widget_signed_out_title">Abrí Lumbre para empezar</string>
     <!-- Solo si no se confirma que el invitado recibe la chispa (design/prototipo/invitado.md). -->
     <string name="widget_guest_title">Creá tu cuenta para recibir tu chispa diaria</string>
-    <string name="widget_guest_body">Mientras tanto, podés capturar neuronas como invitado.</string>
+    <string name="widget_guest_body">Mientras tanto, podés capturar hallazgos como invitado.</string>
     <string name="widget_a11y_pending">Chispa por encender: %1$s, de %2$s, con %3$s, de %4$s. Tocá para encenderla.</string>
     <!-- Texto que acompaña la imagen al compartir (provisorio, espera el dominio). -->
     <string name="widget_share_text">Mi chispa de hoy en Lumbre: %s</string>
@@ -788,6 +792,20 @@
     <string name="widget_share_story">Para historias</string>
     <!-- Selector de formato en la hoja de la tarjeta para compartir. -->
     <string name="widget_share_feed">Para publicaciones</string>
+    <!-- Sin material para la chispa: título. -->
+    <string name="widget_material_title">Faltan hallazgos para conectar</string>
+    <!-- Pantalla bloqueada, sin material. -->
+    <string name="widget_material_short">Faltan hallazgos</string>
+    <!-- Línea de la pantalla bloqueada, sin material. -->
+    <string name="widget_material_inline">Faltan hallazgos para tu chispa</string>
+    <!-- Sin buen par: detalle. -->
+    <string name="widget_nopair_detail">Guardá hallazgos de otros temas</string>
+    <!-- Hoy no hubo un buen par: título. -->
+    <string name="widget_nopair_title">Hoy no salió chispa</string>
+    <!-- Pantalla bloqueada, sin buen par. -->
+    <string name="widget_nopair_short">Hoy no salió</string>
+    <!-- Sin material: detalle. -->
+    <string name="widget_material_detail">Guardá ideas de temas distintos</string>
     <!-- Compartir hacia Lumbre (Share Extension) -->
     <string name="compartir_title">Guardar en Lumbre</string>
     <string name="compartir_idea_label">Tu idea</string>
@@ -797,7 +815,7 @@
     <string name="compartir_unavailable">Compartir con Lumbre todavía no está disponible.</string>
     <string name="compartir_unreadable">No pudimos leer lo que compartiste.</string>
     <!-- Sin sesión o sin conexión: queda en la cola compartida. -->
-    <string name="compartir_queued">Guardada. Se suma a tu Red cuando abras Lumbre.</string>
+    <string name="compartir_queued">Guardado. Se suma a tu colección cuando abras Lumbre.</string>
     <!-- También en Siri y Atajos. -->
     <string name="compartir_save_failed">No pudimos guardarla. Probá de nuevo.</string>
     <string name="compartir_local_failed">No pudimos guardarla en el teléfono. Probá de nuevo.</string>
@@ -807,7 +825,7 @@
     <!-- Importar notas (paso 89) -->
     <string name="importar_title">Importar notas</string>
     <string name="importar_intent_title">Importar notas a Lumbre</string>
-    <string name="importar_intent_description">Abre Lumbre con estas notas para elegir cuáles suman neuronas a tu Red.</string>
+    <string name="importar_intent_description">Abre Lumbre con estas notas para elegir cuáles suman hallazgos a tu colección.</string>
     <string name="importar_intent_notes">Notas</string>
     <string name="importar_intent_notes_description">Las notas que encontró “Buscar notas”, o cualquier texto.</string>
     <string name="importar_intent_category_description">Opcional. Si no, entran en “Notas importadas” y la cambiás en la vista previa.</string>
@@ -819,7 +837,7 @@
     <string name="importar_source_markdown_detail">Uno o varios archivos .md desde Archivos.</string>
     <string name="importar_source_obsidian">Una carpeta de Obsidian</string>
     <string name="importar_source_obsidian_detail">La bóveda entera, con sus subcarpetas. Cada carpeta sugiere una categoría.</string>
-    <string name="importar_source_footer">Cada nota entra como una neurona. Las largas las conceptualiza Lumbre si le diste el permiso y te quedan conceptualizaciones; las demás entran con su primera línea, que podés editar antes.</string>
+    <string name="importar_source_footer">Cada nota entra como un hallazgo. Las largas las conceptualiza Lumbre si le diste el permiso y te quedan conceptualizaciones; las demás entran con su primera línea, que podés editar antes.</string>
     <string name="importar_source_apple_notes">Apple Notes</string>
     <string name="importar_source_apple_notes_body">iOS no deja leer las notas desde otra app. Armá un atajo en Atajos:</string>
     <string name="importar_source_step1">1. Agregá la acción “Buscar notas” y elegí la carpeta o el filtro que quieras.</string>
@@ -853,7 +871,7 @@
     <string name="importar_preview_tap_exclude">Tocá para no importarla</string>
     <string name="importar_preview_tap_include">Tocá para importarla</string>
     <string name="importar_preview_edit_thesis">Editar la tesis</string>
-    <string name="importar_preview_edit_thesis_body">Si Lumbre no conceptualiza la nota, entra con esta frase. Después la podés cambiar en la Red.</string>
+    <string name="importar_preview_edit_thesis_body">Si Lumbre no conceptualiza la nota, entra con esta frase. Después la podés cambiar en tu colección.</string>
     <string name="importar_preview_pro_limit">Podés importar hasta %d notas por vez.</string>
     <string name="importar_preview_free_limit">Con el plan gratis te quedan %d notas para importar. Sacá algunas o elegí las primeras.</string>
     <string name="importar_preview_pick_first">Elegir las primeras %d</string>
@@ -869,12 +887,12 @@
     <string name="importar_sending_progress">Importando %1$d de %2$d…</string>
     <string name="importar_sending_background">Podés cerrar esto: siguen entrando aunque no tengas conexión.</string>
     <string name="importar_sending_quota_title">Llegaste al tope de capturas de hoy</string>
-    <string name="importar_sending_quota_one">La nota que falta queda guardada en el teléfono y se suma a tu Red mañana.</string>
-    <string name="importar_sending_quota">Las %d notas que faltan quedan guardadas en el teléfono y se suman a tu Red mañana.</string>
-    <string name="importar_sending_done">Tus notas ya están en la Red</string>
+    <string name="importar_sending_quota_one">La nota que falta queda guardada en el teléfono y se suma a tu colección mañana.</string>
+    <string name="importar_sending_quota">Las %d notas que faltan quedan guardadas en el teléfono y se suman a tu colección mañana.</string>
+    <string name="importar_sending_done">Tus notas ya están en tu colección</string>
     <string name="importar_sending_discarded_one">1 nota no se pudo importar.</string>
     <string name="importar_sending_discarded">%d notas no se pudieron importar.</string>
-    <string name="importar_sending_see_network">Ver la Red</string>
+    <string name="importar_sending_see_network">Ver tu colección</string>
     <string name="importar_queue_quota_one">1 captura sigue mañana: llegaste al tope de hoy</string>
     <string name="importar_queue_quota">%d capturas siguen mañana: llegaste al tope de hoy</string>
     <string name="importar_credit">Notas para importar</string>

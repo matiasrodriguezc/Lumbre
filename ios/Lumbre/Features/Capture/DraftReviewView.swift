@@ -34,7 +34,7 @@ struct DraftReviewView: View {
             .padding(Space.s4)
         }
         .background(Palette.surface)
-        .navigationTitle("Revisá la neurona")
+        .navigationTitle("Revisá el hallazgo")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden()
         .onAppear { Analytics.screen("capture_review") }
@@ -114,7 +114,7 @@ private struct DraftCard: View {
         .confirmationDialog("¿Descartar este borrador?", isPresented: $confirmDiscard, titleVisibility: .visible) {
             Button("Descartar", role: .destructive) { discard() }
         } message: {
-            Text("La neurona no se guarda en tu red.")
+            Text("El hallazgo no se guarda en tu colección.")
         }
         .sheet(isPresented: $changeCategory) {
             CategoryChangeSheet(current: current.category?.name) { name in
@@ -227,10 +227,10 @@ struct CaptureResultsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s3) {
-                Text("Guardamos \(concepts.count) neuronas")
+                Text("Guardamos \(concepts.count) hallazgos")
                     .lumbreDisplay(.title2)
                     .accessibilityAddTraits(.isHeader)
-                Text("Salieron de lo que capturaste. Ya están en tu red.")
+                Text("Salieron de lo que capturaste. Ya están en tu colección.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
                 ForEach(concepts) { concept in
@@ -257,7 +257,7 @@ struct SavedWithoutDistillView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            Label("Neurona guardada", systemImage: "checkmark.circle")
+            Label("Hallazgo guardado", systemImage: "checkmark.circle")
                 .font(.headline)
                 .foregroundStyle(Palette.success)
             Text("Lo guardamos sin conceptualizar")

@@ -54,7 +54,7 @@ struct SparkDetailView: View {
         }
 
         VStack(alignment: .leading, spacing: Space.s3) {
-            Text("Las dos neuronas")
+            Text("Los dos hallazgos")
                 .font(.headline)
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
@@ -95,7 +95,7 @@ struct SparkConceptCard: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
-            .accessibilityHint("Abre la neurona en tu red")
+            .accessibilityHint("Abre el hallazgo en tu colección")
 
             source
         }

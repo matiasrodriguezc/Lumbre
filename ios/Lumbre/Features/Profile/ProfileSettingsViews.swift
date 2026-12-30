@@ -90,7 +90,7 @@ struct PrivacyView: View {
                     set: { granted in AIConsent.record(granted, api: api) }
                 ))
             } footer: {
-                Text("Para conceptualizar tus ideas y encender las chispas, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar neuronas, pero no se conceptualizan ni se encienden chispas, y el planificador no responde.")
+                Text("Para conceptualizar tus ideas y encender las chispas, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se encienden chispas, y el planificador no responde.")
             }
             .listRowBackground(Palette.surface)
 
@@ -107,7 +107,7 @@ struct PrivacyView: View {
                 .foregroundStyle(Palette.ink)
                 .disabled(isExporting)
             } footer: {
-                Text("Un archivo JSON con tu perfil, categorías, neuronas, chispas, circuitos y conversaciones del planificador.")
+                Text("Un archivo JSON con tu perfil, categorías, hallazgos, chispas, proyectos y conversaciones del planificador.")
             }
             .listRowBackground(Palette.surface)
 
@@ -209,7 +209,7 @@ struct DeleteAccountSheet: View {
                     }
                     .foregroundStyle(Palette.ink)
 
-                    Text("Se borran tu cuenta, tus neuronas, chispas, circuitos y conversaciones del planificador, en todos tus dispositivos.")
+                    Text("Se borran tu cuenta, tus hallazgos, chispas, proyectos y conversaciones del planificador, en todos tus dispositivos.")
                         .font(.body)
                         .foregroundStyle(Palette.ink)
                         .fixedSize(horizontal: false, vertical: true)

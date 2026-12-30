@@ -1,13 +1,13 @@
 {
   "sourceLanguage" : "es",
   "strings" : {
-    "Abre Capturar para sumar una neurona a tu Red." : {
+    "Abre Capturar para sumar un hallazgo a tu colección." : {
       "comment" : "Descripción del widget de captura en la galería. [widget.capture_description]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens Capture to add a neuron to your Network."
+            "value" : "Opens Capture to add a discovery to your collection."
           }
         }
       }
@@ -144,24 +144,57 @@
         }
       }
     },
-    "Guarda una neurona en tu Red sin abrir la app." : {
+    "Faltan hallazgos" : {
+      "comment" : "Pantalla bloqueada, sin material. [widget.material_short]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Need more discoveries"
+          }
+        }
+      }
+    },
+    "Faltan hallazgos para conectar" : {
+      "comment" : "Sin material para la chispa: título. [widget.material_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough discoveries to connect"
+          }
+        }
+      }
+    },
+    "Faltan hallazgos para tu chispa" : {
+      "comment" : "Línea de la pantalla bloqueada, sin material. [widget.material_inline]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your spark needs more discoveries"
+          }
+        }
+      }
+    },
+    "Guarda un hallazgo en tu colección sin abrir la app." : {
       "comment" : "[siri.save_description]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saves a neuron to your Network without opening the app."
+            "value" : "Saves a discovery to your collection without opening the app."
           }
         }
       }
     },
-    "Guardada. Se suma a tu Red la próxima vez que abras Lumbre." : {
+    "Guardado. Se suma a tu colección la próxima vez que abras Lumbre." : {
       "comment" : "[siri.queued]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saved. It joins your Network next time you open Lumbre."
+            "value" : "Saved. It joins your collection next time you open Lumbre."
           }
         }
       }
@@ -178,6 +211,7 @@
       }
     },
     "Guardar idea" : {
+      "comment" : "Guarda una chispa (la idea que salió). [comun.save_idea]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -209,6 +243,61 @@
         }
       }
     },
+    "Guardá hallazgos de otros temas" : {
+      "comment" : "Sin buen par: detalle. [widget.nopair_detail]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save discoveries on other topics"
+          }
+        }
+      }
+    },
+    "Guardá ideas de temas distintos" : {
+      "comment" : "Sin material: detalle. [widget.material_detail]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save ideas on different topics"
+          }
+        }
+      }
+    },
+    "Hallazgo guardado en tu colección." : {
+      "comment" : "[siri.saved]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discovery saved to your collection."
+          }
+        }
+      }
+    },
+    "Hoy no salió" : {
+      "comment" : "Pantalla bloqueada, sin buen par. [widget.nopair_short]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None today"
+          }
+        }
+      }
+    },
+    "Hoy no salió chispa" : {
+      "comment" : "Hoy no hubo un buen par: título. [widget.nopair_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No spark today"
+          }
+        }
+      }
+    },
     "Idea" : {
       "comment" : "Accesibilidad del campo de texto. [capturar.idea]",
       "localizations" : {
@@ -227,17 +316,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The idea is too long: keep it to 600 characters or fewer."
-          }
-        }
-      }
-    },
-    "Las dos neuronas que se conectaron hoy y la chispa que salió." : {
-      "comment" : "Descripción en la galería de widgets. [widget.spark_description]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The two neurons that connected today and the spark they made."
           }
         }
       }
@@ -264,13 +342,13 @@
         }
       }
     },
-    "Neurona guardada en tu Red." : {
-      "comment" : "[siri.saved]",
+    "Los dos hallazgos que se conectaron hoy y la chispa que salió." : {
+      "comment" : "Descripción en la galería de widgets. [widget.spark_description]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neuron saved to your Network."
+            "value" : "The two discoveries that connected today and the spark they made."
           }
         }
       }
@@ -352,83 +430,6 @@
         }
       }
     },
-    "Faltan neuronas para conectar" : {
-      "comment" : "Sin material para la chispa: título. [widget.material_title]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not enough neurons to connect"
-          }
-        }
-      }
-    },
-    "Hoy no salió chispa" : {
-      "comment" : "Hoy no hubo un buen par: título. [widget.nopair_title]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No spark today"
-          }
-        }
-      }
-    },
-    "Faltan neuronas" : {
-      "comment" : "Pantalla bloqueada, sin material. [widget.material_short]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Need more neurons"
-          }
-        }
-      }
-    },
-    "Hoy no salió" : {
-      "comment" : "Pantalla bloqueada, sin buen par. [widget.nopair_short]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None today"
-          }
-        }
-      }
-    },
-    "Faltan neuronas para tu chispa" : {
-      "comment" : "Línea de la pantalla bloqueada, sin material. [widget.material_inline]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your spark needs more neurons"
-          }
-        }
-      }
-    },
-    "Guardá ideas de temas distintos" : {
-      "comment" : "Sin material: detalle. [widget.material_detail]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save ideas on different topics"
-          }
-        }
-      }
-    },
-    "Guardá neuronas de otros temas" : {
-      "comment" : "Sin buen par: detalle. [widget.nopair_detail]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save neurons on other topics"
-          }
-        }
-      }
-    },
     "Tu próxima chispa" : {
       "comment" : "Esperando la chispa de mañana: título. [widget.next_title]",
       "localizations" : {
@@ -440,13 +441,13 @@
         }
       }
     },
-    "Va directo a tu Red" : {
+    "Va directo a tu colección" : {
       "comment" : "Debajo de \"Guardar una idea\" en el widget de captura chico: una sola línea. [widget.capture_hint]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Into your Network"
+            "value" : "Into your collection"
           }
         }
       }

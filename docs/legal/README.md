@@ -30,14 +30,14 @@ Sacado de `backend/README.md` y de las migraciones de `backend/supabase/migratio
 | Id de usuario | Toda la base, PostHog, Sentry, RevenueCat | Identificar la cuenta | Hasta borrar la cuenta; en PostHog se borra la persona por API |
 | Perfil: perfiles creativos, hora de la chispa, zona horaria, idioma, plan | `profiles` | Funcionamiento | Hasta borrar la cuenta |
 | Preferencia aprendida de distancia entre ideas | `profiles.target_distance` | Ajustar las chispas con el feedback | Hasta borrar la cuenta |
-| Neuronas: tesis (hasta 600 caracteres), título, principio, dominio, categoría | `concepts`, `categories` | El contenido del usuario | Hasta que la borre o borre la cuenta |
+| Hallazgos: tesis (hasta 600 caracteres), título, principio, dominio, categoría | `concepts`, `categories` | El contenido del usuario | Hasta que la borre o borre la cuenta |
 | Fuente: tipo, URL, título (hasta 300), fragmento (hasta 500) | `concepts` | Mostrar de dónde salió | Ídem |
 | Texto crudo de lo capturado | `concepts.raw_text` | Conceptualizar y reprocesar | **30 días** (job diario `vencer-texto-crudo`) |
-| Referencia a la foto en el teléfono | `concepts.local_asset_id` | Volver a mostrarla en ese teléfono. La foto no sale del teléfono salvo para conceptualizarla | Ídem neuronas |
-| Embedding (vector numérico) y modelo | `concepts` | Búsqueda y emparejamiento | Ídem neuronas; no se exporta |
+| Referencia a la foto en el teléfono | `concepts.local_asset_id` | Volver a mostrarla en ese teléfono. La foto no sale del teléfono salvo para conceptualizarla | Ídem hallazgos |
+| Embedding (vector numérico) y modelo | `concepts` | Búsqueda y emparejamiento | Ídem hallazgos; no se exporta |
 | Adjuntos (imagen JPEG/PNG o PDF) | Storage `capture-temp` | Conceptualizar | **Se borran apenas se procesan**, salga bien o mal |
 | Chispas: el par, título, texto, estado, feedback | `sparks` | La chispa del día y el historial | Hasta borrar la cuenta |
-| Circuitos: nombre | `projects` | Organizar | Ídem |
+| Proyectos: nombre | `projects` | Organizar | Ídem |
 | Planificador: mensajes (hasta 20.000 caracteres) y resumen | `planner_threads`, `planner_messages` | Conversación con la IA | Ídem |
 | Reportes de contenido IA: motivo y nota | `content_reports` | Moderación (requisito de Play) | Ídem (se borran con la cuenta) |
 | Token de push | `push_tokens` | Mandar la chispa | Hasta borrarlo o borrar la cuenta |
@@ -59,8 +59,8 @@ Sacado de `backend/README.md` y de las migraciones de `backend/supabase/migratio
 | Proveedor | Qué recibe | País |
 |---|---|---|
 | Supabase | Todo lo de la base y los adjuntos temporales | [REGIÓN DE PROD]; empresa de EE. UU. |
-| Anthropic (Claude) | Texto de las neuronas, adjuntos para conceptualizar, perfil creativo, las dos neuronas de cada chispa, mensajes del planificador, las ideas de la demo web | EE. UU. |
-| Proveedor de embeddings (a definir en el paso 22; hoy el código soporta Voyage AI) | Texto de cada neurona y de cada búsqueda | EE. UU. |
+| Anthropic (Claude) | Texto de los hallazgos, adjuntos para conceptualizar, perfil creativo, los dos hallazgos de cada chispa, mensajes del planificador, las ideas de la demo web | EE. UU. |
+| Proveedor de embeddings (a definir en el paso 22; hoy el código soporta Voyage AI) | Texto de cada hallazgo y de cada búsqueda | EE. UU. |
 | PostHog | Eventos sin contenido, id de usuario | UE |
 | Sentry | Diagnóstico de errores | EE. UU. |
 | RevenueCat | Id de usuario, compras | EE. UU. |

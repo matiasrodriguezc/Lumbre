@@ -10,7 +10,7 @@ El tratamiento de tus datos está en la [Política de privacidad]([DOMINIO]/priv
 
 ## 1. Qué es Lumbre
 
-Lumbre te deja guardar ideas (texto, voz dictada, links, capturas, imágenes y PDFs), las resume en "neuronas" y todos los días conecta dos de ellas para proponerte una idea nueva, la "chispa". Parte del servicio usa inteligencia artificial de terceros (ver 6).
+Lumbre te deja guardar ideas (texto, voz dictada, links, capturas, imágenes y PDFs), las resume en "hallazgos" y todos los días conecta dos de ellos para proponerte una idea nueva, la "chispa". Parte del servicio usa inteligencia artificial de terceros (ver 6).
 
 ## 2. Quién puede usarlo
 
@@ -26,9 +26,9 @@ Lumbre te deja guardar ideas (texto, voz dictada, links, capturas, imágenes y P
 
 ## 4. Planes y suscripciones
 
-**Gratis.** Captura de texto y voz ilimitada, una chispa por día (más hasta dos que se ganan guardando ideas), una cantidad limitada de conceptualizaciones automáticas por mes, un circuito y export a Markdown.
+**Gratis.** Captura de texto y voz ilimitada, una chispa por día (más hasta dos que se ganan guardando ideas), una cantidad limitada de conceptualizaciones automáticas por mes, un proyecto y export a Markdown.
 
-**Pro.** Suscripción mensual o anual con más chispas por día, conceptualización automática, planificador y circuitos sin límite, según lo que muestra la pantalla de Pro al momento de suscribirte.
+**Pro.** Suscripción mensual o anual con más chispas por día, conceptualización automática, planificador y proyectos sin límite, según lo que muestra la pantalla de Pro al momento de suscribirte.
 
 - **Cobro.** La suscripción se compra y se cobra a través del App Store de Apple o de Google Play, con la forma de pago de tu cuenta en esa tienda. Los precios se muestran en la app antes de comprar, con los impuestos que correspondan en tu país.
 - **Renovación automática.** La suscripción se renueva sola al final de cada período, al mismo precio, salvo que la canceles al menos 24 horas antes de que termine.
@@ -47,7 +47,7 @@ Lumbre te deja guardar ideas (texto, voz dictada, links, capturas, imágenes y P
 
 ## 6. Contenido generado por IA
 
-- Las neuronas conceptualizadas, las chispas y las respuestas del planificador las genera una inteligencia artificial (hoy, Claude, de Anthropic) a partir de tu contenido.
+- Los hallazgos conceptualizados, las chispas y las respuestas del planificador las genera una inteligencia artificial (hoy, Claude, de Anthropic) a partir de tu contenido.
 - **Podés usarlas como quieras**, también con fines comerciales. En la medida en que tengamos algún derecho sobre ellas, te lo cedemos.
 - **No hay garantía.** Pueden ser imprecisas, incompletas, obvias o parecidas a ideas que ya existen o que la IA le propuso a otra persona. Antes de invertir tiempo o plata en una idea, verificala. Nada de lo que genera Lumbre es consejo profesional (legal, financiero, médico ni de otro tipo).
 - **No garantizamos que sean originales** ni que se puedan proteger como propiedad intelectual.

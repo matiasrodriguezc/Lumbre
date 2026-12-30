@@ -47,7 +47,7 @@ public struct SparkMeter: View {
                     }
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text("\(earned) de \(goal) neuronas para la próxima chispa extra"))
+                .accessibilityLabel(Text("\(earned) de \(goal) hallazgos para la próxima chispa extra"))
             }
         }
         .padding(.vertical, Space.s3)

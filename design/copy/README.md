@@ -45,12 +45,12 @@ Cada texto:
 - Opcionales: `note` (contexto; va como comentario en el catálogo), `platform` (`ios` o `android` si existe en una sola), `android` (reemplazo de es/en solo para Android: rutas de Configuración, Google Play, galería), `plural` (formas `one`/`other` con `%d` y `%s`: `<plurals>` en Android y variaciones de plural del catálogo en iOS, en los dos idiomas), `status` (`nuevo` = definido en diseño y todavía no en el código).
 - Como en iOS la clave es el texto, **un mismo texto va una sola vez**. Lo que se repite entre pantallas vive en `comun`. `validar` falla si hay dos iguales.
 
-Pantallas: comunes, navegación, onboarding, perfiles creativos, cuenta e invitado, Hoy, reveal, chispa, planificador, Capturar, Red, neurona, Circuitos, Perfil, paywall, errores, estados (vacíos, error, offline, contenido inaccesible), widget, Siri y App Intents, Share Extension, export a Markdown.
+Pantallas: comunes, navegación, onboarding, perfiles creativos, cuenta e invitado, Hoy, reveal, chispa, planificador, Capturar, Colección, hallazgo, Proyectos, Perfil, paywall, errores, estados (vacíos, error, offline, contenido inaccesible), widget, Siri y App Intents, Share Extension, export a Markdown.
 
 ## Voz en los dos idiomas
 
 - Español rioplatense con voseo, sentence case, sin emoji. En inglés, el mismo tono: directo y cálido, frases cortas, sentence case.
-- Vocabulario neuronal fijo: neurona / *neuron*, Red / *Network* ("tu red" / *your network*), Circuitos / *Circuits*, chispa / *spark*. Encender una chispa / *light a spark* ("Encender la chispa" → *Light the spark*, "Encendiendo…" → *Lighting…*). Conceptualizar / *conceptualize*. Capturar / *Capture*. Invitado / *guest*. "Sinapsis", "axón" y "dendrita" no van en la interfaz en ningún idioma.
+- Vocabulario fijo (desde el 2026-12-30, `plan.md` §3): hallazgo / *discovery* (masculino: "el hallazgo guardado"), Colección / *Collection* ("tu colección" / *your collection*, con mayúscula solo como pestaña o título), Proyectos / *Projects*, chispa / *spark*. "Red" queda solo para la conexión a internet ("cuando vuelva la red"). Encender una chispa / *light a spark* ("Encender la chispa" → *Light the spark*, "Encendiendo…" → *Lighting…*). Conceptualizar / *conceptualize*. Capturar / *Capture*. Invitado / *guest*. "Sinapsis", "axón" y "dendrita" no van en la interfaz en ningún idioma.
 - La chispa se escribe "A × B" en los dos idiomas.
 - Rutas del sistema: iOS dice **Ajustes**, Android **Configuración** (en inglés, *Settings* en los dos). La tienda: cuenta de Apple en iOS, Google Play en Android. Esos textos llevan su reemplazo en `android`.
 
@@ -65,6 +65,6 @@ Pantallas: comunes, navegación, onboarding, perfiles creativos, cuenta e invita
   | `ios/LumbreShare/Localizable.xcstrings` | Share Extension | `sincronizar-ios` |
   | `ios/Shared/Extensions.xcstrings` | Widget y App Intents (`extensionsText(…)` o `table: "Extensions"`) | a mano: el compilador extrae `extensionsText(…)` a la tabla de la app |
   | `ios/Lumbre/App/AppShortcuts.xcstrings` | Frases de Siri (`${applicationName}`) | a mano |
-- Los plurales de iOS van con `plural` en `copy.json`: la clave es la forma `other` (`Guardá %lld neuronas para ganar 1 extra`) y el catálogo lleva las variaciones `one`/`other` en es y en. No usar `^[…](inflect: true)`: en español no concuerda. O dos claves (`1 captura…` / `%lld capturas…`). En Android esos casos van como `<plurals>`.
+- Los plurales de iOS van con `plural` en `copy.json`: la clave es la forma `other` (`Guardá %lld hallazgos para ganar 1 extra`) y el catálogo lleva las variaciones `one`/`other` en es y en. No usar `^[…](inflect: true)`: en español no concuerda. O dos claves (`1 captura…` / `%lld capturas…`). En Android esos casos van como `<plurals>`.
 - **Android:** el idioma por defecto (`values/`) es el español, porque el foco inicial es hispano (plan.md §2 y §12). `values-en/` para inglés. Los nombres son `pantalla_elemento`.
 - Cuando cambie un texto en el código, cambialo acá primero y corré `revisar-ios`: lista lo que falta y lo que quedó viejo.

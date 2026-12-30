@@ -72,10 +72,10 @@ struct ConceptDetailView: View {
                 appModel.open(.spark(spark.id))
             }
         }
-        .confirmationDialog("¿Borrar esta neurona?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Borrar neurona", role: .destructive) { delete() }
+        .confirmationDialog("¿Borrar este hallazgo?", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("Borrar hallazgo", role: .destructive) { delete() }
         } message: {
-            Text("Sale de tu red y de las próximas chispas. No se puede deshacer.")
+            Text("Sale de tu colección y de las próximas chispas. No se puede deshacer.")
         }
         .alert("No se pudo guardar", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("Entendido", role: .cancel) {}
@@ -101,7 +101,7 @@ struct ConceptDetailView: View {
                     Button(role: .destructive) {
                         confirmDelete = true
                     } label: {
-                        Label("Borrar neurona", systemImage: "trash")
+                        Label("Borrar hallazgo", systemImage: "trash")
                     }
                 } label: {
                     Label("Más", systemImage: "ellipsis")
@@ -277,7 +277,7 @@ struct ConceptDetailView: View {
                 .frame(minHeight: 44)
         }
         .buttonStyle(.plain)
-        .accessibilityHint(Text("Abre la chispa de la que nació esta neurona"))
+        .accessibilityHint(Text("Abre la chispa de la que nació este hallazgo"))
     }
 
     @ViewBuilder
@@ -285,7 +285,7 @@ struct ConceptDetailView: View {
         section("Chispas donde aparece") {
             if let sparks {
                 if sparks.isEmpty {
-                    Text("Todavía no se conectó con otra neurona. Cuando aparezca en una chispa, la vas a ver acá.")
+                    Text("Todavía no se conectó con otro hallazgo. Cuando aparezca en una chispa, la vas a ver acá.")
                         .font(.callout)
                         .foregroundStyle(Palette.inkMuted)
                         .fixedSize(horizontal: false, vertical: true)
@@ -345,8 +345,8 @@ struct ConceptDetailView: View {
             }
             .buttonStyle(.lumbre(.pro, fullWidth: true))
             Text(appModel.isPro
-                 ? "Elegí otra neurona y Lumbre enciende una chispa con las dos."
-                 : "Con Lumbre Pro elegís qué neuronas se conectan.")
+                 ? "Elegí otro hallazgo y Lumbre enciende una chispa con los dos."
+                 : "Con Lumbre Pro elegís qué hallazgos se conectan.")
                 .font(.footnote)
                 .foregroundStyle(Palette.inkMuted)
         }

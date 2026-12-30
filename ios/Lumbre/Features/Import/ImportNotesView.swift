@@ -95,7 +95,7 @@ struct ImportNotesView: View {
                 if let editingNote { batch?.setThesis(editedThesis, for: editingNote.id) }
             }
         } message: {
-            Text("Si Lumbre no conceptualiza la nota, entra con esta frase. Después la podés cambiar en la Red.")
+            Text("Si Lumbre no conceptualiza la nota, entra con esta frase. Después la podés cambiar en tu colección.")
         }
         .alert("Cambiar la categoría", isPresented: Binding(get: { renamingGroup != nil }, set: { if !$0 { renamingGroup = nil } })) {
             TextField("Categoría", text: $newCategory)
@@ -172,7 +172,7 @@ struct ImportNotesView: View {
                     pickerMode = .folder
                 }
             } footer: {
-                Text("Cada nota entra como una neurona. Las largas las conceptualiza Lumbre si le diste el permiso y te quedan conceptualizaciones; las demás entran con su primera línea, que podés editar antes.")
+                Text("Cada nota entra como un hallazgo. Las largas las conceptualiza Lumbre si le diste el permiso y te quedan conceptualizaciones; las demás entran con su primera línea, que podés editar antes.")
             }
             .listRowBackground(Palette.surfaceAlt)
 
@@ -494,7 +494,7 @@ struct ImportNotesView: View {
                     .font(.system(size: 44))
                     .foregroundStyle(Palette.success)
                     .accessibilityHidden(true)
-                Text("Tus notas ya están en la Red")
+                Text("Tus notas ya están en tu colección")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(Palette.ink)
                 if progress.discarded > 0 {
@@ -502,7 +502,7 @@ struct ImportNotesView: View {
                         .font(.callout)
                         .foregroundStyle(Palette.inkMuted)
                 }
-                Button("Ver la Red") {
+                Button("Ver tu colección") {
                     appModel.selectedTab = .vault
                     dismiss()
                 }
@@ -517,8 +517,8 @@ struct ImportNotesView: View {
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
                 Text(progress.remaining == 1
-                     ? "La nota que falta queda guardada en el teléfono y se suma a tu Red mañana."
-                     : "Las \(progress.remaining) notas que faltan quedan guardadas en el teléfono y se suman a tu Red mañana.")
+                     ? "La nota que falta queda guardada en el teléfono y se suma a tu colección mañana."
+                     : "Las \(progress.remaining) notas que faltan quedan guardadas en el teléfono y se suman a tu colección mañana.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
                     .multilineTextAlignment(.center)

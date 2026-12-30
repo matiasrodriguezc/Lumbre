@@ -29,7 +29,7 @@ struct SeedsStepView: View {
     @State private var saveError: String?
 
     var body: some View {
-        OnboardingScaffold(step: .seeds, title: "Tus primeras neuronas", subtitle: "Algo que leíste, viste o pensaste. Cada idea que guardás es una neurona, y con estas sale tu primera chispa.") {
+        OnboardingScaffold(step: .seeds, title: "Tus primeros hallazgos", subtitle: "Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primera chispa.") {
             VStack(alignment: .leading, spacing: Space.s4) {
                 Label("Mejor si son de temas distintos: así se conectan mundos lejanos. Podés dictarlas con el micrófono del teclado.", systemImage: "lightbulb")
                     .font(.callout)
@@ -42,7 +42,7 @@ struct SeedsStepView: View {
             if model.filledSeedCount == 0 {
                 Button("Saltear por ahora") { model.complete(.seeds) }
                     .buttonStyle(.lumbre(.secondary, fullWidth: true))
-                Text("Podés guardar tus primeras neuronas cuando quieras, desde Capturar.")
+                Text("Podés guardar tus primeros hallazgos cuando quieras, desde Capturar.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .multilineTextAlignment(.center)
@@ -79,7 +79,7 @@ struct SeedsStepView: View {
     private var buttonTitle: LocalizedStringKey {
         let pending = model.seeds.filter { $0.isFilled && !$0.isSaved }.count
         if pending == 0 { return "Continuar" }
-        return pending == 1 ? "Guardar neurona y seguir" : "Guardar \(pending) neuronas y seguir"
+        return pending == 1 ? "Guardar hallazgo y seguir" : "Guardar \(pending) hallazgos y seguir"
     }
 
     private func saveAndContinue() async {
@@ -105,7 +105,7 @@ private struct SeedCard: View {
         let seed = model.seeds[index]
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack {
-                Text("Neurona \(index + 1)")
+                Text("Hallazgo \(index + 1)")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
                 Spacer()
@@ -137,7 +137,7 @@ private struct SeedCard: View {
                     .padding(Space.s3)
                     .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(isFocused ? Palette.focusRing : Palette.borderStrong, lineWidth: isFocused ? 2 : 1))
-                    .accessibilityLabel(Text("Neurona \(index + 1)"))
+                    .accessibilityLabel(Text("Hallazgo \(index + 1)"))
 
                 VStack(alignment: .leading, spacing: Space.s2) {
                     Text("Categoría")
@@ -152,7 +152,7 @@ private struct SeedCard: View {
                     .padding(Space.s3)
                     .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(Palette.borderStrong, lineWidth: 1))
-                    .accessibilityLabel(Text("Categoría de la neurona \(index + 1)"))
+                    .accessibilityLabel(Text("Categoría del hallazgo \(index + 1)"))
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: Space.s2) {
@@ -321,7 +321,7 @@ struct PushStepView: View {
                 }
                 Text("Tu chispa de hoy está lista")
                     .font(.subheadline)
-                Text("Dos neuronas de tu red se conectaron. Entrá a ver qué chispa salió.")
+                Text("Dos hallazgos de tu colección se conectaron. Entrá a ver qué chispa salió.")
                     .font(.subheadline)
                     .foregroundStyle(Palette.inkMuted)
             }

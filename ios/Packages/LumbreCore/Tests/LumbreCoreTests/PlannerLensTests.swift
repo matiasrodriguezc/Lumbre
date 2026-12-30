@@ -22,7 +22,7 @@ import Testing
     }
 
     @Test(arguments: [
-        (PlannerLens.businessModel, ["Para quién", "El problema", "La propuesta", "Por qué estas dos neuronas", "Cómo llega", "Cómo cobra", "Qué cuesta", "El experimento"]),
+        (PlannerLens.businessModel, ["Para quién", "El problema", "La propuesta", "Por qué estos dos hallazgos", "Cómo llega", "Cómo cobra", "Qué cuesta", "El experimento"]),
         (PlannerLens.plot, ["Logline", "El mundo", "Protagonista", "El conflicto", "Tres actos", "El giro", "Primera escena"]),
         (PlannerLens.post, ["Gancho", "El post", "Cierre", "Otros dos ganchos"]),
     ])

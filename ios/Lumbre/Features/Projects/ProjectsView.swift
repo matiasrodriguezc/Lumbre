@@ -32,11 +32,11 @@ struct ProjectsView: View {
                 }
             }
             .neuralBackground()
-            .navigationTitle("Circuitos")
+            .navigationTitle("Proyectos")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button(action: startCreating) {
-                        Label("Nuevo circuito", systemImage: "folder.badge.plus")
+                        Label("Nuevo proyecto", systemImage: "folder.badge.plus")
                     }
                 }
             }
@@ -53,14 +53,14 @@ struct ProjectsView: View {
             .onAppear { Analytics.screen("projects") }
             .projectEditor($editor) { await load() }
             .confirmationDialog(
-                "¿Borrar este circuito?",
+                "¿Borrar este proyecto?",
                 isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                 titleVisibility: .visible,
                 presenting: deleting
             ) { project in
-                Button("Borrar circuito", role: .destructive) { delete(project) }
+                Button("Borrar proyecto", role: .destructive) { delete(project) }
             } message: { _ in
-                Text("Sus ideas quedan guardadas, sin circuito.")
+                Text("Sus ideas quedan guardadas, sin proyecto.")
             }
         }
     }
@@ -92,7 +92,7 @@ struct ProjectsView: View {
                 }
             } footer: {
                 if !appModel.isPro && !projects.isEmpty {
-                    Text("Con el plan gratis tenés un circuito. Con Pro, todos los que quieras.")
+                    Text("Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.")
                 }
             }
             if let actionError {
@@ -109,11 +109,11 @@ struct ProjectsView: View {
 
     private var emptyState: some View {
         ContentUnavailableView {
-            EmptyStateLabel("Todavía no hay circuitos", systemImage: "square.grid.2x2", illustration: .emptyCircuits)
+            EmptyStateLabel("Todavía no hay proyectos", systemImage: "square.grid.2x2", illustration: .emptyCircuits)
         } description: {
-            Text("Un circuito junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla.")
+            Text("Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla.")
         } actions: {
-            Button("Crear circuito", action: startCreating)
+            Button("Crear proyecto", action: startCreating)
                 .buttonStyle(.lumbre(.secondary))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -211,14 +211,14 @@ private struct ProjectEditorModifier: ViewModifier {
                 isPresented: Binding(get: { editor != nil }, set: { if !$0 { editor = nil } }),
                 presenting: editor
             ) { current in
-                TextField("Nombre del circuito", text: $name)
+                TextField("Nombre del proyecto", text: $name)
                 Button("Cancelar", role: .cancel) {}
                 Button(current.isCreate ? "Crear" : "Guardar") { save(current) }
             }
             .onChange(of: editor?.id) {
                 if case .rename(let project) = editor { name = project.name } else { name = "" }
             }
-            .alert("No pudimos guardar el circuito", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
+            .alert("No pudimos guardar el proyecto", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
                 Button("Aceptar", role: .cancel) {}
             } message: {
                 Text(errorMessage ?? "")
@@ -226,8 +226,8 @@ private struct ProjectEditorModifier: ViewModifier {
     }
 
     private var title: LocalizedStringKey {
-        if case .rename = editor { return "Renombrar circuito" }
-        return "Nuevo circuito"
+        if case .rename = editor { return "Renombrar proyecto" }
+        return "Nuevo proyecto"
     }
 
     private func save(_ current: ProjectEditor) {

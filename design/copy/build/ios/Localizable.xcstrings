@@ -122,13 +122,13 @@
         }
       }
     },
-    "%lld de %lld neuronas para la próxima chispa extra" : {
+    "%lld de %lld hallazgos para la próxima chispa extra" : {
       "comment" : "[hoy.meter.earn_a11y]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld of %lld neurons toward your next extra spark"
+            "value" : "%lld of %lld discoveries toward your next extra spark"
           }
         }
       }
@@ -144,8 +144,19 @@
         }
       }
     },
+    "%lld hallazgos" : {
+      "comment" : "[red.cat.many_neurons]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld discoveries"
+          }
+        }
+      }
+    },
     "%lld ideas" : {
-      "comment" : "Ideas (chispas guardadas) en un circuito. [comun.ideas_count]",
+      "comment" : "Ideas (chispas guardadas) en un proyecto. [comun.ideas_count]",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -181,17 +192,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "%lld neuronas" : {
-      "comment" : "[red.cat.many_neurons]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld neurons"
           }
         }
       }
@@ -295,13 +295,13 @@
         }
       }
     },
-    "1 neurona" : {
+    "1 hallazgo" : {
       "comment" : "[red.cat.one_neuron]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 neuron"
+            "value" : "1 discovery"
           }
         }
       }
@@ -383,24 +383,24 @@
         }
       }
     },
-    "Abre Capturar para sumar una neurona a tu Red." : {
+    "Abre Capturar para sumar un hallazgo a tu colección." : {
       "comment" : "Descripción del widget de captura en la galería. [widget.capture_description]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens Capture to add a neuron to your Network."
+            "value" : "Opens Capture to add a discovery to your collection."
           }
         }
       }
     },
-    "Abre Lumbre con estas notas para elegir cuáles suman neuronas a tu Red." : {
+    "Abre Lumbre con estas notas para elegir cuáles suman hallazgos a tu colección." : {
       "comment" : "[importar.intent.description]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens Lumbre with these notes so you can pick which ones become neurons in your network."
+            "value" : "Opens Lumbre with these notes so you can pick which ones become discoveries in your collection."
           }
         }
       }
@@ -427,6 +427,28 @@
         }
       }
     },
+    "Abre el hallazgo" : {
+      "comment" : "[red.open_neuron_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the discovery"
+          }
+        }
+      }
+    },
+    "Abre el hallazgo en tu colección" : {
+      "comment" : "[chispa.open_neuron_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the discovery in your collection"
+          }
+        }
+      }
+    },
     "Abre el link en Safari" : {
       "comment" : "[neurona.open_link_hint]",
       "localizations" : {
@@ -449,35 +471,13 @@
         }
       }
     },
-    "Abre la chispa de la que nació esta neurona" : {
+    "Abre la chispa de la que nació este hallazgo" : {
       "comment" : "[neurona.origin_spark_hint]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens the spark this neuron was born from"
-          }
-        }
-      }
-    },
-    "Abre la neurona" : {
-      "comment" : "[red.open_neuron_hint]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens the neuron"
-          }
-        }
-      }
-    },
-    "Abre la neurona en tu red" : {
-      "comment" : "[chispa.open_neuron_hint]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens the neuron in your network"
+            "value" : "Opens the spark this discovery was born from"
           }
         }
       }
@@ -669,13 +669,13 @@
         }
       }
     },
-    "Algo que leíste, viste o pensaste. Cada idea que guardás es una neurona, y con estas sale tu primera chispa." : {
+    "Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primera chispa." : {
       "comment" : "[onboarding.seeds.subtitle]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Something you read, saw or thought. Every idea you save is a neuron, and your first spark comes from these."
+            "value" : "Something you read, saw or thought. Every idea you save is a discovery, and your first spark comes from these."
           }
         }
       }
@@ -944,17 +944,6 @@
         }
       }
     },
-    "Borrar circuito" : {
-      "comment" : "[comun.delete_circuit]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete circuit"
-          }
-        }
-      }
-    },
     "Borrar cuenta" : {
       "comment" : "[comun.delete_account]",
       "localizations" : {
@@ -962,6 +951,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete account"
+          }
+        }
+      }
+    },
+    "Borrar hallazgo" : {
+      "comment" : "[neurona.delete]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete discovery"
           }
         }
       }
@@ -988,13 +988,13 @@
         }
       }
     },
-    "Borrar neurona" : {
-      "comment" : "[neurona.delete]",
+    "Borrar proyecto" : {
+      "comment" : "[comun.delete_circuit]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete neuron"
+            "value" : "Delete project"
           }
         }
       }
@@ -1043,24 +1043,24 @@
         }
       }
     },
-    "Cada 3 neuronas que guardás hoy ganás una chispa extra, hasta 2 por día." : {
+    "Cada 3 hallazgos que guardás hoy ganás una chispa extra, hasta 2 por día." : {
       "comment" : "[hoy.extra.how_free]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Every 3 neurons you save today earn you an extra spark, up to 2 a day."
+            "value" : "Every 3 discoveries you save today earn you an extra spark, up to 2 a day."
           }
         }
       }
     },
-    "Cada nota entra como una neurona. Las largas las conceptualiza Lumbre si le diste el permiso y te quedan conceptualizaciones; las demás entran con su primera línea, que podés editar antes." : {
+    "Cada nota entra como un hallazgo. Las largas las conceptualiza Lumbre si le diste el permiso y te quedan conceptualizaciones; las demás entran con su primera línea, que podés editar antes." : {
       "comment" : "[importar.source.footer]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each note becomes a neuron. Lumbre conceptualizes the long ones if you gave permission and have conceptualizations left; the rest go in with their first line, which you can edit first."
+            "value" : "Each note becomes a discovery. Lumbre conceptualizes the long ones if you gave permission and have conceptualizations left; the rest go in with their first line, which you can edit first."
           }
         }
       }
@@ -1072,6 +1072,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Each reply uses one planner message."
+          }
+        }
+      }
+    },
+    "Cambiar" : {
+      "comment" : "Cambia el proyecto elegido al guardar la chispa. [chispa.save.change_project]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change"
           }
         }
       }
@@ -1186,13 +1197,13 @@
         }
       }
     },
-    "Capturar neuronas" : {
+    "Capturar hallazgos" : {
       "comment" : "[comun.capture_neurons]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capture neurons"
+            "value" : "Capture discoveries"
           }
         }
       }
@@ -1230,13 +1241,13 @@
         }
       }
     },
-    "Categoría de la neurona %lld" : {
+    "Categoría del hallazgo %lld" : {
       "comment" : "[onboarding.seeds.category_n]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Category for neuron %lld"
+            "value" : "Category for discovery %lld"
           }
         }
       }
@@ -1352,7 +1363,7 @@
       }
     },
     "Chispa: %@. %@ Combina %@, de %@, con %@, de %@." : {
-      "comment" : "Lo que anuncia VoiceOver al revelar. Título, cuerpo, neurona A, categoría A, neurona B, categoría B. [reveal.a11y_summary]",
+      "comment" : "Lo que anuncia VoiceOver al revelar. Título, cuerpo, hallazgo A, categoría A, hallazgo B, categoría B. [reveal.a11y_summary]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1406,39 +1417,6 @@
         }
       }
     },
-    "Circuito: %@" : {
-      "comment" : "[planificador.circuit]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Circuit: %@"
-          }
-        }
-      }
-    },
-    "Circuitos" : {
-      "comment" : "Pestaña y título: los proyectos. [nav.circuits]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Circuits"
-          }
-        }
-      }
-    },
-    "Circuitos ilimitados" : {
-      "comment" : "[paywall.benefit.circuits]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlimited circuits"
-          }
-        }
-      }
-    },
     "Code review" : {
       "comment" : "[onboarding.welcome.example_b]",
       "localizations" : {
@@ -1446,6 +1424,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code review"
+          }
+        }
+      }
+    },
+    "Colección" : {
+      "comment" : "Pestaña y título: todos los hallazgos del usuario (antes Red; antes Bóveda). [nav.network]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collection"
           }
         }
       }
@@ -1527,13 +1516,13 @@
         }
       }
     },
-    "Con Lumbre Pro elegís qué neuronas se conectan." : {
+    "Con Lumbre Pro elegís qué hallazgos se conectan." : {
       "comment" : "[neurona.combine_pro]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With Lumbre Pro you choose which neurons connect."
+            "value" : "With Lumbre Pro you choose which discoveries connect."
           }
         }
       }
@@ -1571,13 +1560,13 @@
         }
       }
     },
-    "Con el plan gratis tenés un circuito. Con Pro, todos los que quieras." : {
+    "Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras." : {
       "comment" : "[comun.free_one_circuit]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The free plan has one circuit. With Pro, as many as you want."
+            "value" : "The free plan has one project. With Pro, as many as you want."
           }
         }
       }
@@ -1692,13 +1681,13 @@
         }
       }
     },
-    "Conceptualizar lee links, fotos y PDFs y saca las neuronas por vos. Con una cuenta gratis tenés pruebas todos los meses." : {
+    "Conceptualizar lee links, fotos y PDFs y saca los hallazgos por vos. Con una cuenta gratis tenés pruebas todos los meses." : {
       "comment" : "[cuenta.gate.distill]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conceptualizing reads links, photos and PDFs and pulls out the neurons for you. A free account gets you trials every month."
+            "value" : "Conceptualizing reads links, photos and PDFs and pulls out the discoveries for you. A free account gets you trials every month."
           }
         }
       }
@@ -1835,17 +1824,6 @@
         }
       }
     },
-    "Crear circuito" : {
-      "comment" : "[circuitos.create]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create circuit"
-          }
-        }
-      }
-    },
     "Crear cuenta" : {
       "comment" : "[comun.create_account]",
       "localizations" : {
@@ -1868,13 +1846,24 @@
         }
       }
     },
-    "Crear otro circuito" : {
+    "Crear otro proyecto" : {
       "comment" : "[chispa.save.another]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Create another circuit"
+            "value" : "Create another project"
+          }
+        }
+      }
+    },
+    "Crear proyecto" : {
+      "comment" : "[circuitos.create]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create project"
           }
         }
       }
@@ -1901,13 +1890,13 @@
         }
       }
     },
-    "Creá tu cuenta para ganar chispas extra guardando neuronas." : {
+    "Creá tu cuenta para ganar chispas extra guardando hallazgos." : {
       "comment" : "[hoy.extra.guest]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Create your account to earn extra sparks by saving neurons."
+            "value" : "Create your account to earn extra sparks by saving discoveries."
           }
         }
       }
@@ -1956,13 +1945,13 @@
         }
       }
     },
-    "Cuando guardes una chispa, elegí este circuito para sumarla." : {
+    "Cuando guardes una chispa, elegí este proyecto para sumarla." : {
       "comment" : "[circuitos.detail.empty_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When you save a spark, pick this circuit to add it."
+            "value" : "When you save a spark, pick this project to add it."
           }
         }
       }
@@ -2154,24 +2143,24 @@
         }
       }
     },
-    "Dos neuronas de tu red se conectaron. Entrá a ver qué chispa salió." : {
+    "Dos hallazgos de tu colección se conectaron. Entrá a ver qué chispa salió." : {
       "comment" : "[comun.spark_ready_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Two neurons in your network just connected. Come see what spark came out."
+            "value" : "Two discoveries in your collection just connected. Come see what spark came out."
           }
         }
       }
     },
-    "Dos neuronas tuyas de mundos distintos están por conectarse." : {
+    "Dos hallazgos tuyos de mundos distintos están por conectarse." : {
       "comment" : "[reveal.about_to_connect]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Two of your neurons from different worlds are about to connect."
+            "value" : "Two of your discoveries from different worlds are about to connect."
           }
         }
       }
@@ -2198,6 +2187,17 @@
         }
       }
     },
+    "Editar hallazgo" : {
+      "comment" : "[neurona.edit_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit discovery"
+          }
+        }
+      }
+    },
     "Editar la tesis" : {
       "comment" : "[importar.preview.edit_thesis]",
       "localizations" : {
@@ -2205,17 +2205,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edit thesis"
-          }
-        }
-      }
-    },
-    "Editar neurona" : {
-      "comment" : "[neurona.edit_title]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit neuron"
           }
         }
       }
@@ -2396,13 +2385,13 @@
         }
       }
     },
-    "El cambio se ve en todas sus neuronas." : {
+    "El cambio se ve en todos sus hallazgos." : {
       "comment" : "[red.cat.rename_note]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The change shows on all its neurons."
+            "value" : "The change shows on all its discoveries."
           }
         }
       }
@@ -2425,6 +2414,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dictation isn't available"
+          }
+        }
+      }
+    },
+    "El hallazgo no se guarda en tu colección." : {
+      "comment" : "[capturar.draft.discard_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The discovery won't be saved to your collection."
           }
         }
       }
@@ -2594,24 +2594,24 @@
         }
       }
     },
-    "Elegí otra neurona y Lumbre enciende una chispa con las dos." : {
-      "comment" : "[neurona.combine_body]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pick another neuron and Lumbre lights a spark with both."
-          }
-        }
-      }
-    },
-    "Elegí otra o mirá todas las neuronas." : {
+    "Elegí otra o mirá todos los hallazgos." : {
       "comment" : "[red.empty_category_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pick another one or see all neurons."
+            "value" : "Pick another one or see all discoveries."
+          }
+        }
+      }
+    },
+    "Elegí otro hallazgo y Lumbre enciende una chispa con los dos." : {
+      "comment" : "[neurona.combine_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick another discovery and Lumbre lights a spark with both."
           }
         }
       }
@@ -2770,13 +2770,13 @@
         }
       }
     },
-    "Entrá de nuevo con tu email para seguir. Tus neuronas, chispas y circuitos están guardados en tu cuenta." : {
+    "Entrá de nuevo con tu email para seguir. Tus hallazgos, chispas y proyectos están guardados en tu cuenta." : {
       "comment" : "Estado error.session_expired (Cuerpo). Ver design/estados/README.md. [estados.session_expired_cuerpo]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign in again with your email to keep going. Your neurons, sparks and circuits are saved in your account."
+            "value" : "Sign in again with your email to keep going. Your discoveries, sparks and projects are saved in your account."
           }
         }
       }
@@ -2913,13 +2913,13 @@
         }
       }
     },
-    "Esta categoría no tiene neuronas" : {
+    "Esta categoría no tiene hallazgos" : {
       "comment" : "[red.empty_category]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This category has no neurons"
+            "value" : "This category has no discoveries"
           }
         }
       }
@@ -3012,13 +3012,13 @@
         }
       }
     },
-    "Esto ya no está en tu red" : {
+    "Esto ya no está en tu colección" : {
       "comment" : "Estado error.not_found (Título). Ver design/estados/README.md. [estados.not_found_titulo]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This is no longer in your network"
+            "value" : "This is no longer in your collection"
           }
         }
       }
@@ -3056,13 +3056,46 @@
         }
       }
     },
-    "Filtrar neuronas" : {
+    "Faltan hallazgos" : {
+      "comment" : "Pantalla bloqueada, sin material. [widget.material_short]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Need more discoveries"
+          }
+        }
+      }
+    },
+    "Faltan hallazgos para conectar" : {
+      "comment" : "Sin material para la chispa: título. [widget.material_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough discoveries to connect"
+          }
+        }
+      }
+    },
+    "Faltan hallazgos para tu chispa" : {
+      "comment" : "Línea de la pantalla bloqueada, sin material. [widget.material_inline]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your spark needs more discoveries"
+          }
+        }
+      }
+    },
+    "Filtrar hallazgos" : {
       "comment" : "[neurona.filter]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Filter neurons"
+            "value" : "Filter discoveries"
           }
         }
       }
@@ -3188,13 +3221,13 @@
         }
       }
     },
-    "Guarda una neurona en tu Red sin abrir la app." : {
+    "Guarda un hallazgo en tu colección sin abrir la app." : {
       "comment" : "[siri.save_description]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saves a neuron to your Network without opening the app."
+            "value" : "Saves a discovery to your collection without opening the app."
           }
         }
       }
@@ -3211,34 +3244,12 @@
       }
     },
     "Guardada en “%@”" : {
-      "comment" : "Estado de una chispa en Anteriores. %@ es el circuito. [hoy.status.saved_in]",
+      "comment" : "Estado de una chispa en Anteriores. %@ es el proyecto. [hoy.status.saved_in]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saved in “%@”"
-          }
-        }
-      }
-    },
-    "Guardada. Se suma a tu Red cuando abras Lumbre." : {
-      "comment" : "Sin sesión o sin conexión: queda en la cola compartida. [compartir.queued]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saved. It joins your Network when you open Lumbre."
-          }
-        }
-      }
-    },
-    "Guardada. Se suma a tu Red la próxima vez que abras Lumbre." : {
-      "comment" : "[siri.queued]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saved. It joins your Network next time you open Lumbre."
           }
         }
       }
@@ -3265,13 +3276,35 @@
         }
       }
     },
-    "Guardamos %lld neuronas" : {
+    "Guardado. Se suma a tu colección cuando abras Lumbre." : {
+      "comment" : "Sin sesión o sin conexión: queda en la cola compartida. [compartir.queued]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved. It joins your collection when you open Lumbre."
+          }
+        }
+      }
+    },
+    "Guardado. Se suma a tu colección la próxima vez que abras Lumbre." : {
+      "comment" : "[siri.queued]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved. It joins your collection next time you open Lumbre."
+          }
+        }
+      }
+    },
+    "Guardamos %lld hallazgos" : {
       "comment" : "[capturar.draft.saved_many]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We saved %lld neurons"
+            "value" : "We saved %lld discoveries"
           }
         }
       }
@@ -3309,13 +3342,13 @@
         }
       }
     },
-    "Guardar %lld neuronas y seguir" : {
+    "Guardar %lld hallazgos y seguir" : {
       "comment" : "[onboarding.seeds.save_many]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save %lld neurons and continue"
+            "value" : "Save %lld discoveries and continue"
           }
         }
       }
@@ -3342,6 +3375,28 @@
         }
       }
     },
+    "Guardar hallazgo" : {
+      "comment" : "[capturar.save]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save discovery"
+          }
+        }
+      }
+    },
+    "Guardar hallazgo y seguir" : {
+      "comment" : "[onboarding.seeds.save_one]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save discovery and continue"
+          }
+        }
+      }
+    },
     "Guardar idea" : {
       "comment" : "Guarda una chispa (la idea que salió). [comun.save_idea]",
       "localizations" : {
@@ -3349,28 +3404,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save idea"
-          }
-        }
-      }
-    },
-    "Guardar neurona" : {
-      "comment" : "[capturar.save]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save neuron"
-          }
-        }
-      }
-    },
-    "Guardar neurona y seguir" : {
-      "comment" : "[onboarding.seeds.save_one]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save neuron and continue"
           }
         }
       }
@@ -3419,7 +3452,7 @@
         }
       }
     },
-    "Guardá %lld neuronas para ganar 1 extra" : {
+    "Guardá %lld hallazgos para ganar 1 extra" : {
       "comment" : "[hoy.meter.earn]",
       "localizations" : {
         "en" : {
@@ -3428,13 +3461,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Save %lld neuron to earn 1 extra"
+                  "value" : "Save %lld discovery to earn 1 extra"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Save %lld neurons to earn 1 extra"
+                  "value" : "Save %lld discoveries to earn 1 extra"
                 }
               }
             }
@@ -3446,13 +3479,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Guardá %lld neurona para ganar 1 extra"
+                  "value" : "Guardá %lld hallazgo para ganar 1 extra"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Guardá %lld neuronas para ganar 1 extra"
+                  "value" : "Guardá %lld hallazgos para ganar 1 extra"
                 }
               }
             }
@@ -3460,68 +3493,101 @@
         }
       }
     },
-    "Guardá algunas neuronas de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa." : {
+    "Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa." : {
       "comment" : "[hoy.empty.no_material_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save a few neurons on different topics: a quote, a link or a voice note. That's what Lumbre needs to light your first spark."
+            "value" : "Save a few discoveries on different topics: a quote, a link or a voice note. That's what Lumbre needs to light your first spark."
           }
         }
       }
     },
-    "Guardá algunas neuronas más para que las chispas sigan sorprendiendo." : {
+    "Guardá algunos hallazgos más para que las chispas sigan sorprendiendo." : {
       "comment" : "[hoy.runway.body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save a few more neurons so your sparks keep surprising you."
+            "value" : "Save a few more discoveries so your sparks keep surprising you."
           }
         }
       }
     },
-    "Guardá lo que te inspira. Cada mañana, dos de tus neuronas se conectan y salta una chispa." : {
-      "comment" : "[onboarding.welcome.body]",
+    "Guardá algunos hallazgos más, de temas distintos, para que Lumbre encienda la próxima chispa." : {
+      "comment" : "[hoy.empty.few_concepts_again]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save what inspires you. Every morning, two of your neurons connect and a spark flies."
+            "value" : "Save a few more discoveries on different topics so Lumbre can light your next spark."
           }
         }
       }
     },
-    "Guardá neuronas de otros temas. Las conexiones entre mundos distintos dan las mejores chispas." : {
+    "Guardá hallazgos de otros temas" : {
+      "comment" : "Sin buen par: detalle. [widget.nopair_detail]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save discoveries on other topics"
+          }
+        }
+      }
+    },
+    "Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan las mejores chispas." : {
       "comment" : "[hoy.empty.no_pair_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save neurons on other topics. Connections between different worlds make the best sparks."
+            "value" : "Save discoveries on other topics. Connections between different worlds make the best sparks."
           }
         }
       }
     },
-    "Guardá neuronas de temas distintos." : {
+    "Guardá hallazgos de temas distintos." : {
       "comment" : "[widget.no_material_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save neurons from different topics."
+            "value" : "Save discoveries from different topics."
           }
         }
       }
     },
-    "Guardá un par de neuronas más para tener material que conectar." : {
+    "Guardá ideas de temas distintos" : {
+      "comment" : "Sin material: detalle. [widget.material_detail]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save ideas on different topics"
+          }
+        }
+      }
+    },
+    "Guardá lo que te inspira. Cada mañana, dos de tus hallazgos se conectan y salta una chispa." : {
+      "comment" : "[onboarding.welcome.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save what inspires you. Every morning, two of your discoveries connect and a spark flies."
+          }
+        }
+      }
+    },
+    "Guardá un par de hallazgos más para tener material que conectar." : {
       "comment" : "[errores.api.need_more]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save a couple more neurons so there's something to connect."
+            "value" : "Save a couple more discoveries so there's something to connect."
           }
         }
       }
@@ -3570,6 +3636,50 @@
         }
       }
     },
+    "Hallazgo %lld" : {
+      "comment" : "[onboarding.seeds.idea_n]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discovery %lld"
+          }
+        }
+      }
+    },
+    "Hallazgo guardado" : {
+      "comment" : "[capturar.saved]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discovery saved"
+          }
+        }
+      }
+    },
+    "Hallazgo guardado en tu colección." : {
+      "comment" : "[siri.saved]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discovery saved to your collection."
+          }
+        }
+      }
+    },
+    "Hallazgos" : {
+      "comment" : "[red.neurons]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discoveries"
+          }
+        }
+      }
+    },
     "Hasta 10 chispas por día, conceptualización automática y el planificador" : {
       "comment" : "[perfil.pro_pitch]",
       "localizations" : {
@@ -3581,13 +3691,13 @@
         }
       }
     },
-    "Hasta 10 chispas por día, y elegís qué neuronas se conectan" : {
+    "Hasta 10 chispas por día, y elegís qué hallazgos se conectan" : {
       "comment" : "[paywall.benefit.sparks]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Up to 10 sparks a day, and you choose which neurons connect"
+            "value" : "Up to 10 sparks a day, and you choose which discoveries connect"
           }
         }
       }
@@ -3632,6 +3742,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "We couldn't find a good pair today"
+          }
+        }
+      }
+    },
+    "Hoy no salió" : {
+      "comment" : "Pantalla bloqueada, sin buen par. [widget.nopair_short]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None today"
+          }
+        }
+      }
+    },
+    "Hoy no salió chispa" : {
+      "comment" : "Hoy no hubo un buen par: título. [widget.nopair_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No spark today"
           }
         }
       }
@@ -3955,24 +4087,13 @@
         }
       }
     },
-    "La neurona no se guarda en tu red." : {
-      "comment" : "[capturar.draft.discard_body]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The neuron won't be saved to your network."
-          }
-        }
-      }
-    },
-    "La nota que falta queda guardada en el teléfono y se suma a tu Red mañana." : {
+    "La nota que falta queda guardada en el teléfono y se suma a tu colección mañana." : {
       "comment" : "[importar.sending.quota_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The remaining note stays on your phone and joins your network tomorrow."
+            "value" : "The remaining note stays on your phone and joins your collection tomorrow."
           }
         }
       }
@@ -4054,24 +4175,24 @@
         }
       }
     },
-    "Las %lld notas que faltan quedan guardadas en el teléfono y se suman a tu Red mañana." : {
+    "Las %lld notas que faltan quedan guardadas en el teléfono y se suman a tu colección mañana." : {
       "comment" : "[importar.sending.quota]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The %lld remaining notes stay on your phone and join your network tomorrow."
+            "value" : "The %lld remaining notes stay on your phone and join your collection tomorrow."
           }
         }
       }
     },
-    "Las chispas extra se ganan guardando neuronas, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos." : {
+    "Las chispas extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos." : {
       "comment" : "[cuenta.gate.spark_extra]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extra sparks are earned by saving neurons, and they're kept in your account. Create one for free: what you've saved comes with you."
+            "value" : "Extra sparks are earned by saving discoveries, and they're kept in your account. Create one for free: what you've saved comes with you."
           }
         }
       }
@@ -4087,13 +4208,13 @@
         }
       }
     },
-    "Las chispas usan IA para conectar tus neuronas. Para encenderlas necesitamos tu permiso." : {
+    "Las chispas usan IA para conectar tus hallazgos. Para encenderlas necesitamos tu permiso." : {
       "comment" : "Versión que usa la app (AIConsent.swift) para empty.hoy_sin_permiso. [estados.hoy_sin_permiso_app_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sparks use AI to connect your neurons. To light them, we need your permission."
+            "value" : "Sparks use AI to connect your discoveries. To light them, we need your permission."
           }
         }
       }
@@ -4105,28 +4226,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Accounts are coming soon"
-          }
-        }
-      }
-    },
-    "Las dos neuronas" : {
-      "comment" : "[chispa.the_two]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The two neurons"
-          }
-        }
-      }
-    },
-    "Las dos neuronas que se conectaron hoy y la chispa que salió." : {
-      "comment" : "Descripción en la galería de widgets. [widget.spark_description]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The two neurons that connected today and the spark they made."
           }
         }
       }
@@ -4230,13 +4329,13 @@
         }
       }
     },
-    "Listo: tu red ya está en tu cuenta" : {
+    "Listo: tu colección ya está en tu cuenta" : {
       "comment" : "Toast al crear la cuenta desde invitado. [cuenta.created]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Done: your network is now in your account"
+            "value" : "Done: your collection is now in your account"
           }
         }
       }
@@ -4252,17 +4351,6 @@
         }
       }
     },
-    "Llegaste a las 10 neuronas de hoy como invitado. Con una cuenta gratis guardás hasta 30 por día." : {
-      "comment" : "[cuenta.gate.limit]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You've saved today's 10 neurons as a guest. A free account lets you save up to 30 a day."
-          }
-        }
-      }
-    },
     "Llegaste a las capturas de ese día." : {
       "comment" : "Motivo que se agrega al aviso de captura descartada. [estados.queue_discarded_reason_1]",
       "localizations" : {
@@ -4270,6 +4358,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You'd reached that day's captures."
+          }
+        }
+      }
+    },
+    "Llegaste a los 10 hallazgos de hoy como invitado. Con una cuenta gratis guardás hasta 30 por día." : {
+      "comment" : "[cuenta.gate.limit]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've saved today's 10 discoveries as a guest. A free account lets you save up to 30 a day."
           }
         }
       }
@@ -4373,6 +4472,28 @@
         }
       }
     },
+    "Los dos hallazgos" : {
+      "comment" : "[chispa.the_two]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The two discoveries"
+          }
+        }
+      }
+    },
+    "Los dos hallazgos que se conectaron hoy y la chispa que salió." : {
+      "comment" : "Descripción en la galería de widgets. [widget.spark_description]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The two discoveries that connected today and the spark they made."
+          }
+        }
+      }
+    },
     "Los pasos, la gente, la plata y lo primero que tiene que pasar." : {
       "comment" : "[planificador.room.realist_desc]",
       "localizations" : {
@@ -4417,24 +4538,24 @@
         }
       }
     },
-    "Lumbre lee el contenido y saca de 1 a 3 neuronas." : {
+    "Lumbre lee el contenido y saca de 1 a 3 hallazgos." : {
       "comment" : "[capturar.trials.what]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lumbre reads the content and pulls out 1 to 3 neurons."
+            "value" : "Lumbre reads the content and pulls out 1 to 3 discoveries."
           }
         }
       }
     },
-    "Lumbre lee el contenido y saca las neuronas. Puede tardar unos segundos." : {
+    "Lumbre lee el contenido y saca los hallazgos. Puede tardar unos segundos." : {
       "comment" : "[capturar.distilling_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lumbre reads the content and pulls out the neurons. It may take a few seconds."
+            "value" : "Lumbre reads the content and pulls out the discoveries. It may take a few seconds."
           }
         }
       }
@@ -4615,24 +4736,24 @@
         }
       }
     },
-    "Mientras tanto, podés capturar neuronas como invitado." : {
+    "Mientras tanto, podés capturar hallazgos como invitado." : {
       "comment" : "[widget.guest_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meanwhile, you can capture neurons as a guest."
+            "value" : "Meanwhile, you can capture discoveries as a guest."
           }
         }
       }
     },
-    "Mientras tanto, podés seguir guardando neuronas." : {
+    "Mientras tanto, podés seguir guardando hallazgos." : {
       "comment" : "[estados.hoy_sin_permiso_meanwhile]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meanwhile, you can keep saving neurons."
+            "value" : "Meanwhile, you can keep saving discoveries."
           }
         }
       }
@@ -4692,13 +4813,13 @@
         }
       }
     },
-    "Mover a otro circuito" : {
+    "Mover a otro proyecto" : {
       "comment" : "[chispa.move_circuit]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move to another circuit"
+            "value" : "Move to another project"
           }
         }
       }
@@ -4792,7 +4913,7 @@
       }
     },
     "Nació de una chispa" : {
-      "comment" : "Fuente de una neurona que nació de una chispa guardada (flag spark_neuron) [red.source.spark]",
+      "comment" : "Fuente de un hallazgo que nació de una chispa guardada (flag spark_neuron) [red.source.spark]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4842,50 +4963,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Business"
-          }
-        }
-      }
-    },
-    "Neurona %lld" : {
-      "comment" : "[onboarding.seeds.idea_n]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuron %lld"
-          }
-        }
-      }
-    },
-    "Neurona guardada" : {
-      "comment" : "[capturar.saved]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuron saved"
-          }
-        }
-      }
-    },
-    "Neurona guardada en tu Red." : {
-      "comment" : "[siri.saved]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuron saved to your Network."
-          }
-        }
-      }
-    },
-    "Neuronas" : {
-      "comment" : "[red.neurons]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neurons"
           }
         }
       }
@@ -5099,13 +5176,13 @@
         }
       }
     },
-    "No pudimos guardar el circuito" : {
+    "No pudimos guardar el proyecto" : {
       "comment" : "[circuitos.save_failed]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We couldn't save the circuit"
+            "value" : "We couldn't save the project"
           }
         }
       }
@@ -5341,13 +5418,13 @@
         }
       }
     },
-    "No tiene neuronas." : {
+    "No tiene hallazgos." : {
       "comment" : "[red.cat.delete_empty]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It has no neurons."
+            "value" : "It has no discoveries."
           }
         }
       }
@@ -5374,13 +5451,13 @@
         }
       }
     },
-    "Nombre del circuito" : {
+    "Nombre del proyecto" : {
       "comment" : "[comun.circuit_name]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Circuit name"
+            "value" : "Project name"
           }
         }
       }
@@ -5440,24 +5517,24 @@
         }
       }
     },
-    "Nueva neurona" : {
+    "Nuevo hallazgo" : {
       "comment" : "[capturar.title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New neuron"
+            "value" : "New discovery"
           }
         }
       }
     },
-    "Nuevo circuito" : {
+    "Nuevo proyecto" : {
       "comment" : "[comun.new_circuit]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New circuit"
+            "value" : "New project"
           }
         }
       }
@@ -5594,13 +5671,13 @@
         }
       }
     },
-    "Para conceptualizar tus ideas y encender las chispas, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar neuronas, pero no se conceptualizan ni se encienden chispas, y el planificador no responde." : {
+    "Para conceptualizar tus ideas y encender las chispas, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se encienden chispas, y el planificador no responde." : {
       "comment" : "[perfil.ai.body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To conceptualize your ideas and light your sparks, Lumbre sends the text of your ideas and your creative profile to Claude, an AI by Anthropic. Without this permission you can still save neurons, but nothing gets conceptualized, no sparks are lit and the planner won't reply."
+            "value" : "To conceptualize your ideas and light your sparks, Lumbre sends the text of your ideas and your creative profile to Claude, an AI by Anthropic. Without this permission you can still save discoveries, but nothing gets conceptualized, no sparks are lit and the planner won't reply."
           }
         }
       }
@@ -5924,6 +6001,17 @@
         }
       }
     },
+    "Podés guardar tus primeros hallazgos cuando quieras, desde Capturar." : {
+      "comment" : "[onboarding.seeds.skip_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can save your first discoveries anytime from Capture."
+          }
+        }
+      }
+    },
     "Podés importar hasta %lld notas por vez." : {
       "comment" : "[importar.preview.pro_limit]",
       "localizations" : {
@@ -6177,6 +6265,39 @@
         }
       }
     },
+    "Proyecto: %@" : {
+      "comment" : "[planificador.circuit]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project: %@"
+          }
+        }
+      }
+    },
+    "Proyectos" : {
+      "comment" : "Pestaña y título: los proyectos (antes Circuitos). [nav.circuits]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projects"
+          }
+        }
+      }
+    },
+    "Proyectos ilimitados" : {
+      "comment" : "[paywall.benefit.circuits]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlimited projects"
+          }
+        }
+      }
+    },
     "Próxima chispa" : {
       "comment" : "Inline de pantalla bloqueada, seguido de la hora. [widget.next_lock_title]",
       "localizations" : {
@@ -6276,17 +6397,6 @@
         }
       }
     },
-    "Red" : {
-      "comment" : "Pestaña y título: todas las neuronas del usuario (antes Bóveda). [nav.network]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Network"
-          }
-        }
-      }
-    },
     "Reintentar" : {
       "comment" : "[comun.retry]",
       "localizations" : {
@@ -6320,13 +6430,13 @@
         }
       }
     },
-    "Renombrar circuito" : {
+    "Renombrar proyecto" : {
       "comment" : "[circuitos.rename_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rename circuit"
+            "value" : "Rename project"
           }
         }
       }
@@ -6419,6 +6529,17 @@
         }
       }
     },
+    "Revisá el hallazgo" : {
+      "comment" : "[capturar.draft.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the discovery"
+          }
+        }
+      }
+    },
     "Revisá el link: no parece válido." : {
       "comment" : "[capturar.link_invalid]",
       "localizations" : {
@@ -6426,17 +6547,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check the link: it doesn't look valid."
-          }
-        }
-      }
-    },
-    "Revisá la neurona" : {
-      "comment" : "[capturar.draft.title]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check the neuron"
           }
         }
       }
@@ -6485,35 +6595,35 @@
         }
       }
     },
-    "Sale de tu red y de las próximas chispas. No se puede deshacer." : {
+    "Sale de tu colección y de las próximas chispas. No se puede deshacer." : {
       "comment" : "[neurona.delete_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It leaves your network and future sparks. This can't be undone."
+            "value" : "It leaves your collection and future sparks. This can't be undone."
           }
         }
       }
     },
-    "Salieron de lo que capturaste. Ya están en tu red." : {
+    "Salieron de lo que capturaste. Ya están en tu colección." : {
       "comment" : "[capturar.draft.saved_many_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "They came from what you captured. They're already in your network."
+            "value" : "They came from what you captured. They're already in your collection."
           }
         }
       }
     },
-    "Se borran tu cuenta, tus neuronas, chispas, circuitos y conversaciones del planificador, en todos tus dispositivos." : {
+    "Se borran tu cuenta, tus hallazgos, chispas, proyectos y conversaciones del planificador, en todos tus dispositivos." : {
       "comment" : "[perfil.delete.what]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your account, neurons, sparks, circuits and planner conversations are deleted, on all your devices."
+            "value" : "Your account, discoveries, sparks, projects and planner conversations are deleted, on all your devices."
           }
         }
       }
@@ -6529,13 +6639,13 @@
         }
       }
     },
-    "Se crean a medida que guardás neuronas." : {
+    "Se crean a medida que guardás hallazgos." : {
       "comment" : "[red.cat.none_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "They're created as you save neurons."
+            "value" : "They're created as you save discoveries."
           }
         }
       }
@@ -6628,13 +6738,13 @@
         }
       }
     },
-    "Si Lumbre no conceptualiza la nota, entra con esta frase. Después la podés cambiar en la Red." : {
+    "Si Lumbre no conceptualiza la nota, entra con esta frase. Después la podés cambiar en tu colección." : {
       "comment" : "[importar.preview.edit_thesis_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If Lumbre doesn't conceptualize the note, it goes in with this sentence. You can change it later in your network."
+            "value" : "If Lumbre doesn't conceptualize the note, it goes in with this sentence. You can change it later in your collection."
           }
         }
       }
@@ -6694,17 +6804,6 @@
         }
       }
     },
-    "Sin circuito" : {
-      "comment" : "[chispa.save.no_circuit]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No circuit"
-          }
-        }
-      }
-    },
     "Sin conexión" : {
       "comment" : "[errores.offline]",
       "localizations" : {
@@ -6745,6 +6844,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not set"
+          }
+        }
+      }
+    },
+    "Sin proyecto" : {
+      "comment" : "[chispa.save.no_circuit]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No project"
           }
         }
       }
@@ -6815,35 +6925,35 @@
         }
       }
     },
-    "Su neurona queda sin categoría. No se borra." : {
+    "Su hallazgo queda sin categoría. No se borra." : {
       "comment" : "[red.cat.delete_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its neuron is left without a category. It isn't deleted."
+            "value" : "Its discovery is left without a category. It isn't deleted."
           }
         }
       }
     },
-    "Sus %lld neuronas quedan sin categoría. No se borran." : {
+    "Sus %lld hallazgos quedan sin categoría. No se borran." : {
       "comment" : "[red.cat.delete_many]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its %lld neurons are left without a category. They aren't deleted."
+            "value" : "Its %lld discoveries are left without a category. They aren't deleted."
           }
         }
       }
     },
-    "Sus ideas quedan guardadas, sin circuito." : {
+    "Sus ideas quedan guardadas, sin proyecto." : {
       "comment" : "[comun.delete_circuit_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its ideas stay saved, without a circuit."
+            "value" : "Its ideas stay saved, without a project."
           }
         }
       }
@@ -7124,7 +7234,7 @@
       }
     },
     "Tesis" : {
-      "comment" : "La idea de la neurona en una frase. [comun.thesis]",
+      "comment" : "La idea del hallazgo en una frase. [comun.thesis]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7135,7 +7245,7 @@
       }
     },
     "Texto" : {
-      "comment" : "Tipo de captura y tipo de fuente en la Red. [capturar.kind.text]",
+      "comment" : "Tipo de captura y tipo de fuente en la Colección. [capturar.kind.text]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7266,35 +7376,35 @@
         }
       }
     },
-    "Todavía no hay circuitos" : {
-      "comment" : "[circuitos.empty.title]",
+    "Todavía no hay hallazgos" : {
+      "comment" : "[comun.no_neurons_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No circuits yet"
+            "value" : "No discoveries yet"
           }
         }
       }
     },
-    "Todavía no hay ideas en este circuito" : {
+    "Todavía no hay ideas en este proyecto" : {
       "comment" : "[circuitos.detail.empty_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No ideas in this circuit yet"
+            "value" : "No ideas in this project yet"
           }
         }
       }
     },
-    "Todavía no hay ideas en este circuito." : {
+    "Todavía no hay ideas en este proyecto." : {
       "comment" : "Va dentro del Markdown exportado. [circuitos.export_empty]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "There are no ideas in this circuit yet."
+            "value" : "There are no ideas in this project yet."
           }
         }
       }
@@ -7310,24 +7420,24 @@
         }
       }
     },
-    "Todavía no hay neuronas" : {
-      "comment" : "[comun.no_neurons_title]",
+    "Todavía no hay proyectos" : {
+      "comment" : "[circuitos.empty.title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No neurons yet"
+            "value" : "No projects yet"
           }
         }
       }
     },
-    "Todavía no se conectó con otra neurona. Cuando aparezca en una chispa, la vas a ver acá." : {
+    "Todavía no se conectó con otro hallazgo. Cuando aparezca en una chispa, la vas a ver acá." : {
       "comment" : "[neurona.no_sparks]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It hasn't connected with another neuron yet. When it shows up in a spark, you'll see it here."
+            "value" : "It hasn't connected with another discovery yet. When it shows up in a spark, you'll see it here."
           }
         }
       }
@@ -7354,13 +7464,13 @@
         }
       }
     },
-    "Todavía no tenés categorías: se crean a medida que guardás neuronas." : {
+    "Todavía no tenés categorías: se crean a medida que guardás hallazgos." : {
       "comment" : "[capturar.category.none_yet]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No categories yet: they're created as you save neurons."
+            "value" : "No categories yet: they're created as you save discoveries."
           }
         }
       }
@@ -7376,13 +7486,13 @@
         }
       }
     },
-    "Todos los días, a esta hora, dos de tus neuronas se conectan y salta una chispa." : {
+    "Todos los días, a esta hora, dos de tus hallazgos se conectan y salta una chispa." : {
       "comment" : "[onboarding.hour.subtitle]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Every day at this time, two of your neurons connect and a spark flies."
+            "value" : "Every day at this time, two of your discoveries connect and a spark flies."
           }
         }
       }
@@ -7508,6 +7618,17 @@
         }
       }
     },
+    "Tu colección queda a salvo aunque cambies o pierdas el teléfono. Todo lo que guardaste como invitado pasa a tu cuenta." : {
+      "comment" : "[cuenta.create.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your collection stays safe even if you change or lose your phone. Everything you saved as a guest moves to your account."
+          }
+        }
+      }
+    },
     "Tu email" : {
       "comment" : "[cuenta.email_label]",
       "localizations" : {
@@ -7530,13 +7651,13 @@
         }
       }
     },
-    "Tu primera chispa ya está. Creá tu cuenta para que tu red no dependa de este teléfono." : {
+    "Tu primera chispa ya está. Creá tu cuenta para que tu colección no dependa de este teléfono." : {
       "comment" : "[cuenta.nudge.after_spark]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your first spark is here. Create your account so your network doesn't depend on this phone."
+            "value" : "Your first spark is here. Create your account so your collection doesn't depend on this phone."
           }
         }
       }
@@ -7548,17 +7669,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your next spark"
-          }
-        }
-      }
-    },
-    "Tu red queda a salvo aunque cambies o pierdas el teléfono. Todo lo que guardaste como invitado pasa a tu cuenta." : {
-      "comment" : "[cuenta.create.body]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your network stays safe even if you change or lose your phone. Everything you saved as a guest moves to your account."
           }
         }
       }
@@ -7607,24 +7717,24 @@
         }
       }
     },
-    "Tus notas ya están en la Red" : {
+    "Tus notas ya están en tu colección" : {
       "comment" : "[importar.sending.done]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your notes are in your network"
+            "value" : "Your notes are in your collection"
           }
         }
       }
     },
-    "Tus primeras neuronas" : {
+    "Tus primeros hallazgos" : {
       "comment" : "[onboarding.seeds.title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your first neurons"
+            "value" : "Your first discoveries"
           }
         }
       }
@@ -7662,13 +7772,13 @@
         }
       }
     },
-    "Un archivo JSON con tu perfil, categorías, neuronas, chispas, circuitos y conversaciones del planificador." : {
+    "Un archivo JSON con tu perfil, categorías, hallazgos, chispas, proyectos y conversaciones del planificador." : {
       "comment" : "[perfil.export_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A JSON file with your profile, categories, neurons, sparks, circuits and planner conversations."
+            "value" : "A JSON file with your profile, categories, discoveries, sparks, projects and planner conversations."
           }
         }
       }
@@ -7684,17 +7794,6 @@
         }
       }
     },
-    "Un circuito junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla." : {
-      "comment" : "[circuitos.empty.body]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A circuit gathers the ideas you want to move forward. Create one, or save a spark from Today and choose where to add it."
-          }
-        }
-      }
-    },
     "Un modelo de negocio, una trama o un post, cada uno con su formato." : {
       "comment" : "[planificador.lens.intro_body]",
       "localizations" : {
@@ -7702,6 +7801,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A business model, a plot or a post, each in its own format."
+          }
+        }
+      }
+    },
+    "Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla." : {
+      "comment" : "[circuitos.empty.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A project gathers the ideas you want to move forward. Create one, or save a spark from Today and choose where to add it."
           }
         }
       }
@@ -7783,24 +7893,24 @@
         }
       }
     },
-    "Usás Lumbre como invitado: si cerrás sesión, perdés tus neuronas, chispas y circuitos." : {
+    "Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, chispas y proyectos." : {
       "comment" : "[cuenta.signout_guest]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You're using Lumbre as a guest: if you sign out, you lose your neurons, sparks and circuits."
+            "value" : "You're using Lumbre as a guest: if you sign out, you lose your discoveries, sparks and projects."
           }
         }
       }
     },
-    "Va directo a tu Red" : {
+    "Va directo a tu colección" : {
       "comment" : "Debajo de \"Guardar una idea\" en el widget de captura chico: una sola línea. [widget.capture_hint]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Into your Network"
+            "value" : "Into your collection"
           }
         }
       }
@@ -7834,17 +7944,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "See Pro"
-          }
-        }
-      }
-    },
-    "Ver la Red" : {
-      "comment" : "[importar.sending.see_network]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See your network"
           }
         }
       }
@@ -7889,6 +7988,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "See all"
+          }
+        }
+      }
+    },
+    "Ver tu colección" : {
+      "comment" : "[importar.sending.see_network]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See your collection"
           }
         }
       }
@@ -8014,13 +8124,13 @@
         }
       }
     },
-    "Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Red › Categorías." : {
+    "Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Colección › Categorías." : {
       "comment" : "[errores.api.too_many_categories]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You already have 50 categories, the maximum. Pick one you have or delete one from Network › Categories."
+            "value" : "You already have 50 categories, the maximum. Pick one you have or delete one from Collection › Categories."
           }
         }
       }
@@ -8146,24 +8256,24 @@
         }
       }
     },
-    "¿Borrar esta neurona?" : {
+    "¿Borrar este hallazgo?" : {
       "comment" : "[neurona.delete_q]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete this neuron?"
+            "value" : "Delete this discovery?"
           }
         }
       }
     },
-    "¿Borrar este circuito?" : {
+    "¿Borrar este proyecto?" : {
       "comment" : "[comun.delete_circuit_q]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete this circuit?"
+            "value" : "Delete this project?"
           }
         }
       }

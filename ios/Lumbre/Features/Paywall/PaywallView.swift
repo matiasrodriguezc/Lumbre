@@ -95,10 +95,10 @@ struct PaywallView: View {
 
     private var benefits: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            benefit("Hasta 10 chispas por día, y elegís qué neuronas se conectan")
+            benefit("Hasta 10 chispas por día, y elegís qué hallazgos se conectan")
             benefit("Conceptualización automática de links, fotos y PDFs")
             benefit("Planificador para bajar cada idea a tareas")
-            benefit("Circuitos ilimitados")
+            benefit("Proyectos ilimitados")
         }
         // "Conceptualización" sola ya no entra en una línea desde AX3 y se cortaba por sílabas.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)

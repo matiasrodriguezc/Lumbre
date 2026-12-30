@@ -35,7 +35,7 @@ struct VaultView: View {
         NavigationStack(path: $path) {
             content
                 .neuralBackground()
-                .navigationTitle("Red")
+                .navigationTitle("Colección")
                 .searchable(text: $query, prompt: "Buscar ideas, no palabras")
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -132,7 +132,7 @@ struct VaultView: View {
                     conceptLink(concept, entry: "vault")
                 }
                 if !ready.isEmpty {
-                    sectionHeader("Neuronas", detail: nil)
+                    sectionHeader("Hallazgos", detail: nil)
                 }
             }
             ForEach(ready) { concept in
@@ -140,9 +140,9 @@ struct VaultView: View {
             }
             if filtered.isEmpty {
                 ContentUnavailableView(
-                    "Esta categoría no tiene neuronas",
+                    "Esta categoría no tiene hallazgos",
                     systemImage: "tag",
-                    description: Text("Elegí otra o mirá todas las neuronas.")
+                    description: Text("Elegí otra o mirá todos los hallazgos.")
                 )
                 .padding(.top, Space.s8)
             }
@@ -185,7 +185,7 @@ struct VaultView: View {
             ConceptCard(concept)
         }
         .buttonStyle(.plain)
-        .accessibilityHint(Text("Abre la neurona"))
+        .accessibilityHint(Text("Abre el hallazgo"))
     }
 
     private func sectionHeader(_ title: LocalizedStringKey, detail: LocalizedStringKey?) -> some View {
@@ -238,7 +238,7 @@ struct VaultView: View {
 
     private var emptyVault: some View {
         ContentUnavailableView {
-            EmptyStateLabel("Todavía no hay neuronas", systemImage: "square.stack.3d.up", illustration: .emptyVault)
+            EmptyStateLabel("Todavía no hay hallazgos", systemImage: "square.stack.3d.up", illustration: .emptyVault)
         } description: {
             Text("Guardá una frase, un link o una nota de voz para tener material que conectar.")
         } actions: {
@@ -327,7 +327,7 @@ struct VaultView: View {
     }
 }
 
-#Preview("Red") {
+#Preview("Colección") {
     VaultView()
         .environment(AppModel())
         .preferredColorScheme(.light)

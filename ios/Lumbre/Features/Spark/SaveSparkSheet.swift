@@ -21,7 +21,7 @@ struct SaveSparkSheet: View {
         NavigationStack {
             List {
                 Section {
-                    destinationRow(name: Text("Sin circuito"), detail: Text("Queda en tus ideas guardadas"), systemImage: "bookmark", projectID: nil, projectName: nil)
+                    destinationRow(name: Text("Sin proyecto"), detail: Text("Queda en tus ideas guardadas"), systemImage: "bookmark", projectID: nil, projectName: nil)
                     ForEach(projects) { project in
                         destinationRow(
                             name: Text(project.name),
@@ -41,7 +41,7 @@ struct SaveSparkSheet: View {
                 Section {
                     if canCreateProject {
                         HStack(spacing: Space.s2) {
-                            TextField("Nombre del circuito", text: $newName)
+                            TextField("Nombre del proyecto", text: $newName)
                                 .focused($isNaming)
                                 .submitLabel(.done)
                                 .onSubmit(createAndSave)
@@ -53,7 +53,7 @@ struct SaveSparkSheet: View {
                             dismissThenPaywall()
                         } label: {
                             HStack {
-                                Text("Crear otro circuito")
+                                Text("Crear otro proyecto")
                                     .foregroundStyle(Palette.ink)
                                 Spacer()
                                 Text("Pro")
@@ -63,10 +63,10 @@ struct SaveSparkSheet: View {
                         }
                     }
                 } header: {
-                    Text("Nuevo circuito")
+                    Text("Nuevo proyecto")
                 } footer: {
                     if !canCreateProject {
-                        Text("Con el plan gratis tenés un circuito. Con Pro, todos los que quieras.")
+                        Text("Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.")
                     }
                 }
 

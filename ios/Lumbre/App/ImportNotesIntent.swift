@@ -10,7 +10,7 @@ import LumbreCore
 /// `/capture` con la cola offline. El texto de las notas es contenido del usuario: se trata como datos.
 struct ImportNotesIntent: AppIntent {
     static let title: LocalizedStringResource = "Importar notas a Lumbre"
-    static let description = IntentDescription("Abre Lumbre con estas notas para elegir cuáles suman neuronas a tu Red.")
+    static let description = IntentDescription("Abre Lumbre con estas notas para elegir cuáles suman hallazgos a tu colección.")
     static let openAppWhenRun = true
 
     /// Las notas de "Buscar notas": Atajos pasa cada una como texto (el título es la primera línea).

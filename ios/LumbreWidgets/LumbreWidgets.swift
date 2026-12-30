@@ -55,7 +55,7 @@ struct TodaySparkWidget: Widget {
             TodaySparkEntryView(entry: entry)
         }
         .configurationDisplayName(LocalizedStringResource("Chispa de hoy", table: "Extensions"))
-        .description(LocalizedStringResource("Las dos neuronas que se conectaron hoy y la chispa que salió.", table: "Extensions"))
+        .description(LocalizedStringResource("Los dos hallazgos que se conectaron hoy y la chispa que salió.", table: "Extensions"))
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -99,7 +99,7 @@ struct QuickCaptureWidget: Widget {
             QuickCaptureEntryView(entry: entry)
         }
         .configurationDisplayName(LocalizedStringResource("Guardar una idea", table: "Extensions"))
-        .description(LocalizedStringResource("Abre Capturar para sumar una neurona a tu Red.", table: "Extensions"))
+        .description(LocalizedStringResource("Abre Capturar para sumar un hallazgo a tu colección.", table: "Extensions"))
         .supportedFamilies([.systemSmall, .accessoryCircular])
     }
 }

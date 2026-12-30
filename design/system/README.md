@@ -1,4 +1,4 @@
-Lumbre es una app de creatividad por recombinación: absorbés ideas, la IA las conceptualiza en neuronas (ideas atómicas) y todos los días conecta dos de ellas para que salte una chispa. La app se llama Lumbre; lo que genera cada día es una chispa. El sistema existe para que ese choque sea lo único que brilla. Todo lo demás es noche tranquila.
+Lumbre es una app de creatividad por recombinación: absorbés ideas, la IA las conceptualiza en hallazgos (ideas atómicas) y todos los días conecta dos de ellos para que salte una chispa. La app se llama Lumbre; lo que genera cada día es una chispa. El sistema existe para que ese choque sea lo único que brilla. Todo lo demás es noche tranquila.
 
 ## Principios
 
@@ -11,12 +11,12 @@ Lumbre es una app de creatividad por recombinación: absorbés ideas, la IA las 
 
 - Rioplatense neutro con voseo: "Elegí tu perfil", "Guardá esta idea", "Te queda 1 chispa hoy". En otros idiomas, tono equivalente: directo y cálido.
 - Sentence case siempre. Nada de MAYÚSCULAS en labels ni botones.
-- Los botones dicen exactamente qué pasa y mantienen el nombre en todo el flujo: "Guardar neurona" → toast "Neurona guardada".
-- La chispa se escribe como un choque: "Podcast × ruinas", "Ciclones × aspiradoras". Usá el signo × entre las dos neuronas, con espacios.
-- Vacíos y errores dan dirección, no disculpas: "Todavía no hay neuronas. Guardá una frase, un link o una nota de voz para tener material que conectar."
+- Los botones dicen exactamente qué pasa y mantienen el nombre en todo el flujo: "Guardar hallazgo" → toast "Hallazgo guardado".
+- La chispa se escribe como un choque: "Podcast × ruinas", "Ciclones × aspiradoras". Usá el signo × entre los dos hallazgos, con espacios.
+- Vacíos y errores dan dirección, no disculpas: "Todavía no hay hallazgos. Guardá una frase, un link o una nota de voz para tener material que conectar."
 - Sin emoji decorativos en UI. Los perfiles se identifican con íconos del sistema (SF Symbols / Material Symbols), no con emoji.
-- La palabra "IA" se usa poco: el usuario "conceptualiza" una neurona y "enciende" una chispa.
-- Vocabulario neuronal: **neurona** (la idea guardada, femenino: "la neurona", "Neurona guardada"), **Red** (todas sus neuronas; antes Bóveda), **Circuitos** (antes Proyectos), **chispa** (la sinapsis que se enciende). Dos neuronas "se conectan"; no se usan "axón", "dendrita" ni vocabulario médico en la interfaz.
+- La palabra "IA" se usa poco: el usuario "conceptualiza" un hallazgo y "enciende" una chispa.
+- Vocabulario (desde el 2026-12-30, `plan.md` §3): **hallazgo** (la idea guardada, masculino: "el hallazgo", "Hallazgo guardado"; en inglés *discovery*), **Colección** (todos sus hallazgos; antes Red; "tu colección" en el texto corrido; *Collection*), **Proyectos** (antes Circuitos; *Projects*), **chispa** (lo que salta cuando dos hallazgos se conectan; *spark*). Dos hallazgos "se conectan"; no se usan "neurona", "red", "circuito", "axón", "dendrita" ni vocabulario médico en la interfaz. "Red" queda solo para la conexión a internet.
 
 ## Color
 
@@ -62,7 +62,7 @@ Paleta "Gris neurona": casi monocroma, con un solo color. Sale del logo: una neu
 ## Iconografía
 
 - iOS: SF Symbols. Android: Material Symbols Rounded (peso 400, relleno 0; relleno 1 en el tab activo).
-- Pestañas con íconos propios en el facetado de la marca (generados en `identidad/generar.py`, imagesets de plantilla en la app): Hoy `tab-hoy` (una neurona), Red `tab-red` (neuronas conectadas), Circuitos `tab-circuitos` (un circuito cerrado). Perfil `brain.head.profile` / `psychology`; Capturar `plus` / `add`. En Android, los tres primeros como vector drawables desde los mismos SVG.
+- Pestañas con íconos propios en el facetado de la marca (generados en `identidad/generar.py`, imagesets de plantilla en la app): Hoy `tab-hoy` (una neurona), Colección `tab-red` (nodos conectados), Proyectos `tab-circuitos` (un circuito cerrado). Los íconos todavía son los del mundo neuronal: se repiensan con el resto de las piezas (paso 95b). Perfil `brain.head.profile` / `psychology`; Capturar `plus` / `add`. En Android, los tres primeros como vector drawables desde los mismos SVG.
 - La estrella de cuatro puntas representa la chispa del día y solo se usa para eso. La neurona es de marca y no aparece como ícono de interfaz.
 
 ## Logo
@@ -78,7 +78,7 @@ Paleta "Gris neurona": casi monocroma, con un solo color. Sale del logo: una neu
 
 La identidad sale de una sola metáfora: idea guardada = neurona, Red = todas tus neuronas, chispa = sinapsis que se enciende, conceptualizar = un impulso que recorre un axón, Circuito = proyecto. La guía visual completa, con ejemplos en los dos temas, está en `identidad.html`.
 
-- **La metáfora se ve y se dice.** Neurona, Red y Circuitos son los nombres de la interfaz (ver Voz y contenido). "Chispa" se mantiene; "sinapsis", "axón" y "dendrita" quedan para el sistema gráfico, no para el copy.
+- **La metáfora se ve, pero ya no se dice.** Desde el 2026-12-30 la interfaz dice hallazgo, Colección y Proyectos (ver Voz y contenido); el mundo neuronal sigue como sistema gráfico hasta que se repiense (paso 95b). "Chispa" se mantiene; "sinapsis", "axón" y "dendrita" quedan para el sistema gráfico, no para el copy.
 - **Facetado orgánico.** Todo lo gráfico se dibuja como el símbolo: ramas que nacen gruesas y se afinan o terminan en un botón redondo, uniones blandas y un contorno hecho de tramos rectos cortos. Solo rellenos planos: sin degradés, brillos ni contornos.
 - **Color por rol, sin colores nuevos.** Neurona dormida `surface-alt`; conexión `border`; neurona encendida `ink`; impulso `info-text`; sinapsis encendida `spark` (una por pantalla). Así la ilustración funciona igual en los dos temas.
 - **La sinapsis** (`identidad/sinapsis.svg`): dos terminales enfrentadas con la estrella en el hueco. Es la ilustración del momento chispa: va entre las dos neuronas de la SparkCard (56–64pt de ancho), en el reveal y en la tarjeta para compartir. Sin estrella, es el estado de espera hasta la próxima chispa.

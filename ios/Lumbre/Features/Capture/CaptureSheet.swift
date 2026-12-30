@@ -50,7 +50,7 @@ struct CaptureSheet: View {
                 .navigationDestination(for: Step.self) { step in
                     switch step {
                     case .review(let drafts):
-                        DraftReviewView(drafts: drafts) { finish(String(localized: "Neurona guardada")) }
+                        DraftReviewView(drafts: drafts) { finish(String(localized: "Hallazgo guardado")) }
                     case .results(let concepts):
                         CaptureResultsView(concepts: concepts) { close() }
                     case .savedWithoutDistill:
@@ -109,7 +109,7 @@ struct CaptureSheet: View {
         .foregroundStyle(Palette.ink)
         .background(Palette.surface)
         .overlay { if isSaving && form.willDistill(canDistill: access.canDistill) { distillingOverlay } }
-        .navigationTitle("Nueva neurona")
+        .navigationTitle("Nuevo hallazgo")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -244,12 +244,12 @@ struct CaptureSheet: View {
             if isSaving {
                 ProgressView().tint(Palette.onAccent)
             } else {
-                Text("Guardar neurona")
+                Text("Guardar hallazgo")
             }
         }
         .buttonStyle(.lumbre(.primary, fullWidth: true))
         .disabled(!form.canSave(canDistill: access.canDistill) || isSaving || dictation.isListening)
-        .accessibilityLabel(isSaving ? Text("Guardando") : Text("Guardar neurona"))
+        .accessibilityLabel(isSaving ? Text("Guardando") : Text("Guardar hallazgo"))
     }
 
     private var distillingOverlay: some View {
@@ -262,7 +262,7 @@ struct CaptureSheet: View {
             }
             Text("Conceptualizando…")
                 .font(.headline)
-            Text("Lumbre lee el contenido y saca las neuronas. Puede tardar unos segundos.")
+            Text("Lumbre lee el contenido y saca los hallazgos. Puede tardar unos segundos.")
                 .font(.callout)
                 .foregroundStyle(Palette.inkMuted)
                 .multilineTextAlignment(.center)
@@ -354,7 +354,7 @@ struct CaptureSheet: View {
         case .medium:
             let drafts = result.concepts.filter(\.isDraft)
             if drafts.isEmpty {
-                finish(String(localized: "Neurona guardada"))
+                finish(String(localized: "Hallazgo guardado"))
             } else {
                 path.append(.review(drafts))
             }
@@ -365,7 +365,7 @@ struct CaptureSheet: View {
             if result.concepts.count > 1 {
                 path.append(.results(result.concepts))
             } else {
-                finish(String(localized: "Neurona guardada"))
+                finish(String(localized: "Hallazgo guardado"))
             }
         }
     }

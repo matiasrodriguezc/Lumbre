@@ -178,7 +178,7 @@ struct TodayView: View {
     }
 
     private func earnText(_ count: Int) -> Text {
-        Text("Guardá \(count) neuronas para ganar 1 extra")
+        Text("Guardá \(count) hallazgos para ganar 1 extra")
     }
 
     // MARK: Extras
@@ -224,7 +224,7 @@ struct TodayView: View {
                         .foregroundStyle(Palette.inkMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
-                    Text("Cada 3 neuronas que guardás hoy ganás una chispa extra, hasta 2 por día.")
+                    Text("Cada 3 hallazgos que guardás hoy ganás una chispa extra, hasta 2 por día.")
                         .font(.callout)
                         .foregroundStyle(Palette.inkMuted)
                         .fixedSize(horizontal: false, vertical: true)
@@ -241,7 +241,7 @@ struct TodayView: View {
                     .frame(minHeight: 44)
                 }
             } else {
-                Text("Creá tu cuenta para ganar chispas extra guardando neuronas.")
+                Text("Creá tu cuenta para ganar chispas extra guardando hallazgos.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
             }
@@ -319,12 +319,12 @@ struct TodayView: View {
                 Text("Te quedan pocas combinaciones nuevas")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Palette.ink)
-                Text("Guardá algunas neuronas más para que las chispas sigan sorprendiendo.")
+                Text("Guardá algunos hallazgos más para que las chispas sigan sorprendiendo.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
                 if showsCapture {
-                    Button("Capturar neuronas") { appModel.presentCapture(entry: "earn_extra") }
+                    Button("Capturar hallazgos") { appModel.presentCapture(entry: "earn_extra") }
                         .buttonStyle(.lumbre(.secondary))
                 }
             }
@@ -360,15 +360,15 @@ struct TodayView: View {
                             illustration: fewConcepts ? .emptyVault : .beforeSpark)
         } description: {
             if fewConcepts && recent.isEmpty {
-                Text("Guardá algunas neuronas de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa.")
+                Text("Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa.")
             } else if fewConcepts {
                 // Ya tuvo chispas: no es la primera.
-                Text("Guardá algunas neuronas más, de temas distintos, para que Lumbre encienda la próxima chispa.")
+                Text("Guardá algunos hallazgos más, de temas distintos, para que Lumbre encienda la próxima chispa.")
             } else {
-                Text("Guardá neuronas de otros temas. Las conexiones entre mundos distintos dan las mejores chispas.")
+                Text("Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan las mejores chispas.")
             }
         } actions: {
-            Button("Capturar neuronas") { appModel.presentCapture(entry: "earn_extra") }
+            Button("Capturar hallazgos") { appModel.presentCapture(entry: "earn_extra") }
                 .buttonStyle(.lumbre(.secondary))
         }
         .onAppear { trackEmpty(fewConcepts ? "few_concepts" : "no_candidates") }

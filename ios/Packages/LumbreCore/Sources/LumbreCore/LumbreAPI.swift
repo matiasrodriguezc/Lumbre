@@ -147,14 +147,14 @@ public enum LumbreAPIError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .quotaExceeded: String(localized: "Llegaste al límite de hoy. Mañana podés seguir.", bundle: .module)
-        case .tooManyCategories: String(localized: "Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Red › Categorías.", bundle: .module)
+        case .tooManyCategories: String(localized: "Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Colección › Categorías.", bundle: .module)
         case .invalidThesis: String(localized: "La idea tiene que tener entre 1 y 600 caracteres.", bundle: .module)
         case .invalidCategory: String(localized: "La categoría tiene que tener entre 1 y 40 caracteres.", bundle: .module)
         case .invalidSource: String(localized: "Revisá el link: no parece válido.", bundle: .module)
         case .needsThesis: String(localized: "No pudimos sacar una idea de esto. ¿Qué idea te deja?", bundle: .module)
         case .proRequired: String(localized: "Esto es parte de Lumbre Pro.", bundle: .module)
-        case .notEnoughConcepts: String(localized: "Guardá un par de neuronas más para tener material que conectar.", bundle: .module)
-        case .tooManyProjects: String(localized: "Con el plan gratis tenés un circuito. Con Pro, todos los que quieras.", bundle: .module)
+        case .notEnoughConcepts: String(localized: "Guardá un par de hallazgos más para tener material que conectar.", bundle: .module)
+        case .tooManyProjects: String(localized: "Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.", bundle: .module)
         case .accountRequired: String(localized: "Creá tu cuenta para usar esto.", bundle: .module)
         case .invalidEmail: String(localized: "Revisá el email: no parece válido.", bundle: .module)
         case .invalidCode: String(localized: "El código no es correcto o ya venció. Revisalo o pedí otro.", bundle: .module)

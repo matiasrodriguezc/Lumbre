@@ -129,7 +129,7 @@ struct PlannerView: View {
                 .foregroundStyle(Palette.ink)
             Group {
                 if let projectName = spark?.projectName {
-                    Text("Circuito: \(projectName)")
+                    Text("Proyecto: \(projectName)")
                 } else {
                     Text("\(spark?.conceptA.title ?? "") × \(spark?.conceptB.title ?? "")")
                 }

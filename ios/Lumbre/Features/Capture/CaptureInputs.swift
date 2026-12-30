@@ -343,7 +343,7 @@ struct DistillToggle: View {
                 .font(.footnote)
                 .foregroundStyle(Palette.inkMuted)
         case .pro:
-            Text("Lumbre lee el contenido y saca de 1 a 3 neuronas.")
+            Text("Lumbre lee el contenido y saca de 1 a 3 hallazgos.")
                 .font(.footnote)
                 .foregroundStyle(Palette.inkMuted)
         case .trials(let remaining, _) where remaining > 0:

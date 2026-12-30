@@ -30,9 +30,9 @@ struct ProjectDetailView: View {
                     LoadErrorView(error: loadError) { Task { await load() } }
                 } else if !isLoading && sparks.isEmpty {
                     ContentUnavailableView {
-                        Label("Todavía no hay ideas en este circuito", systemImage: "bookmark")
+                        Label("Todavía no hay ideas en este proyecto", systemImage: "bookmark")
                     } description: {
-                        Text("Cuando guardes una chispa, elegí este circuito para sumarla.")
+                        Text("Cuando guardes una chispa, elegí este proyecto para sumarla.")
                     } actions: {
                         Button("Ir a Hoy") { appModel.open(.today) }
                             .buttonStyle(.lumbre(.secondary))
@@ -79,7 +79,7 @@ struct ProjectDetailView: View {
                     Button(role: .destructive) {
                         isDeleting = true
                     } label: {
-                        Label("Borrar circuito", systemImage: "trash")
+                        Label("Borrar proyecto", systemImage: "trash")
                     }
                 } label: {
                     Label("Más acciones", systemImage: "ellipsis")
@@ -92,10 +92,10 @@ struct ProjectDetailView: View {
         .scrollBounceBehavior(.always)
         .onAppear { Analytics.screen("project_detail") }
         .projectEditor($editor) { await load() }
-        .confirmationDialog("¿Borrar este circuito?", isPresented: $isDeleting, titleVisibility: .visible) {
-            Button("Borrar circuito", role: .destructive, action: delete)
+        .confirmationDialog("¿Borrar este proyecto?", isPresented: $isDeleting, titleVisibility: .visible) {
+            Button("Borrar proyecto", role: .destructive, action: delete)
         } message: {
-            Text("Sus ideas quedan guardadas, sin circuito.")
+            Text("Sus ideas quedan guardadas, sin proyecto.")
         }
     }
 

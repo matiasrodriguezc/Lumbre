@@ -22,20 +22,20 @@ This policy covers the Lumbre app for iOS and Android, the website [DOMAIN], the
 **Your profile.** The creative profiles you choose, the time you want your daily spark, your time zone, your language and your plan (free or Pro). We don't use your location: the app reads the time zone from your phone.
 
 **What you save in Lumbre.**
-- Your neurons: the text of each idea, its title, principle and category.
+- Your discoveries: the text of each idea, its title, principle and category.
 - The source: its type (text, voice, link, image, PDF), the link and page title, and any excerpt you highlighted (up to 500 characters).
 - The full text of what you captured, for 30 days only (see 6).
 - If you save a photo or screenshot, a reference to show it again on your phone. The photo stays on your phone.
 - A numeric representation of each idea (an "embedding") used for search and for choosing which ideas to connect. It can't be read as text.
 - Your sparks, whether you saved or dismissed them, and the reason when you tap "Not useful".
-- Your circuits and your conversations with the planner.
+- Your projects and your conversations with the planner.
 - Any reports you make about AI-generated content.
 
 **Files.** If you send an image or a PDF to be conceptualized, it goes to temporary storage, is processed and **deleted right away**, whether processing succeeded or not. We don't keep your files, audio or full web pages.
 
 **Voice.** Voice dictation is transcribed on your phone by the operating system. Only the text reaches Lumbre.
 
-**App usage.** Usage events such as "saved a neuron" or "opened a spark", with your user ID, the type of action, counts in ranges and technical data (platform, version, language, theme). **They never include what you write**: no text, titles, links, searches or messages.
+**App usage.** Usage events such as "saved a discovery" or "opened a spark", with your user ID, the type of action, counts in ranges and technical data (platform, version, language, theme). **They never include what you write**: no text, titles, links, searches or messages.
 
 **Errors.** When the app fails, a technical crash or error report (device, OS, app version, where it failed), without the content of your notes.
 
@@ -64,11 +64,11 @@ We don't use your data for advertising, we don't sell it, we don't build profile
 ## 4. Artificial intelligence
 
 Lumbre uses **Claude**, by **Anthropic, PBC** (United States), to:
-- **Conceptualize:** turn what you save (text, a link, an image or a PDF) into a neuron with a title, thesis and principle.
-- **Generate sparks:** from two of your neurons and your creative profile.
-- **The planner** (Pro): your messages, the spark, the two neurons behind it and your creative profile.
+- **Conceptualize:** turn what you save (text, a link, an image or a PDF) into a discovery with a title, thesis and principle.
+- **Generate sparks:** from two of your discoveries and your creative profile.
+- **The planner** (Pro): your messages, the spark, the two discoveries behind it and your creative profile.
 
-To search and pair ideas, the text of each neuron and each search is sent to an embeddings provider, [EMBEDDINGS PROVIDER] (United States), which turns it into numbers.
+To search and pair ideas, the text of each discovery and each search is sent to an embeddings provider, [EMBEDDINGS PROVIDER] (United States), which turns it into numbers.
 
 Before sending your content to the AI, the app asks for your permission. If you decline, you can still use Lumbre to save ideas, but they won't be conceptualized and no sparks will be generated. You can change your answer at any time in Profile › Privacy and data.
 
@@ -98,7 +98,7 @@ We may also disclose data when a competent authority requires it by law, or to d
 | Data | Period |
 |---|---|
 | Files sent for conceptualizing (images, PDFs) | Deleted as soon as they are processed |
-| Full text of each capture | 30 days; after that only the conceptualized neuron remains |
+| Full text of each capture | 30 days; after that only the conceptualized discovery remains |
 | Your account and everything you saved | Until you delete it or delete your account |
 | Guest accounts | Deleted automatically after 30 days without use |
 | AI usage and subscription logs | Kept for accounting and cost control, without your user ID once your account is deleted |
@@ -110,9 +110,9 @@ We may also disclose data when a competent authority requires it by law, or to d
 ## 7. Your rights
 
 At any time you can:
-- **Export your data** from the app (Profile › Privacy and data › Export my data): a JSON file with your profile, categories, neurons, sparks, circuits and planner conversations.
-- **Correct** your neurons, categories and profile in the app.
-- **Delete** a neuron, spark or circuit in the app.
+- **Export your data** from the app (Profile › Privacy and data › Export my data): a JSON file with your profile, categories, discoveries, sparks, projects and planner conversations.
+- **Correct** your discoveries, categories and profile in the app.
+- **Delete** a discovery, spark or project in the app.
 - **Delete your account** in the app (Profile › Privacy and data › Delete account) or at [DOMAIN]/delete-account. Your account and everything you saved are deleted immediately and permanently, including your profile in our analytics tool. If you have a subscription, cancel it in your Apple or Google account: deleting your Lumbre account doesn't cancel it.
 - **Withdraw consent** to AI processing in the app.
 - **Request access, rectification, erasure, objection or portability**, or ask anything, by writing to [PRIVACY EMAIL]. We reply within one month at the latest.

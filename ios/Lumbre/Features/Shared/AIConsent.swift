@@ -47,7 +47,7 @@ enum AIConsent {
 
 /// Aviso para cuando algo necesita IA y no hay permiso: explica y deja revisarlo.
 struct AIConsentNeededView: View {
-    var message: LocalizedStringKey = "Las chispas usan IA para conectar tus neuronas. Para encenderlas necesitamos tu permiso."
+    var message: LocalizedStringKey = "Las chispas usan IA para conectar tus hallazgos. Para encenderlas necesitamos tu permiso."
     @Environment(AppModel.self) private var appModel
 
     var body: some View {
@@ -65,7 +65,7 @@ struct AIConsentNeededView: View {
                 .font(.callout)
                 .foregroundStyle(Palette.inkMuted)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Mientras tanto, podés seguir guardando neuronas.")
+            Text("Mientras tanto, podés seguir guardando hallazgos.")
                 .font(.callout)
                 .foregroundStyle(Palette.inkMuted)
                 .fixedSize(horizontal: false, vertical: true)

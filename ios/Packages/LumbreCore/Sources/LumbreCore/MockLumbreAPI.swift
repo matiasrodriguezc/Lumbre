@@ -787,7 +787,7 @@ public enum MockData {
             **Para quién**: quien hoy resuelve a mano lo que toca la primera neurona y lo sufre cada semana.
             **El problema**: hay algo valioso en esa idea y hoy no hay una forma simple de aprovecharlo.
             **La propuesta**: esta chispa, una forma de usar eso con la regla de la segunda neurona.
-            **Por qué estas dos neuronas**: una pone el mecanismo y la otra el detalle que lo hace distinto. Juntas son difíciles de copiar.
+            **Por qué estos dos hallazgos**: una pone el mecanismo y la otra el detalle que lo hace distinto. Juntas son difíciles de copiar.
             **Cómo llega**: una comunidad donde ya estén esas personas, un contenido que muestre el cruce y el boca a boca de las primeras diez.
             **Cómo cobra**: suscripción mensual que paga quien lo usa. Precio: supuesto a validar.
             **Qué cuesta**: tu tiempo para armar la primera versión y para hablar con las primeras personas.

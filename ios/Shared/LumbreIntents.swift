@@ -9,7 +9,7 @@ import LumbreCore
 /// o deja la captura en la cola offline, que manda la app.
 struct SaveIdeaIntent: AppIntent {
     static let title = LocalizedStringResource("Guardar una idea en Lumbre", table: "Extensions")
-    static let description = IntentDescription(LocalizedStringResource("Guarda una neurona en tu Red sin abrir la app.", table: "Extensions"))
+    static let description = IntentDescription(LocalizedStringResource("Guarda un hallazgo en tu colección sin abrir la app.", table: "Extensions"))
 
     @Parameter(title: LocalizedStringResource("Idea", table: "Extensions"),
                inputOptions: String.IntentInputOptions(multiline: true),
@@ -37,10 +37,10 @@ struct SaveIdeaIntent: AppIntent {
         switch try await ExternalCapture.submit(request) {
         case .sent:
             LumbreShared.lastCategory = categoryName
-            return .result(dialog: IntentDialog(LocalizedStringResource("Neurona guardada en tu Red.", table: "Extensions")))
+            return .result(dialog: IntentDialog(LocalizedStringResource("Hallazgo guardado en tu colección.", table: "Extensions")))
         case .queued:
             LumbreShared.lastCategory = categoryName
-            return .result(dialog: IntentDialog(LocalizedStringResource("Guardada. Se suma a tu Red la próxima vez que abras Lumbre.", table: "Extensions")))
+            return .result(dialog: IntentDialog(LocalizedStringResource("Guardado. Se suma a tu colección la próxima vez que abras Lumbre.", table: "Extensions")))
         case .rejected(let error):
             throw IntentMessage.rejected(error.errorDescription ?? extensionsText("No pudimos guardarla. Probá de nuevo."))
         }

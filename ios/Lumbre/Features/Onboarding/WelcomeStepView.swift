@@ -37,7 +37,7 @@ struct WelcomeStepView: View {
                         .foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("Guardá lo que te inspira. Cada mañana, dos de tus neuronas se conectan y salta una chispa.")
+                    Text("Guardá lo que te inspira. Cada mañana, dos de tus hallazgos se conectan y salta una chispa.")
                         .font(.title3)
                         .foregroundStyle(Palette.ink)
                         .fixedSize(horizontal: false, vertical: true)

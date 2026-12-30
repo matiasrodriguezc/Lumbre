@@ -148,7 +148,7 @@ function localLens(task: Extract<CompletionRequest["local"], { kind: "planner" }
         `**Para quién**: quien hoy resuelve a mano lo que toca «${a.title}» y lo sufre cada semana.`,
         `**El problema**: ${lowerFirst(stripEnd(a.thesis))}, y hoy no hay una forma simple de aprovecharlo.`,
         `**La propuesta**: «${spark.title}», una forma de usar eso con la regla de «${b.title}».`,
-        `**Por qué estas dos neuronas**: de «${a.title}» sale que ${lowerFirst(core(a))}; de «${b.title}», que ${lowerFirst(core(b))}. Juntas son difíciles de copiar.`,
+        `**Por qué estos dos hallazgos**: de «${a.title}» sale que ${lowerFirst(core(a))}; de «${b.title}», que ${lowerFirst(core(b))}. Juntos son difíciles de copiar.`,
         "**Cómo llega**: una comunidad donde ya estén esas personas, un contenido que muestre el cruce y el boca a boca de las primeras diez.",
         "**Cómo cobra**: suscripción mensual que paga quien lo usa. Precio: supuesto a validar.",
         "**Qué cuesta**: tu tiempo para armar la primera versión y para hablar con las primeras personas.",
@@ -167,7 +167,7 @@ function localLens(task: Extract<CompletionRequest["local"], { kind: "planner" }
         `3. Desenlace: encuentra la forma de hacer las dos cosas a la vez: «${spark.title}».`,
         `**El giro**: lo que parecía la amenaza era la otra mitad de la idea.`,
         "**Primera escena**: abre en un día cualquiera, con un gesto repetido mil veces. Esta vez, algo no encaja.",
-        ...(deep ? ["", "Para la versión larga: un personaje secundario que encarne cada neurona y una escena donde discutan."] : []),
+        ...(deep ? ["", "Para la versión larga: un personaje secundario que encarne cada hallazgo y una escena donde discutan."] : []),
       ]);
     case "post":
       return mark([
