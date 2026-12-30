@@ -81,7 +81,8 @@ struct ShareView: View {
 
     private var thesisField: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
-            Text(model.draft.kind == .text ? LocalizedStringKey("Tu idea") : LocalizedStringKey("¿Qué idea te deja esto?"))
+            Text(model.draft.kind == .text ? LocalizedStringKey("Tu idea")
+                 : FeatureFlag.returnNoGuilt.isEnabled ? LocalizedStringKey("¿Qué te gustó?") : LocalizedStringKey("¿Qué idea te deja esto?"))
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
             TextField("Escribila en una frase", text: $model.thesis, axis: .vertical)

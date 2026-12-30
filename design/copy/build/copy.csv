@@ -30,6 +30,7 @@ comun.title,Comunes,Título,Title,,,ambas,app,
 comun.thesis,Comunes,Tesis,Thesis,,,ambas,app,La idea del hallazgo en una frase.
 comun.principle,Comunes,Principio,Principle,,,ambas,app,El mecanismo de fondo que sale de la conceptualización.
 comun.what_idea,Comunes,¿Qué idea te deja esto?,What idea does this leave you with?,,,ambas,app,Pedido de una línea propia cuando no se puede (o no se quiere) conceptualizar.
+comun.what_liked,Comunes,¿Qué te gustó?,What did you like?,,,ambas,app,"Con return_no_guilt, reemplaza a ""¿Qué idea te deja esto?"" al capturar algo de afuera (link, PDF, Share Extension)."
 comun.one_line,Comunes,"En una línea, con tus palabras","In one line, in your own words",,,ambas,app,
 comun.plan,Comunes,Plan,Plan,,,ambas,app,
 comun.pro,Comunes,Pro,Pro,,,ambas,app,Etiqueta de Pro. No se traduce.
@@ -203,6 +204,11 @@ hoy.refill.today,Hoy,Se recarga hoy a las %@,Refills today at %@,,,ambas,app,
 hoy.refill.tomorrow,Hoy,Se recarga mañana a las %@,Refills tomorrow at %@,,,ambas,app,
 hoy.refill.weekday,Hoy,Se recarga el %@ a las %@,Refills on %1$@ at %2$@,,,ambas,app,"%1 es el día de la semana (""martes""), %2 la hora."
 hoy.next.tomorrow,Hoy,"La próxima, mañana a las %@",Next one tomorrow at %@,,,ambas,nuevo,"El código usa ""La próxima, mañana a las 08:00"" fijo en el preview del componente."
+hoy.catchup.title,Hoy,Chispas sin abrir,Unopened sparks,,,ambas,app,"Volver sin culpa (paso 96, flag return_no_guilt). Nunca hablar de días perdidos."
+hoy.catchup.body,Hoy,Repasalas rápido: guardá la que te sirva y dejá pasar el resto.,Skim them: save the one that works for you and let the rest go.,,,ambas,app,
+hoy.catchup.open,Hoy,Ver la chispa entera,See the whole spark,,,ambas,app,
+hoy.catchup.open_hint,Hoy,Abre la chispa entera,Opens the whole spark,,,ambas,app,Pista de VoiceOver.
+hoy.catchup.skip,Hoy,Dejar pasar,Let it go,,,ambas,app,"La marca como vista, sin ""No me sirve""."
 hoy.extra.title,Hoy,Otra chispa,Another spark,,,ambas,app,
 hoy.extra.lighting,Hoy,Encendiendo…,Lighting…,,,ambas,app,
 hoy.extra.request,Hoy,Pedir otra chispa,Get another spark,,,ambas,app,

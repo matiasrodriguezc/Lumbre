@@ -36,6 +36,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// Swipe en el reveal (flag `reveal_swipe`): `direction` es `save` o `dismiss`; `input`, `gesture` o `accessibility_action`.
     case sparkSwiped(mode: SparkMode, direction: String, input: String)
     case sparkEmptyStateShown(reason: String)
+    /// Volver sin culpa (flag `return_no_guilt`): Hoy muestra el repaso de las diarias sin abrir. `count` es 1 a 3.
+    case catchUpShown(count: Int)
+    /// En el repaso: `saved`, `skipped` (dejar pasar) u `opened` (abrir la chispa entera). `position` empieza en 1.
+    case catchUpAction(action: String, position: Int)
     /// `format`: `story` (1080 × 1920) o `feed` (1080 × 1350).
     case shareCardCreated(mode: SparkMode, format: String)
     case sparkShared(activityType: String?)
@@ -92,6 +96,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .sparkExtraRequested: "spark_extra_requested"
         case .sparkSwiped: "spark_swiped"
         case .sparkEmptyStateShown: "spark_empty_state_shown"
+        case .catchUpShown: "catch_up_shown"
+        case .catchUpAction: "catch_up_action"
         case .shareCardCreated: "share_card_created"
         case .sparkShared: "spark_shared"
         case .aiContentReported: "ai_content_reported"
@@ -168,6 +174,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["mode": .string(mode.rawValue), "direction": .string(direction), "input": .string(input)]
         case let .sparkEmptyStateShown(reason):
             ["reason": .string(reason)]
+        case let .catchUpShown(count):
+            ["count": .int(count)]
+        case let .catchUpAction(action, position):
+            ["action": .string(action), "position": .int(position)]
         case let .shareCardCreated(mode, format):
             ["mode": .string(mode.rawValue), "format": .string(format)]
         case let .sparkShared(activityType):
@@ -353,6 +363,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Temas puente (paso 92, solo Pro): 2 o 3 temas para leer que unen dos dominios fuertes y poco cruzados de la Red.
     /// En la Red, y en Hoy cuando quedan pocos pares buenos.
     case bridgeTopics = "bridge_topics"
+    /// Volver sin culpa (paso 96): en Hoy, el repaso rápido de las diarias sin abrir (hasta 3) para guardarlas o dejarlas pasar.
+    case returnNoGuilt = "return_no_guilt"
 
     public var defaultValue: Bool { true }
 

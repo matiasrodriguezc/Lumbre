@@ -25,6 +25,9 @@ struct TodayView: View {
     /// Temas puente (Pro, flag `bridge_topics`): solo cuando quedan pocos pares buenos.
     @State private var bridge: BridgeTopics?
     @State private var trackedBridge: BridgeTopics.ID?
+    /// Volver sin culpa: las chispas del repaso quedan fijas desde que aparece, para que al dejar pasar una no entre
+    /// otra más vieja y el repaso termine. Las que no entraron siguen en Anteriores.
+    @State private var catchUpIDs: [Spark.ID]?
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -90,11 +93,17 @@ struct TodayView: View {
             }
         }
 
+        let missed = missedSparks(excluding: today)
+        if !missed.isEmpty {
+            CatchUpCard(sparks: missed, total: catchUpIDs?.count ?? missed.count) { updated in replaceRecent(updated) }
+        }
+
         let others = otherSparksToday(in: today)
         if !others.isEmpty {
             sparkList(title: "También hoy", sparks: others)
         }
-        let previous = previousSparks(excluding: today)
+        let missedIDs = Set(missed.map(\.id))
+        let previous = previousSparks(excluding: today).filter { !missedIDs.contains($0.id) }
         if !previous.isEmpty {
             sparkList(title: "Anteriores", sparks: previous)
         }
@@ -411,6 +420,18 @@ struct TodayView: View {
         return all.filter { $0.id != heroID }
     }
 
+    /// Volver sin culpa (flag `return_no_guilt`): las del repaso que siguen sin abrir, como mucho 3.
+    private func missedSparks(excluding today: TodayState) -> [Spark] {
+        guard FeatureFlag.returnNoGuilt.isEnabled else { return [] }
+        let previous = previousSparks(excluding: today)
+        guard let catchUpIDs else { return TodayState.missedDailySparks(in: previous) }
+        return catchUpIDs.compactMap { id in previous.first { $0.id == id && $0.isPending } }
+    }
+
+    private func replaceRecent(_ spark: Spark) {
+        recent = recent.map { $0.id == spark.id ? spark : $0 }
+    }
+
     private func previousSparks(excluding today: TodayState) -> [Spark] {
         let todayIDs = Set((today.spark.map { [$0.id] } ?? []) + today.extras.map(\.id))
         return recent.filter { !todayIDs.contains($0.id) }
@@ -431,6 +452,10 @@ struct TodayView: View {
             today = loaded
             recent = previous
             loadError = nil
+            if catchUpIDs == nil, FeatureFlag.returnNoGuilt.isEnabled {
+                let missed = TodayState.missedDailySparks(in: previous)
+                if !missed.isEmpty { catchUpIDs = missed.map(\.id) }
+            }
             await loadBridge(loaded)
         } catch {
             loadError = error

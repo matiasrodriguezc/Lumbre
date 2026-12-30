@@ -239,7 +239,9 @@ struct PhotoInput: View {
             Text(isPDF ? "¿Qué idea te deja esto?" : "Texto reconocido")
                 .font(.headline)
             LumbreTextField(isPDF ? "En una línea, con tus palabras" : "Dejá solo la parte que te importa", text: $form.thesis, axis: .vertical, lines: 3...10)
-                .accessibilityLabel(isPDF ? Text("¿Qué idea te deja esto?") : Text("Texto reconocido"))
+                .accessibilityLabel(isPDF
+                    ? (FeatureFlag.returnNoGuilt.isEnabled ? Text("¿Qué te gustó?") : Text("¿Qué idea te deja esto?"))
+                    : Text("Texto reconocido"))
         }
     }
 

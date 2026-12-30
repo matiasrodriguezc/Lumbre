@@ -148,6 +148,8 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `spark_swiped` | A | `mode`, `direction`: `save`, `dismiss`; `input`: `gesture`, `accessibility_action` | En el modal del reveal, suelta la tarjeta pasado el umbral o usa la acción de VoiceOver, antes de que se abra la acción (flag `reveal_swipe`, design/reveal §12). El resultado sigue en `spark_saved` y `spark_feedback_given` |
 | `spark_extra_requested` | A | `mode`, `source`: `earned`, `pro` | Pide una chispa más |
 | `spark_empty_state_shown` | A | `reason`: `used_today`, `no_candidates`, `few_concepts` | Hoy no tiene chispa para mostrar |
+| `catch_up_shown` | A | `count`: 1 a 3 | Hoy muestra el repaso de diarias sin abrir (flag `return_no_guilt`) |
+| `catch_up_action` | A | `action`: `saved`, `skipped`, `opened`; `position`: desde 1 | En el repaso, guarda, deja pasar o abre la chispa entera |
 | `share_card_created` | A | `mode`, `format`: `story`, `feed` | Se genera la tarjeta para compartir (historias o publicaciones) |
 | `spark_shared` | A | `activity_type` (el que devuelve la hoja del sistema, si lo da) | Termina de compartir |
 | `ai_content_reported` | A | `object`: `spark`, `planner_message`; `reason` | Reporta contenido generado (requisito de Google Play) |

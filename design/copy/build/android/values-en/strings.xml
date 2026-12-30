@@ -33,6 +33,7 @@
     <string name="comun_thesis">Thesis</string>
     <string name="comun_principle">Principle</string>
     <string name="comun_what_idea">What idea does this leave you with?</string>
+    <string name="comun_what_liked">What did you like?</string>
     <string name="comun_one_line">In one line, in your own words</string>
     <string name="comun_plan">Plan</string>
     <string name="comun_pro">Pro</string>
@@ -216,6 +217,11 @@
     <string name="hoy_refill_tomorrow">Refills tomorrow at %s</string>
     <string name="hoy_refill_weekday">Refills on %1$s at %2$s</string>
     <string name="hoy_next_tomorrow">Next one tomorrow at %s</string>
+    <string name="hoy_catchup_title">Unopened sparks</string>
+    <string name="hoy_catchup_body">Skim them: save the one that works for you and let the rest go.</string>
+    <string name="hoy_catchup_open">See the whole spark</string>
+    <string name="hoy_catchup_open_hint">Opens the whole spark</string>
+    <string name="hoy_catchup_skip">Let it go</string>
     <string name="hoy_extra_title">Another spark</string>
     <string name="hoy_extra_lighting">Lighting…</string>
     <string name="hoy_extra_request">Get another spark</string>

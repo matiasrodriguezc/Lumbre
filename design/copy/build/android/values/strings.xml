@@ -40,6 +40,8 @@
     <string name="comun_principle">Principio</string>
     <!-- Pedido de una línea propia cuando no se puede (o no se quiere) conceptualizar. -->
     <string name="comun_what_idea">¿Qué idea te deja esto?</string>
+    <!-- Con return_no_guilt, reemplaza a "¿Qué idea te deja esto?" al capturar algo de afuera (link, PDF, Share Extension). -->
+    <string name="comun_what_liked">¿Qué te gustó?</string>
     <string name="comun_one_line">En una línea, con tus palabras</string>
     <string name="comun_plan">Plan</string>
     <!-- Etiqueta de Pro. No se traduce. -->
@@ -246,6 +248,14 @@
     <string name="hoy_refill_weekday">Se recarga el %1$s a las %2$s</string>
     <!-- El código usa "La próxima, mañana a las 08:00" fijo en el preview del componente. -->
     <string name="hoy_next_tomorrow">La próxima, mañana a las %s</string>
+    <!-- Volver sin culpa (paso 96, flag return_no_guilt). Nunca hablar de días perdidos. -->
+    <string name="hoy_catchup_title">Chispas sin abrir</string>
+    <string name="hoy_catchup_body">Repasalas rápido: guardá la que te sirva y dejá pasar el resto.</string>
+    <string name="hoy_catchup_open">Ver la chispa entera</string>
+    <!-- Pista de VoiceOver. -->
+    <string name="hoy_catchup_open_hint">Abre la chispa entera</string>
+    <!-- La marca como vista, sin "No me sirve". -->
+    <string name="hoy_catchup_skip">Dejar pasar</string>
     <string name="hoy_extra_title">Otra chispa</string>
     <string name="hoy_extra_lighting">Encendiendo…</string>
     <string name="hoy_extra_request">Pedir otra chispa</string>

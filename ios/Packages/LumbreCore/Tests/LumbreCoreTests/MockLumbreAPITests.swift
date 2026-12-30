@@ -106,4 +106,42 @@ import Testing
         #expect(event.name == "capture_submitted")
         #expect(event.properties["length_bucket"] == .string("30-199"))
     }
+
+    // MARK: Volver sin culpa (paso 96)
+
+    @Test func missedSparksShowAtMostThreeNewestFirst() async throws {
+        let api = MockLumbreAPI(latency: .zero, missedSparks: true)
+        let recent = try await api.recentSparks()
+        let missed = TodayState.missedDailySparks(in: recent)
+        #expect(missed.count == 3)
+        #expect(missed.allSatisfy { $0.isPending && $0.mode == .daily })
+        let days = missed.compactMap(\.scheduledFor)
+        #expect(days == days.sorted(by: >))
+        // La cuarta, la más vieja, sigue en la lista de anteriores.
+        #expect(recent.filter { $0.isPending && $0.mode == .daily }.count == 4)
+    }
+
+    @Test func todaysDailyAndOpenedSparksAreNotMissed() {
+        let today = MockData.todaySpark
+        let opened = MockData.recentSparks
+        #expect(TodayState.missedDailySparks(in: [today] + opened).isEmpty)
+    }
+
+    @Test func lettingASparkGoTakesItOutOfTheReview() async throws {
+        let api = MockLumbreAPI(latency: .zero, missedSparks: true)
+        let first = try #require(TodayState.missedDailySparks(in: try await api.recentSparks()).first)
+        try await api.revealSpark(id: first.id)
+        let after = TodayState.missedDailySparks(in: try await api.recentSparks())
+        #expect(!after.contains { $0.id == first.id })
+        #expect(after.count == 3)
+    }
+
+    @Test func catchUpEventsCarryNoContent() {
+        let shown = AnalyticsEvent.catchUpShown(count: 3)
+        #expect(shown.name == "catch_up_shown")
+        #expect(shown.properties == ["count": .int(3)])
+        let action = AnalyticsEvent.catchUpAction(action: "skipped", position: 2)
+        #expect(action.name == "catch_up_action")
+        #expect(action.properties == ["action": .string("skipped"), "position": .int(2)])
+    }
 }

@@ -53,6 +53,7 @@ Esquema → Run → Arguments, o `xcrun simctl launch booted com.matiasrodriguez
 | `-mockPro` | Lo mismo, en Pro (planificador, chispas elegidas, conceptualización) |
 | `-mockGuest` | Lo mismo, como invitado nuevo: arranca en el onboarding |
 | `-mockRunwayDays <n>` | Con `-mock` o `-mockPro`: pisa los días de pares buenos de Hoy (con menos de 7, el aviso de capturar más y, en Pro, los temas puente) |
+| `-mockMissed` | Con `-mock` o `-mockPro`: suma cuatro chispas diarias de días anteriores sin abrir, para ver el repaso de "Volver sin culpa" en Hoy (muestra tres) |
 | `-remote` | Solo Debug: `lumbre-dev` en vez del Supabase local |
 | `-seedUser` | Solo Debug y local: entra como Ana, la usuaria de `backend/supabase/seed.sql` |
 | `-resetSession` | Solo Debug: cierra la sesión guardada y prueba el primer login |

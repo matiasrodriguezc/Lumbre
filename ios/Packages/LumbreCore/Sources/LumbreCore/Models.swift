@@ -420,6 +420,16 @@ public struct TodayState: Hashable, Sendable {
 
     public var needsMoreConcepts: Bool { runwayDays < 7 }
 
+    /// Volver sin culpa (paso 96): las diarias de días anteriores que nunca se abrieron, de la más nueva a la más vieja
+    /// y como mucho `limit`. Las más viejas no desaparecen: siguen en Anteriores como "Chispa por encender".
+    public static func missedDailySparks(in sparks: [Spark], now: Date = .now, calendar: Calendar = .current, limit: Int = 3) -> [Spark] {
+        let startOfToday = calendar.startOfDay(for: now)
+        return Array(sparks
+            .filter { $0.mode == .daily && $0.isPending && ($0.scheduledFor ?? $0.createdAt) < startOfToday }
+            .sorted { ($0.scheduledFor ?? $0.createdAt) > ($1.scheduledFor ?? $1.createdAt) }
+            .prefix(limit))
+    }
+
     /// Con menos de 4 neuronas no hay material para conectar: Hoy y el widget lo dicen en vez de esperar una chispa.
     public var hasTooFewConcepts: Bool { conceptCount < 4 }
 

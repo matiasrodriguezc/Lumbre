@@ -496,6 +496,17 @@
         }
       }
     },
+    "Abre la chispa entera" : {
+      "comment" : "Pista de VoiceOver. [hoy.catchup.open_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the whole spark"
+          }
+        }
+      }
+    },
     "Abrir Ajustes" : {
       "comment" : "[capturar.dictate.open_settings]",
       "localizations" : {
@@ -1360,6 +1371,17 @@
         }
       }
     },
+    "Chispas sin abrir" : {
+      "comment" : "Volver sin culpa (paso 96, flag return_no_guilt). Nunca hablar de días perdidos. [hoy.catchup.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unopened sparks"
+          }
+        }
+      }
+    },
     "Chispas y conceptualización con IA" : {
       "comment" : "[perfil.ai.title]",
       "localizations" : {
@@ -1961,6 +1983,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "From a link"
+          }
+        }
+      }
+    },
+    "Dejar pasar" : {
+      "comment" : "La marca como vista, sin \"No me sirve\". [hoy.catchup.skip]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let it go"
           }
         }
       }
@@ -5809,6 +5842,17 @@
         }
       }
     },
+    "Repasalas rápido: guardá la que te sirva y dejá pasar el resto." : {
+      "comment" : "[hoy.catchup.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skim them: save the one that works for you and let the rest go."
+          }
+        }
+      }
+    },
     "Reportar" : {
       "comment" : "[comun.report]",
       "localizations" : {
@@ -7290,6 +7334,17 @@
         }
       }
     },
+    "Ver la chispa entera" : {
+      "comment" : "[hoy.catchup.open]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the whole spark"
+          }
+        }
+      }
+    },
     "Ver la chispa original" : {
       "comment" : "[neurona.origin_spark]",
       "localizations" : {
@@ -7622,6 +7677,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What stack would you use?"
+          }
+        }
+      }
+    },
+    "¿Qué te gustó?" : {
+      "comment" : "Con return_no_guilt, reemplaza a \"¿Qué idea te deja esto?\" al capturar algo de afuera (link, PDF, Share Extension). [comun.what_liked]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What did you like?"
           }
         }
       }

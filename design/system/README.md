@@ -15,6 +15,8 @@ Lumbre es una app de creatividad por recombinación: absorbés ideas, la IA las 
 - La chispa se escribe como un choque: "Podcast × ruinas", "Ciclones × aspiradoras". Usá el signo × entre los dos hallazgos, con espacios.
 - Vacíos y errores dan dirección, no disculpas: "Todavía no hay hallazgos. Guardá una frase, un link o una nota de voz para tener material que conectar."
 - Sin emoji decorativos en UI. Los perfiles se identifican con íconos del sistema (SF Symbols / Material Symbols), no con emoji.
+- Volver sin culpa (desde el 2026-12-30): ningún texto, push ni widget cuenta días sin abrir, rachas cortadas ni chispas "perdidas". Al volver se ofrece lo que hay ("Chispas sin abrir"), nunca lo que faltó.
+- No prometer ciencia que no hay (desde el 2026-12-30): si un texto explica por qué Lumbre propone algo, dice de dónde sale (un estudio, la práctica de alguien o una apuesta nuestra). Nada de "está comprobado", cifras sin fuente, dopamina ni hemisferios del cerebro.
 - La palabra "IA" se usa poco: el usuario "conceptualiza" un hallazgo y "enciende" una chispa.
 - Vocabulario (desde el 2026-12-30, `plan.md` §3): **hallazgo** (la idea guardada, masculino: "el hallazgo", "Hallazgo guardado"; en inglés *discovery*), **Colección** (todos sus hallazgos; antes Red; "tu colección" en el texto corrido; *Collection*), **Proyectos** (antes Circuitos; *Projects*), **chispa** (lo que salta cuando dos hallazgos se conectan; *spark*). Dos hallazgos "se conectan"; no se usan "neurona", "red", "circuito", "axón", "dendrita" ni vocabulario médico en la interfaz. "Red" queda solo para la conexión a internet.
 

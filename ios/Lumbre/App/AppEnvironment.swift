@@ -65,8 +65,10 @@ enum AppEnvironment {
         // `-mockRunwayDays 3`: pocos pares buenos en Hoy (el aviso de capturar más y los temas puente).
         let runway = arguments.firstIndex(of: "-mockRunwayDays").flatMap { arguments.indices.contains($0 + 1) ? Int(arguments[$0 + 1]) : nil }
         if arguments.contains("-mockGuest") { return MockLumbreAPI(onboarded: false) }
-        if arguments.contains("-mockPro") { return MockLumbreAPI(plan: .pro, runwayDays: runway) }
-        if arguments.contains("-mock") { return MockLumbreAPI(runwayDays: runway) }
+        // `-mockMissed`: cuatro chispas diarias de días anteriores sin abrir (Volver sin culpa).
+        let missed = arguments.contains("-mockMissed")
+        if arguments.contains("-mockPro") { return MockLumbreAPI(plan: .pro, runwayDays: runway, missedSparks: missed) }
+        if arguments.contains("-mock") { return MockLumbreAPI(runwayDays: runway, missedSparks: missed) }
         return nil
     }
 

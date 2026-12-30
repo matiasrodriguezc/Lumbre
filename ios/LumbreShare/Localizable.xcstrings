@@ -265,6 +265,17 @@
         }
       }
     },
+    "¿Qué te gustó?" : {
+      "comment" : "Con return_no_guilt, reemplaza a \"¿Qué idea te deja esto?\" al capturar algo de afuera (link, PDF, Share Extension). [comun.what_liked]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What did you like?"
+          }
+        }
+      }
+    },
     "“%@”" : {
       "shouldTranslate" : false
     }

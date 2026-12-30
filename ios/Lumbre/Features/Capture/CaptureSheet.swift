@@ -159,11 +159,11 @@ struct CaptureSheet: View {
                         .foregroundStyle(Palette.inkMuted)
                 }
                 VStack(alignment: .leading, spacing: Space.s1) {
-                    Text("¿Qué idea te deja esto?")
+                    linkQuestion
                         .font(.headline)
                     LumbreTextField(thesisPrompt, text: $form.thesis, axis: .vertical, lines: 2...6)
                         .focused($focus, equals: .thesis)
-                        .accessibilityLabel(Text("¿Qué idea te deja esto?"))
+                        .accessibilityLabel(linkQuestion)
                     thesisCounter
                 }
             }
@@ -176,6 +176,12 @@ struct CaptureSheet: View {
                 if form.attachment != nil { thesisCounter }
             }
         }
+    }
+
+    /// Con `return_no_guilt` (paso 96), lo que llega de afuera pregunta qué te gustó: es más fácil de contestar
+    /// que pedir la idea, y lo que te gustó ya es el hallazgo.
+    private var linkQuestion: Text {
+        FeatureFlag.returnNoGuilt.isEnabled ? Text("¿Qué te gustó?") : Text("¿Qué idea te deja esto?")
     }
 
     private var thesisPrompt: LocalizedStringKey {

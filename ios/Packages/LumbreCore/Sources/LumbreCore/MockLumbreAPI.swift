@@ -9,9 +9,10 @@ public final class MockLumbreAPI: LumbreAPI {
     /// - Parameter onboarded: false arranca como un invitado nuevo, sin bóveda, para probar el onboarding.
     /// `plan` pisa el plan del perfil de prueba (por ejemplo, `.pro` para probar el planificador).
     /// `runwayDays` pisa los días de pares buenos de Hoy (por ejemplo, 3 para ver el aviso de pocas combinaciones).
-    public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil) {
+    /// `missedSparks` suma cuatro diarias de días anteriores sin abrir, para probar el repaso de "Volver sin culpa".
+    public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false) {
         self.latency = latency
-        store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays)
+        store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks)
     }
 
     // MARK: Sesión y perfil
@@ -295,11 +296,12 @@ private actor MockStore {
         return MockData.bridgeTopics(concepts: concepts, sparks: sparks)
     }
 
-    init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil) {
+    init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false) {
         runwayOverride = runwayDays
         let state = Self.initialState(onboarded: onboarded)
         (profile, categories, concepts, sparks, projects, messages) = state
         if let plan { profile = Self.profile(state.0, with: plan) }
+        if onboarded && missedSparks { sparks += MockData.missedSparks }
     }
 
     func reset(onboarded: Bool) {
@@ -703,6 +705,23 @@ public enum MockData {
             createdAt: daysAgo(2)
         ),
     ]
+
+    /// Diarias de días anteriores que nunca se abrieron (`-mockMissed`): cuatro, para ver que el repaso muestra tres.
+    public static let missedSparks: [Spark] = [
+        missed(concepts[0], concepts[4], t("Escasez × fermentación", "Scarcity × fermentation"),
+               t("Una edición limitada que solo sale cuando una idea “fermentó” lo suficiente: la espera es parte del producto.", "A limited edition that only ships once an idea has “fermented” enough: the wait is part of the product."), days: 3),
+        missed(concepts[2], concepts[5], t("Ciclones × ruinas", "Cyclones × ruins"),
+               t("Ordenar un archivo como un separador ciclónico: lo pesado cae solo y lo liviano queda arriba para revisar.", "Sort an archive like a cyclone separator: the heavy stuff drops on its own and the light stuff stays on top to review."), days: 4),
+        missed(concepts[1], concepts[6], t("Semáforos × interés compuesto", "Traffic lights × compound interest"),
+               t("Cada hábito cumplido a tiempo abre el siguiente en verde: la constancia rinde más que el esfuerzo suelto.", "Each habit done on time turns the next one green: consistency pays more than loose effort."), days: 5),
+        missed(concepts[3], concepts[4], t("Code review × fermentación", "Code review × fermentation"),
+               t("Dejar reposar un PR una noche antes de revisarlo, como una masa madre.", "Let a PR rest overnight before reviewing it, like a sourdough starter."), days: 6),
+    ]
+
+    private static func missed(_ a: Concept, _ b: Concept, _ title: String, _ body: String, days: Double) -> Spark {
+        Spark(conceptA: a, conceptB: b, title: title, body: body, status: .pending,
+              scheduledFor: Calendar.current.startOfDay(for: daysAgo(days)), createdAt: daysAgo(days))
+    }
 
     public static let plannerThread: [PlannerMessage] = [
         PlannerMessage(id: 1, role: .user, content: t("Armame un backlog para el primer mes.", "Build me a backlog for the first month."), createdAt: daysAgo(1)),

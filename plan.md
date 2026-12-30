@@ -111,7 +111,7 @@ Agregado el 2026-10-17 (ver `plan-ejecucion.md`, bloque J):
 - **Swipe en el reveal:** en el modal, a la derecha guarda y a la izquierda abre "No me sirve" con su motivo. Los botones siguen y es lo que usa VoiceOver.
 
 Agregado el 2026-12-30, del diseño hecho a partir de Young y de 191 videos sobre creatividad (ver `docs/propuestas-diseno-nuevo.md` y `plan-ejecucion.md`, pasos 96 a 104):
-- **Volver sin culpa:** sin avisos de días perdidos ni rachas; al volver, Hoy muestra las chispas que no viste (hasta 3) y ofrece una versión de 5 minutos. Regla de voz: no prometer ciencia que no hay (decir si algo viene de un estudio, de la práctica o es una apuesta).
+- **Volver sin culpa:** sin avisos de días perdidos ni rachas; al volver, Hoy muestra las chispas que no viste (hasta 3) y ofrece una versión de 5 minutos: un repaso rápido con el título y los dos hallazgos de cada una, para guardarla o dejarla pasar sin abrirla (decidido el 2026-12-30). Regla de voz: no prometer ciencia que no hay (decir si algo viene de un estudio, de la práctica o es una apuesta).
 - **"No me sirve" más fino:** suma el motivo "demasiado lejos" para calibrar la banda de distancia.
 - **Operadores en la chispa:** cada chispa trae la forma de combinar los dos conceptos (transportar, chocar, cambiar la escala, imponer un límite y otras de una lista cerrada), junto con la chispa híbrida.
 - **Modo problema con brief:** problema obligatorio y objetivo, público y restricciones opcionales; un concepto cercano al problema y otro lejano (a probar). **"Estoy trabado"** es la entrada rápida: pregunta qué frena y ofrece un cruce o una consigna. Sale de la lista de recorte.
