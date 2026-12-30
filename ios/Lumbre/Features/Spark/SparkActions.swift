@@ -47,7 +47,7 @@ struct SparkActions: View {
         .animation(reduceMotion ? nil : .snappy, value: notice)
         .animation(reduceMotion ? nil : .snappy, value: spark.status)
         .confirmationDialog("¿Por qué no te sirve?", isPresented: $isAskingFeedback, titleVisibility: .visible) {
-            ForEach(SparkFeedback.allCases, id: \.self) { reason in
+            ForEach(SparkFeedback.offered, id: \.self) { reason in
                 Button(reason.label) {
                     requestChoseOption = true
                     sendFeedback(reason)

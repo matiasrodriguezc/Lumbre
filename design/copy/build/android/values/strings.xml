@@ -296,6 +296,8 @@
     <string name="chispa_why_not">¿Por qué no te sirve?</string>
     <string name="chispa_why_not_body">Con esto elegimos mejor las próximas chispas.</string>
     <string name="chispa_feedback_obvious">Es obvia</string>
+    <!-- Motivo de "No me sirve" (paso 97, flag too_far_reason): acerca la banda de distancia. -->
+    <string name="chispa_feedback_too_far">Está demasiado lejos</string>
     <string name="chispa_feedback_irrelevant">No tiene que ver conmigo</string>
     <string name="chispa_feedback_already_had">Ya la había tenido</string>
     <string name="chispa_feedback_thanks">Gracias. Con esto elegimos mejor las próximas.</string>

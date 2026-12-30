@@ -32,6 +32,7 @@ extension SparkFeedback {
     var label: LocalizedStringKey {
         switch self {
         case .obvious: "Es obvia"
+        case .tooFar: "Está demasiado lejos"
         case .irrelevant: "No tiene que ver conmigo"
         case .alreadyHad: "Ya la había tenido"
         }

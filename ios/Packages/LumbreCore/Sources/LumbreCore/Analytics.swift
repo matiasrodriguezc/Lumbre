@@ -365,6 +365,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case bridgeTopics = "bridge_topics"
     /// Volver sin culpa (paso 96): en Hoy, el repaso rápido de las diarias sin abrir (hasta 3) para guardarlas o dejarlas pasar.
     case returnNoGuilt = "return_no_guilt"
+    /// "No me sirve" más fino (paso 97): el motivo "Está demasiado lejos", que acerca la banda de distancia.
+    case tooFarReason = "too_far_reason"
 
     public var defaultValue: Bool { true }
 

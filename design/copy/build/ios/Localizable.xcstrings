@@ -3056,6 +3056,17 @@
         }
       }
     },
+    "Está demasiado lejos" : {
+      "comment" : "Motivo de \"No me sirve\" (paso 97, flag too_far_reason): acerca la banda de distancia. [chispa.feedback.too_far]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's too far-fetched"
+          }
+        }
+      }
+    },
     "Exportar a Markdown" : {
       "comment" : "[comun.export_markdown]",
       "localizations" : {

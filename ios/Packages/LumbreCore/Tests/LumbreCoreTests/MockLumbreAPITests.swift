@@ -93,7 +93,7 @@ import Testing
     }
 
     @Test func feedbackRawValuesMatchTheSchema() {
-        #expect(SparkFeedback.allCases.map(\.rawValue) == ["obvious", "irrelevant", "already_had"])
+        #expect(SparkFeedback.allCases.map(\.rawValue) == ["obvious", "too_far", "irrelevant", "already_had"])
     }
 
     @Test func sparkTimeRoundTripsPostgres() {

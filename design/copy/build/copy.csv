@@ -241,6 +241,7 @@ chispa.share,"Chispa: acciones, detalle, guardar y compartir",Compartir,Share,,,
 chispa.why_not,"Chispa: acciones, detalle, guardar y compartir",¿Por qué no te sirve?,Why isn't it useful?,,,ambas,app,
 chispa.why_not_body,"Chispa: acciones, detalle, guardar y compartir",Con esto elegimos mejor las próximas chispas.,This helps us pick better sparks next time.,,,ambas,app,
 chispa.feedback.obvious,"Chispa: acciones, detalle, guardar y compartir",Es obvia,It's obvious,,,ambas,app,
+chispa.feedback.too_far,"Chispa: acciones, detalle, guardar y compartir",Está demasiado lejos,It's too far-fetched,,,ambas,app,"Motivo de ""No me sirve"" (paso 97, flag too_far_reason): acerca la banda de distancia."
 chispa.feedback.irrelevant,"Chispa: acciones, detalle, guardar y compartir",No tiene que ver conmigo,It's not relevant to me,,,ambas,app,
 chispa.feedback.already_had,"Chispa: acciones, detalle, guardar y compartir",Ya la había tenido,I already had it,,,ambas,app,
 chispa.feedback.thanks,"Chispa: acciones, detalle, guardar y compartir",Gracias. Con esto elegimos mejor las próximas.,Thanks. This helps us pick better ones.,,,ambas,app,

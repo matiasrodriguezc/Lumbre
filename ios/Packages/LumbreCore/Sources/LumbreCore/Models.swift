@@ -341,8 +341,17 @@ public enum SparkStatus: String, Sendable, Codable {
 /// Mismos valores que `sparks.feedback` en el esquema.
 public enum SparkFeedback: String, Sendable, CaseIterable, Codable {
     case obvious
+    /// "Demasiado lejos" (paso 97): corre la banda de distancia hacia pares más cercanos. Solo con `too_far_reason`.
+    case tooFar = "too_far"
     case irrelevant
     case alreadyHad = "already_had"
+}
+
+extension SparkFeedback {
+    /// Los motivos que ofrece "No me sirve": "demasiado lejos" solo con el flag `too_far_reason`.
+    public static var offered: [SparkFeedback] {
+        allCases.filter { $0 != .tooFar || FeatureFlag.tooFarReason.isEnabled }
+    }
 }
 
 public struct Spark: Identifiable, Hashable, Sendable {

@@ -477,7 +477,7 @@ components:
         body: { type: string }
         mode: { type: string, enum: [daily, extra, pick, problem] }
         status: { type: string, enum: [pending, revealed, saved, discarded] }
-        feedback: { type: [string, 'null'], enum: [obvious, irrelevant, already_had, null] }
+        feedback: { type: [string, 'null'], enum: [obvious, too_far, irrelevant, already_had, null], description: "too_far con el flag too_far_reason (paso 97)" }
         project_id: { type: [string, 'null'], format: uuid }
         project_name: { type: [string, 'null'] }
         scheduled_for: { type: [string, 'null'], format: date }

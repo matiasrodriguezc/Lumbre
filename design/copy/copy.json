@@ -316,6 +316,7 @@
         {"id": "chispa.why_not", "es": "¿Por qué no te sirve?", "en": "Why isn't it useful?"},
         {"id": "chispa.why_not_body", "es": "Con esto elegimos mejor las próximas chispas.", "en": "This helps us pick better sparks next time."},
         {"id": "chispa.feedback.obvious", "es": "Es obvia", "en": "It's obvious"},
+        {"id": "chispa.feedback.too_far", "es": "Está demasiado lejos", "en": "It's too far-fetched", "note": "Motivo de \"No me sirve\" (paso 97, flag too_far_reason): acerca la banda de distancia."},
         {"id": "chispa.feedback.irrelevant", "es": "No tiene que ver conmigo", "en": "It's not relevant to me"},
         {"id": "chispa.feedback.already_had", "es": "Ya la había tenido", "en": "I already had it"},
         {"id": "chispa.feedback.thanks", "es": "Gracias. Con esto elegimos mejor las próximas.", "en": "Thanks. This helps us pick better ones."},
