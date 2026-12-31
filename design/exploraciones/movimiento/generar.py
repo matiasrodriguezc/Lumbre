@@ -109,10 +109,16 @@ cut = translate(G.leaf_cut(), 0, 0)
 cuts = "".join(f'<g class="cut c{i}">{path(translate(cut, 62 + i * 40, G.LEAF_EDGE), fill="var(--stage)")}</g>' for i in range(5))
 S["leaf"] = stage(f'<svg x="10" y="30" width="220" height="58.7" viewBox="40 0 240 64">{path(leaf, fill="var(--border)")}{cuts}</svg>'
                   '<text x="120" y="118" text-anchor="middle" class="t">Tu semana</text>')
-S["did-it"] = stage(f'<svg x="10" y="30" width="220" height="58.7" viewBox="40 0 240 64">{path(leaf, fill="var(--border)")}'
+S["did-it-old"] = stage(f'<svg x="10" y="30" width="220" height="58.7" viewBox="40 0 240 64">{path(leaf, fill="var(--border)")}'
                     + "".join(f'<g>{path(translate(cut, 62 + i * 40, G.LEAF_EDGE), fill="var(--stage)")}</g>' for i in range(3))
                     + f'<g class="newcut">{path(translate(cut, 62 + 3 * 40, G.LEAF_EDGE), fill="var(--stage)")}</g></svg>'
                     '<text x="120" y="118" text-anchor="middle" class="t">Sí, hice algo</text>')
+
+pic_trunk = box(150, 20, 230, 132).buffer(10, 6).intersection(box(140, 10, 240, 134))
+pic_hole = Point(182, 82).buffer(15, 20)
+S["did-it"] = stage(path(pic_trunk.difference(pic_hole), fill="var(--border-strong)") + '<circle cx="182" cy="82" r="15" fill="var(--ink)" opacity=".85"/>'
+                    + f'<svg x="58" y="61" width="160" height="53.3" viewBox="0 0 240 80" overflow="visible"><g class="tug">{path(tool)}</g></svg>'
+                    + '<text x="70" y="54" text-anchor="middle" class="t big pico">¡Picó!</text>')
 
 # Captura y Colección
 S["keep-twig"] = stage(ground + piece(twig_g(70), 86, 116, 90, TWIG_VB) + crow(86, 22, 100, cls="land"))
@@ -152,7 +158,11 @@ S["pro"] = stage(ground + crow(60, 18, 110, eye_cls="blink-late", with_wing="win
 # Onboarding y sistema
 S["interests"] = stage(ground + "".join(piece(rotate(twig_g(50, 2, i % 2 == 0), (-1) ** i * (8 + i * 4), origin=(40, 12)), 70 + i * 6, 112 - i * 7, 90, TWIG_VB, f"pile p{i}") for i in range(4)))
 S["hour"] = S["wake"]
-S["splash"] = stage(path(translate(G.organic([T([(-10, 128), (120, 120), (250, 126)], 6, 4)], 1, .3), 0, 0), fill="var(--border)")
+araucaria = G.organic([T([(-10, 128), (120, 120), (250, 126)], 6, 4)]
+                      + [T([(x, 125 - (x - 120) ** 2 / 9000), (x + 9, 113 - (x - 120) ** 2 / 9000), (x + 13, 108 - (x - 120) ** 2 / 9000)], 3.2, 1.6)
+                         for x in (0, 34, 160, 196, 228)]
+                      + [T([(x, 125), (x + 7, 133), (x + 12, 136)], 2.8, 1.4) for x in (16, 178, 212)], 1, .2)
+S["splash"] = stage(path(araucaria, fill="var(--border)")
                     + crow(68, 14, 100, cls="fly-in", head_cls="tilt-last", with_wing="flap"))
 # la pluma que escribe: el cañón es la punta
 quill = rotate(FEATHER, -35, origin=(1, 10.6))
@@ -187,7 +197,7 @@ GROUPS = [
         ("wake", "Nuevo gancho a la mañana", "El contador estaba dormido: el ojo se abre a las 8:00 cuando hay gancho para hacer.", "400 ms", "Ninguno", None),
         ("extra", "Ganaste un gancho extra", "La tercera ramita pasa de gris a negro y el contador parpadea.", "500 ms", "Selección", None),
         ("leaf", "Tu semana", "En la tarjeta del domingo, los negativos de la semana aparecen uno por uno en la hoja.", "120 ms por negativo", "Ninguno", "Cada herramienta deja su negativo en la hoja (Hunt 2000)"),
-        ("did-it", "¿Hiciste algo con esto? Sí", "Un negativo nuevo se talla en la hoja.", "350 ms", "Impacto suave", "Hunt 2000"),
+        ("did-it", "¿Hiciste algo con esto? Sí", "¡Picó! El gancho tiembla en el hueco del tronco y sale con un tirón: la idea dio algo. No dibujamos la larva.", "500 ms", "Impacto suave en el tirón", "La larva muerde la punta y el cuervo la saca colgada (Bluff et al. 2010)"),
     ]),
     ("Captura y Colección", [
         ("keep-twig", "Guardar un hallazgo", "Ya está: el cuervo pisa la ramita en el aviso de \"Guardado\".", "450 ms", "Impacto suave", "Klump et al. 2015"),
@@ -195,7 +205,7 @@ GROUPS = [
         ("refresh", "Actualizar la lista", "Al tirar para actualizar, una pluma cae hamacándose en lugar del indicador del sistema.", "Mientras carga", "Ninguno", None),
         ("new-item", "Un hallazgo nuevo en la lista", "La fila entra desde arriba y la ramita se asienta.", "300 ms", "Ninguno", None),
         ("delete", "Borrar un hallazgo", "La ramita se cae de la fila y la fila se cierra.", "350 ms", "Ninguno", None),
-        ("empty", "Colección vacía", "Ya está: el cuervo ladea la cabeza una vez.", "600 ms", "Ninguno", None),
+        ("empty", "Colección vacía", "Ya está: el cuervo ladea la cabeza una vez, para mirar con un ojo.", "600 ms", "Ninguno", "Mira la punta de la herramienta con un ojo, el dominante (Martinho et al. 2014)"),
     ]),
     ("Proyectos", [
         ("new-project", "Crear un proyecto", "La herramienta escalonada se corta escalón por escalón, de la base a la punta.", "3 × 120 ms", "Selección por escalón", "Se hace con cortes sucesivos, cada uno más adentro (Hunt y Gray 2004)"),
@@ -206,13 +216,13 @@ GROUPS = [
         ("method", "Avanzar de paso", "Los cinco pasos del método como una herramienta escalonada: cada paso nuevo sube un escalón.", "250 ms", "Selección", None),
         ("write", "Escribir con tus palabras", "La pluma: al abrir un campo para escribir (¿Qué te gustó?, Tu opinión, tus principios), traza una línea una vez y queda como ícono del campo.", "600 ms", "Ninguno", None),
         ("synth", "Síntesis lista", "El cuervo parpadea una vez.", "300 ms", "Ninguno", None),
-        ("trial-end", "Fin de la prueba", "Ya está: el ladeo.", "600 ms", "Ninguno", None),
+        ("trial-end", "Fin de la prueba", "Ya está: el ladeo, mirando con un ojo.", "600 ms", "Ninguno", "Martinho et al. 2014"),
     ]),
     ("Pro", [
         ("pro", "Ya sos Pro", "El cuervo estira el ala una vez y queda así: es el logo Pro. Se le suelta una pluma, que cae hamacándose, y después parpadea.", "700 ms + 1,2 s la pluma", "Éxito, con el ala abierta", None),
     ]),
     ("Onboarding y sistema", [
-        ("splash", "Splash", "El cuervo llega volando desde la derecha, aletea, abre el ala para frenar, la pliega al posarse en la rama y ladea la cabeza.", "1,2 s", "Ninguno", None),
+        ("splash", "Splash", "El cuervo llega volando desde la derecha, aletea, abre el ala para frenar, la pliega al posarse en una rama de araucaria y ladea la cabeza.", "1,2 s", "Ninguno", "Alas anchas, de ave de bosque (Kenward et al. 2004). La araucaria es paisaje de Nueva Caledonia, no un dato del cuervo"),
         ("interests", "Elegir intereses", "Cada interés que elegís suma una ramita a la pila.", "250 ms por ramita", "Selección", None),
         ("hour", "Elegir la hora", "El contador dormido se despierta a la hora que elegiste.", "400 ms", "Ninguno", None),
         ("error", "Error de carga", "Las ramitas partidas y el cuervo que las mira.", "600 ms", "Ninguno", None),
@@ -300,6 +310,10 @@ svg g,svg circle,svg svg{transform-box:view-box}
 @keyframes quill{0%,8%{transform:none}16%{transform:translate(38px,-6px)}24%{transform:translate(70px,2px)}32%{transform:translate(104px,-4px)}46%,90%{transform:translate(152px,0)}100%{transform:translate(152px,0);opacity:0}}
 .sway{animation:sway 1.6s ease-in-out infinite alternate}
 @keyframes sway{0%{transform:translate(-18px,0) rotate(-16deg)}100%{transform:translate(18px,14px) rotate(16deg)}}
+.tug{animation:tug 3.2s cubic-bezier(.3,.7,.2,1) infinite}
+@keyframes tug{0%,10%{transform:none}18%{transform:translateX(6px)}22%{transform:translateX(-4px)}26%{transform:translateX(5px)}
+40%{transform:translate(-110px,-6px) rotate(-4deg)}46%,92%{transform:translate(-100px,0)}100%{transform:none}}
+.pico{opacity:0;animation:pico 3.2s infinite}@keyframes pico{0%,36%{opacity:0;transform:translateY(4px)}44%,92%{opacity:1;transform:none}100%{opacity:0}}
 .reduced *{animation:none!important;opacity:1}
 .reduced .fk-twig,.reduced .lid,.reduced .fall,.reduced .flap,.reduced .wing-open-fold{opacity:0!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -318,7 +332,8 @@ rules = ("<div class='rules'><b>Reglas</b><ul>"
          "<li>Con Reducir movimiento no se mueve nada: cada pantalla aparece en su estado final con un fundido de 200 ms.</li>"
          "<li>Hápticos: éxito solo en hacer gancho y en Pro; impacto suave al guardar; selección en pasos y elecciones. Nada más.</li>"
          "<li>La navegación, los sheets y los controles siguen siendo del sistema. Los fondos no se mueven.</li>"
-         "<li>Del cuervo real solo contamos lo que tiene fuente; el ladeo, el picoteo, el parpadeo y el ala estirada son gestos nuestros.</li>"
+         "<li>Del cuervo real solo contamos lo que tiene fuente. El ladeo es mirar con un ojo, como mira la punta de la herramienta (Martinho et al. 2014); el picoteo, el parpadeo y el ala estirada son gestos nuestros.</li>"
+         "<li>Lado preferido: el cuervo sostiene el gancho siempre del mismo lado del pico, como cada cuervo real (Martinho et al. 2014).</li>"
          "<li>La pluma es el segundo elemento, junto a la ramita: aparece donde hay algo liviano (escribir, esperar una actualización, el ala de Pro). Nunca es rosa.</li>"
          "</ul></div>")
 html = (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Lumbre · Movimiento</title><style>{css}</style></head><body><main>'
