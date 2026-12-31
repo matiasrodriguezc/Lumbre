@@ -27,8 +27,19 @@ struct WelcomeStepView: View {
                 // La demo y la propuesta van centradas en lo que queda (en pantallas altas sobraba abajo).
                 Spacer(minLength: 0)
 
-                CollisionIllustration {
-                    withAnimation(.easeOut(duration: 0.35)) { showsButtons = true }
+                if FeatureFlag.welcomeFeathers.isEnabled {
+                    // Sin la tarjeta de ejemplo: plumas que caen y la propuesta en una línea. Lo demás se descubre al entrar.
+                    FallingFeathers()
+                        .frame(height: min(proxy.size.height * 0.5, 440))
+                        .task {
+                            guard !(reduceMotion || voiceOverEnabled) else { return }
+                            try? await Task.sleep(for: .seconds(0.9))
+                            withAnimation(.easeOut(duration: 0.35)) { showsButtons = true }
+                        }
+                } else {
+                    CollisionIllustration {
+                        withAnimation(.easeOut(duration: 0.35)) { showsButtons = true }
+                    }
                 }
 
                 VStack(alignment: .leading, spacing: Space.s3) {

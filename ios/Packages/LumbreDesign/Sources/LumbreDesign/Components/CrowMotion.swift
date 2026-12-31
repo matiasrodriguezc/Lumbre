@@ -355,6 +355,59 @@ public struct FeatherSway: View {
     }
 }
 
+/// Plumas de cuervo que caen despacio, meciéndose de un lado a otro como caen las plumas de verdad: se inclinan hacia
+/// donde van y frenan en cada vuelta. Para la bienvenida, en lugar de la tarjeta de ejemplo. Las más chicas y claras
+/// quedan atrás, para dar profundidad. Con Reducir movimiento, quietas en el aire.
+public struct FallingFeathers: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    public init() {}
+
+    /// x en fracción del ancho, ancho de la pluma, segundos que tarda en cruzar, fase, amplitud del vaivén y tono.
+    private struct Plume {
+        let x: Double, width: Double, fall: Double, phase: Double, sway: Double, depth: Double
+    }
+
+    // Todas tardan lo mismo en cruzar (así nunca se amontonan) y salen escalonadas: a la misma altura no hay dos.
+    private static let plumes: [Plume] = [
+        Plume(x: 0.22, width: 64, fall: 11, phase: 0.000, sway: 40, depth: 1),
+        Plume(x: 0.70, width: 34, fall: 11, phase: 0.125, sway: 22, depth: 0.45),
+        Plume(x: 0.44, width: 52, fall: 11, phase: 0.250, sway: 32, depth: 0.85),
+        Plume(x: 0.86, width: 28, fall: 11, phase: 0.375, sway: 18, depth: 0.35),
+        Plume(x: 0.12, width: 40, fall: 11, phase: 0.500, sway: 26, depth: 0.6),
+        Plume(x: 0.62, width: 60, fall: 11, phase: 0.625, sway: 38, depth: 1),
+        Plume(x: 0.34, width: 26, fall: 11, phase: 0.750, sway: 16, depth: 0.3),
+        Plume(x: 0.80, width: 46, fall: 11, phase: 0.875, sway: 30, depth: 0.7),
+    ]
+
+    public var body: some View {
+        TimelineView(.animation(paused: reduceMotion)) { context in
+            let t = reduceMotion ? 2.0 : context.date.timeIntervalSinceReferenceDate
+            GeometryReader { proxy in
+                let size = proxy.size
+                ForEach(Self.plumes.indices, id: \.self) { i in
+                    let p = Self.plumes[i]
+                    let travel = size.height + 120
+                    let progress = (t / p.fall + p.phase).truncatingRemainder(dividingBy: 1)
+                    // Una vuelta de vaivén cada ~2,6 s; la pluma se inclina hacia donde va (la derivada del vaivén).
+                    let angle = t * 2 * .pi / (2.2 + p.fall / 10) + p.phase * 6
+                    let swing = sin(angle)
+                    let lean = cos(angle)
+                    Feather(color: Palette.ink.opacity(0.25 + 0.75 * p.depth))
+                        .frame(width: p.width)
+                        .rotationEffect(.degrees(-50 + 24 * lean))
+                        .position(x: p.x * size.width + p.sway * swing,
+                                  y: -60 + progress * travel - 8 * abs(lean))
+                }
+            }
+        }
+        .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.15),
+                                     .init(color: .black, location: 0.85), .init(color: .clear, location: 1)],
+                             startPoint: .top, endPoint: .bottom))
+        .accessibilityHidden(true)
+    }
+}
+
 // MARK: Herramientas
 
 /// Guardar el gancho: el cuervo baja y queda parado sobre el gancho, como guarda la herramienta bajo la pata
