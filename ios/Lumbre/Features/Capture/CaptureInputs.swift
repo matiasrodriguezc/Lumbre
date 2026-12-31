@@ -236,7 +236,7 @@ struct PhotoInput: View {
         let isPDF = form.attachment?.kind == .pdf
         VStack(alignment: .leading, spacing: Space.s1) {
             Text(isPDF ? "¿Qué idea te deja esto?" : "Texto reconocido")
-                .font(.headline)
+                .lumbreSectionTitle()
             LumbreTextField(isPDF ? "En una línea, con tus palabras" : "Dejá solo la parte que te importa", text: $form.thesis, axis: .vertical, lines: 3...10)
                 .accessibilityLabel(isPDF
                     ? (FeatureFlag.returnNoGuilt.isEnabled ? Text("¿Qué te gustó?") : Text("¿Qué idea te deja esto?"))

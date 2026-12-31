@@ -10,7 +10,7 @@ public enum LumbreAppearance {
         let navigationBar = UINavigationBar.appearance()
         navigationBar.largeTitleTextAttributes = [.font: largeTitle, .foregroundColor: ink]
         // El título chico (pantallas que se abren desde otra, hojas) también en Fraunces, como el grande de Hoy.
-        let inlineTitle = UIFontMetrics(forTextStyle: .headline).scaledFont(for: LumbreFont.uiDisplay(.title2, size: 19))
+        let inlineTitle = UIFontMetrics(forTextStyle: .headline).scaledFont(for: LumbreFont.uiDisplay(.title2, size: 20))
         navigationBar.titleTextAttributes = [.font: inlineTitle, .foregroundColor: ink]
     }
 }

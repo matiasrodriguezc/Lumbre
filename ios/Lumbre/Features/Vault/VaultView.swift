@@ -275,7 +275,7 @@ struct VaultView: View {
     private func sectionHeader(_ title: LocalizedStringKey, detail: LocalizedStringKey?) -> some View {
         VStack(alignment: .leading, spacing: Space.s1) {
             Text(title)
-                .font(.headline)
+                .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
             if let detail {

@@ -211,7 +211,7 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: Space.s3) {
             Label {
                 Text("Ya tenés Lumbre Pro")
-                    .font(.headline)
+                    .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
             } icon: {
                 if crowMotion {

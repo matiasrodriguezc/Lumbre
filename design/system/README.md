@@ -40,7 +40,7 @@ Paleta "Gris neurona" (el nombre quedó de la identidad anterior): casi monocrom
 
 - Dos familias con roles fijos. `display` = Fraunces (serif variable, OFL, se empaqueta en ambas apps) para la marca: el wordmark, `spark-hero`, `counter`, `title-1`, `title-2`. `text` = la fuente del sistema (SF Pro en iOS, Roboto Flex/Roboto en Android) para todo lo demás: `headline`, `body`, `callout`, `caption`.
 - El contraste es intencional: una serif cálida de fuego de hogar y una sans nativa y precisa conviven y dan algo nuevo, igual que los dos hallazgos que se conectan.
-- Fraunces solo a 20pt o más. Nunca en botones, chips, listas, tabs, campos ni texto corrido.
+- Fraunces solo a 20pt o más. Va en los títulos: de pantalla (grande y chico, en la barra de navegación), de sección ("Anteriores", "Los dos hallazgos", "Tu gancho") y de tarjeta ("Tu semana", "Temas puente"), a 20pt (`lumbreSectionTitle()` en iOS). Nunca en botones, chips, filas de lista, tabs, campos ni texto corrido.
 - Usá el archivo variable con `opsz` automático, peso 600 y el eje `SOFT` en 100 (curvas blandas). El eje `WONK` en 1 queda reservado al wordmark y al título del gancho.
 - Números en Fraunces siempre con `lining-nums tabular-nums`.
 - La fuente del sistema garantiza Dynamic Type y la escala de fuente de Android sin trabajo extra. Los estilos display también escalan: en iOS con `relativeTo:` y en Android en `sp`.

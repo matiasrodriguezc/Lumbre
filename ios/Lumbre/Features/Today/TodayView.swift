@@ -334,7 +334,7 @@ struct TodayView: View {
     private func extraSection(_ quota: SparkQuota) -> some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             Text("Otro gancho")
-                .font(.headline)
+                .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
             if quota.extraRemaining > 0 {
@@ -569,7 +569,7 @@ struct TodayView: View {
     private func usedState(_ spark: Spark, quota: SparkQuota) -> some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             Text("Ya usaste el gancho de hoy")
-                .font(.headline)
+                .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
             if !quiet {
                 Text("Marcaste que este no te sirve. Con eso elegimos mejor el de mañana.")
@@ -631,7 +631,7 @@ struct TodayView: View {
                     .padding(.bottom, Space.s2)
             }
             Text(title)
-                .font(.headline)
+                .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
                 .padding(.bottom, neuralIdentity ? Space.s2 : 0)

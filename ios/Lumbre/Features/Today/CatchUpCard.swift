@@ -29,7 +29,7 @@ struct CatchUpCard: View {
             VStack(alignment: .leading, spacing: Space.s3) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Ganchos sin abrir")
-                        .font(.headline)
+                        .lumbreSectionTitle()
                         .foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
                     Spacer(minLength: Space.s2)

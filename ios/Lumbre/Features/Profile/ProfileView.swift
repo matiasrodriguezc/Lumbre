@@ -214,10 +214,8 @@ struct ProfileView: View {
 
     private func quietSectionTitle(_ title: LocalizedStringKey) -> some View {
         Text(title)
-            .font(.caption.weight(.medium))
-            .tracking(0.8)
-            .textCase(.uppercase)
-            .foregroundStyle(Palette.inkMuted)
+            .lumbreSectionTitle()
+            .padding(.top, Space.s2)
     }
 
     /// "Cuenta y privacidad": lo que antes estaba todo junto en Perfil.
@@ -257,7 +255,7 @@ struct ProfileView: View {
         Section {
             VStack(alignment: .leading, spacing: Space.s3) {
                 Text("Creá tu cuenta para no perder tus ideas")
-                    .font(.headline)
+                    .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
                 Text("Hoy usás Lumbre como invitado. Con una cuenta, tus ideas quedan a salvo si cambiás o perdés el teléfono.")
                     .font(.callout)

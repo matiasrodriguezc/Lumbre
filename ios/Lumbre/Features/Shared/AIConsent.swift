@@ -54,7 +54,7 @@ struct AIConsentNeededView: View {
         VStack(alignment: .leading, spacing: Space.s3) {
             Label {
                 Text("Los ganchos necesitan tu permiso")
-                    .font(.headline)
+                    .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
             } icon: {
                 Image(systemName: "lock.shield")

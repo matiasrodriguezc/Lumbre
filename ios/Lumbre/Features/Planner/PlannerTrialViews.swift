@@ -27,7 +27,7 @@ struct PlannerTrialNotice: View {
             CuriousCrow(size: 40)
             VStack(alignment: .leading, spacing: Space.s2) {
                 Text("Una prueba, un gancho")
-                    .font(.headline)
+                    .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
                 Text("El cuervo de Nueva Caledonia prueba una ramita antes de hacerla herramienta. Acá tenés \(total) mensajes para llevar este gancho a un plan, una sola vez.")
                     .font(.callout)
@@ -57,7 +57,7 @@ struct PlannerTrialEnd: View {
             HStack(alignment: .center, spacing: Space.s3) {
                 CuriousCrow(size: 32)
                 Text("Hasta acá llegó la prueba")
-                    .font(.headline)
+                    .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
             }
             Text("La herramienta ya tiene forma. Con Lumbre Pro seguís con este gancho y con todos los que vengan.")

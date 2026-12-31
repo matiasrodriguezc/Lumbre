@@ -20,7 +20,7 @@ struct WeeklySummaryCard: View {
                     .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)
                 Text("Tu semana")
-                    .font(.headline)
+                    .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
             }
@@ -203,7 +203,7 @@ struct FollowupCard: View {
                     .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)
                 Text("Una pregunta rápida")
-                    .font(.headline)
+                    .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
             }

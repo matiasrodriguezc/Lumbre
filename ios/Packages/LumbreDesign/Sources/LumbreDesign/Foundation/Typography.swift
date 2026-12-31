@@ -78,9 +78,29 @@ private struct DisplayFont: ViewModifier {
     }
 }
 
+/// Título de sección o de tarjeta: Fraunces a 20 pt, que crece con el tamaño de texto como `.title3`.
+private struct SectionTitleFont: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    func body(content: Content) -> some View {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(dynamicTypeSize))
+        let size = UIFontMetrics(forTextStyle: .title3).scaledValue(for: 20, compatibleWith: traits)
+        content
+            .font(Font(LumbreFont.uiDisplay(.title2, size: size) as CTFont))
+            .foregroundStyle(Palette.ink)
+            .textCase(nil)
+    }
+}
+
 public extension View {
-    /// Tipografía de marca (Fraunces). Nunca en botones, chips, listas ni texto corrido.
+    /// Tipografía de marca (Fraunces): títulos de pantalla, de sección y de tarjeta, y momentos de marca.
+    /// Nunca en botones, chips, filas de lista ni texto corrido.
     func lumbreDisplay(_ style: DisplayStyle) -> some View {
         modifier(DisplayFont(style: style))
+    }
+
+    /// Títulos de sección y de tarjeta ("Anteriores", "Los dos hallazgos", "Tu gancho"): la serif de los títulos.
+    func lumbreSectionTitle() -> some View {
+        modifier(SectionTitleFont())
     }
 }

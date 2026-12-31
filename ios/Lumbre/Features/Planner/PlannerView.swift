@@ -503,7 +503,7 @@ struct PlannerView: View {
     private var lensIntro: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
             Text("O mirala con una lente")
-                .font(.headline)
+                .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
             Text(usesV3
                  ? "Un modelo de negocio, una trama, un post, tres lugares donde probarla o cómo presentarla, cada uno con su formato."

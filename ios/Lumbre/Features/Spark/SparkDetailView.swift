@@ -53,7 +53,7 @@ struct SparkDetailView: View {
 
         VStack(alignment: .leading, spacing: Space.s3) {
             Text("Los dos hallazgos")
-                .font(.headline)
+                .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
             SparkConceptCard(concept: spark.conceptA)

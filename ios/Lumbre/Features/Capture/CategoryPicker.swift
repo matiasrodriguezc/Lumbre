@@ -13,7 +13,7 @@ struct CategoryPicker<Focus: Hashable>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
             Text("Categoría")
-                .font(.headline)
+                .lumbreSectionTitle()
                 .accessibilityAddTraits(.isHeader)
             if !categories.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {

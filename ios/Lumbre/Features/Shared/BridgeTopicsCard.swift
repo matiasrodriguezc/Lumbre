@@ -20,7 +20,7 @@ struct BridgeTopicsCard: View {
                     .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)
                 Text("Temas puente")
-                    .font(.headline)
+                    .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
             }

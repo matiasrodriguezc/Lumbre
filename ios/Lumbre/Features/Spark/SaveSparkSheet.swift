@@ -149,7 +149,7 @@ struct SaveSparkSheet: View {
                         CrowLoader(width: 48).frame(maxWidth: .infinity)
                     }
                 } header: {
-                    Text("Dónde lo guardás")
+                    Text("Dónde lo guardás").lumbreSectionTitle()
                 }
 
                 Section {
@@ -177,7 +177,7 @@ struct SaveSparkSheet: View {
                         }
                     }
                 } header: {
-                    Text("Nuevo proyecto")
+                    Text("Nuevo proyecto").lumbreSectionTitle()
                 } footer: {
                     if !canCreateProject {
                         Text("Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.")

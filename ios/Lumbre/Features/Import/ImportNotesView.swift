@@ -328,7 +328,7 @@ struct ImportNotesView: View {
                 }
             }
         } header: {
-            Text("Notas largas")
+            Text("Notas largas").lumbreSectionTitle()
         }
         .listRowBackground(Palette.surfaceAlt)
     }
