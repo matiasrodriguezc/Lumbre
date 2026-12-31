@@ -15,8 +15,8 @@ Todo lo visual y el copy de Lumbre. Las reglas (color, tipografía, voz, mundo d
 | `prototipo/` | Prototipo navegable del loop con selector iOS/Android (`index.html`) y la propuesta de qué puede hacer el invitado (`invitado.md`, a confirmar) | 14 · MAT-223 |
 | `test/` | Kit del test con 5 personas: guion (`guion.md`), el ícono solo (`icono.html`) y la planilla (`resultados.csv`) | 15 · MAT-224, MAT-210 |
 | `shared/` | Base de los mockups: `maqueta.css` (teléfono, barras, sheets, piezas), `maqueta.js` (tema, plataforma, nodos de las listas), `arte.js` (los SVG de la identidad, generado por `arte.py`) y `plantilla.html`. Todavía dibujan las piezas de la identidad neuronal anterior: las del cuervo están en `exploraciones/universo-cuervo/` | — |
-| `propuestas/` | Propuestas de diseño anteriores | — |
 | `exploraciones/` | Exploraciones de símbolo (diciembre de 2026), con el cuervo elegido en `opciones-cuervo/final.html`, y el universo del cuervo aprobado en `universo-cuervo/` (reveal, gestos, pestañas, fondos y estados vacíos) | 94, 95b |
+| `exploraciones/_archivo/` | Lo descartado, solo como registro: otras opciones de símbolo (`opciones-animales/`, `opciones-logo/`, `opciones-razorbill/`, `prueba-logo.html`), el planificador como chat, el proyecto exportado con su `tokens.json` viejo (`project/`; la fuente única es `system/tokens.json`), la propuesta `lumbre-gris.html` y el export del backlog (`backlog.csv`; manda Linear). No se enlaza desde nada vivo | — |
 
 ## Cómo ver los mockups
 
