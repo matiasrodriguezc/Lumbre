@@ -495,7 +495,13 @@ struct TodayView: View {
 
     /// Segunda chance (paso 104): el primer gancho no sirvió y quedan reintentos sin cupo.
     private func retryState(retries: Int) -> some View {
-        VStack(alignment: .leading, spacing: Space.s3) {
+        VStack(spacing: Space.s3) {
+            // El cuervo no se va: el gancho que no sirvió queda tirado al pie y vuelve a otra horquilla.
+            CrowTriesAgain()
+                .frame(maxWidth: 360)
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, Space.s4)
+                .id(visits)
             Text("Probemos con otro")
                 .font(.headline)
                 .foregroundStyle(Palette.ink)
@@ -508,6 +514,7 @@ struct TodayView: View {
             }
             .font(.callout)
             .foregroundStyle(Palette.inkMuted)
+            .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             Button(action: requestRetry) {
                 HStack(spacing: Space.s2) {
@@ -521,6 +528,7 @@ struct TodayView: View {
             }
             .buttonStyle(.lumbre(.primary, fullWidth: true))
             .disabled(isRequestingExtra)
+            .padding(.top, Space.s4)
             if let extraError {
                 ActionNotice(text: "\(extraError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
             }
@@ -822,4 +830,30 @@ struct SparkRow: View {
     TodayView()
         .environment(AppModel())
         .preferredColorScheme(.light)
+}
+
+/// "Probemos con otro" (paso 104): la misma escena de Hoy, el cuervo que llega a una horquilla, con el gancho que no
+/// sirvió tirado al pie de la rama, en gris. Así el segundo intento sigue en el mismo lugar del cuento.
+private struct CrowTriesAgain: View {
+    var body: some View {
+        CrowArrivesAtFork()
+            .padding(.bottom, Space.s8)
+            .overlay(alignment: .bottom) {
+                GeometryReader { proxy in
+                    let ground = proxy.size.height - Space.s2
+                    Capsule()
+                        .fill(Palette.border.opacity(0.6))
+                        .frame(width: proxy.size.width * 0.34, height: 2)
+                        .position(x: proxy.size.width * 0.27, y: ground)
+                    // Acostado sobre el suelo, debajo de la rama, con el gancho hacia el cuervo.
+                    HookGlyph()
+                        .foregroundStyle(Palette.inkMuted.opacity(0.55))
+                        .frame(width: proxy.size.width * 0.2)
+                        .rotationEffect(.degrees(172))
+                        .position(x: proxy.size.width * 0.26, y: ground - 6)
+                }
+            }
+            .accessibilityElement()
+            .accessibilityLabel(Text("El cuervo vuelve a la rama por otra horquilla"))
+    }
 }

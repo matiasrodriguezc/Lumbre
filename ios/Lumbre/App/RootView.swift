@@ -557,8 +557,9 @@ private struct AppToastView: View {
                 .foregroundStyle(Palette.ink)
                 .padding(.horizontal, Space.s5)
                 .padding(.vertical, Space.s3)
+                // Sin borde: el aviso se apoya solo en el tono y una sombra muy suave.
                 .background(Palette.surfaceAlt, in: Capsule())
-                .overlay(Capsule().strokeBorder(Palette.border, lineWidth: 1))
+                .shadow(color: .black.opacity(0.08), radius: 12, y: 4)
                 .padding(.horizontal, Space.s6)
                 .padding(.bottom, Space.s10 + Space.s10 + Space.s4)
                 .id(toast.id)
