@@ -176,12 +176,14 @@ struct SparkActions: View {
 
     @ViewBuilder
     private func planButton(_ role: LumbreButtonStyle.Variant) -> some View {
-        if appModel.isPro, let onPlan {
+        // Pro, o free con la prueba del planificador (paso 103): el planificador decide si la prueba alcanza esta chispa.
+        let canOpen = appModel.isPro || (!appModel.isGuest && FeatureFlag.freePlannerTrial.isEnabled)
+        if canOpen, let onPlan {
             Button(action: onPlan) {
                 Label("Planificar", systemImage: "text.bubble")
             }
             .buttonStyle(.lumbre(role, fullWidth: true))
-        } else if appModel.isPro {
+        } else if canOpen {
             NavigationLink(value: SparkRoute.planner(spark.id, entry: "spark_detail")) {
                 Label("Planificar", systemImage: "text.bubble")
             }

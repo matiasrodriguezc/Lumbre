@@ -436,7 +436,18 @@
         {"id": "planificador.room.plan_desc_v3", "es": "El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás.", "en": "The dream, the plan in five steps, the three holes, your instinct and the room you skip.", "note": "Planificador v3 (paso 100), flag planner_v3."},
         {"id": "planificador.principles.title", "es": "Ya planificaste tres ideas", "en": "You've planned three ideas", "note": "Principios propios (paso 101), flag own_principles."},
         {"id": "planificador.principles.body", "es": "¿Con qué criterio decidís si una idea vale la pena? Escribí dos o tres principios y el planificador los va a usar para preguntarte.", "en": "How do you decide whether an idea is worth it? Write two or three principles and the planner will use them to ask you questions.", "note": "Principios propios (paso 101), flag own_principles."},
-        {"id": "planificador.principles.write", "es": "Escribirlos", "en": "Write them", "note": "Principios propios (paso 101), flag own_principles."}
+        {"id": "planificador.principles.write", "es": "Escribirlos", "en": "Write them", "note": "Principios propios (paso 101), flag own_principles."},
+        {"id": "planificador.trial.notice_title", "es": "Una prueba, una chispa", "en": "One trial, one spark", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.notice_body", "es": "El cuervo de Nueva Caledonia prueba una ramita antes de hacerla herramienta. Acá tenés %lld mensajes para llevar esta chispa a un plan, una sola vez.", "en": "A New Caledonian crow tests a twig before it turns it into a tool. Here you get %lld messages to take this spark to a plan, just once.", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.notice_note", "es": "La prueba queda con la primera chispa que planifiques.", "en": "The trial stays with the first spark you plan.", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.quota_one", "es": "Te queda 1 de %lld de la prueba", "en": "1 of %lld trial messages left", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.quota", "es": "Te quedan %lld de %lld de la prueba", "en": "%1$lld of %2$lld trial messages left", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.end_title", "es": "Hasta acá llegó la prueba", "en": "That’s the end of the trial", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.end_body", "es": "La herramienta ya tiene forma. Con Lumbre Pro seguís con esta chispa y con todas las que vengan.", "en": "The tool has taken shape. With Lumbre Pro you keep going with this spark and every one that comes next.", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.used_title", "es": "Ya usaste tu prueba", "en": "You’ve used your trial", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.used_body", "es": "La usaste con «%@». Para planificar esta chispa y las que vengan, pasate a Lumbre Pro.", "en": "You used it on “%@”. To plan this spark and the ones that come next, switch to Lumbre Pro.", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.used_body_untitled", "es": "Para planificar esta chispa y las que vengan, pasate a Lumbre Pro.", "en": "To plan this spark and the ones that come next, switch to Lumbre Pro.", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.trial.back", "es": "Volver a «%@»", "en": "Back to “%@”", "note": "Paso 103: prueba del planificador en free."}
       ]
     },
     {
@@ -686,7 +697,8 @@
         {"id": "perfil.principles.intro", "es": "Dos o tres frases con las que decidís si una idea vale la pena. El planificador las usa para preguntarte, nunca para decidir por vos.", "en": "Two or three sentences you use to decide whether an idea is worth it. The planner uses them to ask you questions, never to decide for you.", "note": "Principios propios (paso 101), flag own_principles."},
         {"id": "perfil.principles.field", "es": "Principio %lld", "en": "Principle %lld", "note": "Principios propios (paso 101), flag own_principles."},
         {"id": "perfil.principles.example", "es": "Por ejemplo: «Nada que no pueda explicar en una frase» o «Primero lo que se puede probar esta semana».", "en": "For example: \"Nothing I can't explain in one sentence\" or \"First, what I can test this week.\"", "note": "Principios propios (paso 101), flag own_principles."},
-        {"id": "perfil.principles.limit", "es": "Hasta %lld caracteres.", "en": "Up to %lld characters.", "note": "Principios propios (paso 101), flag own_principles."}
+        {"id": "perfil.principles.limit", "es": "Hasta %lld caracteres.", "en": "Up to %lld characters.", "note": "Principios propios (paso 101), flag own_principles."},
+        {"id": "perfil.quota.planner_trial", "es": "Prueba del planificador", "en": "Planner trial", "note": "Paso 103: prueba del planificador en free."}
       ]
     },
     {

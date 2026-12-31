@@ -56,6 +56,8 @@ public protocol LumbreAPI: Sendable {
     func weeklySummary() async throws -> WeeklySummary?
     /// La pregunta de seguimiento vencida ("¿hiciste algo con esto?"), si hay.
     func pendingFollowup() async throws -> IdeaFollowup?
+    /// Prueba del planificador en free (paso 103). Nil para Pro o si no hay prueba.
+    func plannerTrial() async throws -> PlannerTrial?
     func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws
     /// Chispas anteriores, de la más nueva a la más vieja.
     func recentSparks() async throws -> [Spark]
@@ -182,6 +184,7 @@ extension LumbreAPI {
     /// Por defecto no hay resumen semanal ni seguimiento (dobles de los tests).
     public func weeklySummary() async throws -> WeeklySummary? { nil }
     public func pendingFollowup() async throws -> IdeaFollowup? { nil }
+    public func plannerTrial() async throws -> PlannerTrial? { nil }
     public func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws {}
 
     /// Por defecto, ninguna idea con plan (dobles de los tests).

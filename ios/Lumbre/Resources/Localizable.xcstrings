@@ -2427,6 +2427,17 @@
         }
       }
     },
+    "El cuervo de Nueva Caledonia prueba una ramita antes de hacerla herramienta. Acá tenés %lld mensajes para llevar esta chispa a un plan, una sola vez." : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.notice_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A New Caledonian crow tests a twig before it turns it into a tool. Here you get %lld messages to take this spark to a plan, just once."
+          }
+        }
+      }
+    },
     "El dictado no está disponible" : {
       "comment" : "[capturar.dictate.unavailable]",
       "localizations" : {
@@ -3508,6 +3519,17 @@
         }
       }
     },
+    "Hasta acá llegó la prueba" : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.end_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That’s the end of the trial"
+          }
+        }
+      }
+    },
     "Historia" : {
       "comment" : "[perfiles.cat.history]",
       "localizations" : {
@@ -3905,6 +3927,17 @@
         }
       }
     },
+    "La herramienta ya tiene forma. Con Lumbre Pro seguís con esta chispa y con todas las que vengan." : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.end_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The tool has taken shape. With Lumbre Pro you keep going with this spark and every one that comes next."
+          }
+        }
+      }
+    },
     "La mayoría la elige a la mañana, antes de arrancar el día. La podés cambiar en Perfil." : {
       "comment" : "[onboarding.hour.tip]",
       "localizations" : {
@@ -3923,6 +3956,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The remaining note stays on your phone and joins your collection tomorrow."
+          }
+        }
+      }
+    },
+    "La prueba queda con la primera chispa que planifiques." : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.notice_note]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The trial stays with the first spark you plan."
           }
         }
       }
@@ -3978,6 +4022,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The store couldn't verify the purchase. Try again or tap Restore purchases."
+          }
+        }
+      }
+    },
+    "La usaste con «%@». Para planificar esta chispa y las que vengan, pasate a Lumbre Pro." : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.used_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You used it on “%@”. To plan this spark and the ones that come next, switch to Lumbre Pro."
           }
         }
       }
@@ -5341,6 +5396,17 @@
         }
       }
     },
+    "Para planificar esta chispa y las que vengan, pasate a Lumbre Pro." : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.used_body_untitled]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To plan this spark and the ones that come next, switch to Lumbre Pro."
+          }
+        }
+      }
+    },
     "Para publicaciones" : {
       "comment" : "Selector de formato en la hoja de la tarjeta para compartir. [widget.share_feed]",
       "localizations" : {
@@ -5937,6 +6003,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unlimited projects"
+          }
+        }
+      }
+    },
+    "Prueba del planificador" : {
+      "comment" : "Paso 103: prueba del planificador en free. [perfil.quota.planner_trial]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planner trial"
           }
         }
       }
@@ -6750,6 +6827,17 @@
         }
       }
     },
+    "Te queda 1 de %lld de la prueba" : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.quota_one]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 of %lld trial messages left"
+          }
+        }
+      }
+    },
     "Te queda 1 este mes" : {
       "comment" : "[planificador.cupo.uno]",
       "localizations" : {
@@ -6835,6 +6923,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Te quedan %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Te quedan %lld de %lld de la prueba" : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.quota]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld trial messages left"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Te quedan %1$lld de %2$lld de la prueba"
           }
         }
       }
@@ -7554,6 +7659,17 @@
         }
       }
     },
+    "Una prueba, una chispa" : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.notice_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One trial, one spark"
+          }
+        }
+      }
+    },
     "Uno o varios archivos .md desde Archivos." : {
       "comment" : "[importar.source.markdown_detail]",
       "localizations" : {
@@ -7697,6 +7813,17 @@
         }
       }
     },
+    "Volver a «%@»" : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.back]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to “%@”"
+          }
+        }
+      }
+    },
     "Voz" : {
       "comment" : "[capturar.kind.voice]",
       "localizations" : {
@@ -7836,6 +7963,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You've used today's extra sparks. More tomorrow."
+          }
+        }
+      }
+    },
+    "Ya usaste tu prueba" : {
+      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.used_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’ve used your trial"
           }
         }
       }

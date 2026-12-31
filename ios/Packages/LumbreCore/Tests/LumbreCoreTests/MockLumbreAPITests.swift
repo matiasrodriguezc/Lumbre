@@ -70,14 +70,15 @@ import Testing
         #expect(try await guest.concepts().isEmpty)
     }
 
-    @Test func plannerRequiresPro() async throws {
+    /// Free tiene la prueba del planificador (paso 103) en modo rápido; el plan profundo sigue siendo Pro.
+    @Test func deepPlannerRequiresPro() async throws {
         let spark = try #require(try await api.today().spark)
         await #expect(throws: LumbreAPIError.proRequired) {
-            for try await _ in api.sendPlannerMessage(sparkID: spark.id, text: "Hola", mode: .quick) {}
+            for try await _ in api.sendPlannerMessage(sparkID: spark.id, text: "Hola", mode: .deep) {}
         }
         try await api.setPlanForDevelopment(.pro)
         var reply = ""
-        for try await chunk in api.sendPlannerMessage(sparkID: spark.id, text: "Hola", mode: .quick) { reply += chunk }
+        for try await chunk in api.sendPlannerMessage(sparkID: spark.id, text: "Hola", mode: .deep) { reply += chunk }
         #expect(!reply.isEmpty)
         #expect(try await api.plannerMessages(sparkID: spark.id).count == 2)
     }

@@ -125,6 +125,11 @@ public final class MockLumbreAPI: LumbreAPI {
         return await store.pendingFollowup()
     }
 
+    public func plannerTrial() async throws -> PlannerTrial? {
+        try await wait()
+        return await store.plannerTrial()
+    }
+
     public func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws {
         try await wait()
         await store.answerFollowup(id: id)
@@ -257,7 +262,11 @@ public final class MockLumbreAPI: LumbreAPI {
         return AsyncThrowingStream { continuation in
             let task = Task {
                 do {
-                    guard await store.profile.isPro else { throw LumbreAPIError.proRequired }
+                    if await !store.profile.isPro {
+                        // Prueba en free (paso 103): un solo hilo, 10 mensajes, sin plan profundo.
+                        guard mode == .quick else { throw LumbreAPIError.proRequired }
+                        try await store.useTrial(sparkID: sparkID)
+                    }
                     let history = await store.messages[sparkID] ?? []
                     await store.appendMessage(sparkID: sparkID, role: .user, content: text, mode: mode)
                     let reply = if let lens {
@@ -338,6 +347,25 @@ private actor MockStore {
     }
 
     func answerFollowup(id: IdeaFollowup.ID) { followupAnswered = true }
+
+    /// Prueba del planificador en free (paso 103): 10 mensajes atados a la primera chispa.
+    static let trialTotal = 10
+    var trialSparkID: Spark.ID?
+    var trialUsed = 0
+
+    func plannerTrial() -> PlannerTrial? {
+        guard profile.plan == .free else { return nil }
+        let title = trialSparkID.flatMap { id in sparks.first { $0.id == id }?.title }
+        return PlannerTrial(sparkID: trialSparkID, sparkTitle: title, remaining: max(0, Self.trialTotal - trialUsed), total: Self.trialTotal)
+    }
+
+    func useTrial(sparkID: Spark.ID) throws {
+        guard profile.plan == .free else { throw LumbreAPIError.proRequired }
+        if let trialSparkID, trialSparkID != sparkID { throw LumbreAPIError.proRequired }
+        guard trialUsed < Self.trialTotal else { throw LumbreAPIError.quotaExceeded }
+        trialSparkID = sparkID
+        trialUsed += 1
+    }
 
     init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false, plannedIdeas: Int = 0, weekly: Bool = false) {
         runwayOverride = runwayDays
@@ -424,7 +452,8 @@ private actor MockStore {
                     Credit(kind: .distill, period: "month", max: 5, remaining: 3),
                     Credit(kind: .sparkExtra, period: "day", max: 2, remaining: extraRemaining),
                     Credit(kind: .importNotes, period: "total", max: importLimit, remaining: max(0, importLimit - importsUsed)),
-                    Credit(kind: .projects, period: "total", max: 1, remaining: max(0, 1 - projects.count))]
+                    Credit(kind: .projects, period: "total", max: 1, remaining: max(0, 1 - projects.count)),
+                    Credit(kind: .planner, period: "total", max: Self.trialTotal, remaining: max(0, Self.trialTotal - trialUsed))]
         case .pro:
             return [Credit(kind: .capture, period: "day", max: 200, remaining: 200 - capturesToday),
                     Credit(kind: .distill, period: "month", max: 300, remaining: 287),

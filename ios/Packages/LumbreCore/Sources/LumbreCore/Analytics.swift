@@ -68,6 +68,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
     case weeklySummaryOpened(sparks: Int)
     case weeklySummarySparkOpened(recommended: Bool)
     case ideaFollowupShown(attempt: Int)
+    case plannerTrialNoticeShown
+    case plannerTrialEnded(sparkMessages: Int)
     case markdownExported(object: String)
     // Pro
     case paywallShown(trigger: String, variant: String)
@@ -127,6 +129,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .weeklySummaryOpened: "weekly_summary_opened"
         case .weeklySummarySparkOpened: "weekly_summary_spark_opened"
         case .ideaFollowupShown: "idea_followup_shown"
+        case .plannerTrialNoticeShown: "planner_trial_notice_shown"
+        case .plannerTrialEnded: "planner_trial_ended"
         case .markdownExported: "markdown_exported"
         case .paywallShown: "paywall_shown"
         case .paywallDismissed: "paywall_dismissed"
@@ -141,7 +145,7 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// Propiedades del evento, con los nombres y valores de `docs/analytics.md`.
     public var properties: [String: AnalyticsValue] {
         switch self {
-        case .onboardingStarted, .guestEntered, .sparkOriginOpened:
+        case .onboardingStarted, .guestEntered, .sparkOriginOpened, .plannerTrialNoticeShown:
             [:]
         case let .onboardingStepCompleted(step, index):
             ["step": .string(step), "step_index": .int(index)]
@@ -227,6 +231,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["recommended": .bool(recommended)]
         case let .ideaFollowupShown(attempt):
             ["attempt": .int(attempt)]
+        case let .plannerTrialEnded(sparkMessages):
+            ["messages": .int(sparkMessages)]
         case let .markdownExported(object):
             ["object": .string(object)]
         case let .paywallShown(trigger, variant):
@@ -402,6 +408,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case ownPrinciples = "own_principles"
     /// Resumen semanal con elección y seguimiento (paso 102): tarjeta del domingo en Hoy y "¿hiciste algo con esto?".
     case weeklySummary = "weekly_summary"
+    /// Prueba del planificador en free (paso 103): un hilo de unos 10 mensajes, una sola vez; el segundo lleva a Pro.
+    case freePlannerTrial = "free_planner_trial"
 
     public var defaultValue: Bool { true }
 

@@ -160,6 +160,11 @@ export async function consumeCredit(userId: string, kind: string): Promise<boole
   return await rpc<boolean>(admin(), "consume_credit", { p_user: userId, p_kind: kind });
 }
 
+/** Prueba del planificador en free (paso 103): ata la prueba a la chispa. "used" si ya se usó con otra. */
+export async function claimPlannerTrial(userId: string, sparkId: string): Promise<"started" | "continued" | "used"> {
+  return await rpc<"started" | "continued" | "used">(admin(), "claim_planner_trial", { p_user: userId, p_spark: sparkId });
+}
+
 export async function refundCredit(userId: string, kind: string): Promise<void> {
   try {
     await rpc<boolean>(admin(), "refund_credit", { p_user: userId, p_kind: kind });

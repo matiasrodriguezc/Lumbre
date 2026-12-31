@@ -236,6 +236,13 @@ public struct SupabaseLumbreAPI: LumbreAPI {
         }
     }
 
+    public func plannerTrial() async throws -> PlannerTrial? {
+        try await perform {
+            let data = try await client.rpc("planner_trial").execute().data
+            return try decode([PlannerTrialDTO].self, data).first?.model
+        }
+    }
+
     public func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws {
         try await perform {
             _ = try await client.rpc("answer_followup", params: AnswerFollowupParams(p_id: id, p_answer: answer.rawValue)).execute()

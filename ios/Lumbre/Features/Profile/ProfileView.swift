@@ -224,7 +224,7 @@ struct ProfileView: View {
                 ForEach(visibleCredits, id: \.kind) { credit in
                     CreditRow(credit: credit)
                 }
-                if !appModel.isPro && !credits.contains(where: { $0.kind == .planner }) {
+                if !appModel.isPro && !visibleCredits.contains(where: { $0.kind == .planner }) {
                     LabeledContent("Planificador") {
                         Text("Con Pro")
                             .foregroundStyle(Palette.proText)
@@ -241,6 +241,8 @@ struct ProfileView: View {
         var order: [CreditKind] = [.capture, .distill, .sparkExtra, .planner, .plannerDeep]
         if FeatureFlag.importNotes.isEnabled { order.append(.importNotes) }
         return order.compactMap { kind in credits.first { $0.kind == kind } }
+            // La prueba del planificador en free (cupo "total") solo se ve con su flag.
+            .filter { $0.kind != .planner || $0.period != "total" || FeatureFlag.freePlannerTrial.isEnabled }
     }
 
     // MARK: Apariencia
@@ -445,7 +447,7 @@ private struct CreditRow: View {
         case .capture: "Capturas de hoy"
         case .distill: "Conceptualizaciones del mes"
         case .sparkExtra: "Chispas extra de hoy"
-        case .planner: "Planificador este mes"
+        case .planner: credit.period == "total" ? "Prueba del planificador" : "Planificador este mes"
         case .plannerDeep: "Planes profundos este mes"
         case .projects: "Proyectos"
         case .importNotes: "Notas para importar"

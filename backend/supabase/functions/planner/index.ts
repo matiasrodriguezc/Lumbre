@@ -1,6 +1,9 @@
 // POST /planner — mensaje al planificador (Pro), con la respuesta en streaming (SSE: delta, done, error).
 //
-// - Descuenta `planner` (rápido) o `planner_deep` (plan profundo). Invitado: 403 account_required; free: 402 pro_required.
+// - Descuenta `planner` (rápido) o `planner_deep` (plan profundo). Invitado: 403 account_required.
+// - Free (paso 103, flag free_planner_trial en la app): una prueba de un solo hilo. El cupo es `planner` con período
+//   'total' en plan_limits (unos 10 mensajes, no se renueva) y la prueba queda atada a la primera chispa. Otra chispa,
+//   o plan profundo: 402 pro_required.
 //   Sin consentimiento para la IA (profiles.ai_consent_at): 403 ai_consent_required, antes de cobrar.
 // - Contexto fijo del hilo (perfil, chispa, conceptos y proyecto) con prompt caching; después el resumen
 //   incremental y los últimos mensajes. Cada 10 mensajes nuevos se resume lo viejo.
@@ -51,6 +54,7 @@ import { asPromptData } from "../_shared/text.ts";
 import {
   admin,
   background,
+  claimPlannerTrial,
   consumeCredit,
   dbError,
   effectivePlan,
@@ -132,6 +136,12 @@ Deno.serve(handler("planner", async (req) => {
   if (inputCheck.flagged) throw new ApiError("invalid_request");
 
   const analytics = new Analytics();
+  // Prueba en free: un solo hilo. Se ata antes de cobrar para que otra chispa no gaste un mensaje.
+  if (plan === "free") {
+    const trial = await claimPlannerTrial(user.id, spark.id);
+    if (trial === "used") throw new ApiError("pro_required");
+    if (trial === "started") analytics.track("planner_trial_started", user.id, { method, mode });
+  }
   if (!(await consumeCredit(user.id, kind))) {
     analytics.track("quota_reached", user.id, { kind, plan });
     await background(analytics.flush());

@@ -289,9 +289,10 @@ Lo demás de la versión 1.1 en adelante (F9) se planifica aparte después del l
   Decidido el 2026-12-30; es el resumen semanal de la 1.1. Compara las chispas guardadas de la semana con preguntas fijas del oficio (¿hay insight? ¿es idea o ejecución? ¿da para muchas piezas? ¿se distingue de lo que ya existe?) y recomienda cuál seguir, con razones y sin puntajes. Seguimiento: push en las fechas del plan del planificador ("¿hiciste algo con esto?"), que deja de preguntar tras 2 silencios seguidos. Las respuestas alimentan la métrica nueva de §13.
   Necesita: paso 100 (planes con fechas).
   Listo cuando: el resumen llega una vez por semana con una recomendación y el seguimiento registra respuestas en PostHog.
-- [ ] **103. Prueba del planificador en free** · MAT-332 · flag `free_planner_trial`
+- [x] **103. Prueba del planificador en free** · MAT-332 · flag `free_planner_trial`
   Decidido el 2026-12-30: un hilo de unos 10 mensajes, una sola vez, en `plan_limits`. Antes de usarlo, la app avisa que es la prueba; al querer un segundo, se ofrece Pro.
   Listo cuando: un usuario free puede abrir un hilo, el segundo lleva al paywall y el evento de conversión está en PostHog.
+  Hecho el 2026-12-30: `plan_limits` (`free`, `planner`, `total`, 10) y `claim_planner_trial()` atan la prueba a la primera chispa antes de cobrar; otra chispa o el plan profundo devuelven `pro_required`. En la app: aviso con el cuervo, contador «Te quedan N de 10 de la prueba», tarjeta de cierre, estado «Ya usaste tu prueba» y fila en Perfil. Eventos `planner_trial_started`, `planner_trial_notice_shown`, `planner_trial_ended` y paywall con `trigger` `planner_trial` y `planner_trial_end`. Probado: 79 tests de Deno, 169 de LumbreCore y el recorrido completo en el simulador. Falta correr pgTAP 20 (sin Docker, CI frenado por H13).
 - [ ] **104. Segunda chance en el onboarding** · MAT-333 · flag `onboarding_retry`
   Decidido el 2026-12-30: si la primera chispa del onboarding no sirve, se pueden pedir 2 más sin gastar cupo.
   Listo cuando: marcar "No me sirve" en la primera chispa ofrece otra, hasta 2, sin tocar el cupo diario.

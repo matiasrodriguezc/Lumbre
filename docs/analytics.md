@@ -180,6 +180,9 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `weekly_summary_generated` | S | `sparks` | Se generó el resumen de la semana (una vez por semana como mucho, flag `weekly_summary`) |
 | `weekly_summary_notification_sent` | S | — | Se mandó la push del resumen (domingo, a la hora de la chispa) |
 | `weekly_summary_shown` | A | `sparks` | La tarjeta del resumen se vio en Hoy |
+| `planner_trial_started` | S | `method`, `mode` | Un usuario free manda el primer mensaje de su prueba del planificador (paso 103) |
+| `planner_trial_notice_shown` | A | — | Se vio el aviso «Una prueba, una chispa» antes de usar la prueba |
+| `planner_trial_ended` | A | `messages` | La prueba llegó a 0 y se muestra la tarjeta de cierre |
 | `weekly_summary_opened` | A | `sparks` | Abre "Comparar" (las cuatro preguntas para cada chispa) |
 | `weekly_summary_spark_opened` | A | `recommended` | Abre una chispa desde el resumen (si era la recomendada) |
 | `idea_followup_notification_sent` | S | `attempt`: `1`, `2` | Se mandó la push de seguimiento (7 y 21 días después de la primera respuesta del planificador) |
@@ -193,7 +196,7 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 
 | Evento | Fuente | Propiedades | Cuándo |
 |---|---|---|---|
-| `paywall_shown` | A | `trigger`: `planner`, `distill`, `extra_sparks`, `problem_mode`, `graph`, `settings`; `variant` | Se muestra el paywall (solo al tocar algo Pro) |
+| `paywall_shown` | A | `trigger`: `planner`, `planner_trial` (quiso un segundo hilo con la prueba usada), `planner_trial_end` (tarjeta de cierre de la prueba), `distill`, `extra_sparks`, `problem_mode`, `graph`, `settings`; `variant` | Se muestra el paywall (solo al tocar algo Pro) |
 | `paywall_dismissed` | A | `trigger`, `variant`, `seconds_visible` | Lo cierra sin comprar |
 | `purchase_started` | A | `product`: `monthly`, `annual`; `trigger`, `variant` | Toca comprar |
 | `purchase_restored` | A | `found` | Toca "Restaurar compras" |
@@ -237,6 +240,7 @@ Se arman en PostHog en el paso 44 y se validan con los primeros datos de TestFli
 5. **Captura:** `capture_opened` → `capture_submitted` → `concept_saved`, separado por `entry` y `source_type`. Incluye aceptación de categoría y borradores resueltos.
 6. **Chispas y calidad:** feedback por motivo, por modo, por `distance_percentile` y según si usa un concepto de la biblioteca; apertura de push según la hora.
 7. **Pro:** `paywall_shown` por `trigger` → `purchase_started` → prueba iniciada → pago.
+   Prueba del planificador en free: `planner_trial_started` → `planner_trial_ended` → `paywall_shown` con `trigger` `planner_trial_end` o `planner_trial` → `purchase_started`.
 8. **Beta (F4):** cohorte de TestFlight externo, D7 y porcentaje con al menos una idea guardada en la primera semana. Es la compuerta que decide si se hace Android.
 
 El costo de IA no va en PostHog: sale de `llm_calls` en el tablero del paso 38.

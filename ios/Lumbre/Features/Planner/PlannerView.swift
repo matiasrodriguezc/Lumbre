@@ -2,7 +2,8 @@ import LumbreCore
 import LumbreDesign
 import SwiftUI
 
-/// Planificador Pro: chat anclado a una chispa. Conoce el perfil, las dos neuronas y el circuito.
+/// Planificador Pro: chat anclado a una chispa. Conoce el perfil, los dos hallazgos y el proyecto.
+/// Con el flag `free_planner_trial`, free tiene una prueba de un solo hilo (unos 10 mensajes); el segundo lleva a Pro.
 /// Con el flag `planner_disney`, guía con el método de los tres cuartos de Walt Disney: Soñador, Realista, Crítico y síntesis.
 /// Con el flag `planner_lenses`, suma tres lentes: la chispa como modelo de negocio, trama o post (planner_lens.v1).
 struct PlannerView: View {
@@ -31,14 +32,26 @@ struct PlannerView: View {
     /// Ideas con plan (paso 101): con 3, se piden los principios propios una sola vez.
     @State private var plannedIdeas = 0
     @State private var isWritingPrinciples = false
+    /// Prueba del planificador en free (paso 103): un hilo, unos 10 mensajes, atado a la primera chispa.
+    @State private var trial: PlannerTrial?
+    @State private var trialLoaded = false
+    @State private var didOfferProForTrial = false
     @FocusState private var isComposing: Bool
 
     private static let bottomID = "bottom"
 
     var body: some View {
         Group {
-            if !appModel.isPro {
+            if !appModel.isPro && !offersTrial {
                 lockedState
+            } else if offersTrial && !trialLoaded {
+                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if offersTrial && !inTrial {
+                if let trial {
+                    ScrollView { PlannerTrialUsedState(trial: trial) { appModel.presentPaywall(trigger: "planner_trial") } }
+                } else {
+                    lockedState
+                }
             } else if let loadError {
                 ScrollView { LoadErrorView(error: loadError) { Task { await load() } } }
             } else {
@@ -93,6 +106,7 @@ struct PlannerView: View {
                     if isLoading {
                         ProgressView().frame(maxWidth: .infinity).padding(.top, Space.s8)
                     } else if messages.isEmpty && pending == nil {
+                        if inTrial, let trial, trial.isUnused { PlannerTrialNotice(total: trial.total) }
                         if usesDisney { disneyIntro } else { emptyHint }
                         if usesDisney && usesLenses { lensIntro }
                     }
@@ -138,7 +152,15 @@ struct PlannerView: View {
             .onChange(of: pending?.answer) { scrollToBottom(proxy, animated: false) }
             // El pedido de principios llega después de cargar el hilo: que se vea.
             .onChange(of: showsPrinciplesPrompt) { _, shows in if shows { scrollToBottom(proxy) } }
-            .safeAreaInset(edge: .bottom) { composer }
+            .safeAreaInset(edge: .bottom) {
+                if trialEnded {
+                    PlannerTrialEnd { appModel.presentPaywall(trigger: "planner_trial_end") }
+                        .padding(.horizontal, Space.s4)
+                        .padding(.bottom, Space.s2)
+                } else {
+                    composer
+                }
+            }
         }
     }
 
@@ -298,7 +320,10 @@ struct PlannerView: View {
             : AnyLayout(HStackLayout(spacing: Space.s2))
         return layout {
             modeOption(.quick, title: "Rápido")
-            modeOption(.deep, title: "Plan profundo")
+            // En la prueba de free no hay plan profundo.
+            if !inTrial {
+                modeOption(.deep, title: "Plan profundo")
+            }
             if !isLargeText {
                 Spacer(minLength: Space.s2)
             }
@@ -348,6 +373,11 @@ struct PlannerView: View {
 
     /// "Te quedan 280 · 58 profundos este mes".
     private var quotaText: Text? {
+        if inTrial, let trial {
+            return trial.remaining == 1
+                ? Text("Te queda 1 de \(trial.total) de la prueba")
+                : Text("Te quedan \(trial.remaining) de \(trial.total) de la prueba")
+        }
         let quick = credits.first { $0.kind == .planner }
         let deep = credits.first { $0.kind == .plannerDeep }
         switch mode {
@@ -568,8 +598,35 @@ struct PlannerView: View {
             loadError = error
         }
         isLoading = false
+        await loadTrial()
         await loadCredits()
         await refreshPlannedIdeas()
+    }
+
+    /// La prueba del planificador se ofrece a free con el flag (no a invitados ni a Pro).
+    private var offersTrial: Bool {
+        !appModel.isPro && !appModel.isGuest && FeatureFlag.freePlannerTrial.isEnabled
+    }
+
+    /// Esta chispa está usando (o puede usar) la prueba.
+    private var inTrial: Bool { offersTrial && (trial?.covers(sparkID) ?? false) }
+
+    /// Se gastaron los mensajes de la prueba con esta chispa: el composer deja lugar al cierre.
+    private var trialEnded: Bool { inTrial && (trial?.isExhausted ?? false) && !isStreaming }
+
+    private func loadTrial() async {
+        guard offersTrial else { return }
+        let before = trial
+        if let fresh = try? await api.plannerTrial() { trial = fresh }
+        trialLoaded = true
+        if let trial, before?.isExhausted == false, trial.isExhausted, trial.sparkID == sparkID {
+            Analytics.track(.plannerTrialEnded(sparkMessages: trial.total))
+        }
+        // El segundo hilo es el momento de ofrecer Pro: el paywall se abre una vez, con el estado detrás.
+        if let trial, !trial.covers(sparkID), !didOfferProForTrial {
+            didOfferProForTrial = true
+            appModel.presentPaywall(trigger: "planner_trial")
+        }
     }
 
     private func loadCredits() async {
@@ -594,7 +651,7 @@ struct PlannerView: View {
         inlineError = nil
         didReport = false
         pending = (question, "")
-        let mode = mode
+        let mode = inTrial ? PlannerMode.quick : mode
         streamTask = Task {
             do {
                 for try await chunk in api.sendPlannerMessage(sparkID: sparkID, text: question, mode: mode, method: method, lens: lens) {
@@ -606,11 +663,20 @@ struct PlannerView: View {
             } catch LumbreAPIError.proRequired {
                 pending = nil
                 draft = question
-                appModel.presentPaywall(trigger: "planner")
+                if offersTrial {
+                    await loadTrial()
+                    if inTrial { appModel.presentPaywall(trigger: "planner_trial_end") }
+                } else {
+                    appModel.presentPaywall(trigger: "planner")
+                }
             } catch LumbreAPIError.accountRequired {
                 pending = nil
                 draft = question
                 appModel.presentAccount(trigger: "planner")
+            } catch LumbreAPIError.quotaExceeded where inTrial {
+                pending = nil
+                draft = question
+                await loadTrial()
             } catch LumbreAPIError.quotaExceeded {
                 pending = nil
                 draft = question
@@ -648,6 +714,7 @@ struct PlannerView: View {
             }
         }
         pending = nil
+        await loadTrial()
         await loadCredits()
         await refreshPlannedIdeas()
     }

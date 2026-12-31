@@ -208,6 +208,9 @@ paths:
       summary: Mensaje al planificador (Pro), con la respuesta en streaming
       description: |
         Descuenta `planner` (rápido, Haiku) o `planner_deep` (plan profundo, Sonnet). Sin cupo en el plan: 402 `pro_required`.
+        Free (paso 103): una prueba de un solo hilo, unos 10 mensajes en total (`planner` con período `total` en
+        `plan_limits`), atada a la primera chispa que planifica. Otra chispa o plan profundo: 402 `pro_required`.
+        El estado de la prueba sale de `rpc/planner_trial` (`spark_id`, `spark_title`, `remaining`, `total`; sin filas para Pro).
         El contexto fijo (perfil, los dos conceptos, la chispa y el proyecto) va con prompt caching;
         el hilo se resume de forma incremental cada 10 mensajes.
         Respuesta `text/event-stream` con eventos:
