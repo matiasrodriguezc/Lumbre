@@ -44,7 +44,7 @@ stepped = unary_union([crow_g, st])
 
 # E. Alas abiertas: sin herramienta, el cuervo se estira. Alas anchas, de ave de bosque (Kenward et al. 2004).
 wing = G.crow_wing()  # la misma ala del catálogo de movimiento
-wings = G.organic([crow_g.union(Point(eye).buffer(G.CROW_EYE_R + .1, 16)), wing], 1.2, 0.05)
+wings = G.organic([G.crow_solid(True).union(Point(eye).buffer(G.CROW_EYE_R + .1, 16)), wing], 1.2, 0.05)
 wings = wings.difference(Point(eye).buffer(G.CROW_EYE_R, 16))
 
 OPTS = [

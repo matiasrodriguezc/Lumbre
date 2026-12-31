@@ -18,6 +18,8 @@ INK, SPARK = "var(--ink)", "var(--spark)"
 T = G.taper
 
 head, body = G.crow_parts()
+_, body_open = G.crow_parts(True)
+folded = G.folded_wing()
 EYE, EYE_R, NECK = G.CROW_EYE, G.CROW_EYE_R, G.NECK
 stem, other, hook = G.fork_parts()
 tool = unary_union([stem, hook])
@@ -52,11 +54,13 @@ def crow(x, y, w, cls="", head_cls="", eye_cls="", asleep=False, with_wing=None)
     """El cuervo en su propio viewBox (120 × 112), para que las animaciones giren sobre el cuello o el ojo."""
     h = w * 112 / 120
     eye_fill = INK if asleep else SPARK
-    wing_svg = ""
+    wing_svg, body_svg = "", path(body)
     if with_wing:
+        # con el ala animada: cuerpo con la cola corta y el ala plegada como pieza aparte, que entra o sale
         wing_svg = f'<g class="{with_wing}" style="transform-origin:{SHOULDER[0]}px {SHOULDER[1]}px">{path(wing)}</g>'
+        body_svg = path(body_open) + f'<g class="{with_wing}-fold">{path(folded)}</g>'
     return (f'<svg class="{cls}" x="{x}" y="{y}" width="{w}" height="{h:.1f}" viewBox="0 0 120 112" overflow="visible">'
-            f'{wing_svg}{path(body)}<g class="{head_cls}" style="transform-origin:{NECK[0]}px {NECK[1]}px">{path(head)}'
+            f'{wing_svg}{body_svg}<g class="{head_cls}" style="transform-origin:{NECK[0]}px {NECK[1]}px">{path(head)}'
             f'<circle class="{eye_cls}" cx="{EYE[0]}" cy="{EYE[1]}" r="{EYE_R}" fill="{eye_fill}" style="transform-origin:{EYE[0]}px {EYE[1]}px"/></g></svg>')
 
 
@@ -282,6 +286,8 @@ svg g,svg circle,svg svg{transform-box:view-box}
 14%{transform:translate(120px,-26px) rotate(-6deg)}24%{transform:translate(60px,-20px) rotate(-6deg)}
 31%{transform:translate(16px,-8px) rotate(5deg)}35%{transform:translate(0,-2px) rotate(3deg)}38%{transform:translate(0,0) scaleY(.95)}42%,100%{transform:none;opacity:1}}
 .flap{animation:flap 3.2s infinite}
+.flap-fold{animation:foldin 3.2s infinite}@keyframes foldin{0%,34%{opacity:0}40%,100%{opacity:1}}
+.wing-open-fold{animation:foldout 3.2s infinite}@keyframes foldout{0%,9%{opacity:1}13%,92%{opacity:0}100%{opacity:1}}
 @keyframes flap{0%{transform:none}4%{transform:scaleY(.22)}8%{transform:none}12%{transform:scaleY(.22)}16%{transform:none}
 20%{transform:scaleY(.22)}24%{transform:none}31%{transform:rotate(-6deg) scale(1.03)}36%{transform:rotate(30deg) scale(.6);opacity:1}40%,100%{transform:rotate(58deg) scale(.35);opacity:0}}
 .tilt-last{animation:tilt3 3.2s infinite}@keyframes tilt3{0%,50%{transform:none}62%{transform:rotate(-11deg)}76%,100%{transform:none}}
@@ -295,7 +301,7 @@ svg g,svg circle,svg svg{transform-box:view-box}
 .sway{animation:sway 1.6s ease-in-out infinite alternate}
 @keyframes sway{0%{transform:translate(-18px,0) rotate(-16deg)}100%{transform:translate(18px,14px) rotate(16deg)}}
 .reduced *{animation:none!important;opacity:1}
-.reduced .fk-twig,.reduced .lid,.reduced .fall,.reduced .flap{opacity:0!important}
+.reduced .fk-twig,.reduced .lid,.reduced .fall,.reduced .flap,.reduced .wing-open-fold{opacity:0!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 """
 cards = []

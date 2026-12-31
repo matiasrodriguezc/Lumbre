@@ -208,6 +208,19 @@ El momento a nombrar: **dos hallazgos de mundos distintos se juntan y sale uno n
 
 ---
 
+## Chequeo de una lista externa (2026-12-30)
+
+Una lista armada con otra IA, revisada contra lo de arriba. Lo que ya estaba verificado no se repite.
+
+- **Ya confirmado arriba:** plumaje negro con reflejo violeta y azul (fuente secundaria), pico recto y grueso, campo binocular amplio y lado preferido según el ojo dominante (Troscianko et al. 2012; Martinho et al. 2014), sostiene con la pata, herramientas escalonadas de *Pandanus* con las espinas como púas, pecíolos como palitos, herramientas compuestas (von Bayern et al. 2018), larvas de *Agrianome fairmairei*, juveniles un año con los padres, unos 40 cm. Las **alas anchas** (Kenward et al. 2004) respaldan la forma del ala nueva del logo Pro.
+- **Exagerado, no lo decimos:** "los únicos animales no primates que fabrican herramientas complejas". Otras aves también fabrican herramientas, por ejemplo la cacatúa de Goffin en cautiverio (Auersperg et al. 2012, *Current Biology*). Lo que sí se sostiene es que es de los usuarios de herramientas más sofisticados fuera de los primates.
+- **Exagerado, no lo decimos:** "planifican varios pasos por adelantado" y "los padres les enseñan" (ver mitos). Tampoco que los juveniles "roban" herramientas: lo confirmado es que los padres les dejan las descartadas (Holzhaider et al. 2010).
+- **Sin fuente para la especie:** nidos grandes en lo alto de los árboles, repertorio de "chasquidos y silbidos suaves" (solo está confirmado el "wak-wak"), plumas "enlodadas" en las puntas (solo hay primarias y rectrices rotas, Kenward et al. 2004).
+- **Del lugar, no del cuervo (fuente secundaria):** Nueva Caledonia tiene muchas especies endémicas de *Araucaria*, de ramas en pisos horizontales, y suelos rojos ricos en níquel y hierro. Sirven como paisaje, sin atribuirle nada al cuervo. El rojo no entra en la paleta: el único color sigue siendo el rosa.
+- **Ficción, no lo usamos:** larvas como moneda o raciones, cinturones de ganchos, aldeas en troncos.
+
+---
+
 ## No encontrado / mitos
 
 - **"Hace fuego" o tiene algo que ver con el fuego:** falso. No hay ningún registro. Las aves documentadas llevando ramas encendidas son rapaces australianas ("firehawks": milano negro, **milano silbador** y halcón pardo; Bonta et al. 2017, *J. Ethnobiology* 37: 700–718), y solo en Australia. Curiosidad: el milano silbador vive en Nueva Caledonia y el cuervo lo echa de la carroña, pero allí no hay registros de fuego.

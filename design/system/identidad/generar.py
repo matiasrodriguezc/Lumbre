@@ -143,6 +143,11 @@ CROW = ("M11 41 L38 31 C42 24 52 21 60 25 C66 29 68 36 70 44 "
         "C76 56 84 66 92 76 L112 96 L106 101 L86 86 C80 92 74 96 66 98 "
         "C52 98 44 88 42 76 C41 64 42 54 44 48 C38 48 30 47.5 23 46 C18 45 14 43.5 11 41 Z")
 CROW_EYE, CROW_EYE_R = (51, 32), 3.4
+# El mismo cuervo con el ala levantada: la diagonal larga del lomo es el ala plegada sobre la cola, así que
+# cuando el ala se abre queda solo la cola, corta.
+CROW_OPEN = ("M11 41 L38 31 C42 24 52 21 60 25 C66 29 68 36 70 44 C73 56 77 68 82 78 "
+             "L98 92 L102 98 L96 102 L88 100 L78 92 C74 95 71 97 66 98 "
+             "C52 98 44 88 42 76 C41 64 42 54 44 48 C38 48 30 47.5 23 46 C18 45 14 43.5 11 41 Z")
 
 
 def sample_path(d, steps=24):
@@ -182,15 +187,21 @@ def crow():
 NECK = (50, 47)  # pivote del ladeo y del picoteo, en coordenadas del cuervo
 
 
-def crow_solid():
-    body = Polygon(sample_path(CROW)).buffer(0)
+def crow_solid(open_wing=False):
+    body = Polygon(sample_path(CROW_OPEN if open_wing else CROW)).buffer(0)
     legs = [taper([(59.5, 97.5), (59.5, 108.5)], 3, 3), taper([(66.5, 97), (66.5, 108.5)], 3, 3)]
     return organic([body, *legs], 1.0, 0.04)
 
 
-def crow_parts():
+def folded_wing():
+    """Lo que el ala plegada agrega sobre la cola: aparece al posarse y se va cuando el ala se abre."""
+    g = crow_solid().difference(crow_solid(True).buffer(0.3))
+    return unary_union([p for p in (g.geoms if isinstance(g, MultiPolygon) else [g]) if p.area > 4]).buffer(0.3)
+
+
+def crow_parts(open_wing=False):
     """El cuervo en dos piezas para animar: cabeza (con el ojo calado) y cuerpo, que se solapan en el cuello."""
-    g = crow_solid()
+    g = crow_solid(open_wing)
     cut = Polygon([(0, 0), (76, 0), (76, 47), (0, 47)])
     head = organic([g.intersection(cut), Point(NECK).buffer(8, 10), Point(64, 46).buffer(7.5, 10)], 1.2, 0.05)
     rest = organic([g.difference(cut), Point(58, 50).buffer(8, 10), Point(NECK).buffer(8, 10)], 1.2, 0.05)
