@@ -2,6 +2,11 @@ import SwiftUI
 
 /// Burbuja del planificador Pro. El usuario va a la derecha sobre `surface-alt`;
 /// el planificador a la izquierda sobre `surface`, identificado en `pro-text`.
+public extension EnvironmentValues {
+    /// El chat en clave editorial (flag `editorial_planner`): sin globos, como una entrevista impresa.
+    @Entry var editorialChat: Bool = false
+}
+
 public struct ChatBubble: View {
     public enum Role: Sendable {
         case user
@@ -21,7 +26,53 @@ public struct ChatBubble: View {
         self.isStreaming = isStreaming
     }
 
+    @Environment(\.editorialChat) private var editorial
+
     public var body: some View {
+        if editorial { editorialBody } else { bubbleBody }
+    }
+
+    /// Tu pregunta, en serif cursiva con un filete negro; la respuesta, texto suelto firmado por el cuervo.
+    @ViewBuilder
+    private var editorialBody: some View {
+        switch role {
+        case .user:
+            HStack(alignment: .top, spacing: Space.s3) {
+                Rectangle().fill(Palette.ink).frame(width: 2)
+                Text(text)
+                    .font(Font(LumbreFont.uiDisplay(.title2, size: 18) as CTFont).italic())
+                    .foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, Space.s3)
+            .accessibilityElement(children: .combine)
+        case .planner:
+            VStack(alignment: .leading, spacing: Space.s2) {
+                HStack(spacing: 6) {
+                    Crow(asleep: true).frame(width: 20)
+                    Text("Planificador", bundle: .module)
+                        .font(.caption.weight(.semibold))
+                        .tracking(0.9)
+                        .textCase(.uppercase)
+                        .foregroundStyle(Palette.inkMuted)
+                }
+                .accessibilityHidden(true)
+                content
+                    .font(.body)
+                    .foregroundStyle(Palette.ink)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .accessibilityElement(children: .combine)
+        }
+    }
+
+    private var bubbleBody: some View {
         HStack {
             if role == .user { Spacer(minLength: Space.s10) }
             VStack(alignment: .leading, spacing: 2) {

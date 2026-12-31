@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Planificador · alternativas del chat</title>
+<style>
+@font-face{font-family:Fraunces;src:url("../../../ios/Packages/LumbreDesign/Sources/LumbreDesign/Resources/Fraunces.ttf");font-weight:100 900}
+:root{--bg:#E3E3DF;--surface:#ECECE9;--alt:#D5D5D0;--border:#C6C6C0;--ink:#0E0E10;--muted:#5E5E62;--spark:#FF3EA5;--bone:#EDEDE8}
+*{box-sizing:border-box;margin:0}
+body{background:#1b1b1c;font:15px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif;color:var(--ink);padding:32px}
+h1{color:#eee;font:600 22px Fraunces,Georgia,serif;margin-bottom:6px}
+.lead{color:#aaa;margin-bottom:28px;max-width:900px}
+.row{display:flex;gap:36px;flex-wrap:wrap}
+.opt{width:360px}
+.opt h2{color:#eee;font:600 18px Fraunces,Georgia,serif;margin-bottom:4px}
+.opt p.why{color:#aaa;font-size:13px;margin-bottom:14px;min-height:54px}
+.phone{width:360px;height:740px;background:var(--bg);border-radius:44px;overflow:hidden;position:relative;border:8px solid #000;display:flex;flex-direction:column}
+.nav{height:86px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font:600 18px Fraunces,Georgia,serif;position:relative}
+.nav .back{position:absolute;left:14px;bottom:8px;width:34px;height:34px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:18px}
+.scroll{flex:1;overflow:hidden;padding:4px 18px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.caps{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.crow{width:22px;height:20px;display:inline-block;background:url("../../system/logo/lumbre-mark.svg") center/contain no-repeat}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--spark)}
+.composer{padding:10px 14px 8px;display:flex;gap:10px;align-items:center}
+.field{flex:1;height:44px;border-radius:22px;background:var(--alt);padding:0 16px;display:flex;align-items:center;color:var(--muted)}
+.send{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.send svg{width:18px;height:18px}
+.tabs{height:74px;display:flex;align-items:center;gap:10px;padding:0 12px 12px}
+.tabs .bar{flex:1;height:56px;border-radius:28px;background:var(--surface);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.tabs .cap{width:56px;height:56px;border-radius:50%;background:var(--surface);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.chips{display:flex;gap:8px;padding:0 14px;overflow:hidden}
+.chip{white-space:nowrap;background:var(--alt);border-radius:16px;padding:6px 12px;font-size:13px;font-weight:500}
+/* A */
+.A .head{padding:6px 0 14px;border-bottom:1px solid var(--border)}
+.A .head .t{font-size:19px;line-height:1.2}
+.A .q{margin:18px 0 10px;padding-left:12px;border-left:2px solid var(--ink);font:italic 500 16px/1.35 Fraunces,Georgia,serif}
+.A .a .who{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.A .a p{margin-bottom:8px}
+.A .steps{margin:14px 0;display:flex;gap:6px}
+.A .steps span{flex:1;height:3px;border-radius:2px;background:var(--border)}
+.A .steps span.on{background:var(--ink)}
+/* B */
+.B .head{display:flex;align-items:center;gap:10px;padding:8px 0 12px}
+.B .head .t{font-size:17px;line-height:1.2}
+.B .msg{display:flex;gap:10px;margin:14px 0}
+.B .msg .av{width:30px;flex:0 0 30px;padding-top:2px}
+.B .msg.me{justify-content:flex-end}
+.B .msg.me .txt{background:var(--ink);color:var(--bone);border-radius:18px 18px 6px 18px;padding:10px 14px;max-width:78%}
+.B .msg .txt.pl{flex:1}
+.B .room{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:12px;padding:4px 10px;font-size:12px;font-weight:600;margin-bottom:8px}
+/* C */
+.C .head{background:var(--surface);border-radius:16px;padding:14px 16px;margin:4px 0 16px}
+.C .head .t{font-size:18px;line-height:1.2}
+.C .rail{display:flex;gap:10px;margin:2px 0 14px}
+.C .rail div{font-size:12px;font-weight:600;color:var(--muted);padding-bottom:6px;border-bottom:2px solid transparent}
+.C .rail div.on{color:var(--ink);border-color:var(--ink)}
+.C .turn{padding:14px 0;border-top:1px solid var(--border)}
+.C .turn .q{font-weight:600;margin-bottom:8px;display:flex;gap:8px}
+.C .turn .q:before{content:"";flex:0 0 3px;background:var(--ink);border-radius:2px}
+.C .turn .a{color:var(--ink)}
+.note{color:#aaa;font-size:13px;margin-top:28px;max-width:1150px;line-height:1.5}
+</style></head><body>
+<h1>Planificador · tres caminos para el chat</h1>
+<p class="lead">Lo que cambia en las tres: sin el encabezado repetido (hoy el título del gancho sale dos veces), sin bordes en el campo de escribir, la prueba en una sola línea y el enviar negro con la pluma. Cambia cómo se ven las preguntas y las respuestas.</p>
+<div class="row">
+
+<div class="opt"><h2>A · Editorial</h2><p class="why">Como una entrevista impresa: tu pregunta en serif cursiva con un filete negro; la respuesta es texto suelto, sin globo, con el cuervo como firma. La más quiet luxury.</p>
+<div class="phone A"><div class="nav"><span class="back">‹</span>Planificar</div>
+<div class="scroll">
+ <div class="head"><div class="caps">Planificando</div><div class="t serif">Escasez intencional × Separación ciclónica</div></div>
+ <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+ <div class="small muted">Soñador · Realista · Crítico · Plan</div>
+ <div class="q">Armame un backlog para el primer mes.</div>
+ <div class="a"><div class="who"><span class="crow"></span><span class="caps">Planificador</span></div>
+  <p><b>La idea en una frase:</b> un lanzamiento por tandas chicas que separa a los curiosos de los que de verdad compran.</p>
+  <p>Entramos al cuarto del Soñador. Si esto funcionara por completo, ¿cómo se vería un día de quien lo usa?</p></div>
+</div>
+<div class="small muted" style="padding:0 18px 6px">Prueba · te quedan 10 de 10</div>
+<div class="chips"><span class="chip">Más grande todavía</span><span class="chip">Pasemos al Realista</span></div>
+<div class="composer"><div class="field">Escribí o preguntá…</div><div class="send"><svg viewBox="0 0 24 24"><path d="M5 20c4-1 9-6 13-15-6 3-11 8-13 15z" fill="#EDEDE8"/></svg></div></div>
+<div class="tabs"><div class="bar"></div><div class="cap"></div></div></div></div>
+
+<div class="opt"><h2>B · Conversación con el cuervo</h2><p class="why">Sigue siendo un chat: tus mensajes en globos negros a la derecha; las respuestas sin globo, con la cabeza del cuervo al costado, como quien te habla. El cuarto del método va como etiqueta.</p>
+<div class="phone B"><div class="nav"><span class="back">‹</span>Planificar</div>
+<div class="scroll">
+ <div class="head"><span class="crow" style="width:26px;height:24px"></span><div class="t serif">Escasez intencional × Separación ciclónica</div></div>
+ <div class="msg me"><div class="txt">Armame un backlog para el primer mes.</div></div>
+ <div class="msg"><div class="av"><span class="crow"></span></div><div class="txt pl"><span class="room"><span class="dot"></span>Soñador</span>
+  <p style="margin-bottom:8px"><b>La idea en una frase:</b> un lanzamiento por tandas chicas que separa a los curiosos de los que de verdad compran.</p>
+  <p>Si esto funcionara por completo, ¿cómo se vería un día de quien lo usa?</p></div></div>
+ <div class="msg me"><div class="txt">Lo usan cocineros que…</div></div>
+</div>
+<div class="chips"><span class="chip">Más grande todavía</span><span class="chip">Pasemos al Realista</span></div>
+<div class="composer"><div class="field">Escribí o preguntá…</div><div class="send"><svg viewBox="0 0 24 24"><path d="M5 20c4-1 9-6 13-15-6 3-11 8-13 15z" fill="#EDEDE8"/></svg></div></div>
+<div class="tabs"><div class="bar"></div><div class="cap"></div></div></div></div>
+
+<div class="opt"><h2>C · Libreta por turnos</h2><p class="why">Cada pregunta y su respuesta forman un bloque separado por una línea, como notas en una libreta. Arriba, una tira con los cuatro cuartos del método. La más clara para seguir un plan largo.</p>
+<div class="phone C"><div class="nav"><span class="back">‹</span>Planificar</div>
+<div class="scroll">
+ <div class="head"><div class="caps">Planificando</div><div class="t serif">Escasez intencional × Separación ciclónica</div></div>
+ <div class="rail"><div class="on">Soñador</div><div>Realista</div><div>Crítico</div><div>Plan</div></div>
+ <div class="turn"><div class="q">Armame un backlog para el primer mes.</div>
+  <div class="a"><p style="margin-bottom:8px"><b>La idea en una frase:</b> un lanzamiento por tandas chicas que separa a los curiosos de los que de verdad compran.</p>
+  <p>Si esto funcionara por completo, ¿cómo se vería un día de quien lo usa?</p></div></div>
+ <div class="turn"><div class="q">Lo usan cocineros que…</div><div class="a muted">El cuervo está escribiendo…</div></div>
+</div>
+<div class="chips"><span class="chip">Más grande todavía</span><span class="chip">Pasemos al Realista</span></div>
+<div class="composer"><div class="field">Escribí o preguntá…</div><div class="send"><svg viewBox="0 0 24 24"><path d="M5 20c4-1 9-6 13-15-6 3-11 8-13 15z" fill="#EDEDE8"/></svg></div></div>
+<div class="tabs"><div class="bar"></div><div class="cap"></div></div></div></div>
+</div>
+<p class="note">En las tres el rosa queda en un solo lugar (el ojo del cuervo o el cuarto activo) y la tarjeta grande de la prueba pasa a una línea chica arriba de los atajos. Son maquetas: al llevar la elegida a la app ajusto tamaños y el texto que llega palabra por palabra.</p>
+</body></html>

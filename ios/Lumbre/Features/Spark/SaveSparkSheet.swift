@@ -95,6 +95,7 @@ struct SaveSparkSheet: View {
                             .accessibilityLabel(Text("Cancelar"))
                     }
                 }
+                .withoutGlass()
             }
             .disabled(isWorking)
             .task { await load() }
@@ -199,6 +200,7 @@ struct SaveSparkSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancelar") { dismiss() }
                 }
+                .withoutGlass()
             }
             .disabled(isWorking)
             .task { await load() }

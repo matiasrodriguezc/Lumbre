@@ -44,12 +44,15 @@ struct ProfileView: View {
             .neuralBackground()
             .navigationTitle("Perfil")
             .navigationDestination(for: ProfileDestination.self) { destination in
-                switch destination {
-                case .creativeProfiles: CreativeProfilesEditor()
-                case .principles: PrinciplesEditor(source: "profile")
-                case .privacy: PrivacyView()
-                case .account: accountScreen
+                Group {
+                    switch destination {
+                    case .creativeProfiles: CreativeProfilesEditor()
+                    case .principles: PrinciplesEditor(source: "profile")
+                    case .privacy: PrivacyView()
+                    case .account: accountScreen
+                    }
                 }
+                .brandBackButton()
             }
             .task { await refreshPushStatus() }
             .onAppear {

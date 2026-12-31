@@ -110,6 +110,7 @@ struct ProjectDetailView: View {
                         .accessibilityLabel(Text("Más acciones"))
                 }
             }
+            .withoutGlass()
         }
         .task(id: dataVersion) { await load() }
         .crowRefreshable { await load() }
@@ -127,7 +128,10 @@ struct ProjectDetailView: View {
             }
         }
         .navigationDestination(item: $stuckSpark) { spark in
-            SparkDetailView(sparkID: spark.id)
+            Group {
+                SparkDetailView(sparkID: spark.id)
+            }
+            .brandBackButton()
         }
         .confirmationDialog("¿Borrar este proyecto?", isPresented: $isDeleting, titleVisibility: .visible) {
             Button("Borrar proyecto", role: .destructive, action: delete)

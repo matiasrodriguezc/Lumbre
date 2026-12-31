@@ -66,14 +66,17 @@ struct TodayView: View {
             .navigationTitle("Hoy")
             .sparkDestinations()
             .navigationDestination(for: TodayScreen.self) { _ in
-                ScrollView {
-                    sparkList(title: "Anteriores", sparks: today.map { previousSparks(excluding: $0) } ?? recent, leaf: true)
-                        .padding(.horizontal, Space.s4)
-                        .padding(.bottom, Space.s8)
+                Group {
+                    ScrollView {
+                        sparkList(title: "Anteriores", sparks: today.map { previousSparks(excluding: $0) } ?? recent, leaf: true)
+                            .padding(.horizontal, Space.s4)
+                            .padding(.bottom, Space.s8)
+                    }
+                    .neuralBackground()
+                    .navigationTitle("Anteriores")
+                    .navigationBarTitleDisplayMode(.inline)
                 }
-                .neuralBackground()
-                .navigationTitle("Anteriores")
-                .navigationBarTitleDisplayMode(.inline)
+                .brandBackButton()
             }
             .task(id: "\(dataVersion)-\(aiConsent.map { String($0) } ?? "nil")") { await load() }
             .crowRefreshable { await load() }

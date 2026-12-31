@@ -41,6 +41,9 @@ struct PlannerView: View {
 
     private static let bottomID = "bottom"
 
+    /// El chat en clave editorial (flag `editorial_planner`).
+    private var editorial: Bool { FeatureFlag.editorialPlanner.isEnabled }
+
     var body: some View {
         Group {
             if !appModel.isPro && !offersTrial {
@@ -60,6 +63,7 @@ struct PlannerView: View {
             }
         }
         .neuralBackground()
+        .environment(\.editorialChat, editorial)
         .navigationTitle("Planificar")
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -107,7 +111,7 @@ struct PlannerView: View {
                     if isLoading {
                         CrowLoader().frame(maxWidth: .infinity).padding(.top, Space.s8)
                     } else if messages.isEmpty && pending == nil {
-                        if inTrial, let trial, trial.isUnused { PlannerTrialNotice(total: trial.total) }
+                        if inTrial, let trial, trial.isUnused, !editorial { PlannerTrialNotice(total: trial.total) }
                         if usesDisney { disneyIntro } else { emptyHint }
                         if usesDisney && usesLenses { lensIntro }
                     }
@@ -172,7 +176,38 @@ struct PlannerView: View {
         }
     }
 
+    @ViewBuilder
     private var header: some View {
+        if editorial { editorialHeader } else { cardHeader }
+    }
+
+    /// Lo que se planifica: "Planificando" (o el proyecto) en versalitas y el gancho en serif, sobre un filete.
+    private var editorialHeader: some View {
+        VStack(alignment: .leading, spacing: Space.s1) {
+            Group {
+                if let projectName = spark?.projectName {
+                    Text("Para \(projectName)")
+                } else {
+                    Text("Planificando")
+                }
+            }
+            .font(.caption.weight(.semibold))
+            .tracking(0.9)
+            .textCase(.uppercase)
+            .foregroundStyle(Palette.inkMuted)
+            Text(spark?.title ?? MockData.todaySpark.title)
+                .lumbreSectionTitle()
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.bottom, Space.s3)
+        .overlay(alignment: .bottom) { Rectangle().fill(Palette.border).frame(height: 1) }
+        .redacted(reason: spark == nil ? .placeholder : [])
+        .accessibilityElement(children: .combine)
+        .padding(.bottom, Space.s2)
+    }
+
+    private var cardHeader: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(spark?.title ?? MockData.todaySpark.title)
                 .font(.headline)
@@ -267,7 +302,6 @@ struct PlannerView: View {
                     .padding(.vertical, Space.s2 + 2)
                     .frame(minHeight: 44)
                     .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Palette.borderStrong, lineWidth: 1))
                 if isStreaming {
                     Button {
                         stop()
@@ -283,11 +317,22 @@ struct PlannerView: View {
                     Button {
                         send(draft)
                     } label: {
-                        Image(systemName: "arrow.up")
-                            .font(.body.weight(.bold))
-                            .foregroundStyle(Palette.onAccent)
-                            .frame(width: 44, height: 44)
-                            .background(Palette.accent, in: Circle())
+                        Group {
+                            if editorial {
+                                // La pluma: lo que escribís sale con ella.
+                                Image("tab-pluma")
+                                    .renderingMode(.template)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 20, height: 20)
+                            } else {
+                                Image(systemName: "arrow.up")
+                                    .font(.body.weight(.bold))
+                            }
+                        }
+                        .foregroundStyle(Palette.onAccent)
+                        .frame(width: 44, height: 44)
+                        .background(Palette.accent, in: Circle())
                     }
                     .disabled(trimmedDraft.isEmpty || isLoading)
                     .opacity(trimmedDraft.isEmpty ? 0.4 : 1)
@@ -300,7 +345,7 @@ struct PlannerView: View {
         .padding(.bottom, Space.s2)
         // Opaco: el mensaje que llega no se ve a través de los atajos y el campo.
         .background(Palette.bg.ignoresSafeArea(edges: .bottom))
-        .overlay(alignment: .top) { Divider().overlay(Palette.border) }
+        .overlay(alignment: .top) { if !editorial { Divider().overlay(Palette.border) } }
     }
 
     private var quickReplyButtons: some View {

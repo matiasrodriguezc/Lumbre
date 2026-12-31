@@ -41,6 +41,7 @@ struct CategoryManagerView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Listo") { dismiss() }
                 }
+                .withoutGlass()
             }
             .task { await load() }
             .alert("Renombrar categoría", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {

@@ -51,6 +51,7 @@ struct PrinciplesEditor: View {
                         onCancel()
                     }
                 }
+                .withoutGlass()
             }
             ToolbarItem(placement: .confirmationAction) {
                 if isSaving {
@@ -60,6 +61,7 @@ struct PrinciplesEditor: View {
                         .disabled(!hasChanges)
                 }
             }
+            .withoutGlass()
         }
         .onAppear {
             Analytics.screen("principles")

@@ -6881,6 +6881,17 @@
         }
       }
     },
+    "Planificando" : {
+      "comment" : "Versalitas sobre el título del gancho en el planificador editorial. [planificador.header.planning]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planning"
+          }
+        }
+      }
+    },
     "Planificar" : {
       "comment" : "Abre el planificador de un gancho. Verbo. [comun.plan_action]",
       "localizations" : {

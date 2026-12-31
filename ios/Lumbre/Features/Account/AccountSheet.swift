@@ -68,6 +68,7 @@ struct AccountSheet: View {
                         .labelStyle(.iconOnly)
                         .disabled(isWorking)
                 }
+                .withoutGlass()
             }
         }
         .presentationDetents([.large])

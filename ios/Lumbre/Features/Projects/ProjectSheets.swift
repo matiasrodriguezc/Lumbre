@@ -128,6 +128,7 @@ struct ProjectFormSheet: View {
                             .accessibilityLabel(Text("Cancelar"))
                     }
                 }
+                .withoutGlass()
             }
             .onChange(of: hasProblem) { _, has in if !has { aim = false } }
             .task {
@@ -233,6 +234,7 @@ struct StuckSheet: View {
                             .accessibilityLabel(Text("Cerrar"))
                     }
                 }
+                .withoutGlass()
             }
             .disabled(isWorking)
         }

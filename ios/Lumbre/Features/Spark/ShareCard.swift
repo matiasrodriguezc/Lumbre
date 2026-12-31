@@ -232,6 +232,7 @@ struct ShareCardSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cerrar") { dismiss() }
                 }
+                .withoutGlass()
             }
             .onAppear { Analytics.screen("share_card") }
             .task(id: format) {

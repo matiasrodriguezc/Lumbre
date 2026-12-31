@@ -14,10 +14,13 @@ extension View {
     /// Registra los destinos de chispa en el `NavigationStack` que la contiene.
     func sparkDestinations() -> some View {
         navigationDestination(for: SparkRoute.self) { route in
-            switch route {
-            case .detail(let id): SparkDetailView(sparkID: id)
-            case .planner(let id, let entry): PlannerView(sparkID: id, entry: entry)
+            Group {
+                switch route {
+                case .detail(let id): SparkDetailView(sparkID: id)
+                case .planner(let id, let entry): PlannerView(sparkID: id, entry: entry)
+                }
             }
+            .brandBackButton()
         }
     }
 }

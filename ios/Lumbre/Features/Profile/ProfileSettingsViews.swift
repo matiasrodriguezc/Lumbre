@@ -37,6 +37,7 @@ struct CreativeProfilesEditor: View {
                         .disabled((selection.isEmpty && trimmedRole.isEmpty) || !hasChanges)
                 }
             }
+            .withoutGlass()
         }
         .onAppear {
             Analytics.screen("settings")
@@ -277,6 +278,7 @@ struct DeleteAccountSheet: View {
                     Button("Cancelar") { dismiss() }
                         .disabled(isDeleting)
                 }
+                .withoutGlass()
             }
         }
         .presentationDetents([.large])

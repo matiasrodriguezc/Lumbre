@@ -54,14 +54,17 @@ struct CaptureSheet: View {
         NavigationStack(path: $path) {
             editor
                 .navigationDestination(for: Step.self) { step in
-                    switch step {
-                    case .review(let drafts):
-                        DraftReviewView(drafts: drafts) { finish(String(localized: "Hallazgo guardado")) }
-                    case .results(let concepts):
-                        CaptureResultsView(concepts: concepts) { close() }
-                    case .savedWithoutDistill:
-                        SavedWithoutDistillView(onPro: { openPaywall() }, onDone: { close() })
+                    Group {
+                        switch step {
+                        case .review(let drafts):
+                            DraftReviewView(drafts: drafts) { finish(String(localized: "Hallazgo guardado")) }
+                        case .results(let concepts):
+                            CaptureResultsView(concepts: concepts) { close() }
+                        case .savedWithoutDistill:
+                            SavedWithoutDistillView(onPro: { openPaywall() }, onDone: { close() })
+                        }
                     }
+                    .brandBackButton()
                 }
         }
         .overlay { confirmationToast }
@@ -139,6 +142,7 @@ struct CaptureSheet: View {
                 }
                 .disabled(isSaving)
             }
+            .withoutGlass()
         }
         .onChange(of: form.kind) { _, kind in
             dictation.stop()

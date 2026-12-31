@@ -482,7 +482,8 @@
         {"id": "planificador.trial.used_title", "es": "Ya usaste tu prueba", "en": "You’ve used your trial", "note": "Paso 103: prueba del planificador en free."},
         {"id": "planificador.trial.used_body", "es": "La usaste con «%@». Para planificar este gancho y los que vengan, pasate a Lumbre Pro.", "en": "You used it on “%@”. To plan this hook and the ones that come next, switch to Lumbre Pro.", "note": "Paso 103: prueba del planificador en free."},
         {"id": "planificador.trial.used_body_untitled", "es": "Para planificar este gancho y los que vengan, pasate a Lumbre Pro.", "en": "To plan this hook and the ones that come next, switch to Lumbre Pro.", "note": "Paso 103: prueba del planificador en free."},
-        {"id": "planificador.trial.back", "es": "Volver a «%@»", "en": "Back to “%@”", "note": "Paso 103: prueba del planificador en free."}
+        {"id": "planificador.trial.back", "es": "Volver a «%@»", "en": "Back to “%@”", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "planificador.header.planning", "es": "Planificando", "en": "Planning", "note": "Versalitas sobre el título del gancho en el planificador editorial."}
       ]
     },
     {

@@ -131,20 +131,24 @@ struct ImportNotesView: View {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancelar") { dismiss() }
             }
+            .withoutGlass()
         case .preview:
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancelar") { dismiss() }
             }
+            .withoutGlass()
             ToolbarItem(placement: .topBarTrailing) {
                 if let batch {
                     let all = batch.selected.count == batch.notes.count
                     Button(all ? "Ninguna" : "Todas") { self.batch?.setAll(!all) }
                 }
             }
+            .withoutGlass()
         case .sending:
             ToolbarItem(placement: .confirmationAction) {
                 Button("Listo") { dismiss() }
             }
+            .withoutGlass()
         }
     }
 

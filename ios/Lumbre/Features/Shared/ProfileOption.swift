@@ -91,7 +91,10 @@ struct CreativeProfilePicker: View {
             }
         }
         .navigationDestination(isPresented: $isEditingRole) {
-            CreativeRoleEditor(role: $role)
+            Group {
+                CreativeRoleEditor(role: $role)
+            }
+            .brandBackButton()
         }
     }
 

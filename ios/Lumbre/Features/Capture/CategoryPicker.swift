@@ -109,6 +109,7 @@ struct CategoryChangeSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancelar") { dismiss() }
                 }
+                .withoutGlass()
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {
                         CrowLoader(width: 28)
@@ -117,6 +118,7 @@ struct CategoryChangeSheet: View {
                             .disabled(CategoryName.clean(name).isEmpty || (current.map { CategoryName.same($0, name) } ?? false))
                     }
                 }
+                .withoutGlass()
             }
             .alert("No se pudo mover", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
                 Button("Entendido", role: .cancel) {}

@@ -96,6 +96,7 @@ struct ConceptDetailView: View {
                 }
                 .disabled(isWorking)
             }
+            .withoutGlass()
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button {
@@ -114,6 +115,7 @@ struct ConceptDetailView: View {
                 }
                 .disabled(isWorking)
             }
+            .withoutGlass()
         }
     }
 

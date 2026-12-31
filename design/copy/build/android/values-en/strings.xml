@@ -417,6 +417,7 @@
     <string name="planificador_trial_used_body">You used it on “%s”. To plan this hook and the ones that come next, switch to Lumbre Pro.</string>
     <string name="planificador_trial_used_body_untitled">To plan this hook and the ones that come next, switch to Lumbre Pro.</string>
     <string name="planificador_trial_back">Back to “%s”</string>
+    <string name="planificador_header_planning">Planning</string>
     <!-- Capturar -->
     <string name="capturar_title">New discovery</string>
     <string name="capturar_type">Type</string>

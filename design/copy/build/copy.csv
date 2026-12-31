@@ -401,6 +401,7 @@ planificador.trial.used_title,Planificador,Ya usaste tu prueba,You’ve used you
 planificador.trial.used_body,Planificador,"La usaste con «%@». Para planificar este gancho y los que vengan, pasate a Lumbre Pro.","You used it on “%@”. To plan this hook and the ones that come next, switch to Lumbre Pro.",,,ambas,app,Paso 103: prueba del planificador en free.
 planificador.trial.used_body_untitled,Planificador,"Para planificar este gancho y los que vengan, pasate a Lumbre Pro.","To plan this hook and the ones that come next, switch to Lumbre Pro.",,,ambas,app,Paso 103: prueba del planificador en free.
 planificador.trial.back,Planificador,Volver a «%@»,Back to “%@”,,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.header.planning,Planificador,Planificando,Planning,,,ambas,app,Versalitas sobre el título del gancho en el planificador editorial.
 capturar.title,Capturar,Nuevo hallazgo,New discovery,,,ambas,app,
 capturar.type,Capturar,Tipo,Type,,,ambas,app,
 capturar.kind.text,Capturar,Texto,Text,,,ambas,app,Tipo de captura y tipo de fuente en la Colección.

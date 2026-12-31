@@ -54,12 +54,16 @@ struct ProjectsView: View {
                             Label("Nuevo proyecto", systemImage: "folder.badge.plus")
                         }
                     }
+                    .withoutGlass()
                 }
             }
             .navigationDestination(for: ProjectRoute.self) { route in
-                switch route {
-                case .detail(let project): ProjectDetailView(project: project)
+                Group {
+                    switch route {
+                    case .detail(let project): ProjectDetailView(project: project)
+                    }
                 }
+                .brandBackButton()
             }
             .sparkDestinations()
             .task(id: dataVersion) { await load() }

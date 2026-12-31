@@ -520,6 +520,8 @@
     <string name="planificador_trial_used_body_untitled">Para planificar este gancho y los que vengan, pasate a Lumbre Pro.</string>
     <!-- Paso 103: prueba del planificador en free. -->
     <string name="planificador_trial_back">Volver a «%s»</string>
+    <!-- Versalitas sobre el título del gancho en el planificador editorial. -->
+    <string name="planificador_header_planning">Planificando</string>
     <!-- Capturar -->
     <string name="capturar_title">Nuevo hallazgo</string>
     <string name="capturar_type">Tipo</string>

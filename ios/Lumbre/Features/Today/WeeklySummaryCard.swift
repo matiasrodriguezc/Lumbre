@@ -128,6 +128,7 @@ struct WeeklySummaryView: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Listo") { dismiss() }
             }
+            .withoutGlass()
         }
     }
 

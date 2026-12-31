@@ -966,6 +966,7 @@
         }
       }
     },
+    "Atrás" : {},
     "Audio" : {
       "comment" : "[red.source.audio]",
       "localizations" : {
@@ -6265,6 +6266,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A planner to turn each idea into tasks"
+          }
+        }
+      }
+    },
+    "Planificando" : {
+      "comment" : "Versalitas sobre el título del gancho en el planificador editorial. [planificador.header.planning]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planning"
           }
         }
       }

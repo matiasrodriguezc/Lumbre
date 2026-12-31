@@ -88,6 +88,7 @@ struct PaywallView: View {
                 Button("Cerrar", systemImage: "xmark") { dismiss() }
                     .labelStyle(.iconOnly)
             }
+            .withoutGlass()
         }
     }
 

@@ -16,6 +16,7 @@ struct PlaceholderSheet: View {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Listo") { dismiss() }
                     }
+                    .withoutGlass()
                 }
         }
         .presentationDetents([.medium])

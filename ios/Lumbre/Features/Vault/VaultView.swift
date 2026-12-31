@@ -73,12 +73,16 @@ struct VaultView: View {
                                 .accessibilityLabel(Text("Más"))
                         }
                     }
+                    .withoutGlass()
                 }
                 .navigationDestination(for: VaultRoute.self) { route in
-                    switch route {
-                    case let .concept(id, preview, entry):
-                        ConceptDetailView(conceptID: id, preview: preview, entry: entry)
+                    Group {
+                        switch route {
+                        case let .concept(id, preview, entry):
+                            ConceptDetailView(conceptID: id, preview: preview, entry: entry)
+                        }
                     }
+                    .brandBackButton()
                 }
         }
         .task(id: dataVersion) { await load() }
@@ -251,21 +255,24 @@ struct VaultView: View {
     /// Los borradores, en una sola fila que lleva a su lista.
     private func draftsLink(_ drafts: [Concept]) -> some View {
         NavigationLink {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    Text("Lumbre no estaba del todo seguro de estas ideas. Abrilas y confirmalas o corregilas.")
-                        .font(.footnote)
-                        .foregroundStyle(Palette.inkMuted)
-                        .padding(.bottom, Space.s2)
-                    ForEach(drafts) { concept in
-                        conceptLink(concept, entry: "vault")
+            Group {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        Text("Lumbre no estaba del todo seguro de estas ideas. Abrilas y confirmalas o corregilas.")
+                            .font(.footnote)
+                            .foregroundStyle(Palette.inkMuted)
+                            .padding(.bottom, Space.s2)
+                        ForEach(drafts) { concept in
+                            conceptLink(concept, entry: "vault")
+                        }
                     }
+                    .padding(.horizontal, Space.s4)
                 }
-                .padding(.horizontal, Space.s4)
+                .neuralBackground()
+                .navigationTitle("Borradores")
+                .navigationBarTitleDisplayMode(.inline)
             }
-            .neuralBackground()
-            .navigationTitle("Borradores")
-            .navigationBarTitleDisplayMode(.inline)
+            .brandBackButton()
         } label: {
             QuietLinkLabel(drafts.count == 1 ? "1 borrador por confirmar" : "\(drafts.count) borradores por confirmar")
         }

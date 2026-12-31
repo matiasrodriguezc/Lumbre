@@ -129,6 +129,7 @@ struct AccountComingSoonSheet: View {
                     Button("Cerrar", systemImage: "xmark") { dismiss() }
                         .labelStyle(.iconOnly)
                 }
+                .withoutGlass()
             }
         }
         .presentationDetents([.medium, .large])

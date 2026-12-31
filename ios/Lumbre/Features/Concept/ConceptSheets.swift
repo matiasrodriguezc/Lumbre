@@ -47,6 +47,7 @@ struct ConceptEditSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancelar") { dismiss() }
                 }
+                .withoutGlass()
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {
                         CrowLoader(width: 28)
@@ -55,6 +56,7 @@ struct ConceptEditSheet: View {
                             .disabled(!canSave)
                     }
                 }
+                .withoutGlass()
             }
             .alert("No se pudo guardar", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
                 Button("Entendido", role: .cancel) {}
@@ -153,6 +155,7 @@ struct CombinePickerSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancelar") { dismiss() }
                 }
+                .withoutGlass()
             }
             .disabled(requesting != nil)
             .task {
