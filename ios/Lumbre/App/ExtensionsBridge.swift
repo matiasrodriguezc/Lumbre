@@ -83,6 +83,7 @@ struct ExtensionsBridge: ViewModifier {
         case "paywall": appModel.open(.paywall(trigger: "settings"))
         case "share": debugShareSpark = spark
         case "done": debugDone = true
+        case "review": ReviewPrompt.picked()
         case "consent": appModel.presentAIConsent()
         case "import": appModel.presentImport()
         case "pushask": PushAsk.shared.isPresented = true

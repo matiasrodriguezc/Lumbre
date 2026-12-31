@@ -145,6 +145,7 @@ struct CatchUpCard: View {
                     updated.status = .revealed
                 case .save:
                     try await api.saveSpark(id: spark.id, projectID: nil)
+                    ReviewPrompt.sparkSaved()
                     updated.status = .saved
                     updated.projectID = nil
                     updated.projectName = nil

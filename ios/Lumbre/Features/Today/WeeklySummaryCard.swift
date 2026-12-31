@@ -285,6 +285,7 @@ struct FollowupCard: View {
             do {
                 try await onAnswer(value)
                 answered = value
+                if value == .done { ReviewPrompt.picked() }
                 AccessibilityNotification.Announcement(String(localized: "Anotado.")).post()
             } catch {
                 errorText = ErrorContent(error).message

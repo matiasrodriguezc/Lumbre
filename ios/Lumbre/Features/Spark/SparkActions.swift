@@ -292,6 +292,7 @@ struct SparkActions: View {
             defer { isSaving = false }
             do {
                 try await api.saveSpark(id: spark.id, projectID: project.id)
+                ReviewPrompt.sparkSaved()
                 var updated = spark
                 updated.status = .saved
                 updated.projectID = project.id

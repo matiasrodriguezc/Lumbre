@@ -145,6 +145,7 @@ struct SaveSparkSheet: View {
             defer { isWorking = false }
             do {
                 try await api.saveSpark(id: spark.id, projectID: projectID)
+                ReviewPrompt.sparkSaved()
                 onSaved(projectID, projectName)
                 appModel.dataChanged()
                 dismiss()
