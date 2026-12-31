@@ -502,6 +502,7 @@ red.cat.change_failed,Colección,No se pudo cambiar,Couldn't change it,,,ambas,a
 red.cat.one_neuron,Colección,1 hallazgo,1 discovery,,,ambas,app,
 red.cat.many_neurons,Colección,%lld hallazgos,%lld discoveries,,,ambas,app,
 red.cat.options,Colección,Opciones de %@,Options for %@,,,ambas,app,
+red.reconnected,Colección,Volvió la conexión: ya se guardó lo que esperaba.,You're back online: what was waiting is saved.,,,ambas,app,
 neurona.delete_q,Detalle de hallazgo,¿Borrar este hallazgo?,Delete this discovery?,,,ambas,app,
 neurona.delete,Detalle de hallazgo,Borrar hallazgo,Delete discovery,,,ambas,app,
 neurona.delete_body,Detalle de hallazgo,Sale de tu colección y de los próximos ganchos. No se puede deshacer.,It leaves your collection and future hooks. This can't be undone.,,,ambas,app,

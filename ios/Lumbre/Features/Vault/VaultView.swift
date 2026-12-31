@@ -27,6 +27,8 @@ struct VaultView: View {
     @State private var loadError: Error?
     @State private var pendingCaptures = 0
     @State private var capturesWaitForQuota = false
+    /// Se mandó lo que esperaba conexión: las dos mitades de la ramita se juntan un momento (paso 95f).
+    @State private var showsReconnected = false
     @State private var showCategories = false
     /// Temas puente de la semana (Pro, flag `bridge_topics`).
     @State private var bridge: BridgeTopics?
@@ -75,6 +77,14 @@ struct VaultView: View {
             path = [.concept(id, preview: concepts.first { $0.id == id }, entry: "spark_detail")]
         }
         .captureQueueMonitoring(pendingCount: $pendingCaptures, isWaitingForQuota: $capturesWaitForQuota)
+        .onChange(of: pendingCaptures) { old, new in
+            guard crowMotion, old > 0, new == 0, !capturesWaitForQuota else { return }
+            withAnimation { showsReconnected = true }
+            Task {
+                try? await Task.sleep(for: .seconds(2.5))
+                withAnimation { showsReconnected = false }
+            }
+        }
         .sheet(isPresented: $showCategories) {
             CategoryManagerView(concepts: concepts)
         }
@@ -87,6 +97,14 @@ struct VaultView: View {
             LazyVStack(alignment: .leading, spacing: Space.s3) {
                 if pendingCaptures > 0 {
                     PendingCapturesBanner(count: pendingCaptures, isWaitingForQuota: capturesWaitForQuota)
+                } else if showsReconnected {
+                    HStack(spacing: Space.s2) {
+                        SnappedTwig(mending: true).frame(width: 28, height: 28)
+                        Text("Volvió la conexión: ya se guardó lo que esperaba.")
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(Palette.ink)
+                    }
+                    .transition(.opacity)
                 }
                 if let loadError {
                     LoadErrorView(error: loadError) { Task { await load() } }
@@ -265,6 +283,22 @@ struct VaultView: View {
     }
 
     private func load() async {
+        #if DEBUG
+        // Pruebas del movimiento (paso 95f): `-mockLoadError` muestra el error y `-mockReconnect` la vuelta de la conexión.
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-mockLoadError"), loadError == nil {
+            loadError = CocoaError(.featureUnsupported)
+            isLoading = false
+            return
+        }
+        if arguments.contains("-mockReconnect"), pendingCaptures == 0, !showsReconnected {
+            pendingCaptures = 1
+            Task {
+                try? await Task.sleep(for: .seconds(1.5))
+                pendingCaptures = 0
+            }
+        }
+        #endif
         do {
             async let concepts = api.concepts()
             async let categories = api.categories()

@@ -794,7 +794,11 @@ private struct RoomStepper: View {
             ForEach(Array(rooms.enumerated()), id: \.offset) { i, room in
                 VStack(spacing: Space.s1) {
                     ZStack {
-                        if i == index {
+                        if i == index && crowMotion {
+                            // El contador parpadea cuando llega la síntesis: el plan está listo (paso 95f).
+                            CrowCounter(isAwake: true, blinks: i == rooms.count - 1, trigger: i)
+                                .frame(width: 30, height: 30)
+                        } else if i == index {
                             MiniNeuron(isLit: true).frame(width: 30, height: 30)
                         } else if crowMotion && (index ?? -1) > i {
                             // Con `crow_motion`, los pasos hechos suben como escalones de la herramienta.

@@ -8586,6 +8586,17 @@
         }
       }
     },
+    "Volvió la conexión: ya se guardó lo que esperaba." : {
+      "comment" : "[red.reconnected]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're back online: what was waiting is saved."
+          }
+        }
+      }
+    },
     "Voz" : {
       "comment" : "[capturar.kind.voice]",
       "localizations" : {

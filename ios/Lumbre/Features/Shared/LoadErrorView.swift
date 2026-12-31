@@ -96,6 +96,7 @@ struct EmptyStateLabel: View {
     var illustration: NeuralIllustration.Kind?
 
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowMotion) private var crowMotion
 
     init(_ title: LocalizedStringKey, systemImage: String, illustration: NeuralIllustration.Kind? = nil) {
         self.title = title
@@ -104,7 +105,13 @@ struct EmptyStateLabel: View {
     }
 
     var body: some View {
-        if neuralIdentity, let illustration {
+        if crowMotion, illustration == nil, systemImage == "exclamationmark.triangle" {
+            // Con `crow_motion`, un error se ve como la ramita que se parte (paso 95f).
+            VStack(spacing: Space.s3) {
+                SnappedTwig().frame(width: 72, height: 72)
+                Text(title)
+            }
+        } else if neuralIdentity, let illustration {
             VStack(spacing: Space.s3) {
                 NeuralIllustration(illustration).frame(width: 180)
                 Text(title)

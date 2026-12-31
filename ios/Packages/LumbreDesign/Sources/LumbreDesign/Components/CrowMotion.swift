@@ -556,3 +556,45 @@ public struct PandanusLeafReveal: View {
     }
     .background(Palette.bg)
 }
+
+// MARK: Error y conexión
+
+/// Error: la ramita se parte al medio y las dos mitades caen un poco. Con `mending`, lo contrario: vuelve la
+/// conexión y las mitades se juntan. Una vez; con Reducir movimiento queda en el estado final.
+public struct SnappedTwig: View {
+    let mending: Bool
+    @State private var done = false
+
+    public init(mending: Bool = false) {
+        self.mending = mending
+    }
+
+    static let duration = 0.45
+
+    public var body: some View {
+        MotionClock(duration: Self.duration, delay: 0.1) { t in
+            let p = t / Self.duration
+            let eased = 1 - pow(1 - p, 3)
+            let apart = mending ? 1 - eased : eased
+            // La ramita acostada se quiebra hacia arriba (Λ), para que no se lea como un tilde.
+            ZStack {
+                Twig()
+                    .rotationEffect(.degrees(38))
+                    .mask { HStack(spacing: 0) { Rectangle(); Color.clear } }
+                    .rotationEffect(.degrees(-18 * apart), anchor: .leading)
+                    .offset(x: -4 * apart)
+                Twig()
+                    .rotationEffect(.degrees(38))
+                    .mask { HStack(spacing: 0) { Color.clear; Rectangle() } }
+                    .rotationEffect(.degrees(18 * apart), anchor: .trailing)
+                    .offset(x: 4 * apart)
+            }
+        }
+        .sensoryFeedback(mending ? .success : .impact(weight: .light), trigger: done)
+        .task {
+            try? await Task.sleep(for: .milliseconds(Int((Self.duration + 0.1) * 1000)))
+            done = true
+        }
+        .accessibilityHidden(true)
+    }
+}

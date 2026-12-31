@@ -597,7 +597,8 @@
         {"id": "red.cat.change_failed", "es": "No se pudo cambiar", "en": "Couldn't change it"},
         {"id": "red.cat.one_neuron", "es": "1 hallazgo", "en": "1 discovery"},
         {"id": "red.cat.many_neurons", "es": "%lld hallazgos", "en": "%lld discoveries"},
-        {"id": "red.cat.options", "es": "Opciones de %@", "en": "Options for %@"}
+        {"id": "red.cat.options", "es": "Opciones de %@", "en": "Options for %@"},
+        {"id": "red.reconnected", "es": "Volvió la conexión: ya se guardó lo que esperaba.", "en": "You're back online: what was waiting is saved."}
       ]
     },
     {

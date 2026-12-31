@@ -75,7 +75,11 @@ struct ProjectsView: View {
             if justCreated {
                 Section {
                     HStack(spacing: Space.s3) {
-                        SteppedToolCut().frame(width: 56)
+                        SteppedToolCut()
+                            .frame(width: 50)
+                            // Inclinada como el ícono de Proyectos: la herramienta escalonada.
+                            .rotationEffect(.degrees(-40))
+                            .frame(width: 44, height: 40)
                         Text("Proyecto creado")
                             .font(.footnote.weight(.medium))
                             .foregroundStyle(Palette.ink)

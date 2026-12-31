@@ -523,6 +523,7 @@
     <string name="red_cat_one_neuron">1 discovery</string>
     <string name="red_cat_many_neurons">%d discoveries</string>
     <string name="red_cat_options">Options for %s</string>
+    <string name="red_reconnected">You\'re back online: what was waiting is saved.</string>
     <!-- Detalle de hallazgo -->
     <string name="neurona_delete_q">Delete this discovery?</string>
     <string name="neurona_delete">Delete discovery</string>

@@ -613,6 +613,7 @@
     <string name="red_cat_one_neuron">1 hallazgo</string>
     <string name="red_cat_many_neurons">%d hallazgos</string>
     <string name="red_cat_options">Opciones de %s</string>
+    <string name="red_reconnected">Volvió la conexión: ya se guardó lo que esperaba.</string>
     <!-- Detalle de hallazgo -->
     <string name="neurona_delete_q">¿Borrar este hallazgo?</string>
     <string name="neurona_delete">Borrar hallazgo</string>

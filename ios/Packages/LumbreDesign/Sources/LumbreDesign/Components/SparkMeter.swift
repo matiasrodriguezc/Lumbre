@@ -14,6 +14,7 @@ public struct SparkMeter: View {
 
     @Environment(\.neuralIdentity) private var neuralIdentity
     @Environment(\.crowWorld) private var crowWorld
+    @Environment(\.crowMotion) private var crowMotion
 
     public init(available: Int, total: Int, status: Text, detail: Text, earned: Int? = nil, goal: Int = 3) {
         self.available = available
@@ -31,7 +32,8 @@ public struct SparkMeter: View {
     /// Con el cuervo: la cabeza, con el ojo rosa que parpadea si hay chispa y dormida si no. Si no, la neurona chica.
     @ViewBuilder private var meterIcon: some View {
         if crowWorld {
-            CrowCounter(isAwake: available > 0, blinks: true)
+            // Con `crow_motion`, un gancho que se gana (el extra) vuelve a despertar al contador.
+            CrowCounter(isAwake: available > 0, blinks: true, trigger: crowMotion ? available : 0)
         } else {
             MiniNeuron(isLit: available > 0, isDim: available == 0)
         }
