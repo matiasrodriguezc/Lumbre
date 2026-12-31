@@ -99,6 +99,7 @@ struct PlanTilePlaceholder: View {
     }
 }
 
+#if DEBUG
 #Preview {
     VStack(spacing: Space.s3) {
         PlanTile(name: "Anual", price: "US$ 49,99", period: "por año", detail: Text(verbatim: "US$ 4,17 por mes · 7 días gratis"), badge: Text(verbatim: "Ahorrás 40%"), isSelected: true) {}
@@ -109,3 +110,4 @@ struct PlanTilePlaceholder: View {
     .background(Palette.bg)
     .preferredColorScheme(.light)
 }
+#endif

@@ -463,6 +463,7 @@ struct VaultView: View {
     }
 }
 
+#if DEBUG
 #Preview("Colección") {
     VaultView()
         .environment(AppModel())
@@ -477,6 +478,7 @@ struct VaultView: View {
         .preferredColorScheme(.light)
         .tint(Palette.ink)
 }
+#endif
 
 /// Cuándo se guardó un hallazgo, para filtrar Colección.
 enum VaultPeriod: String, CaseIterable, Identifiable {

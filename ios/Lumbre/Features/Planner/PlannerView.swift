@@ -182,6 +182,9 @@ struct PlannerView: View {
     }
 
     /// Lo que se planifica: "Planificando" (o el proyecto) en versalitas y el gancho en serif, sobre un filete.
+    /// Título de relleno mientras carga la chispa (va tapado con `.redacted`, no se ve).
+    private static let placeholderTitle = "Un hallazgo × otro hallazgo"
+
     private var editorialHeader: some View {
         VStack(alignment: .leading, spacing: Space.s1) {
             Group {
@@ -195,7 +198,7 @@ struct PlannerView: View {
             .tracking(0.9)
             .textCase(.uppercase)
             .foregroundStyle(Palette.inkMuted)
-            Text(spark?.title ?? MockData.todaySpark.title)
+            Text(spark?.title ?? Self.placeholderTitle)
                 .lumbreSectionTitle()
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -209,7 +212,7 @@ struct PlannerView: View {
 
     private var cardHeader: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(spark?.title ?? MockData.todaySpark.title)
+            Text(spark?.title ?? Self.placeholderTitle)
                 .font(.headline)
                 .foregroundStyle(Palette.ink)
             Group {
@@ -836,6 +839,7 @@ extension PlannerPreset {
     }
 }
 
+#if DEBUG
 #Preview {
     NavigationStack {
         PlannerView(sparkID: MockData.recentSparks[0].id, entry: "spark_detail")
@@ -843,6 +847,7 @@ extension PlannerPreset {
     .environment(AppModel())
     .preferredColorScheme(.light)
 }
+#endif
 
 /// Los pasos del método colgados de un axón: los hechos en negro, el actual es una neurona con el núcleo rosa.
 /// Con el método v3 son cinco: suma "Tu opinión" antes del Crítico.

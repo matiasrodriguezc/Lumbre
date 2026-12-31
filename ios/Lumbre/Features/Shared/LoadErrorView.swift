@@ -136,6 +136,7 @@ struct EmptyStateLabel: View {
     }
 }
 
+#if DEBUG
 #Preview("Error") {
     LoadErrorView(error: URLError(.notConnectedToInternet)) {}
         .background(Palette.bg)
@@ -150,3 +151,4 @@ struct EmptyStateLabel: View {
     .background(Palette.bg)
     .preferredColorScheme(.light)
 }
+#endif

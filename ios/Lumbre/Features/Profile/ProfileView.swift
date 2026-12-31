@@ -651,6 +651,7 @@ extension ThemePreference {
     }
 }
 
+#if DEBUG
 #Preview("Free") {
     ProfileView()
         .environment(AppModel.preview())
@@ -674,6 +675,7 @@ extension AppModel {
         return model
     }
 }
+#endif
 
 /// "Tus cupos": cuánto te queda de cada cosa. Carga sus propios datos.
 private struct CreditsSection<Header: View>: View {

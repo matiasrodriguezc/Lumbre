@@ -367,6 +367,7 @@ struct PushStepView: View {
     }
 }
 
+#if DEBUG
 #Preview("Perfil") {
     NavigationStack { ProfileStepView() }
         .environment(OnboardingModel(profile: nil))
@@ -393,3 +394,4 @@ struct PushStepView: View {
         .environment(AppModel())
         .preferredColorScheme(.light)
 }
+#endif

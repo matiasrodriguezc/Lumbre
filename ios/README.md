@@ -45,7 +45,7 @@ O abrir `ios/Lumbre.xcodeproj` en Xcode y correr el esquema **Lumbre** (arranca 
 
 ## Argumentos de arranque
 
-Esquema → Run → Arguments, o `xcrun simctl launch booted com.matiasrodriguezc.lumbre <arg>`:
+Esquema → Run → Arguments, o `xcrun simctl launch booted com.matiasrodriguezc.lumbre <arg>`. Todos funcionan solo en Debug: `MockLumbreAPI`, `MockData` y las compras simuladas no se compilan en Release.
 
 | Argumento | Qué hace |
 |---|---|
@@ -56,6 +56,8 @@ Esquema → Run → Arguments, o `xcrun simctl launch booted com.matiasrodriguez
 | `-mockPlannedIdeas` | Con `-mock` o `-mockPro`: arranca con 3 ideas con plan, para ver el pedido de principios propios después de una respuesta del planificador |
 | `-mockWeekly` | Con `-mock` o `-mockPro`: resumen semanal con las chispas guardadas y una pregunta de seguimiento en Hoy (flag `weekly_summary`) |
 | `-mockMissed` | Con `-mock` o `-mockPro`: suma cuatro chispas diarias de días anteriores sin abrir, para ver el repaso de "Volver sin culpa" en Hoy (muestra tres) |
+| `-mockFirstSpark` | Con `-mock` o `-mockPro`: solo el gancho de hoy, sin anteriores, para ver la segunda chance |
+| `-mockAim` | Con `-mock` o `-mockPro`: el proyecto tiene problema y está en la mira; el gancho de hoy es para él |
 | `-remote` | Solo Debug: `lumbre-dev` en vez del Supabase local |
 | `-seedUser` | Solo Debug y local: entra como Ana, la usuaria de `backend/supabase/seed.sql` |
 | `-resetSession` | Solo Debug: cierra la sesión guardada y prueba el primer login |
@@ -66,11 +68,11 @@ Esquema → Run → Arguments, o `xcrun simctl launch booted com.matiasrodriguez
 | `-importAutoSubmit YES` | Solo Debug: la vista previa importa sola lo elegido y vuelve a la Red |
 | `-checkImportIntent <n>` | Solo Debug: corre `ImportNotesIntent` con n notas de prueba, como si llegaran del atajo de Apple Notes |
 
-Las previews de SwiftUI siempre usan `MockLumbreAPI`. En el mock, el código del email es `123456` y `ana@lumbre.test` es una cuenta que ya existe.
+Las previews de SwiftUI (en `#if DEBUG`) siempre usan `MockLumbreAPI`. En el mock, el código del email es `123456` y `ana@lumbre.test` es una cuenta que ya existe.
 
 ## Backend
 
-En Debug la app usa el Supabase local (`cd backend && supabase start`); con `-remote` o en Release, `lumbre-dev`. Todo pasa por `SupabaseLumbreAPI`, envuelto en `CachedLumbreAPI`:
+En Debug la app usa el Supabase local (`cd backend && supabase start`); con `-remote`, `lumbre-dev`. En Release, el proyecto de las claves `LumbreBackendURL` y `LumbreBackendPublishableKey` de `Config/Release-Info.plist` (hoy `lumbre-dev`; el paso 41 las pasa a producción). Todo pasa por `SupabaseLumbreAPI`, envuelto en `CachedLumbreAPI`:
 
 - **Lecturas y escrituras directas** con la sesión del usuario y RLS (`backend/README.md`, "Qué usa la app"). Lo que genera contenido o gasta IA va por las Edge Functions (`capture`, `today`, `spark`, `search`, `planner`) con `EdgeFunctions`, que también lee el stream del planificador (SSE).
 - **Sesión:** la guarda `supabase-swift` en el Keychain y se renueva sola. Sin sesión, entra como invitado (sesión anónima). Las llamadas simultáneas comparten un solo login.

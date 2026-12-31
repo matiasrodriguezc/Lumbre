@@ -29,6 +29,12 @@ struct ProjectDetailView: View {
         _current = State(initialValue: project)
     }
 
+    /// Filas de relleno para el esqueleto de carga (van tapadas con `.redacted`, el texto no se ve).
+    private static let placeholderSparks: [Spark] = (0..<3).map { _ in
+        let concept = Concept(category: nil, title: "Hallazgo", thesis: "", sourceType: .text, createdAt: .now)
+        return Spark(conceptA: concept, conceptB: concept, title: "Un gancho para este proyecto", body: "", createdAt: .now)
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s3) {
@@ -38,7 +44,7 @@ struct ProjectDetailView: View {
                 } else if isLoading && sparks.isEmpty {
                     if aimOn {
                         // El problema ya está arriba: lo que carga es solo la lista, en esqueleto.
-                        ForEach(MockData.recentSparks.prefix(3)) { spark in
+                        ForEach(Self.placeholderSparks) { spark in
                             SparkRow(spark: spark, showsProject: false)
                         }
                         .redacted(reason: .placeholder)
@@ -233,6 +239,7 @@ struct ProjectDetailView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     NavigationStack {
         ProjectDetailView(project: MockData.project)
@@ -241,3 +248,4 @@ struct ProjectDetailView: View {
     .environment(AppModel())
     .preferredColorScheme(.light)
 }
+#endif

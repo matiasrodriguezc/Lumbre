@@ -103,9 +103,11 @@ struct OnboardingProgress: View {
     }
 }
 
+#if DEBUG
 #Preview("Onboarding") {
     OnboardingView(profile: nil)
         .environment(AppModel())
         .preferredColorScheme(.light)
         .tint(Palette.ink)
 }
+#endif

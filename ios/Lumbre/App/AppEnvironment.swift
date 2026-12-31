@@ -4,45 +4,49 @@ import LumbreCore
 /// A qué backend se conecta la app.
 ///
 /// - Debug: el Supabase local (`cd backend && supabase start`) por defecto; `-remote` usa `lumbre-dev`.
-/// - Release: siempre `lumbre-dev` (staging y prod llegan con el paso 41).
-/// - `-mock` y `-mockGuest`: los datos de prueba, sin red.
+///   `-mock`, `-mockPro` y `-mockGuest`: los datos de prueba, sin red (solo existen en Debug).
+/// - Release: el proyecto que dicen las claves `LumbreBackendURL` y `LumbreBackendPublishableKey` de
+///   `Config/Release-Info.plist`. Hoy apuntan a `lumbre-dev`; el paso 41 las cambia por el proyecto de producción.
 ///
 /// El cliente real va envuelto en `CachedLumbreAPI`: sin red, las pantallas muestran lo último que cargaron.
 enum AppEnvironment {
-    enum Backend {
-        case local, remote
-
-        var url: URL {
-            switch self {
-            case .local: URL(string: "http://127.0.0.1:55521")!
-            case .remote: URL(string: "https://udewtaksxfnnchuhydnr.supabase.co")!
-            }
-        }
-
+    struct Backend: Equatable {
+        let url: URL
         /// Las claves publicables son públicas por diseño: el acceso lo controla RLS.
+        let publishableKey: String
+
         /// La local es la fija de la CLI de Supabase (`supabase status`), igual en todas las máquinas.
-        var publishableKey: String {
-            switch self {
-            case .local: "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH"
-            case .remote: "sb_publishable_ADEMGV9zODm5gMuz4MDXmg_9Z0by8-m"
-            }
+        static let local = Backend(url: URL(string: "http://127.0.0.1:55521")!, publishableKey: "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH")
+        /// `lumbre-dev`, para `-remote` en Debug.
+        static let dev = Backend(url: URL(string: "https://udewtaksxfnnchuhydnr.supabase.co")!, publishableKey: "sb_publishable_ADEMGV9zODm5gMuz4MDXmg_9Z0by8-m")
+
+        /// El backend de Release, leído del Info.plist (`LumbreBackendURL` y `LumbreBackendPublishableKey`).
+        static var configured: Backend {
+            guard
+                let url = (Bundle.main.object(forInfoDictionaryKey: "LumbreBackendURL") as? String).flatMap(URL.init(string:)),
+                let key = Bundle.main.object(forInfoDictionaryKey: "LumbreBackendPublishableKey") as? String, !key.isEmpty
+            else { fatalError("Faltan LumbreBackendURL y LumbreBackendPublishableKey en el Info.plist de Release") }
+            return Backend(url: url, publishableKey: key)
         }
     }
+
+    /// El backend de la app, creado una sola vez. `AppDelegate` lo inyecta en el entorno.
+    static let api: any LumbreAPI = makeAPI()
 
     /// Argumentos de arranque (esquema → Run → Arguments, o `xcrun simctl launch … <arg>`):
     /// `-mock`, `-mockPro`, `-mockGuest`, `-remote`, `-resetSession` y `-seedUser` (ver `ios/README.md`).
     static func makeAPI(arguments: [String] = ProcessInfo.processInfo.arguments) -> any LumbreAPI {
+        #if DEBUG
         if let mock = makeMockAPI(arguments: arguments) {
             // Sin backend, la Share Extension y los atajos solo encolan; el widget igual muestra la chispa de prueba.
             LumbreShared.backend = nil
             return CachedLumbreAPI(wrapping: mock, storage: .inMemory, sharesWithExtensions: true)
         }
-        #if DEBUG
-        let backend: Backend = arguments.contains("-remote") ? .remote : .local
+        let backend: Backend = arguments.contains("-remote") ? .dev : .local
         // `-resetSession`: arranca sin sesión, para probar el primer login sin borrar el Keychain del simulador.
         let resetSession = arguments.contains("-resetSession")
         #else
-        let backend = Backend.remote
+        let backend = Backend.configured
         let resetSession = false
         #endif
         let api = SupabaseLumbreAPI(
@@ -61,6 +65,7 @@ enum AppEnvironment {
         return CachedLumbreAPI(wrapping: api, storage: storage)
     }
 
+    #if DEBUG
     private static func makeMockAPI(arguments: [String]) -> MockLumbreAPI? {
         // `-mockRunwayDays 3`: pocos pares buenos en Hoy (el aviso de capturar más y los temas puente).
         let runway = arguments.firstIndex(of: "-mockRunwayDays").flatMap { arguments.indices.contains($0 + 1) ? Int(arguments[$0 + 1]) : nil }
@@ -84,17 +89,17 @@ enum AppEnvironment {
         }
         return nil
     }
+    #endif
 
     /// Login de desarrollo, solo en Debug. Sin credenciales, la app entra como invitado.
     /// - Remoto: `Resources/DevCredentials.plist` (fuera del repo) con `email` y `password`.
     /// - Local: con `-seedUser`, Ana, la usuaria de `backend/supabase/seed.sql` (su contraseña está en el seed y solo existe en local).
     private static func devCredentials(for backend: Backend, arguments: [String]) -> SupabaseLumbreAPI.DevCredentials? {
         #if DEBUG
-        switch backend {
-        case .local:
+        if backend == .local {
             guard arguments.contains("-seedUser") else { return nil }
             return .init(email: "ana@lumbre.test", password: "lumbre-dev-local")
-        case .remote:
+        } else {
             guard
                 let url = Bundle.main.url(forResource: "DevCredentials", withExtension: "plist"),
                 let data = try? Data(contentsOf: url),

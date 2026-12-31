@@ -59,6 +59,7 @@ struct BridgeTopicsDTO: Decodable, Sendable {
 
 // MARK: - Mock
 
+#if DEBUG
 extension MockData {
     /// Neuronas propias (listas, sin las de la biblioteca ni las que nacieron de una chispa) que necesita cada dominio. Igual que el backend
     /// (`bridge_topics_min_concepts` y `bridge_topics_max_crossings` de app_config).
@@ -152,3 +153,4 @@ extension MockData {
         ]
     }
 }
+#endif

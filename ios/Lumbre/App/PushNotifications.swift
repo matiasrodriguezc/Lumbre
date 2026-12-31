@@ -11,7 +11,7 @@ private let logger = Logger(subsystem: "com.matiasrodriguezc.lumbre", category: 
 /// una notificación que abre la app en frío tenga a quién avisarle.
 @MainActor
 final class AppDelegate: NSObject, UIApplicationDelegate, @preconcurrency UNUserNotificationCenterDelegate {
-    let api: any LumbreAPI = LumbreApp.makeAPI()
+    let api: any LumbreAPI = AppEnvironment.api
     let appModel = AppModel()
     let purchases: any PurchaseService = LumbreApp.makePurchaseService()
 

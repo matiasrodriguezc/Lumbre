@@ -1,3 +1,5 @@
+// Solo en Debug (tests, previews y `-mock`): Release no puede usar los datos de prueba.
+#if DEBUG
 import Foundation
 
 /// Backend de prueba en memoria, para previews y el argumento `-mock`: arranca con datos fijos
@@ -1236,3 +1238,4 @@ public enum MockData {
         return today > now ? today : calendar.date(byAdding: .day, value: 1, to: today) ?? today
     }
 }
+#endif

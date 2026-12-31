@@ -245,6 +245,7 @@ extension [CreativeProfile] {
     }
 }
 
+#if DEBUG
 #Preview {
     @Previewable @State var selection: [CreativeProfile] = [.software]
     @Previewable @State var role = ""
@@ -257,3 +258,4 @@ extension [CreativeProfile] {
     }
     .preferredColorScheme(.light)
 }
+#endif

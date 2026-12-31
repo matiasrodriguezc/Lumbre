@@ -165,6 +165,7 @@ struct CategoryManagerView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     Color.clear.sheet(isPresented: .constant(true)) {
         CategoryManagerView(concepts: MockData.concepts)
@@ -172,3 +173,4 @@ struct CategoryManagerView: View {
     .environment(AppModel())
     .preferredColorScheme(.light)
 }
+#endif

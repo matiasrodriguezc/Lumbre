@@ -830,11 +830,13 @@ struct SparkRow: View {
     }
 }
 
+#if DEBUG
 #Preview {
     TodayView()
         .environment(AppModel())
         .preferredColorScheme(.light)
 }
+#endif
 
 /// "Probemos con otro" (paso 104): la misma escena de Hoy, el cuervo que llega a una horquilla. Así el segundo
 /// intento sigue en el mismo lugar del cuento.

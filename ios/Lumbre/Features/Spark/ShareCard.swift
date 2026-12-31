@@ -252,6 +252,7 @@ struct ShareCardSheet: View {
     }
 }
 
+#if DEBUG
 #Preview("Tarjeta") {
     ShareCardView(spark: MockData.todaySpark)
         .scaleEffect(0.3)
@@ -270,3 +271,4 @@ struct ShareCardSheet: View {
         .scaleEffect(0.3)
         .frame(width: 324, height: 405)
 }
+#endif

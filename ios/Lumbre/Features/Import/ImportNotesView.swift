@@ -659,6 +659,7 @@ struct ImportNotesView: View {
     ].compactMap { $0 }
 }
 
+#if DEBUG
 #Preview("Vista previa") {
     ImportNotesView(request: ImportRequest(notes: [
         NoteImport.plainNote("Lista de ideas\nUna app que conecta recetas con la temporada.")!,
@@ -668,3 +669,4 @@ struct ImportNotesView: View {
     .environment(AppModel.preview())
     .tint(Palette.ink)
 }
+#endif

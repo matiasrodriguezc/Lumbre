@@ -435,6 +435,7 @@ private enum PaywallAlert: Identifiable {
     }
 }
 
+#if DEBUG
 #Preview("Free") {
     Color.clear.sheet(isPresented: .constant(true)) {
         PaywallView(trigger: "settings")
@@ -450,6 +451,7 @@ private enum PaywallAlert: Identifiable {
         .environment(AppModel())
         .preferredColorScheme(.light)
 }
+#endif
 
 /// "Ya sos Pro" (paso 95e): el cuervo estira el ala una vez, con el háptico de éxito, se le suelta una pluma y queda
 /// así: es el logo Pro. El botón es secundario para que el ojo siga siendo el único rosa.

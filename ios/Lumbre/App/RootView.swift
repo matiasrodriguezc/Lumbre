@@ -544,6 +544,7 @@ private struct CaptureEntry: Identifiable {
     let id: String
 }
 
+#if DEBUG
 #Preview("App") {
     RootView()
         .environment(AppModel())
@@ -558,6 +559,7 @@ private struct CaptureEntry: Identifiable {
         .preferredColorScheme(.light)
         .tint(Palette.ink)
 }
+#endif
 
 /// El aviso corto de `AppModel.showToast`, arriba de la barra de pestañas: el cuervo pisa la ramita y el texto.
 private struct AppToastView: View {

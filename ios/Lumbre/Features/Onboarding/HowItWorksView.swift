@@ -157,7 +157,9 @@ struct HowItWorksSheet: View {
     }
 }
 
+#if DEBUG
 #Preview("Cómo funciona") {
     HowItWorksPager { _, _ in }
         .tint(Palette.ink)
 }
+#endif

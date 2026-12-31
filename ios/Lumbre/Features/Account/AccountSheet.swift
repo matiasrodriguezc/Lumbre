@@ -275,6 +275,7 @@ struct CreateAccountSheet: View {
     }
 }
 
+#if DEBUG
 #Preview("Crear cuenta") {
     Color.clear.sheet(isPresented: .constant(true)) {
         AccountSheet(purpose: .createAccount) { _, _ in }
@@ -290,3 +291,4 @@ struct CreateAccountSheet: View {
     .preferredColorScheme(.light)
     .tint(Palette.ink)
 }
+#endif

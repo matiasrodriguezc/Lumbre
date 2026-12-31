@@ -160,6 +160,7 @@ private extension Product.SubscriptionPeriod {
 
 // MARK: - Simulada
 
+#if DEBUG
 /// Compras simuladas para previews y para `-mock` en Debug, con los precios de plan.md §8.
 final class PreviewPurchaseService: PurchaseService {
     private let active = OSAllocatedUnfairLock(initialState: false)
@@ -197,8 +198,13 @@ final class PreviewPurchaseService: PurchaseService {
 
     @MainActor func startObservingTransactions() {}
 }
+#endif
 
 extension EnvironmentValues {
-    /// Compras de Pro. Lo inyecta `LumbreApp`; las previews usan las simuladas.
+    /// Compras de Pro. Lo inyecta `LumbreApp`; en Debug, las previews usan las simuladas.
+    #if DEBUG
     @Entry var purchases: any PurchaseService = PreviewPurchaseService()
+    #else
+    @Entry var purchases: any PurchaseService = StoreKitPurchaseService()
+    #endif
 }

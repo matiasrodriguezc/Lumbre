@@ -38,11 +38,6 @@ struct LumbreApp: App {
         }
     }
 
-    /// Backend según `AppEnvironment` (`-mock`, `-mockGuest`, Supabase).
-    static func makeAPI() -> any LumbreAPI {
-        AppEnvironment.makeAPI()
-    }
-
     /// StoreKit 2. En Debug, con `-mock` o `-mockGuest`, compras simuladas con los precios de plan.md §8
     /// (correr desde `simctl` no carga `Lumbre.storekit`; desde Xcode, el esquema sí).
     static func makePurchaseService(arguments: [String] = ProcessInfo.processInfo.arguments) -> any PurchaseService {
@@ -56,8 +51,12 @@ struct LumbreApp: App {
 }
 
 extension EnvironmentValues {
-    /// Backend de la app. Lo inyecta `LumbreApp` según `AppEnvironment`; las previews usan los datos de prueba.
+    /// Backend de la app. Lo inyecta `LumbreApp` según `AppEnvironment`; en Debug, las previews usan los datos de prueba.
+    #if DEBUG
     @Entry var api: any LumbreAPI = MockLumbreAPI()
+    #else
+    @Entry var api: any LumbreAPI = AppEnvironment.api
+    #endif
     /// Cambia cada vez que se guarda algo, para que las pantallas vuelvan a cargar.
     @Entry var dataVersion: Int = 0
     /// Cuántas veces se entró a Hoy: el cuervo vuelve a llegar a la horquilla en cada visita (paso 95o).

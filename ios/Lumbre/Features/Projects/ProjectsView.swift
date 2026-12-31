@@ -402,8 +402,10 @@ private extension ProjectEditor {
     }
 }
 
+#if DEBUG
 #Preview {
     ProjectsView()
         .environment(AppModel())
         .preferredColorScheme(.light)
 }
+#endif

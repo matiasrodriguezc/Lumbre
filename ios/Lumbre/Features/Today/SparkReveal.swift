@@ -320,6 +320,7 @@ struct SparkHero: View {
     }
 }
 
+#if DEBUG
 #Preview("Por revelar") {
     ScrollView {
         SparkHero(spark: MockData.todaySpark)
@@ -329,6 +330,7 @@ struct SparkHero: View {
     .environment(AppModel())
     .preferredColorScheme(.light)
 }
+#endif
 
 /// El reveal como lo único visible: un panel centrado sobre el fondo desenfocado. Las dos neuronas se conectan,
 /// salta la chispa y aparecen la idea y sus acciones. Se cierra con la cruz o tocando afuera, ya revelada.

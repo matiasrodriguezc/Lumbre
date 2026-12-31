@@ -3,6 +3,12 @@
 <!-- Release: se suma al Info.plist generado. Links lumbre:// (vuelta del link del email, widget y atajos). En Debug van en Debug-Info.plist. -->
 <plist version="1.0">
 <dict>
+	<!-- Backend de Release (lo lee AppEnvironment.Backend.configured). Hoy es lumbre-dev; el paso 41 lo cambia por
+	     el proyecto de producción. La clave publicable es pública por diseño: el acceso lo controla RLS. -->
+	<key>LumbreBackendURL</key>
+	<string>https://udewtaksxfnnchuhydnr.supabase.co</string>
+	<key>LumbreBackendPublishableKey</key>
+	<string>sb_publishable_ADEMGV9zODm5gMuz4MDXmg_9Z0by8-m</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

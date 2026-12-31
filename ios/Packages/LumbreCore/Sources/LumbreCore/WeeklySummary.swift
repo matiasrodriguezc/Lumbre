@@ -141,6 +141,7 @@ struct AnswerFollowupParams: Encodable, Sendable {
 
 // MARK: - Mock
 
+#if DEBUG
 extension MockData {
     /// Con las chispas guardadas del mock (al menos 2), un resumen de plantilla: recomienda la más reciente.
     static func weeklySummary(saved: [Spark], principles: [String]) -> WeeklySummary? {
@@ -174,3 +175,4 @@ extension MockData {
                              createdAt: calendar.startOfDay(for: sunday))
     }
 }
+#endif

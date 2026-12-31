@@ -137,6 +137,7 @@ struct AccountComingSoonSheet: View {
     }
 }
 
+#if DEBUG
 #Preview("Wordmark") {
     Wordmark()
         .padding()
@@ -148,3 +149,4 @@ struct AccountComingSoonSheet: View {
     Color.clear.sheet(isPresented: .constant(true)) { AccountComingSoonSheet() }
         .preferredColorScheme(.light)
 }
+#endif

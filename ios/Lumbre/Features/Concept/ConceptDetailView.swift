@@ -435,6 +435,7 @@ private struct MetadataLabelStyle: LabelStyle {
     }
 }
 
+#if DEBUG
 #Preview("Detalle") {
     NavigationStack {
         ConceptDetailView(conceptID: MockData.concepts[2].id, preview: MockData.concepts[2], entry: "vault")
@@ -452,3 +453,4 @@ private struct MetadataLabelStyle: LabelStyle {
     .preferredColorScheme(.light)
     .tint(Palette.ink)
 }
+#endif

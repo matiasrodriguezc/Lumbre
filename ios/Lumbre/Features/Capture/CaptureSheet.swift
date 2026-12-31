@@ -514,6 +514,7 @@ struct CaptureSheet: View {
     }
 }
 
+#if DEBUG
 #Preview("Capturar") {
     Color.clear.sheet(isPresented: .constant(true)) {
         CaptureSheet()
@@ -522,3 +523,4 @@ struct CaptureSheet: View {
     .preferredColorScheme(.light)
     .tint(Palette.ink)
 }
+#endif

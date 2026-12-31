@@ -375,6 +375,7 @@ struct DevelopmentSection: View {
 }
 #endif
 
+#if DEBUG
 #Preview("Privacidad") {
     NavigationStack { PrivacyView() }
         .environment(AppModel.preview())
@@ -392,3 +393,4 @@ struct DevelopmentSection: View {
         .environment(AppModel.preview())
         .preferredColorScheme(.light)
 }
+#endif

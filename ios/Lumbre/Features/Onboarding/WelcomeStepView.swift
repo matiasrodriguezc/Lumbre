@@ -338,6 +338,7 @@ struct AIConsentSheet: View {
     }
 }
 
+#if DEBUG
 #Preview("Bienvenida") {
     NavigationStack {
         WelcomeStepView()
@@ -351,6 +352,7 @@ struct AIConsentSheet: View {
     AIConsentSheet { _ in }
         .preferredColorScheme(.light)
 }
+#endif
 
 /// Con las plumas, fondo liso: ellas se llevan todo el protagonismo. Si no, el fondo de ramitas de siempre.
 private struct WelcomeBackground: ViewModifier {

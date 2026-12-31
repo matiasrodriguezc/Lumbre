@@ -162,6 +162,7 @@ struct SparkConceptCard: View {
     }
 }
 
+#if DEBUG
 #Preview {
     NavigationStack {
         SparkDetailView(sparkID: MockData.recentSparks[0].id)
@@ -170,3 +171,4 @@ struct SparkConceptCard: View {
     .environment(AppModel())
     .preferredColorScheme(.light)
 }
+#endif

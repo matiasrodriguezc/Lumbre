@@ -120,6 +120,7 @@ extension BridgeTopicsCard {
     }
 }
 
+#if DEBUG
 #Preview {
     BridgeTopicsCard(bridge: BridgeTopics(
         domains: [MockData.domains[7], MockData.domains[1]],
@@ -130,3 +131,4 @@ extension BridgeTopicsCard {
     .padding()
     .background(Palette.bg)
 }
+#endif
