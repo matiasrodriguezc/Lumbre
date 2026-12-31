@@ -203,7 +203,7 @@ struct PhotoInput: View {
                     .lineLimit(2)
                 if form.isRecognizing {
                     HStack(spacing: Space.s2) {
-                        ProgressView()
+                        CrowLoader(width: 28)
                         Text("Leyendo el texto…")
                     }
                     .font(.footnote)

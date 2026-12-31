@@ -463,7 +463,7 @@ struct ProfileView: View {
                 HStack {
                     Label("Cerrar sesión", systemImage: "rectangle.portrait.and.arrow.right")
                     Spacer()
-                    if isWorking { ProgressView() }
+                    if isWorking { CrowLoader(width: 24) }
                 }
             }
             .foregroundStyle(Palette.ink)

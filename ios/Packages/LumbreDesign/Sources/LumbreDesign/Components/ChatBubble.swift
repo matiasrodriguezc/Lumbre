@@ -14,7 +14,7 @@ public struct ChatBubble: View {
 
     /// - Parameters:
     ///   - text: Markdown liviano (negrita, cursiva, código y links en línea; los saltos de línea se respetan).
-    ///   - isStreaming: muestra un cursor mientras la respuesta todavía llega.
+    ///   - isStreaming: la respuesta todavía llega: la última palabra se ve en gris hasta que llega la siguiente.
     public init(role: Role, text: String, isStreaming: Bool = false) {
         self.role = role
         self.text = text
@@ -31,6 +31,7 @@ public struct ChatBubble: View {
                         .foregroundStyle(Palette.proText)
                 }
                 content
+                    .frame(maxWidth: role == .planner ? .infinity : nil, alignment: .leading)
                     .font(.body)
                     .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
@@ -60,15 +61,33 @@ public struct ChatBubble: View {
         return closed
     }
 
+    static func lastWordLength(_ chars: AttributedString.CharacterView) -> Int {
+        // Incluye los espacios del final, para contar desde el final del texto.
+        var count = 0
+        var sawWord = false
+        for c in chars.reversed() {
+            if c.isWhitespace && sawWord { break }
+            if !c.isWhitespace { sawWord = true }
+            count += 1
+        }
+        return sawWord ? count : 0
+    }
+
     private var content: Text {
         let source = isStreaming ? Self.closingOpenMarks(text) : text
         let markdown = (try? AttributedString(
             markdown: source,
             options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace, failurePolicy: .returnPartiallyParsedIfPossible)
         )) ?? AttributedString(text)
-        let body = Text(markdown)
-        guard isStreaming else { return body }
-        return body + Text(" ▍").foregroundStyle(Palette.inkMuted)
+        guard isStreaming else { return Text(markdown) }
+        // La última palabra que llegó todavía está "fresca": en gris, y se asienta en tinta con la siguiente.
+        var styled = markdown
+        let tail = Self.lastWordLength(styled.characters)
+        if tail > 0 {
+            let start = styled.characters.index(styled.endIndex, offsetBy: -tail)
+            styled[start..<styled.endIndex].foregroundColor = Palette.inkMuted
+        }
+        return Text(styled)
     }
 
     private var shape: UnevenRoundedRectangle {

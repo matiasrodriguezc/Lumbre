@@ -144,7 +144,7 @@ struct PaywallView: View {
     private var plans: some View {
         if isLoading {
             VStack(spacing: Space.s3) {
-                PlanTilePlaceholder()
+                // Un solo cuervo mientras cargan los dos planes.
                 PlanTilePlaceholder()
             }
             .accessibilityElement(children: .ignore)
@@ -247,7 +247,7 @@ struct PaywallView: View {
             Task { await restore() }
         } label: {
             if isRestoring {
-                ProgressView().controlSize(.small)
+                CrowLoader(width: 24)
             } else {
                 Text("Restaurar compras")
             }
@@ -275,8 +275,7 @@ struct PaywallView: View {
                 Task { await buy() }
             } label: {
                 if isPurchasing {
-                    ProgressView()
-                        .tint(Palette.onPro)
+                    CrowLoader(width: 30, ink: Palette.onPro)
                         .accessibilityLabel(Text("Comprando"))
                 } else {
                     ctaTitle

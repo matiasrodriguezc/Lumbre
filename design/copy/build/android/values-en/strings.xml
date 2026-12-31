@@ -77,6 +77,7 @@
     <string name="comun_meet_pro">Meet Lumbre Pro</string>
     <string name="comun_spark_hour">Hook time</string>
     <string name="comun_refreshing">Refreshing</string>
+    <string name="comun_loading">Loading</string>
     <!-- Navegación y arranque -->
     <string name="nav_today">Today</string>
     <string name="nav_network">Collection</string>
@@ -283,6 +284,7 @@
     <string name="hoy_retry_first">Your first hook didn\'t work for you. We\'ll make another one, without using up today\'s.</string>
     <string name="hoy_retry_again">Not this one either. Here\'s one more, also without using up today\'s.</string>
     <string name="hoy_retry_button">Make another hook</string>
+    <string name="hoy_previous_see_all">See all %d</string>
     <!-- Reveal del gancho -->
     <string name="reveal_ready_extra">Your extra hook is ready</string>
     <string name="reveal_to_make_daily">You have a hook available</string>

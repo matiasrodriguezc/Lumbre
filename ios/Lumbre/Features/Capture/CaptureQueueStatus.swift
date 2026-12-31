@@ -73,7 +73,7 @@ struct PendingCapturesBanner: View {
         } label: {
             HStack(spacing: Space.s2) {
                 if isRetrying {
-                    ProgressView().controlSize(.small)
+                    CrowLoader(width: 22)
                 } else {
                     Image(systemName: "icloud.and.arrow.up")
                         .foregroundStyle(Palette.infoText)

@@ -162,7 +162,11 @@ struct TodayView: View {
         let previous = previousSparks(excluding: today).filter { !missedIDs.contains($0.id) }
         if !previous.isEmpty {
             if quiet {
-                previousLink(previous)
+                // Pocos se ven acá mismo; la pantalla Anteriores queda para cuando hay más de los que entran.
+                sparkList(title: "Anteriores", sparks: Array(previous.prefix(Self.inlinePrevious)))
+                if previous.count > Self.inlinePrevious {
+                    previousLink(previous)
+                }
             } else {
                 sparkList(title: "Anteriores", sparks: previous, leaf: true)
             }
@@ -210,7 +214,7 @@ struct TodayView: View {
                         .foregroundStyle(Palette.ink)
                     Spacer()
                     if isRequestingExtra {
-                        ProgressView()
+                        CrowLoader(width: 28)
                     } else {
                         Text(quota.extraRemaining == 1 ? "1 extra" : "\(quota.extraRemaining) extra")
                             .foregroundStyle(Palette.inkMuted)
@@ -230,15 +234,16 @@ struct TodayView: View {
         }
     }
 
-    /// Anteriores pasa a su propia pantalla, con la hoja de pandano.
+    /// Cuántos anteriores entran en Hoy sin mandarte a otra pantalla.
+    private static let inlinePrevious = 3
+
+    /// Cuando hay más de los que entran en Hoy, todos en su propia pantalla, con la hoja de pandano.
     private func previousLink(_ previous: [Spark]) -> some View {
         NavigationLink(value: TodayScreen.previous) {
             HStack {
-                Text("Anteriores")
+                Text("Ver los \(previous.count)")
                     .foregroundStyle(Palette.ink)
                 Spacer()
-                Text(previous.count == 1 ? "1 gancho" : "\(previous.count) ganchos")
-                    .foregroundStyle(Palette.inkMuted)
                 QuietChevron()
             }
             .font(.body)
@@ -259,14 +264,7 @@ struct TodayView: View {
     }
 
     private var placeholder: some View {
-        VStack(alignment: .leading, spacing: Space.s6) {
-            SparkMeter(available: 1, total: 1, status: Text("1 gancho por hacer"), detail: Text(verbatim: "Se recarga mañana a las 8:00"))
-            SparkCard(a: SparkSide(MockData.todaySpark.conceptA), b: SparkSide(MockData.todaySpark.conceptB), title: MockData.todaySpark.title, explanation: MockData.todaySpark.body) {
-                EmptyView()
-            }
-        }
-        .redacted(reason: .placeholder)
-        .accessibilityHidden(true)
+        CrowLoadingScreen()
     }
 
     // MARK: Contador
@@ -342,7 +340,7 @@ struct TodayView: View {
                 Button(action: requestExtra) {
                     HStack(spacing: Space.s2) {
                         if isRequestingExtra {
-                            ProgressView()
+                            CrowLoader(width: 24)
                         } else {
                             Image(systemName: "sparkles")
                         }
@@ -523,7 +521,7 @@ struct TodayView: View {
             Button(action: requestRetry) {
                 HStack(spacing: Space.s2) {
                     if isRequestingExtra {
-                        ProgressView().tint(Palette.onAccent)
+                        CrowLoader(width: 30, ink: Palette.onAccent)
                     } else {
                         HookGlyph().frame(width: 30).rotationEffect(.degrees(-30))
                     }

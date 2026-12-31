@@ -184,8 +184,7 @@ struct AccountSheet: View {
                 }
             } label: {
                 if isWorking {
-                    ProgressView()
-                        .tint(Palette.onAccent)
+                    CrowLoader(width: 30, ink: Palette.onAccent)
                         .accessibilityLabel(Text("Esperando"))
                 } else {
                     Text(sentTo == nil ? "Mandarme el código" : (purpose == .createAccount ? "Crear cuenta" : "Entrar"))

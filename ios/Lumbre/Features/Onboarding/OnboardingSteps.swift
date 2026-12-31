@@ -57,8 +57,7 @@ struct SeedsStepView: View {
                     Task { await saveAndContinue() }
                 } label: {
                     if model.isSavingSeeds {
-                        ProgressView()
-                            .tint(Palette.onAccent)
+                        CrowLoader(width: 30, ink: Palette.onAccent)
                             .accessibilityLabel(Text("Guardando"))
                     } else {
                         Text(buttonTitle)
@@ -222,8 +221,7 @@ struct SparkHourStepView: View {
                 Task { await finish() }
             } label: {
                 if model.isFinishing {
-                    ProgressView()
-                        .tint(Palette.onAccent)
+                    CrowLoader(width: 30, ink: Palette.onAccent)
                         .accessibilityLabel(Text("Guardando"))
                 } else {
                     Text("Listo")
@@ -277,8 +275,7 @@ struct PushStepView: View {
                 Task { await allow() }
             } label: {
                 if isRequesting || model.isFinishing {
-                    ProgressView()
-                        .tint(Palette.onAccent)
+                    CrowLoader(width: 30, ink: Palette.onAccent)
                         .accessibilityLabel(Text("Guardando"))
                 } else {
                     Text("Avisame")

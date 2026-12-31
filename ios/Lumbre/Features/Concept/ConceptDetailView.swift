@@ -219,7 +219,7 @@ struct ConceptDetailView: View {
         Button {
             confirm()
         } label: {
-            if isWorking { ProgressView().tint(Palette.onAccent) } else { Text("Confirmar") }
+            if isWorking { CrowLoader(width: 30, ink: Palette.onAccent) } else { Text("Confirmar") }
         }
         .buttonStyle(.lumbre(.primary, fullWidth: true))
         .disabled(isWorking)

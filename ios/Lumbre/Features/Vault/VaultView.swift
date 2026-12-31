@@ -146,11 +146,7 @@ struct VaultView: View {
     @ViewBuilder
     private var listContent: some View {
         if isLoading {
-            ForEach(MockData.concepts.prefix(4)) { concept in
-                ConceptCard(concept)
-            }
-            .redacted(reason: .placeholder)
-            .accessibilityHidden(true)
+            CrowLoadingScreen()
         } else if concepts.isEmpty && loadError == nil {
             emptyVault
         } else {
@@ -205,7 +201,7 @@ struct VaultView: View {
             }
         } else if isSearching {
             HStack(spacing: Space.s2) {
-                if crowMotion { ImpulseLoader().frame(width: 60) } else { ProgressView() }
+                CrowLoader(width: 60)
                 Text("Buscando ideas parecidas…")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)

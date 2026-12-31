@@ -31,7 +31,7 @@ struct CreativeProfilesEditor: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 if isSaving {
-                    ProgressView()
+                    CrowLoader(width: 28)
                 } else {
                     Button("Guardar") { Task { await save() } }
                         .disabled((selection.isEmpty && trimmedRole.isEmpty) || !hasChanges)
@@ -101,7 +101,7 @@ struct PrivacyView: View {
                     HStack {
                         Label("Exportar mis datos", systemImage: "square.and.arrow.up")
                         Spacer()
-                        if isExporting { ProgressView() }
+                        if isExporting { CrowLoader(width: 24) }
                     }
                 }
                 .foregroundStyle(Palette.ink)
@@ -251,7 +251,7 @@ struct DeleteAccountSheet: View {
                 } label: {
                     HStack(spacing: Space.s2) {
                         if isDeleting {
-                            ProgressView().tint(Palette.danger)
+                            CrowLoader(width: 24)
                         } else {
                             Image(systemName: "trash")
                         }

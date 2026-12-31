@@ -47,14 +47,28 @@ private struct CrowRefreshable: ViewModifier {
 /// Los indicadores chicos dentro de botones quedan como están.
 struct CrowLoader: View {
     var width: CGFloat = 60
+    /// Sobre un botón negro o de Pro: el cuervo en el color del texto del botón.
+    var ink: Color? = nil
     @Environment(\.crowMotion) private var crowMotion
 
     var body: some View {
         if crowMotion {
-            ImpulseLoader().frame(width: width)
+            ImpulseLoader()
+                .frame(width: width)
+                .environment(\.crowInk, ink ?? Palette.ink)
         } else {
-            ProgressView()
+            ProgressView().tint(ink)
         }
+    }
+}
+
+/// Una pantalla que carga: el cuervo picoteando en el medio, en lugar de un esqueleto gris de la pantalla.
+struct CrowLoadingScreen: View {
+    var body: some View {
+        CrowLoader(width: 72)
+            .frame(maxWidth: .infinity, minHeight: 360)
+            .accessibilityElement()
+            .accessibilityLabel(Text("Cargando"))
     }
 }
 

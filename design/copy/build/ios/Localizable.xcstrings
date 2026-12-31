@@ -1439,6 +1439,17 @@
         }
       }
     },
+    "Cargando" : {
+      "comment" : "Etiqueta de accesibilidad del cuervo que picotea mientras carga una pantalla. [comun.loading]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading"
+          }
+        }
+      }
+    },
     "Cargando los precios" : {
       "comment" : "[paywall.loading]",
       "localizations" : {
@@ -9363,6 +9374,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "See the original hook"
+          }
+        }
+      }
+    },
+    "Ver los %lld" : {
+      "comment" : "Fila al pie de Anteriores en Hoy cuando hay más de 3 ganchos anteriores. Siempre son 4 o más. [hoy.previous.see_all]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See all %lld"
           }
         }
       }

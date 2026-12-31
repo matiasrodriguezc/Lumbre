@@ -54,7 +54,7 @@ struct PrinciplesEditor: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 if isSaving {
-                    ProgressView()
+                    CrowLoader(width: 28)
                 } else {
                     Button("Guardar") { Task { await save() } }
                         .disabled(!hasChanges)

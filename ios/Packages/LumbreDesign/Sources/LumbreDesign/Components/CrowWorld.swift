@@ -9,6 +9,8 @@ import SwiftUI
 extension EnvironmentValues {
     /// Dibuja el mundo del cuervo en vez del neuronal. La app lo ata al flag `crow_world`.
     @Entry public var crowWorld: Bool = true
+    /// El color del cuervo: tinta, o claro cuando espera sobre un botón negro.
+    @Entry public var crowInk: Color = Palette.ink
     /// Dibuja la horquilla y el gancho en vez del roce (paso 95d). La app lo ata al flag `fork_hook`.
     @Entry public var forkHook: Bool = true
     /// El cuervo talla el gancho (paso 95i): el mango es una rama con corteza y el gancho, madera pelada; el reveal
@@ -36,6 +38,7 @@ public struct Crow: View {
     let gesture: CrowGesture
     let asleep: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.crowInk) private var ink
     @State private var headAngle: Double = 0
     @State private var eyeOpen: Double = 1
 
@@ -66,12 +69,12 @@ public struct Crow: View {
         let canvas = NeuralArt.crowBody.size
         return ZStack {
             NeuralShape(rings: NeuralArt.crowBody.layers[0].rings, canvas: canvas)
-                .fill(Palette.ink)
+                .fill(ink)
             ZStack {
                 NeuralShape(rings: NeuralArt.crowHead.layers[0].rings, canvas: canvas)
-                    .fill(Palette.ink, style: FillStyle(eoFill: true))
+                    .fill(ink, style: FillStyle(eoFill: true))
                 NeuralDot(center: NeuralAnchors.crowEye, radius: NeuralAnchors.crowEyeRadius, canvas: canvas)
-                    .fill(asleep ? Palette.ink : Palette.spark)
+                    .fill(asleep ? ink : Palette.spark)
                     .scaleEffect(x: 1, y: asleep ? 1 : max(eyeOpen, 0.12), anchor: eye)
             }
             .rotationEffect(.degrees(angle), anchor: neck)
@@ -546,11 +549,13 @@ struct CrowScene: View {
 struct PeckLoader: View {
     var body: some View {
         VStack(spacing: 0) {
+            // Se achica con el lugar: en un botón o en una fila entra igual.
             Crow(.peck)
-                .frame(width: 52)
+                .frame(maxWidth: 52)
             Capsule()
                 .fill(Palette.border)
-                .frame(width: 92, height: 2)
+                .frame(maxWidth: 92)
+                .frame(height: 2)
         }
         .accessibilityHidden(true)
     }

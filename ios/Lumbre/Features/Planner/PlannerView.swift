@@ -191,7 +191,8 @@ struct PlannerView: View {
         .padding(Space.s3)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
-        .redacted(reason: spark == nil ? .placeholder : [])
+        // Mientras carga no hay esqueleto: el cuervo picotea más abajo y el encabezado aparece con el gancho.
+        .opacity(spark == nil ? 0 : 1)
         .accessibilityElement(children: .combine)
         .padding(.bottom, Space.s2)
     }
@@ -667,9 +668,29 @@ struct PlannerView: View {
         let mode = inTrial ? PlannerMode.quick : mode
         streamTask = Task {
             do {
-                for try await chunk in api.sendPlannerMessage(sparkID: sparkID, text: question, mode: mode, method: method, lens: lens) {
-                    pending?.answer += chunk
+                // Lo que llega del stream viene en ráfagas despareja: el pacer lo muestra palabra por palabra,
+                // a ritmo parejo, y acelera si se atrasa. Con Reducir movimiento se muestra tal cual llega.
+                let buffer = StreamBuffer()
+                let stream = api.sendPlannerMessage(sparkID: sparkID, text: question, mode: mode, method: method, lens: lens)
+                let reader = Task { @MainActor in
+                    defer { buffer.isDone = true }
+                    for try await chunk in stream { buffer.text += chunk }
                 }
+                defer { reader.cancel() }
+                var shown = 0
+                while true {
+                    let target = buffer.text
+                    if shown < target.count {
+                        shown = reduceMotion ? target.count : StreamBuffer.nextWordEnd(in: target, after: shown)
+                        pending?.answer = String(target.prefix(shown))
+                        try await Task.sleep(for: .milliseconds(StreamBuffer.pause(backlog: target.count - shown)))
+                    } else if buffer.isDone {
+                        break
+                    } else {
+                        try await Task.sleep(for: .milliseconds(16))
+                    }
+                }
+                try await reader.value
                 await finish()
             } catch is CancellationError {
                 await finish(stopped: true)
@@ -866,6 +887,32 @@ extension PlannerRoom {
         case .instinct: String(localized: "Tu opinión")
         case .critic: String(localized: "Crítico")
         case .plan: String(localized: "Plan")
+        }
+    }
+}
+
+/// Lo que llegó del stream del planificador y todavía no se mostró entero.
+@MainActor
+final class StreamBuffer {
+    var text = ""
+    var isDone = false
+
+    /// Hasta dónde mostrar: el final de la próxima palabra, con el espacio que la sigue.
+    static func nextWordEnd(in text: String, after shown: Int) -> Int {
+        let chars = Array(text)
+        var i = shown
+        while i < chars.count, chars[i].isWhitespace { i += 1 }
+        while i < chars.count, !chars[i].isWhitespace { i += 1 }
+        return i
+    }
+
+    /// Pausa entre palabras: el ritmo de alguien que escribe, más rápido si quedó mucho por mostrar.
+    static func pause(backlog: Int) -> Int {
+        switch backlog {
+        case ..<40: 45
+        case ..<160: 28
+        case ..<480: 14
+        default: 6
         }
     }
 }

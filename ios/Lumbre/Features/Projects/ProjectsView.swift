@@ -37,6 +37,8 @@ struct ProjectsView: View {
             Group {
                 if let loadError, projects.isEmpty {
                     ScrollView { LoadErrorView(error: loadError) { Task { await load() } } }
+                } else if isLoading && projects.isEmpty {
+                    ScrollView { CrowLoadingScreen() }
                 } else if !isLoading && projects.isEmpty {
                     emptyState
                 } else {
@@ -192,7 +194,6 @@ struct ProjectsView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .redacted(reason: isLoading && projects.isEmpty ? .placeholder : [])
     }
 
     private var emptyState: some View {

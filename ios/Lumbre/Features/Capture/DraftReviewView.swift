@@ -150,7 +150,7 @@ private struct DraftCard: View {
         Button {
             resolve(action: "confirmed", update: ConceptUpdate(confirm: true))
         } label: {
-            if isWorking { ProgressView() } else { Text("Confirmar") }
+            if isWorking { CrowLoader(width: 28) } else { Text("Confirmar") }
         }
         .buttonStyle(.lumbre(isOnly ? .primary : .secondary, fullWidth: true))
         Button("Editar") {

@@ -20,9 +20,7 @@ struct SparkDetailView: View {
                 } else if let spark {
                     content(spark)
                 } else {
-                    content(MockData.todaySpark)
-                        .redacted(reason: .placeholder)
-                        .disabled(true)
+                    CrowLoadingScreen()
                 }
             }
             .padding(.horizontal, Space.s4)

@@ -111,7 +111,7 @@ struct CategoryChangeSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {
-                        ProgressView()
+                        CrowLoader(width: 28)
                     } else {
                         Button("Mover") { save() }
                             .disabled(CategoryName.clean(name).isEmpty || (current.map { CategoryName.same($0, name) } ?? false))

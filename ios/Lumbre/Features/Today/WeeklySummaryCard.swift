@@ -273,7 +273,7 @@ struct FollowupCard: View {
     @ViewBuilder
     private func label(_ text: LocalizedStringKey, for answer: FollowupAnswer) -> some View {
         if busy == answer {
-            ProgressView()
+            CrowLoader(width: 28)
         } else {
             Text(text)
         }

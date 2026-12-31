@@ -126,7 +126,7 @@ struct CatchUpCard: View {
 
     private func label(_ title: LocalizedStringKey, busy: Bool) -> some View {
         HStack(spacing: Space.s2) {
-            if busy { ProgressView() }
+            if busy { CrowLoader(width: 24) }
             Text(title)
         }
     }

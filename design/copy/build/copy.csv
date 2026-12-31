@@ -71,6 +71,7 @@ comun.see_pro,Comunes,Ver Lumbre Pro,See Lumbre Pro,,,ambas,app,
 comun.meet_pro,Comunes,Conocé Lumbre Pro,Meet Lumbre Pro,,,ambas,app,
 comun.spark_hour,Comunes,Hora del gancho,Hook time,,,ambas,app,Onboarding y Perfil.
 comun.refreshing,Comunes,Actualizando,Refreshing,,,ambas,app,
+comun.loading,Comunes,Cargando,Loading,,,ambas,app,Etiqueta de accesibilidad del cuervo que picotea mientras carga una pantalla.
 nav.today,Navegación y arranque,Hoy,Today,,,ambas,app,Pestaña y título de pantalla.
 nav.network,Navegación y arranque,Colección,Collection,,,ambas,app,Pestaña y título: todos los hallazgos del usuario (antes Red; antes Bóveda).
 nav.circuits,Navegación y arranque,Proyectos,Projects,,,ambas,app,Pestaña y título: los proyectos (antes Circuitos).
@@ -270,6 +271,7 @@ hoy.retry.title,Hoy,Probemos con otro,Let's try another,,,ambas,app,"Segunda cha
 hoy.retry.first,Hoy,"Tu primer gancho no te sirvió. Te hacemos otro, sin gastar el del día.","Your first hook didn't work for you. We'll make another one, without using up today's.",,,ambas,app,"Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."
 hoy.retry.again,Hoy,"Este tampoco. Va uno más, también sin gastar el del día.","Not this one either. Here's one more, also without using up today's.",,,ambas,app,"Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."
 hoy.retry.button,Hoy,Hacé otro gancho,Make another hook,,,ambas,app,"Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."
+hoy.previous.see_all,Hoy,Ver los %lld,See all %lld,,,ambas,app,Fila al pie de Anteriores en Hoy cuando hay más de 3 ganchos anteriores. Siempre son 4 o más.
 reveal.ready_extra,Reveal del gancho,Tu gancho extra está listo,Your extra hook is ready,,,ambas,app,También el aviso push si una extra se genera en segundo plano.
 reveal.to_make_daily,Reveal del gancho,Tenés un gancho disponible,You have a hook available,,,ambas,app,"Antes de hacer gancho, debajo del cuervo que llega a la horquilla (paso 95o)."
 reveal.to_make_extra,Reveal del gancho,Tenés un gancho extra disponible,You have an extra hook available,,,ambas,app,

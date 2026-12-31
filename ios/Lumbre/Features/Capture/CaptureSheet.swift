@@ -296,7 +296,7 @@ struct CaptureSheet: View {
             Task { await save() }
         } label: {
             if isSaving {
-                ProgressView().tint(Palette.onAccent)
+                CrowLoader(width: 30, ink: Palette.onAccent)
             } else {
                 Text("Guardar hallazgo")
             }
@@ -308,12 +308,7 @@ struct CaptureSheet: View {
 
     private var distillingOverlay: some View {
         VStack(spacing: Space.s3) {
-            if neuralIdentity {
-                ImpulseLoader()
-            } else {
-                ProgressView()
-                    .controlSize(.large)
-            }
+            CrowLoader(width: 72)
             Text("Conceptualizando…")
                 .font(.headline)
             Text("Lumbre lee el contenido y saca los hallazgos. Puede tardar unos segundos.")

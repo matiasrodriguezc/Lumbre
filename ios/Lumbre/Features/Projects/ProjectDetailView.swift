@@ -35,6 +35,8 @@ struct ProjectDetailView: View {
                 if aimOn && loadError == nil { problemHeader }
                 if let loadError {
                     LoadErrorView(error: loadError) { Task { await load() } }
+                } else if isLoading && sparks.isEmpty {
+                    CrowLoadingScreen()
                 } else if !isLoading && sparks.isEmpty {
                     EmptyStateView("Todavía no hay ideas en este proyecto",
                                    message: "Cuando guardes un gancho, elegí este proyecto para sumarlo.",
@@ -60,7 +62,6 @@ struct ProjectDetailView: View {
                             }
                         }
                     }
-                    .redacted(reason: isLoading && sparks.isEmpty ? .placeholder : [])
                 }
             }
             .padding(.horizontal, Space.s4)

@@ -49,7 +49,7 @@ struct ConceptEditSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {
-                        ProgressView()
+                        CrowLoader(width: 28)
                     } else {
                         Button("Guardar") { save() }
                             .disabled(!canSave)
@@ -126,7 +126,7 @@ struct CombinePickerSheet: View {
                                         .foregroundStyle(Palette.inkMuted)
                                 }
                                 Spacer(minLength: 0)
-                                if requesting == concept.id { ProgressView() }
+                                if requesting == concept.id { CrowLoader(width: 24) }
                             }
                             .frame(minHeight: 44)
                             .contentShape(Rectangle())
