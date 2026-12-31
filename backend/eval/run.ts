@@ -3,6 +3,7 @@
 //   deno run -A backend/eval/run.ts                          # proveedor según el entorno (local sin ANTHROPIC_API_KEY)
 //   ANTHROPIC_API_KEY=… deno run -A backend/eval/run.ts      # con el modelo real (cuesta: ~500 llamadas)
 //   deno run -A backend/eval/run.ts --profile software --limit 20 --concurrency 4 --set set.v1.json
+//   deno run -A backend/eval/run.ts --prompt spark.v1                 # la versión anterior, para comparar (default: spark.v2)
 //
 // Usa el mismo pedido que producción (sparkRequest: prompt spark.vN, schema JSON, perfil) y la misma validación
 // y moderación (checkSparkJson), así lo que se puntúa es lo que verían las personas. No toca la base: el registro
@@ -13,8 +14,13 @@
 
 import { AIGateway, type GatewayStore, type LlmCallRow } from "../supabase/functions/_shared/ai/gateway.ts";
 import { LocalEmbeddings } from "../supabase/functions/_shared/ai/embeddings.ts";
-import { SPARK_VERSION } from "../supabase/functions/_shared/ai/prompts/spark.v1.ts";
-import { checkSparkJson, sparkRequest } from "../supabase/functions/_shared/ai/tasks.ts";
+import {
+  checkSparkJson,
+  DEFAULT_SPARK_PROMPT,
+  isSparkPromptVersion,
+  type SparkPromptVersion,
+  sparkRequest,
+} from "../supabase/functions/_shared/ai/tasks.ts";
 import type { EvalPair, EvalSet } from "./build-set.ts";
 import { toCsv } from "./csv.ts";
 
@@ -33,7 +39,12 @@ export interface RunResult {
   error: string | null;
 }
 
-export async function runSet(pairs: EvalPair[], ai: AIGateway, concurrency = 4): Promise<RunResult[]> {
+export async function runSet(
+  pairs: EvalPair[],
+  ai: AIGateway,
+  concurrency = 4,
+  version: SparkPromptVersion = DEFAULT_SPARK_PROMPT,
+): Promise<RunResult[]> {
   const results: RunResult[] = new Array(pairs.length);
   let next = 0;
   async function worker() {
@@ -43,7 +54,7 @@ export async function runSet(pairs: EvalPair[], ai: AIGateway, concurrency = 4):
       const a = { id: pair.a.id, title: pair.a.title, thesis: pair.a.thesis, principle: pair.a.principle };
       const b = { id: pair.b.id, title: pair.b.title, thesis: pair.b.thesis, principle: pair.b.principle };
       try {
-        const result = await ai.complete(sparkRequest(a, b, [pair.profile], null));
+        const result = await ai.complete(sparkRequest(a, b, [pair.profile], null, null, version));
         const text = await checkSparkJson(result.json, a, b);
         results[index] = { pair, ...text, model: result.model, error: null };
       } catch (error) {
@@ -75,12 +86,14 @@ if (import.meta.main) {
     spendToday: () => Promise.resolve(null),
   };
   const ai = new AIGateway(undefined, new LocalEmbeddings(), { store });
+  const prompt = arg("prompt", DEFAULT_SPARK_PROMPT);
+  if (!isSparkPromptVersion(prompt)) throw new Error(`--prompt: ${prompt} no es una versión del gancho`);
   const started = performance.now();
-  const results = await runSet(pairs, ai, Number(arg("concurrency", "4")));
+  const results = await runSet(pairs, ai, Number(arg("concurrency", "4")), prompt);
 
   const model = ai.modelFor("fast");
   const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
-  const name = `${stamp}_${SPARK_VERSION}_${model}${profile ? `_${profile}` : ""}`;
+  const name = `${stamp}_${prompt}_${model}${profile ? `_${profile}` : ""}`;
   await Deno.mkdir(new URL("runs/", dir), { recursive: true });
   await Deno.writeTextFile(new URL(`runs/${name}.csv`, dir), toCsv([
     SCORE_HEADER,
@@ -89,7 +102,7 @@ if (import.meta.main) {
   const ok = calls.filter((c) => !c.feature.endsWith(":error"));
   const meta = {
     set: set.version,
-    prompt_version: SPARK_VERSION,
+    prompt_version: prompt,
     provider: ai.provider.name,
     model,
     pairs: results.length,

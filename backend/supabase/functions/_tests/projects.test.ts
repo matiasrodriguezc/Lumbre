@@ -23,8 +23,8 @@ Deno.test("proyecto: el prompt lleva el bloque del proyecto, y sin proyecto qued
 });
 
 Deno.test("proyecto: el pedido se mide con otra versión y suma el bloque al system", () => {
-  assertEquals(sparkRequest(a, b, [], null).promptVersion, SPARK_VERSION);
-  const req = sparkRequest(a, b, [], null, project);
+  assertEquals(sparkRequest(a, b, [], null, null, SPARK_VERSION).promptVersion, SPARK_VERSION);
+  const req = sparkRequest(a, b, [], null, project, SPARK_VERSION);
   assertEquals(req.promptVersion, SPARK_PROJECT_VERSION);
   assertEquals(req.system.length, 2);
   assert(req.system[0].cache, "el prompt base se sigue cacheando");

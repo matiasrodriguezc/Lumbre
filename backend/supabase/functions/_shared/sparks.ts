@@ -3,7 +3,8 @@
 
 import type { Analytics } from "./analytics.ts";
 import { FIRST_SPARK_RETRIES, offeredRetries, retriesLeft } from "./first-retry.ts";
-import { writeSpark } from "./ai/tasks.ts";
+import { DEFAULT_SPARK_PROMPT, isSparkPromptVersion, type SparkPromptVersion, writeSpark } from "./ai/tasks.ts";
+import { configValue } from "../_web/abuse.ts";
 import { type AimedProject, aimedProject, markAimed, type PairStrategy, pairStrategy, pickProjectPair, projectBrief } from "./projects.ts";
 import { conceptBriefs } from "./data.ts";
 import { admin, rpc } from "./supabase.ts";
@@ -41,6 +42,15 @@ export async function criterionPrinciples(userId: string): Promise<string[]> {
   return principles.map((p) => asPromptData(p.trim().slice(0, 140))).filter(Boolean).slice(0, 3);
 }
 
+/**
+ * La versión del prompt del gancho (auditoría P1): app_config.spark_prompt_version, spark.v2 por defecto. Es el flag
+ * del servidor para volver a spark.v1 sin publicar nada. Un valor desconocido cae a la de producción.
+ */
+export async function sparkPromptVersion(): Promise<SparkPromptVersion> {
+  const value = await configValue<string>("spark_prompt_version", DEFAULT_SPARK_PROMPT);
+  return isSparkPromptVersion(value) ? value : DEFAULT_SPARK_PROMPT;
+}
+
 export interface CreatedSpark {
   id: string | null;
   pair: PickedPair;
@@ -63,7 +73,11 @@ export async function createSparkFromPair(
   const a = briefs.get(pair.concept_lo)!;
   const b = briefs.get(pair.concept_hi)!;
   const project = opts.project ? projectBrief(opts.project) : null;
-  const text = await writeSpark(a, b, await creativeProfiles(userId), userId, { localFallback: mode === "daily", project });
+  const text = await writeSpark(a, b, await creativeProfiles(userId), userId, {
+    localFallback: mode === "daily",
+    project,
+    version: await sparkPromptVersion(),
+  });
   const id = await rpc<string | null>(admin(), "create_spark", {
     p_user: userId,
     p_concept_a: pair.concept_lo,

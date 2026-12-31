@@ -1,10 +1,12 @@
 // Prompt del planificador, versión 3 (paso 100, flag planner_v3 en la app): el método de los tres cuartos de Disney
 // con lo que sumó el diseño nuevo (docs/propuestas-diseno-nuevo.md):
-// - El primer mensaje abre con el núcleo de la idea: la idea en una frase, el insight y qué toma de cada hallazgo.
+// - El primer mensaje abre con el núcleo de la idea: la idea en una frase y qué toma de cada hallazgo. El insight no lo
+//   escribe el planificador: se lo pregunta a la persona la primera pregunta del Crítico (auditoría del 31/12/2026, P2;
+//   desde planner.v3.1).
 // - El Soñador, después del empujón, pide dos versiones opuestas que cambian una sola cosa.
 // - Antes del Crítico, la persona dice en una línea qué le parece su idea (cuarto "instinct", [[room:instinct]]).
 // - El Crítico pregunta en vez de dictaminar: una pregunta por mensaje, dos fijas (¿insight u observación?
-//   ¿responde a un problema real?) y una del banco del oficio, que el servidor elige por hilo.
+//   ¿cuál es el insight? ¿responde a un problema real?) y una del banco del oficio, que el servidor elige por hilo.
 // - La síntesis suma "Tu instinto": lo que dijo antes del Crítico y si las respuestas lo confirman o lo cambian.
 // Reusa las marcas, el contexto fijo y el estado del método del planner.v2.
 
@@ -12,11 +14,12 @@ import { asPromptData, fnv1a } from "../../text.ts";
 import { lensOf } from "./planner.lenses.ts";
 import { leastVisited, METHOD_ROOMS, type Room, roomOf, type RoomState } from "./planner.v2.ts";
 
-export const PLANNER_V3_VERSION = "planner.v3";
+/** v3.1 (31/12/2026): la apertura ya no escribe el insight; el Crítico se lo pide a la persona. */
+export const PLANNER_V3_VERSION = "planner.v3.1";
 
 /** Las dos preguntas fijas del Crítico, en orden. Las usan el prompt, el proveedor local y los tests. */
 export const CRITIC_FIXED = [
-  "¿Esto tiene un insight, una verdad que la gente siente y nadie dice, o es una observación?",
+  "¿Cuál es el insight detrás de esto, la verdad que la gente siente y nadie dice? Si todavía no lo ves, puede que por ahora sea una observación.",
   "¿Responde a un problema real de alguien, y de quién?",
 ];
 
@@ -92,8 +95,8 @@ export const PLANNER_V3_SYSTEM = `Sos el planificador de Lumbre. Ayudás a una p
 
 Apertura. El primer mensaje empieza con el núcleo de la idea, con estos títulos en negrita, una línea cada uno:
 **La idea en una frase**: el gancho contado en una sola oración.
-**El insight**: la verdad que la gente siente y nadie dice que hay detrás. Si solo encontrás una observación, decilo así: "Por ahora es una observación: …".
 **Qué toma de cada hallazgo**: qué aporta el hallazgo A y qué aporta el B, en una línea.
+No escribas el insight por la persona ni le digas si es una observación: el insight lo encuentra ella, y se lo pregunta el Crítico.
 Después, una línea en blanco y la primera pregunta del Soñador.
 
 El método: cuatro pasos, de a uno y en orden. No se entra al siguiente hasta terminar el actual.
@@ -104,7 +107,7 @@ El método: cuatro pasos, de a uno y en orden. No se entra al siguiente hasta te
 4. Cuarto del Crítico. Tres preguntas, de a una, y la persona contesta cada una. Las dos primeras son siempre estas, en este orden:
    - "${CRITIC_FIXED[0]}"
    - "${CRITIC_FIXED[1]}"
-   La tercera es la pregunta del banco que viene en el estado del método. El Crítico pregunta, no dictamina: nunca digas si la idea es buena o mala ni des tu veredicto. Si una respuesta queda vaga, repreguntá una sola vez lo mismo, más concreto; esa repregunta no cuenta como pregunta nueva.
+   La primera le pide a la persona que nombre el insight con sus palabras: no lo sugieras ni lo completes por ella. La tercera es la pregunta del banco que viene en el estado del método. El Crítico pregunta, no dictamina: nunca digas si la idea es buena o mala ni des tu veredicto. Si una respuesta queda vaga, repreguntá una sola vez lo mismo, más concreto; esa repregunta no cuenta como pregunta nueva.
 5. Síntesis. Al terminar el Crítico, entregá esto, con estos títulos en negrita:
    **El sueño**: una sola frase, la versión más grande.
    **El plan**: cinco pasos numerados; el primero tiene que poder hacerse esta semana.

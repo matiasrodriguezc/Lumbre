@@ -11,14 +11,13 @@
 
 import { Analytics } from "../_shared/analytics.ts";
 import { gateway } from "../_shared/ai/gateway.ts";
-import { SPARK_VERSION } from "../_shared/ai/prompts/spark.v1.ts";
 import { localSpark } from "../_shared/ai/providers/local.ts";
 import { checkSparkJson, sparkBatchItem } from "../_shared/ai/tasks.ts";
 import type { BatchItem } from "../_shared/ai/types.ts";
 import { conceptBriefs } from "../_shared/data.ts";
 import { describeError, handler, json, readJson } from "../_shared/http.ts";
 import { aimedProject } from "../_shared/projects.ts";
-import { creativeProfiles, generateSpark, pickPair } from "../_shared/sparks.ts";
+import { creativeProfiles, generateSpark, pickPair, sparkPromptVersion } from "../_shared/sparks.ts";
 import { admin, dbError, requireService, rpc } from "../_shared/supabase.ts";
 
 const USERS_PER_RUN = 200;
@@ -64,6 +63,9 @@ async function collect(analytics: Analytics) {
 
   const { data: jobs, error } = await admin().from("spark_jobs").select("*").eq("status", "submitted");
   if (error) throw dbError(error);
+  // La versión con la que se registran las llamadas: la de ahora (si se cambió entre el envío y la cosecha, las de ese
+  // batch quedan con la nueva; es solo el registro de llm_calls).
+  const promptVersion = await sparkPromptVersion();
   const byBatch = new Map<string, Job[]>();
   for (const job of (jobs ?? []) as Job[]) byBatch.set(job.batch_id!, [...(byBatch.get(job.batch_id!) ?? []), job]);
 
@@ -73,7 +75,7 @@ async function collect(analytics: Analytics) {
     const jobsById = new Map(batchJobs.map((j) => [j.id, j]));
     const seen = new Set<string>();
     for await (const result of ai.batchResults(batchId, (customId) => ({
-      feature: "spark", userId: jobsById.get(customId)?.user_id ?? null, promptVersion: SPARK_VERSION, tier: "fast",
+      feature: "spark", userId: jobsById.get(customId)?.user_id ?? null, promptVersion, tier: "fast",
     }))) {
       const job = jobsById.get(result.customId);
       if (!job) continue;
@@ -132,6 +134,7 @@ async function generate(analytics: Analytics) {
   // Anthropic: elegir y reservar los pares, y mandar un solo batch.
   const items: BatchItem[] = [];
   const jobIds: string[] = [];
+  const version = await sparkPromptVersion();
   for (const { user_id, local_date } of users) {
     try {
       // Con un proyecto en la mira (paso 99), el gancho se hace en el momento y no en el batch: el par y el prompt
@@ -158,7 +161,7 @@ async function generate(analytics: Analytics) {
       // Reserva: el descanso de 3 días corre desde ahora, aunque el gancho se cree al levantar el batch.
       await admin().from("concepts").update({ last_used_at: new Date().toISOString() }).in("id", [pair.concept_lo, pair.concept_hi]);
       const briefs = await conceptBriefs(admin(), [pair.concept_lo, pair.concept_hi]);
-      items.push(sparkBatchItem(job.id, briefs.get(pair.concept_lo)!, briefs.get(pair.concept_hi)!, await creativeProfiles(user_id), user_id));
+      items.push(sparkBatchItem(job.id, briefs.get(pair.concept_lo)!, briefs.get(pair.concept_hi)!, await creativeProfiles(user_id), user_id, version));
       jobIds.push(job.id);
     } catch (error) {
       summary.errors++;

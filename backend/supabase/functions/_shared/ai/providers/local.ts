@@ -7,7 +7,8 @@
 // - Planificador: plantilla según el atajo (backlog, abogado del diablo, stack) o genérica, en streaming.
 //   Con el método de los tres cuartos, recorre Soñador, Realista y Crítico según el estado del hilo y cierra con la síntesis.
 //   Con una lente (modelo de negocio, trama, post, 3 lugares, presentarla), responde con su formato y la marca [[lens:…]].
-//   Con el método v3, sigue el flujo de planner.v3: núcleo, versiones opuestas, "Tu opinión" y Crítico que pregunta.
+//   Con el método v3, sigue el flujo de planner.v3: núcleo (sin insight), versiones opuestas, "Tu opinión" y Crítico
+//   que pregunta, empezando por el insight.
 
 import { clip, firstSentence, fnv1a, wordCount } from "../../text.ts";
 import { CRITIC_FIXED } from "../prompts/planner.v3.ts";
@@ -269,7 +270,7 @@ function localDisney(task: Extract<CompletionRequest["local"], { kind: "planner"
 }
 
 /**
- * Método v3 sin modelo (planner.v3): núcleo de la idea al abrir, Soñador con empujón y versiones opuestas, Realista
+ * Método v3 sin modelo (planner.v3): núcleo de la idea al abrir (la idea y qué toma de cada hallazgo, sin insight), Soñador con empujón y versiones opuestas, Realista
  * en dos preguntas, "Tu opinión" y un Crítico que pregunta (dos fijas y la del banco). Una pregunta por mensaje.
  */
 function localDisneyV3(task: Extract<CompletionRequest["local"], { kind: "planner" }>): string {
@@ -286,7 +287,6 @@ function localDisneyV3(task: Extract<CompletionRequest["local"], { kind: "planne
   if (!state.current) {
     return mark("dreamer", [
       `**La idea en una frase**: ${stripEnd(spark.body || spark.title)}.`,
-      `**El insight**: Por ahora es una observación: ${lowerFirst(stripEnd(a.thesis))}.`,
       `**Qué toma de cada hallazgo**: de «${a.title}», ${lowerFirst(core(a))}; de «${b.title}», ${lowerFirst(core(b))}.`,
       "",
       "Entramos al cuarto del Soñador. Si esto funcionara por completo, sin presupuesto ni nadie que diga que no, ¿cómo se vería un día cualquiera de quien lo usa?",

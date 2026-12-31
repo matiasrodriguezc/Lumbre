@@ -9,6 +9,7 @@ import { localSpark } from "./providers/local.ts";
 import { DISTILL_SCHEMA, DISTILL_SYSTEM, DISTILL_VERSION, DOMAIN_SLUGS, type DistillInput, distillUserText } from "./prompts/distill.v1.ts";
 import { BRIDGE_SCHEMA, BRIDGE_SYSTEM, BRIDGE_VERSION, type BridgeInput, bridgeUserText } from "./prompts/bridge.v1.ts";
 import { SPARK_PROJECT_SYSTEM, SPARK_PROJECT_VERSION, SPARK_SCHEMA, SPARK_SYSTEM, SPARK_VERSION, sparkUserText } from "./prompts/spark.v1.ts";
+import { SPARK_V2_PROJECT_SYSTEM, SPARK_V2_PROJECT_VERSION, SPARK_V2_SYSTEM, SPARK_V2_VERSION, sparkV2UserText } from "./prompts/spark.v2.ts";
 import { WEEKLY_SCHEMA, WEEKLY_SYSTEM, WEEKLY_VERSION, type WeeklyInput, weeklyUserText } from "./prompts/weekly.v1.ts";
 import { SUMMARY_SYSTEM, SUMMARY_VERSION } from "./prompts/planner.v1.ts";
 import { SUMMARY_DISNEY_SYSTEM, SUMMARY_DISNEY_VERSION } from "./prompts/planner.v2.ts";
@@ -85,21 +86,34 @@ export interface SparkText {
   model: string;
 }
 
+/** Las versiones del prompt del gancho que se pueden elegir con app_config.spark_prompt_version. */
+export const SPARK_PROMPT_VERSIONS = [SPARK_VERSION, SPARK_V2_VERSION] as const;
+export type SparkPromptVersion = typeof SPARK_PROMPT_VERSIONS[number];
+/** La de producción desde la auditoría del 31/12/2026 (P1): la idea en una frase más un ejemplo. */
+export const DEFAULT_SPARK_PROMPT: SparkPromptVersion = SPARK_V2_VERSION;
+
+export function isSparkPromptVersion(value: unknown): value is SparkPromptVersion {
+  return (SPARK_PROMPT_VERSIONS as readonly unknown[]).includes(value);
+}
+
 export function sparkRequest(
   a: ConceptBrief,
   b: ConceptBrief,
   profiles: string[],
   userId: string | null,
   project: ProjectBrief | null = null,
+  version: SparkPromptVersion = DEFAULT_SPARK_PROMPT,
 ): CompletionRequest {
+  const v1 = version === SPARK_VERSION;
+  const base = v1 ? SPARK_SYSTEM : SPARK_V2_SYSTEM;
   return {
     feature: "spark",
     userId,
     tier: "fast",
-    promptVersion: project ? SPARK_PROJECT_VERSION : SPARK_VERSION,
+    promptVersion: project ? (v1 ? SPARK_PROJECT_VERSION : SPARK_V2_PROJECT_VERSION) : version,
     // El prompt base se cachea igual; el bloque del proyecto va aparte.
-    system: project ? [{ text: SPARK_SYSTEM, cache: true }, { text: SPARK_PROJECT_SYSTEM }] : [{ text: SPARK_SYSTEM, cache: true }],
-    messages: [{ role: "user", content: sparkUserText(a, b, profiles, project) }],
+    system: project ? [{ text: base, cache: true }, { text: v1 ? SPARK_PROJECT_SYSTEM : SPARK_V2_PROJECT_SYSTEM }] : [{ text: base, cache: true }],
+    messages: [{ role: "user", content: v1 ? sparkUserText(a, b, profiles, project) : sparkV2UserText(a, b, profiles, project) }],
     maxTokens: 600,
     jsonSchema: SPARK_SCHEMA as unknown as Record<string, unknown>,
     local: { kind: "spark", a, b, project },
@@ -127,10 +141,10 @@ export async function writeSpark(
   b: ConceptBrief,
   profiles: string[],
   userId: string | null,
-  opts: { localFallback?: boolean; project?: ProjectBrief | null } = {},
+  opts: { localFallback?: boolean; project?: ProjectBrief | null; version?: SparkPromptVersion } = {},
 ): Promise<SparkText> {
   try {
-    const result = await gateway().complete(sparkRequest(a, b, profiles, userId, opts.project ?? null));
+    const result = await gateway().complete(sparkRequest(a, b, profiles, userId, opts.project ?? null, opts.version));
     return { ...(await checkSparkJson(result.json, a, b)), model: result.model };
   } catch (error) {
     if (!opts.localFallback) throw error;
@@ -139,8 +153,15 @@ export async function writeSpark(
   }
 }
 
-export function sparkBatchItem(customId: string, a: ConceptBrief, b: ConceptBrief, profiles: string[], userId: string): BatchItem {
-  return { customId, request: sparkRequest(a, b, profiles, userId) };
+export function sparkBatchItem(
+  customId: string,
+  a: ConceptBrief,
+  b: ConceptBrief,
+  profiles: string[],
+  userId: string,
+  version: SparkPromptVersion = DEFAULT_SPARK_PROMPT,
+): BatchItem {
+  return { customId, request: sparkRequest(a, b, profiles, userId, null, version) };
 }
 
 // ---------------------------------------------------------------

@@ -1,4 +1,6 @@
 // Prompt del gancho (la chispa en el código), versión 1 (pasos 29 y 30). Se itera contra el set de evaluación ("sorprende" y "sirve").
+// Desde el 31/12/2026 sale spark.v2 (auditoría P1); esta queda como base de comparación y para volver atrás
+// (app_config.spark_prompt_version = spark.v1). El texto del prompt no se toca.
 
 import { asPromptData } from "../../text.ts";
 import type { ConceptBrief, ProjectBrief } from "../types.ts";
@@ -41,7 +43,8 @@ export const SPARK_SCHEMA = {
   },
 } as const;
 
-function describe(label: string, concept: ConceptBrief): string {
+/** Un hallazgo delimitado como dato (sin < ni >). Lo reusa spark.v2. */
+export function describeConcept(label: string, concept: ConceptBrief): string {
   return [
     `<concepto_${label}>`,
     `Título: ${asPromptData(concept.title)}`,
@@ -51,7 +54,8 @@ function describe(label: string, concept: ConceptBrief): string {
   ].filter(Boolean).join("\n");
 }
 
-function describeProject(project: ProjectBrief): string {
+/** El proyecto delimitado (sus campos ya pasaron por asPromptData en projectBrief). Lo reusa spark.v2. */
+export function describeProject(project: ProjectBrief): string {
   return [
     "<proyecto>",
     `Nombre: ${project.name}`,
@@ -66,8 +70,8 @@ export function sparkUserText(a: ConceptBrief, b: ConceptBrief, profiles: string
   return [
     profiles.length ? `Perfil creativo de la persona: ${profiles.join(", ")}.` : "",
     project ? describeProject(project) : "",
-    describe("a", a),
-    describe("b", b),
+    describeConcept("a", a),
+    describeConcept("b", b),
     project ? "Escribí el gancho para el proyecto." : "Escribí el gancho.",
   ].filter(Boolean).join("\n\n");
 }

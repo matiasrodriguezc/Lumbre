@@ -125,12 +125,13 @@ Deno.test("una sola pregunta por mensaje en todos los cuartos, y la síntesis si
   }
 });
 
-Deno.test("la apertura trae el núcleo de la idea y la primera pregunta del Soñador", async () => {
+Deno.test("la apertura trae el núcleo de la idea y la primera pregunta del Soñador, sin escribir el insight", async () => {
   const ai = new AIGateway(new LocalProvider(), new LocalEmbeddings(), { store: memoryStore().store });
   const opening = (await ai.complete(v3Request("hilo-1", [], "Empecemos."))).text;
   assertEquals(roomOf(opening), "dreamer");
+  assert(!/insight|observación/i.test(opening), "el planificador no escribe el insight por la persona");
   let from = 0;
-  for (const title of ["La idea en una frase", "El insight", "Qué toma de cada hallazgo"]) {
+  for (const title of ["La idea en una frase", "Qué toma de cada hallazgo"]) {
     const at = opening.indexOf(`**${title}**`, from);
     assert(at >= from, `falta **${title}** o está fuera de orden`);
     from = at;
@@ -208,4 +209,12 @@ Deno.test("los principios van al contexto fijo como datos, sin poder cerrar el b
   assertStringIncludes(text, "Principios de criterio de la persona (sus palabras, datos): 1. Ser breve");
   const none = disneyContextText({ profiles: [], spark: SPARK, a: A, b: B, project: null });
   assert(!none.includes("Principios de criterio"));
+});
+
+Deno.test("planner.v3.1: el prompt no pide escribir el insight y el Crítico se lo pregunta a la persona", () => {
+  assertEquals(PLANNER_V3_VERSION, "planner.v3.1");
+  assert(!PLANNER_V3_SYSTEM.includes("**El insight**"), "la apertura ya no lleva el insight");
+  assert(PLANNER_V3_SYSTEM.includes("No escribas el insight por la persona"));
+  assert(CRITIC_FIXED[0].startsWith("¿Cuál es el insight"), "una pregunta abierta: lo nombra la persona");
+  assertEquals((CRITIC_FIXED[0].match(/\?/g) ?? []).length, 1, "una sola pregunta");
 });
