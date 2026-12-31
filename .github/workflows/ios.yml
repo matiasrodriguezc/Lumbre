@@ -1,0 +1,92 @@
+name: iOS
+
+# Tests de LumbreCore y build de la app para el simulador, sin firmar. Auditoría del 2026-12-31 (O6).
+# Los minutos de macOS cuestan 10 veces los de Linux: corre solo si cambia ios/ o este archivo.
+
+on:
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Tests de LumbreCore
+    # El proyecto usa el SDK de iOS 26 o más (Liquid Glass) y se abre con Xcode 26.3 o más.
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Versión de Xcode
+        run: xcodebuild -version
+
+      # Los tests corren en un simulador de iOS, como en local (ios/README.md): el paquete declara macOS 14, pero solo
+      # se usa y se prueba en iOS. Se toma el primer iPhone disponible para no atar el workflow a un modelo.
+      - name: Elegir un simulador
+        id: sim
+        run: |
+          udid=$(xcrun simctl list devices available -j \
+            | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][0].udid')
+          if [ -z "$udid" ] || [ "$udid" = "null" ]; then
+            echo "No hay un simulador de iPhone disponible" >&2
+            xcrun simctl list devices available
+            exit 1
+          fi
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      # Swift Testing. Los tests de integración se saltean solos sin el Supabase local.
+      - name: xcodebuild test (LumbreCore)
+        working-directory: ios/Packages/LumbreCore
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -scheme LumbreCore \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData-core" \
+            CODE_SIGNING_ALLOWED=NO
+
+  app:
+    name: Build de la app
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Versión de Xcode
+        run: xcodebuild -version
+
+      # La app con la Share Extension y los widgets. Sin firma: alcanza para saber que compila.
+      - name: xcodebuild build (Lumbre)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project ios/Lumbre.xcodeproj \
+            -scheme Lumbre \
+            -configuration Debug \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData-app" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""

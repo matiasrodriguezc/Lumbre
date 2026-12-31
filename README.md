@@ -1,6 +1,6 @@
 # Lumbre
 
-[![Backend](https://github.com/matiasrodriguezc/Lumbre/actions/workflows/backend.yml/badge.svg)](https://github.com/matiasrodriguezc/Lumbre/actions/workflows/backend.yml)
+[![Backend](https://github.com/matiasrodriguezc/Lumbre/actions/workflows/backend.yml/badge.svg)](https://github.com/matiasrodriguezc/Lumbre/actions/workflows/backend.yml) [![iOS](https://github.com/matiasrodriguezc/Lumbre/actions/workflows/ios.yml/badge.svg)](https://github.com/matiasrodriguezc/Lumbre/actions/workflows/ios.yml)
 
 App de creatividad por recombinación (idea stacking) para iOS (SwiftUI) y Android (Jetpack Compose). Cada mañana, dos hallazgos de dominios distintos de tu colección hacen gancho. La interfaz habla de hallazgos, Colección, Proyectos y ganchos (`plan.md` §3).
 
