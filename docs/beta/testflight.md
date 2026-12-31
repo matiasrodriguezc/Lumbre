@@ -16,13 +16,13 @@ Para cargar en App Store Connect › TestFlight (H8, MAT-273). Los campos de "Te
 **Beta App Description (es):**
 
 ```
-Lumbre es una app para tener ideas. Guardás lo que te inspira y cada mañana dos de tus ideas de mundos distintos se conectan y salta una chispa. Esta es una beta: puede haber errores, y tus comentarios deciden qué se arregla primero.
+Lumbre es una app para tener ideas. Guardás lo que te inspira y cada mañana dos de tus ideas de mundos distintos hacen gancho. Esta es una beta: puede haber errores, y tus comentarios deciden qué se arregla primero.
 ```
 
 **Beta App Description (en):**
 
 ```
-Lumbre is an app for having ideas. You save what inspires you and every morning two of your ideas from different worlds connect and a spark lights up. This is a beta: there may be bugs, and your feedback decides what gets fixed first.
+Lumbre is an app for having ideas. You save what inspires you and every morning two of your ideas from different worlds hook together into a new one. This is a beta: there may be bugs, and your feedback decides what gets fixed first.
 ```
 
 **Notas para Beta App Review (en):**
@@ -40,8 +40,8 @@ Gracias por probar Lumbre. Lo que más nos sirve esta semana:
 
 1. El primer minuto: ¿se entiende qué hace la app antes de guardar nada?
 2. Guardar ideas desde otras apps: compartí un link o un texto desde Safari, Instagram o Notas con el botón Compartir › Lumbre.
-3. La chispa de cada mañana: ¿te llegó la notificación a la hora que elegiste? ¿La chispa te sirvió, fue obvia o no tuvo sentido? Si no te sirve, tocá "No me sirve" y elegí el motivo: es lo que ajusta las próximas.
-4. El planificador: llevá una chispa a un plan y contanos si terminó en algo que harías.
+3. El gancho de cada mañana: ¿te llegó la notificación a la hora que elegiste? ¿El gancho te sirvió, fue obvio o no tuvo sentido? Si no te sirve, tocá "No me sirve" y elegí el motivo: es lo que ajusta las próximas.
+4. El planificador: llevá un gancho a un plan y contanos si terminó en algo que harías.
 
 Para reportar algo: sacá una captura de pantalla y TestFlight te ofrece mandarla con un comentario. Contá qué esperabas que pasara.
 
@@ -55,8 +55,8 @@ Thanks for testing Lumbre. What helps us most this week:
 
 1. The first minute: is it clear what the app does before you save anything?
 2. Saving ideas from other apps: share a link or text from Safari, Instagram or Notes with Share › Lumbre.
-3. The morning spark: did the notification arrive at the time you chose? Was the spark useful, obvious or nonsense? If it's not useful, tap "Not useful" and pick the reason: that tunes the next ones.
-4. The planner: take a spark to a plan and tell us if it ended in something you'd actually do.
+3. The morning hook: did the notification arrive at the time you chose? Was the hook useful, obvious or nonsense? If it's not useful, tap "Not useful" and pick the reason: that tunes the next ones.
+4. The planner: take a hook to a plan and tell us if it ended in something you'd actually do.
 
 To report something: take a screenshot and TestFlight will offer to send it with a comment. Tell us what you expected to happen.
 

@@ -75,7 +75,7 @@ struct ConceptDetailView: View {
         .confirmationDialog("¿Borrar este hallazgo?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Borrar hallazgo", role: .destructive) { delete() }
         } message: {
-            Text("Sale de tu colección y de las próximas chispas. No se puede deshacer.")
+            Text("Sale de tu colección y de los próximos ganchos. No se puede deshacer.")
         }
         .alert("No se pudo guardar", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("Entendido", role: .cancel) {}
@@ -271,21 +271,21 @@ struct ConceptDetailView: View {
             Analytics.track(.sparkOriginOpened)
             appModel.open(.spark(sparkID))
         } label: {
-            Label("Ver la chispa original", systemImage: "arrow.up.forward.circle")
+            Label("Ver el gancho original", systemImage: "arrow.up.forward.circle")
                 .font(.callout.weight(.medium))
                 .foregroundStyle(Palette.infoText)
                 .frame(minHeight: 44)
         }
         .buttonStyle(.plain)
-        .accessibilityHint(Text("Abre la chispa de la que nació este hallazgo"))
+        .accessibilityHint(Text("Abre el gancho del que nació este hallazgo"))
     }
 
     @ViewBuilder
     private var sparksSection: some View {
-        section("Chispas donde aparece") {
+        section("Ganchos donde aparece") {
             if let sparks {
                 if sparks.isEmpty {
-                    Text("Todavía no se conectó con otro hallazgo. Cuando aparezca en una chispa, la vas a ver acá.")
+                    Text("Todavía no se conectó con otro hallazgo. Cuando aparezca en un gancho, lo vas a ver acá.")
                         .font(.callout)
                         .foregroundStyle(Palette.inkMuted)
                         .fixedSize(horizontal: false, vertical: true)
@@ -329,7 +329,7 @@ struct ConceptDetailView: View {
             .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
         }
         .buttonStyle(.plain)
-        .accessibilityHint(Text("Abre la chispa"))
+        .accessibilityHint(Text("Abre el gancho"))
     }
 
     private var combineButton: some View {
@@ -345,7 +345,7 @@ struct ConceptDetailView: View {
             }
             .buttonStyle(.lumbre(.pro, fullWidth: true))
             Text(appModel.isPro
-                 ? "Elegí otro hallazgo y Lumbre enciende una chispa con los dos."
+                 ? "Elegí otro hallazgo y Lumbre hace un gancho con los dos."
                  : "Con Lumbre Pro elegís qué hallazgos se conectan.")
                 .font(.footnote)
                 .foregroundStyle(Palette.inkMuted)

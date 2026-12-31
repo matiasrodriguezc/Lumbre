@@ -106,8 +106,8 @@ enum SparkReminder {
         guard status == .authorized || status == .provisional else { return }
 
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Tu chispa de hoy está lista")
-        content.body = String(localized: "Dos hallazgos de tu colección se conectaron. Entrá a ver qué chispa salió.")
+        content.title = String(localized: "Tu gancho de hoy está listo")
+        content.body = String(localized: "Dos hallazgos de tu colección se conectaron. Entrá a ver qué gancho salió.")
         content.sound = .default
         content.userInfo = ["type": "daily_spark"]
 

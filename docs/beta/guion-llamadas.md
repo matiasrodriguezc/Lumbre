@@ -20,14 +20,14 @@ A diferencia de las entrevistas de F0 (`docs/entrevistas/guia.md`), acá ya hay 
 - ¿Por qué te anotaste en la fila? ¿Qué esperabas?
 
 **2. La semana, en concreto (5 min)**
-- Abrí la app y mostrame (o contame) la última chispa que te tocó. ¿Qué pensaste cuando la viste?
+- Abrí la app y mostrame (o contame) el último gancho que te tocó. ¿Qué pensaste cuando lo viste?
 - ¿Hubo alguna que te sirviera de verdad? ¿Qué hiciste con ella? *(Si dice que sí: ¿qué pasó después?)*
 - ¿Y alguna que te pareció mala? ¿Por qué: obvia, rara, no tenía que ver con vos?
 - La última vez que guardaste algo, ¿desde dónde fue? ¿Algo te costó?
 - *(Si la dejó)* ¿Te acordás el día que dejaste de abrirla? ¿Qué pasó ese día?
 
 **3. El momento (2 min)**
-- ¿A qué hora te llega la chispa? ¿Dónde estás cuando te llega? ¿La abrís en el momento o después?
+- ¿A qué hora te llega el gancho? ¿Dónde estás cuando te llega? ¿Lo abrís en el momento o después?
 
 **4. Pro (2 min)**
 - ¿Probaste el planificador? ¿Terminó en algo que harías?
@@ -53,8 +53,8 @@ A diferencia de las entrevistas de F0 (`docs/entrevistas/guia.md`), acá ya hay 
 |---|---|
 | Fecha, persona (alias), perfil | |
 | Días de uso (de PostHog, antes de la llamada) | |
-| Mejor chispa y qué hizo con ella | |
-| Peor chispa y por qué | |
+| Mejor gancho y qué hizo con él | |
+| Peor gancho y por qué | |
 | Dónde se frenó | |
 | Momento de uso | |
 | Pro: ¿pagaría? ¿qué falta? | |

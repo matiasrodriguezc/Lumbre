@@ -6,7 +6,7 @@ Para mandar junto con el primer contacto (H3, MAT-213 y MAT-295). Escrito para a
 
 ## 1. Qué es
 
-**Lumbre** es una app móvil (iOS y Android) de creatividad. La persona guarda ideas que lee o se le ocurren; una IA las resume en "neuronas" (título, tesis y principio) y cada mañana conecta dos de dominios distintos para proponer una idea nueva, la "chispa". Modelo freemium con suscripción Pro (US$ 6,99 por mes o US$ 49,99 por año), cobrada por App Store y Google Play.
+**Lumbre** es una app móvil (iOS y Android) de creatividad. La persona guarda ideas que lee o se le ocurren; una IA las resume en "hallazgos" (título, tesis y principio) y cada mañana conecta dos de dominios distintos para proponer una idea nueva, el "gancho". Modelo freemium con suscripción Pro (US$ 6,99 por mes o US$ 49,99 por año), cobrada por App Store y Google Play.
 
 - Titular: [persona humana o sociedad, según lo que defina el contador].
 - Mercado inicial: Argentina y LATAM hispanohablante; después Estados Unidos y España (inglés y español).
@@ -56,7 +56,7 @@ Borradores en `docs/legal/` (es y en), escritos a partir de lo que la app realme
 2. **Transferencia internacional:** los datos van a Supabase (servidores en Brasil, EE. UU. o la UE según el entorno), Anthropic (EE. UU.), PostHog (UE), Sentry (EE. UU.), RevenueCat (EE. UU.) y un proveedor de embeddings (a definir, probablemente Voyage AI, EE. UU.). ¿Alcanza con el consentimiento y las cláusulas de los proveedores, o hace falta algo más (cláusulas modelo de la AAIP, Disposición 60/2016)?
 3. **GDPR**, si se vende en la UE: base legal de cada tratamiento (contrato, consentimiento, interés legítimo), si hace falta un representante en la UE (art. 27) y si el consentimiento para IA está bien planteado.
 4. **Edad mínima:** el borrador pone 16 años (provisorio, para cubrir el máximo del GDPR). ¿Está bien? ¿Cambia algo para las compras de menores?
-5. **Contenido generado por IA:** límites de responsabilidad por las chispas y el planificador (ideas, no consejo profesional), y la propiedad de lo generado.
+5. **Contenido generado por IA:** límites de responsabilidad por los ganchos y el planificador (ideas, no consejo profesional), y la propiedad de lo generado.
 6. **Defensa del consumidor (Ley 24.240):** botón de arrepentimiento y botón de baja, en suscripciones que cobra Apple o Google. ¿Alcanza con remitir a la tienda?
 7. **Jurisdicción y ley aplicable:** el borrador pone ley argentina y tribunales de la Ciudad de Buenos Aires, sin quitar los derechos del consumidor de su domicilio. Confirmar.
 8. **Identidad del titular** en los documentos (razón social, CUIT, domicilio), según lo que salga del contador.

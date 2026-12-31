@@ -19,7 +19,7 @@ Esta política se aplica a la app de Lumbre para iOS y Android, al sitio [DOMINI
 - Si entrás con Apple o Google, lo que esos servicios nos mandan: tu email (o el email privado de Apple), y a veces tu nombre y tu foto de perfil. No usamos el nombre ni la foto para nada.
 - Si entrás como invitado, no te pedimos ningún dato: se crea una cuenta anónima.
 
-**Tu perfil.** Los perfiles creativos que elegís, la hora a la que querés recibir la chispa, tu zona horaria, tu idioma y tu plan (gratis o Pro). No usamos tu ubicación: la zona horaria la toma la app del teléfono.
+**Tu perfil.** Los perfiles creativos que elegís, la hora a la que querés recibir el gancho, tu zona horaria, tu idioma y tu plan (gratis o Pro). No usamos tu ubicación: la zona horaria la toma la app del teléfono.
 
 **Lo que guardás en Lumbre.**
 - Tus hallazgos: el texto de cada idea, el título, el principio y la categoría.
@@ -27,7 +27,7 @@ Esta política se aplica a la app de Lumbre para iOS y Android, al sitio [DOMINI
 - El texto completo de lo que capturaste, solo por 30 días (ver 6).
 - Si guardás una foto o una captura, guardamos una referencia para volver a mostrarla en tu teléfono. La foto queda en tu teléfono.
 - Una representación numérica de cada idea (un "embedding"), que sirve para buscar y para elegir qué ideas conectar. No se puede leer como texto.
-- Tus chispas, si las guardaste o descartaste, y el motivo cuando tocás "No me sirve".
+- Tus ganchos, si los guardaste o descartaste, y el motivo cuando tocás "No me sirve".
 - Tus proyectos y tus conversaciones con el planificador.
 - Los reportes que hagas sobre contenido generado por la IA.
 
@@ -35,24 +35,24 @@ Esta política se aplica a la app de Lumbre para iOS y Android, al sitio [DOMINI
 
 **Voz.** El dictado por voz se transcribe en tu teléfono con las funciones del sistema. A Lumbre llega solo el texto.
 
-**Uso de la app.** Eventos de uso como "guardó un hallazgo" o "abrió una chispa", con tu id de usuario, el tipo de acción, cantidades en rangos y datos técnicos (plataforma, versión, idioma, tema). **Nunca incluyen lo que escribís**: ni textos, ni títulos, ni links, ni búsquedas, ni mensajes.
+**Uso de la app.** Eventos de uso como "guardó un hallazgo" o "abrió un gancho", con tu id de usuario, el tipo de acción, cantidades en rangos y datos técnicos (plataforma, versión, idioma, tema). **Nunca incluyen lo que escribís**: ni textos, ni títulos, ni links, ni búsquedas, ni mensajes.
 
 **Errores.** Cuando la app falla, un informe técnico del error (dispositivo, sistema operativo, versión de la app, dónde falló), sin el contenido de tus notas.
 
-**Notificaciones.** El token que Apple o Google le dan a tu teléfono para recibir la chispa del día.
+**Notificaciones.** El token que Apple o Google le dan a tu teléfono para recibir el gancho del día.
 
 **Compras.** Si te suscribís a Pro, el pago lo procesa Apple o Google. Nosotros no vemos tu tarjeta: recibimos de ellos (a través de RevenueCat) el tipo de suscripción, su estado y sus fechas.
 
 **Uso de la IA.** Por cada llamada a la IA registramos la función, el modelo, la cantidad de tokens, el costo y cuánto tardó, para controlar costos y abusos. No registramos el contenido.
 
-**Lista de espera y demo web.** Si te anotás en la lista de espera, guardamos tu email, tu código de referido, quién te invitó (si alguien lo hizo), tu idioma y de qué campaña llegaste. En la demo web, las dos ideas que pegás se mandan a la IA para armar la chispa y **no se guardan**; solo registramos que ese email ya usó la demo del día. Para frenar abusos guardamos tu IP en forma cifrada (un hash, que no permite recuperarla) por un día.
+**Lista de espera y demo web.** Si te anotás en la lista de espera, guardamos tu email, tu código de referido, quién te invitó (si alguien lo hizo), tu idioma y de qué campaña llegaste. En la demo web, las dos ideas que pegás se mandan a la IA para armar el gancho y **no se guardan**; solo registramos que ese email ya usó la demo del día. Para frenar abusos guardamos tu IP en forma cifrada (un hash, que no permite recuperarla) por un día.
 
 ## 3. Para qué los usamos
 
 | Para qué | Datos | Base legal |
 |---|---|---|
-| Darte el servicio: guardar tus ideas, conceptualizarlas, generar chispas, buscar, el planificador, sincronizar entre dispositivos | Cuenta, perfil, lo que guardás | Ejecución del contrato (los términos) y tu consentimiento para la IA (sección 4) |
-| Mandarte la chispa a la hora que elegiste | Token de push, hora, zona horaria | Ejecución del contrato; podés apagarlas en el teléfono |
+| Darte el servicio: guardar tus ideas, conceptualizarlas, generar ganchos, buscar, el planificador, sincronizar entre dispositivos | Cuenta, perfil, lo que guardás | Ejecución del contrato (los términos) y tu consentimiento para la IA (sección 4) |
+| Mandarte el gancho a la hora que elegiste | Token de push, hora, zona horaria | Ejecución del contrato; podés apagarlas en el teléfono |
 | Cobrar y activar Pro | Compras | Ejecución del contrato |
 | Aplicar los límites de cada plan y evitar abusos | Cupos, registro de llamadas a la IA, IP cifrada (web) | Interés legítimo en que el servicio funcione y no se abuse |
 | Moderar contenido generado por IA | Reportes | Interés legítimo y obligaciones de las tiendas |
@@ -65,16 +65,16 @@ No usamos tus datos para publicidad, no los vendemos, no hacemos perfiles para t
 
 Lumbre usa **Claude**, de **Anthropic, PBC** (Estados Unidos), para:
 - **Conceptualizar:** convertir lo que guardás (un texto, un link, una imagen o un PDF) en un hallazgo con título, tesis y principio.
-- **Generar chispas:** a partir de dos de tus hallazgos y tu perfil creativo.
-- **El planificador** (Pro): tus mensajes, la chispa, los dos hallazgos que la originaron y tu perfil creativo.
+- **Generar ganchos:** a partir de dos de tus hallazgos y tu perfil creativo.
+- **El planificador** (Pro): tus mensajes, el gancho, los dos hallazgos que lo originaron y tu perfil creativo.
 
 Para buscar y emparejar ideas, el texto de cada hallazgo y de cada búsqueda se manda a un proveedor de embeddings, [PROVEEDOR DE EMBEDDINGS] (Estados Unidos), que lo convierte en números.
 
-Antes de mandar tu contenido a la IA te pedimos permiso en la app. Si no aceptás, podés usar Lumbre para guardar ideas, pero no se conceptualizan ni se generan chispas. Podés cambiar tu respuesta cuando quieras en Perfil › Privacidad y datos.
+Antes de mandar tu contenido a la IA te pedimos permiso en la app. Si no aceptás, podés usar Lumbre para guardar ideas, pero no se conceptualizan ni se generan ganchos. Podés cambiar tu respuesta cuando quieras en Perfil › Privacidad y datos.
 
 Se manda solo lo necesario para cada tarea. Según sus términos comerciales vigentes, Anthropic no usa los datos que recibe por su API para entrenar sus modelos y los conserva por un plazo limitado para seguridad. [VERIFICAR el texto y el plazo vigentes antes de publicar.]
 
-El contenido que generan las chispas y el planificador lo produce una IA: puede ser impreciso, incompleto u obvio. Usalo como punto de partida, no como consejo profesional.
+El contenido que generan los ganchos y el planificador lo produce una IA: puede ser impreciso, incompleto u obvio. Usalo como punto de partida, no como consejo profesional.
 
 ## 5. Con quién compartimos datos
 
@@ -83,7 +83,7 @@ Solo con proveedores que los tratan por cuenta nuestra, para dar el servicio, co
 | Proveedor | Para qué | Dónde |
 |---|---|---|
 | Supabase | Base de datos, autenticación y almacenamiento temporal | [REGIÓN DE PROD] |
-| Anthropic | IA: conceptualización, chispas, planificador, demo web | Estados Unidos |
+| Anthropic | IA: conceptualización, ganchos, planificador, demo web | Estados Unidos |
 | [PROVEEDOR DE EMBEDDINGS] | Embeddings para búsqueda y emparejamiento | Estados Unidos |
 | PostHog | Analítica de uso, sin contenido | Unión Europea |
 | Sentry | Informes de errores | Estados Unidos |
@@ -110,9 +110,9 @@ Además, podemos revelar datos si una autoridad competente lo exige por ley, o p
 ## 7. Tus derechos y cómo ejercerlos
 
 Podés, cuando quieras:
-- **Exportar tus datos** desde la app (Perfil › Privacidad y datos › Exportar mis datos): un archivo JSON con tu perfil, categorías, hallazgos, chispas, proyectos y conversaciones del planificador.
+- **Exportar tus datos** desde la app (Perfil › Privacidad y datos › Exportar mis datos): un archivo JSON con tu perfil, categorías, hallazgos, ganchos, proyectos y conversaciones del planificador.
 - **Corregir** tus hallazgos, categorías y perfil desde la app.
-- **Borrar** un hallazgo, una chispa o un proyecto desde la app.
+- **Borrar** un hallazgo, un gancho o un proyecto desde la app.
 - **Borrar tu cuenta** desde la app (Perfil › Privacidad y datos › Borrar cuenta) o desde [DOMINIO]/borrar-cuenta. Se borra tu cuenta y todo lo que guardaste, de inmediato y sin vuelta atrás; también tu perfil en la herramienta de analítica. Si tenés una suscripción, cancelala en tu cuenta de Apple o Google: borrar la cuenta no la cancela.
 - **Retirar el consentimiento** para la IA desde la app.
 - **Pedir acceso, rectificación, supresión, oposición o portabilidad**, o cualquier consulta, escribiendo a [EMAIL DE PRIVACIDAD]. Respondemos dentro de los 10 días hábiles para el acceso y 5 días hábiles para rectificación o supresión (Ley 25.326), y en todo caso dentro de un mes.

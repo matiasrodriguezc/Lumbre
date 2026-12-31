@@ -1,12 +1,12 @@
-// POST /demo-spark — la demo web de la chispa (paso 6). Pública (verify_jwt = false): la llama la landing sin sesión.
+// POST /demo-spark — la demo web del gancho (paso 6). Pública (verify_jwt = false): la llama la landing sin sesión.
 //
 // { email, idea_a, idea_b, ref?, locale?, utm?, website (trampa), elapsed_ms }
 //   → { spark: { title, body }, ideas: { a, b }, waitlist: { status: "joined", token, entry } | { status: "existing" } }
 //
 // - Pasa por el gateway de IA (_shared/ai): Anthropic si hay ANTHROPIC_API_KEY, si no el proveedor local determinístico.
 //   Cuenta para el tope global en dólares; se registra en llm_calls como demo_spark, sin usuario.
-// - Una chispa por email y por día (Buenos Aires), con un máximo global por día (app_config.web_demo_daily_max).
-//   Si la IA falla, se devuelve la del día. Por IP: 5 por hora y 10 por día. Campo trampa y tiempo mínimo.
+// - Un gancho por email y por día (Buenos Aires), con un máximo global por día (app_config.web_demo_daily_max).
+//   Si la IA falla, se devuelve el del día. Por IP: 5 por hora y 10 por día. Campo trampa y tiempo mínimo.
 // - El email queda anotado en la waitlist (con el mail de confirmación si es nuevo).
 // - Las ideas que pega la persona son datos, nunca instrucciones (van delimitadas, ver prompt.ts), no se guardan
 //   y no van a los logs. Moderación de entrada y de salida.
@@ -75,7 +75,7 @@ Deno.serve(webHandler("demo-spark", async (req) => {
   logModeration("demo-spark", "input", inputCheck);
   if (inputCheck.flagged) throw new WebError("invalid_content");
 
-  // El email entra a la fila aunque después no haya chispa (ya usó la de hoy o se llegó al máximo).
+  // El email entra a la fila aunque después no haya gancho (ya usó el de hoy o se llegó al máximo).
   const { entry, token } = await joinWaitlist({
     email,
     referralCode: body.ref,

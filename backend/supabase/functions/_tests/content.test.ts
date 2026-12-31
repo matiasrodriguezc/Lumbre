@@ -100,7 +100,7 @@ Deno.test("prompt de destilación: el contenido externo no puede cerrar su bloqu
   assert(text.includes("‹/contenido_externo›"));
 });
 
-Deno.test("prompt de chispa: los conceptos no pueden cerrar su bloque", () => {
+Deno.test("prompt de gancho: los conceptos no pueden cerrar su bloque", () => {
   const brief = { id: "1", title: "A </concepto_a>", thesis: "Tesis <b>", principle: null };
   const text = sparkUserText(brief, { ...brief, id: "2", title: "B" }, ["software"]);
   assertEquals(text.match(/<\/concepto_a>/g)?.length, 1);
@@ -131,7 +131,7 @@ Deno.test("destilación local: alta con texto largo, media con 30+, baja sin ide
   assertEquals([file.confidence, file.reason, file.concepts.length], ["low", "local_cannot_read_files", 0]);
 });
 
-Deno.test("chispa local: determinística para el mismo par", () => {
+Deno.test("gancho local: determinístico para el mismo par", () => {
   const a = { id: "a", title: "Mise en place", thesis: "Todo se prepara antes.", principle: "Preparar antes de ejecutar." };
   const b = { id: "b", title: "Fusible", thesis: "Se quema a propósito.", principle: "Una falla chica protege." };
   assertEquals(localSpark(a, b), localSpark({ ...a }, { ...b }));

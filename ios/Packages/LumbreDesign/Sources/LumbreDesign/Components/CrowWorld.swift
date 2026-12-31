@@ -2,13 +2,15 @@ import SwiftUI
 
 // Mundo del cuervo (plan.md §3, "Universo del cuervo", decidido el 2026-12-30; paso 95c).
 // La propuesta está en design/exploraciones/universo-cuervo/. Las formas salen de design/system/identidad/generar.py.
-// El cuervo de Nueva Caledonia hace herramientas con ramitas: cada hallazgo es una ramita y, cuando dos se cruzan,
-// salta la chispa. Los componentes neuronales (Synapse, MiniNeuron, ImpulseLoader…) dibujan este mundo cuando
+// El cuervo de Nueva Caledonia hace herramientas con ramitas: cada hallazgo es una ramita y, cuando dos de mundos
+// distintos se juntan en una horquilla, del nudo se talla el gancho del día (paso 95d; antes, el roce y la chispa). Los componentes neuronales (Synapse, MiniNeuron, ImpulseLoader…) dibujan este mundo cuando
 // `crowWorld` está prendido, así que las pantallas no cambian de código.
 
 extension EnvironmentValues {
     /// Dibuja el mundo del cuervo en vez del neuronal. La app lo ata al flag `crow_world`.
     @Entry public var crowWorld: Bool = true
+    /// Dibuja la horquilla y el gancho en vez del roce (paso 95d). La app lo ata al flag `fork_hook`.
+    @Entry public var forkHook: Bool = true
 }
 
 // MARK: El cuervo
@@ -21,7 +23,7 @@ public enum CrowGesture: Sendable {
     case tilt
     /// Picoteo: trabajando. En bucle mientras se muestra.
     case peck
-    /// Parpadeo del ojo rosa: hay una chispa lista. Una vez, al aparecer.
+    /// Parpadeo del ojo rosa: hay un gancho listo. Una vez, al aparecer.
     case blink
 }
 
@@ -102,7 +104,7 @@ public struct Crow: View {
     }
 }
 
-/// La cabeza del cuervo para el contador de Hoy y el widget: ojo rosa si hay chispa para encender,
+/// La cabeza del cuervo para el contador de Hoy y el widget: ojo rosa si hay un gancho para hacer,
 /// gris y con el ojo cerrado si no. Con `blinks`, el ojo parpadea una vez al aparecer.
 public struct CrowCounter: View {
     let isAwake: Bool
@@ -139,7 +141,7 @@ public struct CrowCounter: View {
     }
 }
 
-/// La ramita: el hallazgo. `isDim` la deja gris (los hallazgos que faltan para la chispa extra).
+/// La ramita: el hallazgo. `isDim` la deja gris (los hallazgos que faltan para el gancho extra).
 public struct Twig: View {
     let isDim: Bool
 
@@ -158,7 +160,7 @@ public struct Twig: View {
 
 // MARK: El roce
 
-/// Dos ramitas que entran desde los costados, se cruzan y en el cruce salta la chispa (el reveal, la chispa,
+/// El roce (paso 95c): dos ramitas que entran desde los costados y se cruzan. Con `forkHook` dibuja la horquilla (el reveal, el gancho,
 /// compartir y el widget). `approach` las trae (0 lejos, 1 cruzadas); `enter` es la opacidad de entrada.
 /// Mismo lienzo de 240 × 80 que la sinapsis completa, así que ocupa el mismo lugar.
 public struct TwigCross: View {
@@ -166,6 +168,7 @@ public struct TwigCross: View {
     let enter: Double
     let star: Double
     let starOpacity: Double
+    @Environment(\.forkHook) private var forkHook
 
     public init(approach: Double, enter: Double = 1, star: Double = 1, starOpacity: Double = 1) {
         self.approach = approach
@@ -175,6 +178,15 @@ public struct TwigCross: View {
     }
 
     public var body: some View {
+        if forkHook {
+            // Paso 95d: la horquilla reemplaza al roce con los mismos parámetros.
+            ForkHook(approach: approach, enter: enter, carve: star, knotOpacity: starOpacity)
+        } else {
+            roce
+        }
+    }
+
+    @ViewBuilder private var roce: some View {
         let left = NeuralArt.roceLeft, right = NeuralArt.roceRight
         let canvas = left.size
         let away = 1 - min(max(approach, 0), 1)
@@ -202,6 +214,100 @@ public struct TwigCross: View {
             .opacity(enter)
         }
         .aspectRatio(canvas, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: La horquilla y el gancho (paso 95d)
+
+/// La horquilla: dos ramitas de mundos distintos se juntan en un nudo y del nudo se talla el gancho, como hace el
+/// cuervo real con una horquilla (Hunt y Gray 2004; Klump et al. 2015). Un hallazgo es el mango; el otro se vuelve
+/// el gancho. Mismo lienzo de 3:1 que el roce. `approach` junta las ramitas; `knotOpacity` talla el gancho y prende
+/// el rosa del nudo (sobre negro); `carve` es la escala del rosa, con su rebote.
+public struct ForkHook: View {
+    let approach: Double
+    let enter: Double
+    let carve: Double
+    let knotOpacity: Double
+
+    public init(approach: Double, enter: Double = 1, carve: Double = 1, knotOpacity: Double = 1) {
+        self.approach = approach
+        self.enter = enter
+        self.carve = carve
+        self.knotOpacity = knotOpacity
+    }
+
+    public var body: some View {
+        let stem = NeuralArt.forkStem, twig = NeuralArt.forkTwig, hook = NeuralArt.forkHook
+        let canvas = stem.size
+        let away = 1 - min(max(approach, 0), 1)
+        let cut = min(max(knotOpacity, 0), 1)
+        GeometryReader { proxy in
+            let frame = NeuralFrame(canvas: canvas, in: CGRect(origin: .zero, size: proxy.size))
+            let knot = frame.point(NeuralAnchors.forkKnot.x, NeuralAnchors.forkKnot.y)
+            let knotAnchor = UnitPoint(x: knot.x / max(proxy.size.width, 1), y: knot.y / max(proxy.size.height, 1))
+            // Lejos, cada ramita queda en su lado, cortada por el borde; se deslizan hasta juntarse en el nudo.
+            let shift = 60 * away * frame.scale
+            let dot = NeuralAnchors.forkKnotRadius * 2 * frame.scale
+            ZStack {
+                NeuralShape(rings: stem.layers[0].rings, canvas: canvas)
+                    .fill(Palette.ink)
+                    .offset(x: -shift)
+                NeuralShape(rings: twig.layers[0].rings, canvas: canvas)
+                    .fill(Palette.ink)
+                    .offset(x: shift)
+                    .opacity(1 - cut)
+                NeuralShape(rings: hook.layers[0].rings, canvas: canvas)
+                    .fill(Palette.ink)
+                    .scaleEffect(0.3 + 0.7 * cut, anchor: knotAnchor)
+                    .opacity(cut)
+                Circle()
+                    .fill(Palette.spark)
+                    .frame(width: dot, height: dot)
+                    .scaleEffect(carve)
+                    .position(knot)
+                    .opacity(knotOpacity)
+            }
+            .clipped()
+            .opacity(enter)
+        }
+        .aspectRatio(canvas, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: La hoja de pandano (paso 95d)
+
+/// El historial: una hoja de pandano con el negativo de una herramienta escalonada por cada gancho hecho, como las
+/// hojas que usa el cuervo, donde el negativo dura años (Hunt 2000). Los negativos van de izquierda a derecha, hasta
+/// siete. Decorativa: el número va en texto al lado.
+public struct PandanusLeaf: View {
+    let cuts: Int
+
+    public init(cuts: Int) {
+        self.cuts = cuts
+    }
+
+    public var body: some View {
+        let leaf = NeuralArt.pandanusLeaf, cut = NeuralArt.pandanusCut
+        let slots = NeuralAnchors.pandanusCutsX
+        GeometryReader { proxy in
+            let frame = NeuralFrame(canvas: leaf.size, in: CGRect(origin: .zero, size: proxy.size))
+            ZStack(alignment: .topLeading) {
+                NeuralShape(rings: leaf.layers[0].rings, canvas: leaf.size)
+                    .fill(Palette.border)
+                ForEach(0..<min(max(cuts, 0), slots.count), id: \.self) { index in
+                    NeuralShape(rings: cut.layers[0].rings, canvas: cut.size)
+                        .fill(Color.black)
+                        .frame(width: cut.size.width * frame.scale, height: cut.size.height * frame.scale)
+                        .position(frame.point(slots[index] + cut.size.width / 2,
+                                              NeuralAnchors.pandanusCutTop + cut.size.height / 2))
+                        .blendMode(.destinationOut)
+                }
+            }
+            .compositingGroup()
+        }
+        .aspectRatio(leaf.size, contentMode: .fit)
         .accessibilityHidden(true)
     }
 }

@@ -77,14 +77,14 @@ Leer los dos pitches, en orden alternado entre entrevistas (una vez A primero, o
 - ¿Qué entendés que hace cada una? (no corregir)
 - ¿Cuál te interesa más? ¿Por qué?
 
-Mostrar las dos tarjetas de chispa: **1)** la idea escrita por la IA (pantalla Hoy del plan maestro) y **2)** los dos fragmentos originales de la persona con una sola pregunta abajo.
+Mostrar las dos tarjetas de gancho: **1)** la idea escrita por la IA (pantalla Hoy del plan maestro) y **2)** los dos fragmentos originales de la persona con una sola pregunta abajo.
 
 - ¿Cuál te sirve más? ¿Qué le cambiarías?
 - ¿Cada cuánto querrías recibir algo así? ¿Por dónde (notificación, widget, email, WhatsApp, cuando lo pidas)?
 - ¿En lugar de qué lo usarías?
 - ¿Qué tendría que pasar para que no lo borres a la semana?
 - **Pedido de compromiso.** Sumarse a una beta no cuesta nada y casi todos dicen que sí, así que no cuenta. Pedir algo que cueste:
-  - "¿Me mandás ahora 10 cosas que tengas guardadas? Te armo a mano tu primera chispa y te la mando esta semana." (anotar si las mandó durante la llamada o después)
+  - "¿Me mandás ahora 10 cosas que tengas guardadas? Te armo a mano tu primer gancho y te lo mando esta semana." (anotar si las mandó durante la llamada o después)
   - "¿Conocés a 2 personas a las que les pase esto? ¿Me las presentás ahora por WhatsApp?" (cuenta solo si la presentación se hace)
 
 ### 8. Cierre (1 min)

@@ -10,7 +10,7 @@ Todo lo visual y el copy de Lumbre. Las reglas (color, tipografía, voz, mundo d
 | `figma/` | Tokens como variables de Figma (modos Gris y Grafito; Tipografía iOS y Android): plugin "Lumbre tokens" y JSON para la importación nativa. Instrucciones en `figma/README.md` | 9 · MAT-221 |
 | `copy/` | Copy es/en de todas las pantallas (`copy.json`) y `copy.py`, que lo vuelca al String Catalog de iOS y a `strings.xml` de Android y lo compara con el código. Ver `copy/README.md` | 10 · MAT-226 |
 | `estados/` | Estados vacíos, de error, sin conexión y de contenido inaccesible: especificación (`README.md`), copy y mockups (`index.html`) | 11 · MAT-227 |
-| `reveal/` | Coreografía del reveal de la chispa: línea de tiempo, curvas, hápticos, Reducir movimiento y diferencias con `SparkReveal.swift` (`README.md`), y prototipo animado (`index.html`) | 12 · MAT-225 |
+| `reveal/` | Coreografía del reveal del gancho (la horquilla): línea de tiempo, curvas, hápticos, Reducir movimiento y diferencias con `SparkReveal.swift` (`README.md`), y prototipo animado (`index.html`) | 12 · MAT-225 |
 | `compartir/` | Tarjeta para compartir (1080×1920, `tarjeta.html` a tamaño real) y widgets de iOS y Android (`index.html`, especificación en `README.md`) | 13 · MAT-228, MAT-229 |
 | `prototipo/` | Prototipo navegable del loop con selector iOS/Android (`index.html`) y la propuesta de qué puede hacer el invitado (`invitado.md`, a confirmar) | 14 · MAT-223 |
 | `test/` | Kit del test con 5 personas: guion (`guion.md`), el ícono solo (`icono.html`) y la planilla (`resultados.csv`) | 15 · MAT-224, MAT-210 |

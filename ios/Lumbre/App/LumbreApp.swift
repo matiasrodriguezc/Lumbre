@@ -21,6 +21,7 @@ struct LumbreApp: App {
                 .environment(\.neuralIdentity, FeatureFlag.neuralIdentity.isEnabled)
                 .environment(\.growthCones, FeatureFlag.growthCones.isEnabled)
                 .environment(\.crowWorld, FeatureFlag.crowWorld.isEnabled)
+                .environment(\.forkHook, FeatureFlag.forkHook.isEnabled)
                 .preferredColorScheme(theme.colorScheme)
                 .tint(Palette.ink)
                 // Sin rebote cuando el contenido entra en la pantalla: no hay nada que scrollear.

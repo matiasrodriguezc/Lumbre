@@ -11,7 +11,7 @@ Paso 65, parte docs (MAT-296). Respuestas del formulario de Play Console › App
 | Which of the following methods of account creation does your app support? | **Username/password or other authentication** (email con link mágico) y **OAuth** (Google; Apple en iOS) | También "sin cuenta" (invitado) |
 | Do you provide a way for users to request that their data is deleted? | **Yes** | En la app y por web |
 | Delete account URL | `https://[DOMINIO]/borrar-cuenta` | **Falta crear esta página** (Play la exige aunque se pueda borrar desde la app). Tiene que explicar cómo pedir el borrado sin tener la app instalada |
-| Can users request that some data be deleted without deleting their account? | **Yes** | Cada neurona, chispa y circuito se borra desde la app |
+| Can users request that some data be deleted without deleting their account? | **Yes** | Cada hallazgo, gancho y proyecto se borra desde la app |
 
 ## Sección 2: Tipos de dato
 
@@ -38,7 +38,7 @@ Para cada tipo recolectado: **Collected** = Yes · **Shared** = No · **Processe
 | App activity | **App interactions** | Sí | Obligatorio | Analytics |
 | App activity | In-app search history | No | | La búsqueda se procesa en el momento y no se guarda (procesamiento efímero) |
 | App activity | Installed apps | No | | |
-| App activity | **Other user-generated content** | Sí | Obligatorio | App functionality (neuronas, links, chispas, circuitos, planificador, reportes) |
+| App activity | **Other user-generated content** | Sí | Obligatorio | App functionality (hallazgos, links, ganchos, proyectos, planificador, reportes) |
 | App activity | Other actions | No | | |
 | Web browsing | Web browsing history | No | | Los links guardados son contenido del usuario |
 | App info and performance | **Crash logs** | Sí | Obligatorio | Analytics, App functionality |
@@ -64,7 +64,7 @@ Para cada tipo recolectado: **Collected** = Yes · **Shared** = No · **Processe
 | Ads | No contiene anuncios |
 | App access | Todo se puede usar como invitado; Pro necesita una cuenta de prueba (instrucciones como en `docs/lanzamiento/revision-app-store.md`) |
 | Target audience | 18+ y 16–17 [según la edad mínima que confirme el abogado]; no dirigida a niños |
-| Generative AI | Sí: la app genera contenido con IA y permite reportarlo desde la app (menú de acciones de cada chispa y de cada respuesta del planificador › Reportar; tabla `content_reports`) |
+| Generative AI | Sí: la app genera contenido con IA y permite reportarlo desde la app (menú de acciones de cada gancho y de cada respuesta del planificador › Reportar; tabla `content_reports`) |
 | Financial features | Ninguna |
 | Health | Ninguna |
 | Government apps | No |

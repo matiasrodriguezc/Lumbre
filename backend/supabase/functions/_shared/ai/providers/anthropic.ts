@@ -1,10 +1,10 @@
 // Proveedor Anthropic: Messages API con el SDK oficial (importado por npm: y solo si hay ANTHROPIC_API_KEY,
 // así el proveedor local no depende de bajar el paquete).
 //
-// - Salida JSON estructurada (output_config.format) para destilación y chispas.
+// - Salida JSON estructurada (output_config.format) para destilación y ganchos.
 // - Streaming para el planificador.
 // - Prompt caching: los bloques de system marcados con cache llevan cache_control.
-// - Batches API para el batch nocturno de chispas diarias (50% menos).
+// - Batches API para el batch nocturno de ganchos diarios (50% menos).
 // - Sin reintentos en el SDK: los hace el gateway, con backoff y modelo de respaldo.
 
 import {

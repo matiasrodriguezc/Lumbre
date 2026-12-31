@@ -26,14 +26,14 @@ struct PlannerTrialNotice: View {
         HStack(alignment: .top, spacing: Space.s3) {
             CuriousCrow(size: 40)
             VStack(alignment: .leading, spacing: Space.s2) {
-                Text("Una prueba, una chispa")
+                Text("Una prueba, un gancho")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
-                Text("El cuervo de Nueva Caledonia prueba una ramita antes de hacerla herramienta. Acá tenés \(total) mensajes para llevar esta chispa a un plan, una sola vez.")
+                Text("El cuervo de Nueva Caledonia prueba una ramita antes de hacerla herramienta. Acá tenés \(total) mensajes para llevar este gancho a un plan, una sola vez.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("La prueba queda con la primera chispa que planifiques.")
+                Text("La prueba queda con el primer gancho que planifiques.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -60,7 +60,7 @@ struct PlannerTrialEnd: View {
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
             }
-            Text("La herramienta ya tiene forma. Con Lumbre Pro seguís con esta chispa y con todas las que vengan.")
+            Text("La herramienta ya tiene forma. Con Lumbre Pro seguís con este gancho y con todos los que vengan.")
                 .font(.callout)
                 .foregroundStyle(Palette.inkMuted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -86,9 +86,9 @@ struct PlannerTrialUsedState: View {
             }
         } description: {
             if let title = trial.sparkTitle {
-                Text("La usaste con «\(title)». Para planificar esta chispa y las que vengan, pasate a Lumbre Pro.")
+                Text("La usaste con «\(title)». Para planificar este gancho y los que vengan, pasate a Lumbre Pro.")
             } else {
-                Text("Para planificar esta chispa y las que vengan, pasate a Lumbre Pro.")
+                Text("Para planificar este gancho y los que vengan, pasate a Lumbre Pro.")
             }
         } actions: {
             Button("Ver Lumbre Pro", action: onPro)

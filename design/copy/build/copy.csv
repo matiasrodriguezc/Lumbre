@@ -48,14 +48,14 @@ comun.have_account,Comunes,Ya tengo cuenta,I already have an account,,,ambas,app
 comun.continue_guest,Comunes,Seguir como invitado,Continue as guest,,,ambas,app,
 comun.sign_out,Comunes,Cerrar sesión,Sign out,,,ambas,app,
 comun.export_markdown,Comunes,Exportar a Markdown,Export to Markdown,,,ambas,app,
-comun.plan_action,Comunes,Planificar,Plan it,,,ambas,app,Abre el planificador de una chispa. Verbo.
-comun.save_idea,Comunes,Guardar idea,Save idea,,,ambas,app,Guarda una chispa (la idea que salió).
+comun.plan_action,Comunes,Planificar,Plan it,,,ambas,app,Abre el planificador de un gancho. Verbo.
+comun.save_idea,Comunes,Guardar idea,Save idea,,,ambas,app,Guarda un gancho (la idea que salió).
 comun.idea_saved,Comunes,Idea guardada,Idea saved,,,ambas,app,
 comun.not_useful,Comunes,No me sirve,Not useful,,,ambas,app,
 comun.report,Comunes,Reportar,Report,,,ambas,app,
-comun.report_thanks,Comunes,Gracias por avisar. La vamos a revisar.,Thanks for letting us know. We'll review it.,,,ambas,app,
-comun.report_detail,Comunes,La revisamos y ajustamos lo que genera Lumbre.,We review it and adjust what Lumbre generates.,,,ambas,app,
-comun.ideas_count,Comunes,%lld ideas,%lld ideas,,,ambas,app,Ideas (chispas guardadas) en un proyecto.
+comun.report_thanks,Comunes,Gracias por avisar. Lo vamos a revisar.,Thanks for letting us know. We'll review it.,,,ambas,app,
+comun.report_detail,Comunes,Lo revisamos y ajustamos lo que genera Lumbre.,We review it and adjust what Lumbre generates.,,,ambas,app,
+comun.ideas_count,Comunes,%lld ideas,%lld ideas,,,ambas,app,Ideas (ganchos guardados) en un proyecto.
 comun.no_neurons_title,Comunes,Todavía no hay hallazgos,No discoveries yet,,,ambas,app,
 comun.no_neurons_body,Comunes,"Guardá una frase, un link o una nota de voz para tener material que conectar.","Save a quote, a link or a voice note so there's something to connect.",,,ambas,app,
 comun.nothing_here,Comunes,Nada por acá,Nothing here,,,ambas,app,
@@ -65,11 +65,11 @@ comun.delete_circuit,Comunes,Borrar proyecto,Delete project,,,ambas,app,
 comun.delete_circuit_q,Comunes,¿Borrar este proyecto?,Delete this project?,,,ambas,app,
 comun.delete_circuit_body,Comunes,"Sus ideas quedan guardadas, sin proyecto.","Its ideas stay saved, without a project.",,,ambas,app,
 comun.free_one_circuit,Comunes,"Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.","The free plan has one project. With Pro, as many as you want.",,,ambas,app,
-comun.spark_ready_daily,Comunes,Tu chispa de hoy está lista,Today's spark is ready,,,ambas,app,"Hoy, el reveal y el aviso push."
-comun.spark_ready_body,Comunes,Dos hallazgos de tu colección se conectaron. Entrá a ver qué chispa salió.,Two discoveries in your collection just connected. Come see what spark came out.,,,ambas,app,
+comun.spark_ready_daily,Comunes,Tu gancho de hoy está listo,Today's hook is ready,,,ambas,app,"Hoy, el reveal y el aviso push."
+comun.spark_ready_body,Comunes,Dos hallazgos de tu colección se conectaron. Entrá a ver qué gancho salió.,Two discoveries in your collection just connected. Come see what hook came out.,,,ambas,app,
 comun.see_pro,Comunes,Ver Lumbre Pro,See Lumbre Pro,,,ambas,app,
 comun.meet_pro,Comunes,Conocé Lumbre Pro,Meet Lumbre Pro,,,ambas,app,
-comun.spark_hour,Comunes,Hora de la chispa,Spark time,,,ambas,app,Onboarding y Perfil.
+comun.spark_hour,Comunes,Hora del gancho,Hook time,,,ambas,app,Onboarding y Perfil.
 nav.today,Navegación y arranque,Hoy,Today,,,ambas,app,Pestaña y título de pantalla.
 nav.network,Navegación y arranque,Colección,Collection,,,ambas,app,Pestaña y título: todos los hallazgos del usuario (antes Red; antes Bóveda).
 nav.circuits,Navegación y arranque,Proyectos,Projects,,,ambas,app,Pestaña y título: los proyectos (antes Circuitos).
@@ -77,16 +77,16 @@ nav.profile,Navegación y arranque,Perfil,Profile,,,ambas,app,
 nav.loading,Navegación y arranque,"Lumbre, cargando","Lumbre, loading",,,ambas,app,Accesibilidad del splash.
 nav.tagline,Navegación y arranque,Donde se encienden las ideas,Where ideas catch fire,,,ambas,app,Tagline de la marca. Bienvenida y tarjeta para compartir.
 onboarding.welcome.start,Onboarding,Empezar,Get started,,,ambas,app,
-onboarding.welcome.body,Onboarding,"Guardá lo que te inspira. Cada mañana, dos de tus hallazgos se conectan y salta una chispa.","Save what inspires you. Every morning, two of your discoveries connect and a spark flies.",,,ambas,app,
+onboarding.welcome.body,Onboarding,"Guardá lo que te inspira. Cada mañana, dos de tus hallazgos de mundos distintos hacen gancho.","Save what inspires you. Every morning, two of your discoveries from different worlds make a hook.",,,ambas,app,
 onboarding.welcome.example_a11y,Onboarding,Ejemplo: onda verde de semáforos por code review,Example: green-wave traffic lights meet code review,,,ambas,app,
 onboarding.welcome.example_cat_a,Onboarding,Urbanismo,Urbanism,,,ambas,app,
 onboarding.welcome.example_a,Onboarding,Onda verde de semáforos,Green-wave traffic lights,,,ambas,app,
 onboarding.welcome.example_b,Onboarding,Code review,Code review,,,ambas,app,
 onboarding.consent.title,Onboarding,Tus ideas y la IA,Your ideas and AI,,,ambas,app,
-onboarding.consent.body,Onboarding,"Para conceptualizar lo que guardás y encender las chispas, Lumbre manda el texto de tus ideas a Claude, una IA de Anthropic.","To conceptualize what you save and light your sparks, Lumbre sends the text of your ideas to Claude, an AI by Anthropic.",,,ambas,app,
-onboarding.consent.scope,Onboarding,Solo se manda lo necesario para cada chispa: tus ideas y tu perfil creativo.,Only what each spark needs is sent: your ideas and your creative profile.,,,ambas,app,
+onboarding.consent.body,Onboarding,"Para conceptualizar lo que guardás y hacer los ganchos, Lumbre manda el texto de tus ideas a Claude, una IA de Anthropic.","To conceptualize what you save and make your hooks, Lumbre sends the text of your ideas to Claude, an AI by Anthropic.",,,ambas,app,
+onboarding.consent.scope,Onboarding,Solo se manda lo necesario para cada gancho: tus ideas y tu perfil creativo.,Only what each hook needs is sent: your ideas and your creative profile.,,,ambas,app,
 onboarding.consent.change,Onboarding,Podés cambiar esto cuando quieras en Perfil > Privacidad.,You can change this anytime in Profile > Privacy.,,,ambas,app,
-onboarding.consent.decline_note,Onboarding,"Si no aceptás, podés guardar ideas igual, pero las chispas y la conceptualización necesitan este permiso.","If you decline, you can still save ideas, but sparks and conceptualizing need this permission.",,,ambas,app,
+onboarding.consent.decline_note,Onboarding,"Si no aceptás, podés guardar ideas igual, pero los ganchos y la conceptualización necesitan este permiso.","If you decline, you can still save ideas, but hooks and conceptualizing need this permission.",,,ambas,app,
 onboarding.consent.read_policy,Onboarding,Leer la política de privacidad,Read the privacy policy,,,ambas,app,
 onboarding.consent.accept,Onboarding,Acepto,I agree,,,ambas,app,
 onboarding.consent.decline,Onboarding,No acepto,I don't agree,,,ambas,app,
@@ -94,23 +94,23 @@ onboarding.progress,Onboarding,Paso %lld de %lld,Step %lld of %lld,,,ambas,app,A
 onboarding.profile.title,Onboarding,¿Qué querés crear?,What do you want to create?,,,ambas,app,
 onboarding.profile.subtitle,Onboarding,Elegí hasta dos. Lo podés cambiar cuando quieras.,Pick up to two. You can change this anytime.,,,ambas,app,
 onboarding.seeds.title,Onboarding,Tus primeros hallazgos,Your first discoveries,,,ambas,app,
-onboarding.seeds.subtitle,Onboarding,"Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primera chispa.","Something you read, saw or thought. Every idea you save is a discovery, and your first spark comes from these.",,,ambas,app,
+onboarding.seeds.subtitle,Onboarding,"Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primer gancho.","Something you read, saw or thought. Every idea you save is a discovery, and your first hook comes from these.",,,ambas,app,
 onboarding.seeds.tip,Onboarding,Mejor si son de temas distintos: así se conectan mundos lejanos. Podés dictarlas con el micrófono del teclado.,Better if they're about different things: that's how distant worlds connect. You can dictate them with the keyboard mic.,,,ambas,app,
-onboarding.seeds.fewer_ok,Onboarding,"Con tres la primera chispa sale mejor, pero podés seguir y sumar más después.","Three make a better first spark, but you can keep going and add more later.",,,ambas,app,
+onboarding.seeds.fewer_ok,Onboarding,"Con tres el primer gancho sale mejor, pero podés seguir y sumar más después.","Three make a better first hook, but you can keep going and add more later.",,,ambas,app,
 onboarding.seeds.save_one,Onboarding,Guardar hallazgo y seguir,Save discovery and continue,,,ambas,app,
 onboarding.seeds.save_many,Onboarding,Guardar %lld hallazgos y seguir,Save %lld discoveries and continue,,,ambas,app,
 onboarding.seeds.idea_n,Onboarding,Hallazgo %lld,Discovery %lld,,,ambas,app,
-onboarding.seeds.saved,Onboarding,Guardada,Saved,,,ambas,app,Femenino: la idea. También estado de una chispa guardada.
+onboarding.seeds.saved,Onboarding,Guardada,Saved,,,ambas,app,"Femenino: la idea. El estado de un gancho guardado es ""Guardado"" (hoy.status.saved)."
 onboarding.seeds.placeholder,Onboarding,"Algo que leíste, viste o pensaste","Something you read, saw or thought",,,ambas,app,
 onboarding.seeds.category_placeholder,Onboarding,Ej.: Urbanismo,E.g. Urbanism,,,ambas,app,
 onboarding.seeds.category_n,Onboarding,Categoría del hallazgo %lld,Category for discovery %lld,,,ambas,app,
 onboarding.seeds.suggested,Onboarding,Categorías sugeridas,Suggested categories,,,ambas,app,
-onboarding.hour.title,Onboarding,¿A qué hora querés tu chispa?,When do you want your spark?,,,ambas,app,
-onboarding.hour.subtitle,Onboarding,"Todos los días, a esta hora, dos de tus hallazgos se conectan y salta una chispa.","Every day at this time, two of your discoveries connect and a spark flies.",,,ambas,app,
+onboarding.hour.title,Onboarding,¿A qué hora te avisamos?,What time should we notify you?,,,ambas,app,
+onboarding.hour.subtitle,Onboarding,"Todos los días, a esta hora, te llega el aviso de tu gancho.","Every day at this time, you get a notification for your hook.",,,ambas,app,
 onboarding.hour.tip,Onboarding,"La mayoría la elige a la mañana, antes de arrancar el día. La podés cambiar en Perfil.","Most people pick the morning, before the day gets going. You can change it in Profile.",,,ambas,app,
-onboarding.push.title,Onboarding,Te avisamos cuando esté lista,We'll let you know when it's ready,,,ambas,app,
-onboarding.push.subtitle,Onboarding,"Un aviso por día, a la hora que elegiste. Nada más.","One notification a day, at the time you picked. Nothing else.",,,ambas,app,
-onboarding.push.skip_note,Onboarding,"Si preferís sin avisos, la chispa te espera igual en Hoy.","If you'd rather not get notifications, your spark still waits for you in Today.",,,ambas,app,
+onboarding.push.title,Onboarding,¿Te avisamos cuando esté listo?,Should we let you know when it's ready?,,,ambas,app,
+onboarding.push.subtitle,Onboarding,"Un aviso por día, cuando sale tu gancho. Nada más.","One notification a day, when your hook is ready. Nothing else.",,,ambas,app,
+onboarding.push.skip_note,Onboarding,"Si preferís sin avisos, el gancho te espera igual en Hoy.","If you'd rather not get notifications, your hook still waits for you in Today.",,,ambas,app,
 onboarding.push.allow,Onboarding,Avisame,Notify me,,,ambas,app,
 onboarding.push.not_now,Onboarding,Ahora no,Not now,,,ambas,app,
 onboarding.push.sample,Onboarding,Ejemplo de aviso,Sample notification,,,ambas,app,Accesibilidad de la vista previa del push.
@@ -142,6 +142,7 @@ perfiles.cat.music,Perfiles creativos y ejemplos,Música,Music,,,ambas,app,
 perfiles.ex.software,Perfiles creativos y ejemplos,Ej.: Los PR chicos se revisan más rápido y con menos errores,E.g. Small PRs get reviewed faster and with fewer bugs,,,ambas,app,
 perfiles.ex.product,Perfiles creativos y ejemplos,"Ej.: La gente usa lo que ve primero, no lo que es mejor","E.g. People use what they see first, not what's best",,,ambas,app,
 perfiles.ex.writing,Perfiles creativos y ejemplos,Ej.: Un buen gancho deja una pregunta abierta,E.g. A good hook leaves a question open,,,ambas,app,
+perfiles.role_body,Perfiles creativos y ejemplos,Contá a qué te dedicás o qué querés crear. Lo usamos solo para que los ganchos y el planificador te hablen a vos.,Tell us what you do or what you want to create. We only use it so your hooks and the planner speak to you.,,,ambas,app,
 perfiles.ex.narrative,Perfiles creativos y ejemplos,Ej.: Un personaje se define por lo que elige perder,E.g. A character is defined by what they choose to lose,,,ambas,app,
 perfiles.ex.business,Perfiles creativos y ejemplos,Ej.: Cobrar por suscripción cambia quién te elige,E.g. Charging by subscription changes who chooses you,,,ambas,app,
 perfiles.ex.marketing,Perfiles creativos y ejemplos,Ej.: Limitar la oferta sube el valor percibido,E.g. Limiting supply raises perceived value,,,ambas,app,
@@ -174,16 +175,16 @@ cuenta.soon.guest,Cuenta e invitado,"Mientras tanto, usás Lumbre como invitado.
 cuenta.banner.title,Cuenta e invitado,Creá tu cuenta para no perder tus ideas,Create your account so you don't lose your ideas,,,ambas,app,
 cuenta.banner.body,Cuenta e invitado,"Hoy usás Lumbre como invitado. Con una cuenta, tus ideas quedan a salvo si cambiás o perdés el teléfono.","You're using Lumbre as a guest. With an account, your ideas stay safe if you change or lose your phone.",,,ambas,app,
 cuenta.signout_q,Cuenta e invitado,¿Cerrar sesión?,Sign out?,,,ambas,app,
-cuenta.signout_guest,Cuenta e invitado,"Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, chispas y proyectos.","You're using Lumbre as a guest: if you sign out, you lose your discoveries, sparks and projects.",,,ambas,app,
+cuenta.signout_guest,Cuenta e invitado,"Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, ganchos y proyectos.","You're using Lumbre as a guest: if you sign out, you lose your discoveries, hooks and projects.",,,ambas,app,
 cuenta.signout_account,Cuenta e invitado,Tus ideas quedan guardadas en tu cuenta. Vas a poder volver a entrar cuando quieras.,Your ideas stay saved in your account. You can sign back in anytime.,,,ambas,app,
 cuenta.account,Cuenta e invitado,Cuenta,Account,,,ambas,app,
 cuenta.gate.title,Cuenta e invitado,Esto es con cuenta,This needs an account,,,ambas,nuevo,Hoja que aparece cuando un invitado toca algo que necesita cuenta (ver design/prototipo/invitado.md).
-cuenta.gate.spark_extra,Cuenta e invitado,"Las chispas extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.","Extra sparks are earned by saving discoveries, and they're kept in your account. Create one for free: what you've saved comes with you.",,,ambas,nuevo,
+cuenta.gate.spark_extra,Cuenta e invitado,"Los ganchos extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.","Extra hooks are earned by saving discoveries, and they're kept in your account. Create one for free: what you've saved comes with you.",,,ambas,nuevo,
 cuenta.gate.distill,Cuenta e invitado,"Conceptualizar lee links, fotos y PDFs y saca los hallazgos por vos. Con una cuenta gratis tenés pruebas todos los meses.","Conceptualizing reads links, photos and PDFs and pulls out the discoveries for you. A free account gets you trials every month.",,,ambas,nuevo,
 cuenta.gate.planner,Cuenta e invitado,"El planificador es parte de Lumbre Pro, y Pro va con una cuenta. Creala primero: lo que guardaste pasa con vos.","The planner is part of Lumbre Pro, and Pro needs an account. Create one first: what you've saved comes with you.",,,ambas,nuevo,
 cuenta.gate.pro,Cuenta e invitado,"Para suscribirte a Lumbre Pro necesitás una cuenta, así Pro te sigue a cualquier teléfono.","To subscribe to Lumbre Pro you need an account, so Pro follows you to any phone.",,,ambas,nuevo,
 cuenta.gate.limit,Cuenta e invitado,Llegaste a los 10 hallazgos de hoy como invitado. Con una cuenta gratis guardás hasta 30 por día.,You've saved today's 10 discoveries as a guest. A free account lets you save up to 30 a day.,,,ambas,nuevo,
-cuenta.nudge.after_spark,Cuenta e invitado,Tu primera chispa ya está. Creá tu cuenta para que tu colección no dependa de este teléfono.,Your first spark is here. Create your account so your collection doesn't depend on this phone.,,,ambas,nuevo,
+cuenta.nudge.after_spark,Cuenta e invitado,Tu primer gancho ya está. Creá tu cuenta para que tu colección no dependa de este teléfono.,Your first hook is here. Create your account so your collection doesn't depend on this phone.,,,ambas,nuevo,
 cuenta.nudge.later,Cuenta e invitado,Más tarde,Later,,,ambas,nuevo,
 cuenta.entry,Cuenta e invitado,Crear cuenta o entrar,Create account or sign in,,,ambas,nuevo,"Botón secundario de la bienvenida (propuesta en design/prototipo/invitado.md: reemplaza a ""Ya tengo cuenta"")."
 cuenta.entry.title,Cuenta e invitado,Creá tu cuenta o entrá,Create your account or sign in,,,ambas,nuevo,
@@ -194,93 +195,95 @@ cuenta.created,Cuenta e invitado,Listo: tu colección ya está en tu cuenta,Done
 cuenta.email_label,Cuenta e invitado,Tu email,Your email,,,ambas,app,
 hoy.also_today,Hoy,También hoy,Also today,,,ambas,app,
 hoy.previous,Hoy,Anteriores,Earlier,,,ambas,app,
-hoy.meter.one,Hoy,1 chispa para encender,1 spark to light,,,ambas,app,
-hoy.meter.many,Hoy,%lld chispas para encender,%lld sparks to light,,,ambas,app,
-hoy.meter.used,Hoy,Usaste las chispas de hoy,You've used today's sparks,,,ambas,app,
-hoy.meter.lit,Hoy,Chispa de hoy encendida,Today's spark is lit,,,ambas,nuevo,Contador cuando la chispa de hoy ya se encendió (widget y Hoy). Hoy solo está en el preview del componente.
+hoy.meter.one,Hoy,1 gancho por hacer,1 hook to make,,,ambas,app,
+hoy.meter.many,Hoy,%lld ganchos por hacer,%lld hooks to make,,,ambas,app,
+hoy.meter.used,Hoy,Usaste los ganchos de hoy,You've used today's hooks,,,ambas,app,
+hoy.meter.lit,Hoy,Gancho de hoy hecho,Today's hook is made,,,ambas,nuevo,Contador cuando el gancho de hoy ya se hizo (widget y Hoy). Hoy solo está en el preview del componente.
 hoy.meter.earn,Hoy,Guardá %lld hallazgos para ganar 1 extra,Save %lld discoveries to earn 1 extra,,,ambas,app,
-hoy.meter.earn_a11y,Hoy,%lld de %lld hallazgos para la próxima chispa extra,%lld of %lld discoveries toward your next extra spark,,,ambas,app,
+hoy.meter.earn_a11y,Hoy,%lld de %lld hallazgos para el próximo gancho extra,%lld of %lld discoveries toward your next extra hook,,,ambas,app,
 hoy.refill.today,Hoy,Se recarga hoy a las %@,Refills today at %@,,,ambas,app,
 hoy.refill.tomorrow,Hoy,Se recarga mañana a las %@,Refills tomorrow at %@,,,ambas,app,
 hoy.refill.weekday,Hoy,Se recarga el %@ a las %@,Refills on %1$@ at %2$@,,,ambas,app,"%1 es el día de la semana (""martes""), %2 la hora."
-hoy.next.tomorrow,Hoy,"La próxima, mañana a las %@",Next one tomorrow at %@,,,ambas,nuevo,"El código usa ""La próxima, mañana a las 08:00"" fijo en el preview del componente."
-hoy.catchup.title,Hoy,Chispas sin abrir,Unopened sparks,,,ambas,app,"Volver sin culpa (paso 96, flag return_no_guilt). Nunca hablar de días perdidos."
-hoy.catchup.body,Hoy,Repasalas rápido: guardá la que te sirva y dejá pasar el resto.,Skim them: save the one that works for you and let the rest go.,,,ambas,app,
-hoy.catchup.open,Hoy,Ver la chispa entera,See the whole spark,,,ambas,app,
-hoy.catchup.open_hint,Hoy,Abre la chispa entera,Opens the whole spark,,,ambas,app,Pista de VoiceOver.
+hoy.next.tomorrow,Hoy,"El próximo, mañana a las %@",Next one tomorrow at %@,,,ambas,nuevo,"El código usa ""El próximo, mañana a las 08:00"" fijo en el preview del componente."
+hoy.catchup.title,Hoy,Ganchos sin abrir,Unopened hooks,,,ambas,app,"Volver sin culpa (paso 96, flag return_no_guilt). Nunca hablar de días perdidos."
+hoy.catchup.body,Hoy,Repasalos rápido: guardá el que te sirva y dejá pasar el resto.,Skim them: save the one that works for you and let the rest go.,,,ambas,app,
+hoy.catchup.open,Hoy,Ver el gancho entero,See the whole hook,,,ambas,app,
+hoy.catchup.open_hint,Hoy,Abre el gancho entero,Opens the whole hook,,,ambas,app,Pista de VoiceOver.
 hoy.catchup.skip,Hoy,Dejar pasar,Let it go,,,ambas,app,"La marca como vista, sin ""No me sirve""."
-hoy.extra.title,Hoy,Otra chispa,Another spark,,,ambas,app,
-hoy.extra.lighting,Hoy,Encendiendo…,Lighting…,,,ambas,app,
-hoy.extra.request,Hoy,Pedir otra chispa,Get another spark,,,ambas,app,
-hoy.extra.one_left,Hoy,Te queda 1 chispa extra hoy.,You have 1 extra spark left today.,,,ambas,app,
-hoy.extra.many_left,Hoy,Te quedan %lld chispas extra hoy.,You have %lld extra sparks left today.,,,ambas,app,
-hoy.extra.used_pro,Hoy,Ya usaste las chispas extra de hoy. Mañana tenés más.,You've used today's extra sparks. More tomorrow.,,,ambas,app,
-hoy.extra.how_free,Hoy,"Cada 3 hallazgos que guardás hoy ganás una chispa extra, hasta 2 por día.","Every 3 discoveries you save today earn you an extra spark, up to 2 a day.",,,ambas,app,
+hoy.extra.title,Hoy,Otro gancho,Another hook,,,ambas,app,
+hoy.extra.lighting,Hoy,Haciendo gancho…,Making the hook…,,,ambas,app,
+hoy.extra.request,Hoy,Pedir otro gancho,Get another hook,,,ambas,app,
+hoy.extra.one_left,Hoy,Te queda 1 gancho extra hoy.,You have 1 extra hook left today.,,,ambas,app,
+hoy.extra.many_left,Hoy,Te quedan %lld ganchos extra hoy.,You have %lld extra hooks left today.,,,ambas,app,
+hoy.extra.used_pro,Hoy,Ya usaste los ganchos extra de hoy. Mañana tenés más.,You've used today's extra hooks. More tomorrow.,,,ambas,app,
+hoy.extra.used_free,Hoy,Ya ganaste y usaste tus 2 ganchos extra de hoy. Mañana podés ganar más.,You've earned and used your 2 extra hooks today. You can earn more tomorrow.,,,ambas,app,
+hoy.extra.how_free,Hoy,"Cada 3 hallazgos que guardás hoy ganás un gancho extra, hasta 2 por día.","Every 3 discoveries you save today earn you an extra hook, up to 2 a day.",,,ambas,app,
 hoy.extra.pro_upsell,Hoy,"Con Pro, hasta 10 por día","With Pro, up to 10 a day",,,ambas,app,
-hoy.extra.guest,Hoy,Creá tu cuenta para ganar chispas extra guardando hallazgos.,Create your account to earn extra sparks by saving discoveries.,,,ambas,app,
+hoy.extra.guest,Hoy,Creá tu cuenta para ganar ganchos extra guardando hallazgos.,Create your account to earn extra hooks by saving discoveries.,,,ambas,app,
 hoy.runway.title,Hoy,Te quedan pocas combinaciones nuevas,You're running low on new combinations,,,ambas,app,
-hoy.runway.body,Hoy,Guardá algunos hallazgos más para que las chispas sigan sorprendiendo.,Save a few more discoveries so your sparks keep surprising you.,,,ambas,app,
-hoy.used.title,Hoy,Ya usaste la chispa de hoy,You've used today's spark,,,ambas,app,
-hoy.used.discarded,Hoy,Marcaste que esta no te sirve. Con eso elegimos mejor la de mañana.,You marked this one as not useful. That helps us pick tomorrow's better.,,,ambas,app,
+hoy.runway.body,Hoy,Guardá algunos hallazgos más para que los ganchos sigan sorprendiendo.,Save a few more discoveries so your hooks keep surprising you.,,,ambas,app,
+hoy.used.title,Hoy,Ya usaste el gancho de hoy,You've used today's hook,,,ambas,app,
+hoy.used.discarded,Hoy,Marcaste que este no te sirve. Con eso elegimos mejor el de mañana.,You marked this one as not useful. That helps us pick tomorrow's better.,,,ambas,app,
 hoy.empty.no_material,Hoy,Todavía no hay material para conectar,Nothing to connect yet,,,ambas,app,
 hoy.empty.no_pair,Hoy,Hoy no encontramos un buen par,We couldn't find a good pair today,,,ambas,app,
-hoy.empty.no_material_body,Hoy,"Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa.","Save a few discoveries on different topics: a quote, a link or a voice note. That's what Lumbre needs to light your first spark.",,,ambas,app,
-hoy.empty.no_pair_body,Hoy,Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan las mejores chispas.,Save discoveries on other topics. Connections between different worlds make the best sparks.,,,ambas,app,
-hoy.pending_a11y,Hoy,Chispa por encender,Spark waiting to be lit,,,ambas,app,
-hoy.status.saved_in,Hoy,Guardada en “%@”,Saved in “%@”,,,ambas,app,Estado de una chispa en Anteriores. %@ es el proyecto.
+hoy.empty.no_material_body,Hoy,"Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre hace tu primer gancho.","Save a few discoveries on different topics: a quote, a link or a voice note. That's what Lumbre needs to make your first hook.",,,ambas,app,
+hoy.empty.no_pair_body,Hoy,Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan los mejores ganchos.,Save discoveries on other topics. Connections between different worlds make the best hooks.,,,ambas,app,
+hoy.pending_a11y,Hoy,Gancho por hacer,Hook waiting to be made,,,ambas,app,
+hoy.status.saved_in,Hoy,Guardado en “%@”,Saved in “%@”,,,ambas,app,Estado de un gancho en Anteriores. %@ es el proyecto.
+hoy.status.saved,Hoy,Guardado,Saved,,,ambas,app,"Estado de un gancho guardado sin proyecto, en Anteriores."
 hoy.status.discarded,Hoy,Marcaste que no te sirve,You marked it as not useful,,,ambas,app,
-hoy.empty.few_concepts_again,Hoy,"Guardá algunos hallazgos más, de temas distintos, para que Lumbre encienda la próxima chispa.",Save a few more discoveries on different topics so Lumbre can light your next spark.,,,ambas,app,
+hoy.empty.few_concepts_again,Hoy,"Guardá algunos hallazgos más, de temas distintos, para que Lumbre haga el próximo gancho.",Save a few more discoveries on different topics so Lumbre can make your next hook.,,,ambas,app,
 hoy.weekly.title,Hoy,Tu semana,Your week,,,ambas,app,Tarjeta del resumen semanal en Hoy (domingo a sábado) y título del detalle.
-hoy.weekly.intro,Hoy,Guardaste %lld chispas. La que conviene seguir esta semana:,You saved %lld sparks. The one worth following this week:,,,ambas,app,Siempre son 2 o más.
-hoy.weekly.compare,Hoy,Comparar las %lld chispas,Compare the %lld sparks,,,ambas,app,Botón que abre las cuatro preguntas para cada chispa. Siempre son 2 o más.
-hoy.weekly.detail_intro,Hoy,Cuatro preguntas del oficio para cada chispa que guardaste. Sin puntajes: la decisión es tuya.,Four craft questions for each spark you saved. No scores: the call is yours.,,,ambas,app,
-hoy.weekly.recommended,Hoy,La que conviene seguir,The one worth following,,,ambas,app,Etiqueta sobre la chispa recomendada en el detalle.
+hoy.weekly.intro,Hoy,Guardaste %lld ganchos. El que conviene seguir esta semana:,You saved %lld hooks. The one worth following this week:,,,ambas,app,Siempre son 2 o más.
+hoy.weekly.compare,Hoy,Comparar los %lld ganchos,Compare the %lld hooks,,,ambas,app,Botón que abre las cuatro preguntas para cada gancho. Siempre son 2 o más.
+hoy.weekly.detail_intro,Hoy,Cuatro preguntas del oficio para cada gancho que guardaste. Sin puntajes: la decisión es tuya.,Four craft questions for each hook you saved. No scores: the call is yours.,,,ambas,app,
+hoy.weekly.recommended,Hoy,El que conviene seguir,The one worth following,,,ambas,app,Etiqueta sobre el gancho recomendado en el detalle.
 hoy.weekly.q_insight,Hoy,¿Hay insight o es una observación?,"Is there an insight, or is it an observation?",,,ambas,app,
 hoy.weekly.q_idea,Hoy,¿Es una idea o una ejecución?,Is it an idea or an execution?,,,ambas,app,
 hoy.weekly.q_pieces,Hoy,¿Da para muchas piezas?,Does it give you many pieces?,,,ambas,app,
 hoy.weekly.q_distinct,Hoy,¿Se distingue de lo que ya existe?,Does it stand out from what already exists?,,,ambas,app,
 hoy.followup.title,Hoy,Una pregunta rápida,A quick question,,,ambas,app,"Seguimiento de una idea con plan, a los 7 y 21 días. Sin culpa."
-hoy.followup.question,Hoy,¿Hiciste algo con «%@»?,Did you do anything with “%@”?,,,ambas,app,%@ es el título de la chispa.
+hoy.followup.question,Hoy,¿Hiciste algo con «%@»?,Did you do anything with “%@”?,,,ambas,app,%@ es el título del gancho.
 hoy.followup.done,Hoy,"Sí, hice algo","Yes, I did something",,,ambas,app,
 hoy.followup.not_yet,Hoy,Todavía no,Not yet,,,ambas,app,
 hoy.followup.dropped,Hoy,La dejo,I'm letting it go,,,ambas,app,Cierra la idea: no se vuelve a preguntar.
 hoy.followup.noted,Hoy,Anotado.,Noted.,,,ambas,app,
 hoy.followup.noted_again,Hoy,Anotado. Te volvemos a preguntar en dos semanas.,Noted. We'll ask again in two weeks.,,,ambas,app,"Después de ""Todavía no"" en la primera pregunta."
-reveal.ready_extra,Reveal de la chispa,Tu chispa extra está lista,Your extra spark is ready,,,ambas,app,También el aviso push si una extra se genera en segundo plano.
-reveal.about_to_connect,Reveal de la chispa,Dos hallazgos tuyos de mundos distintos están por conectarse.,Two of your discoveries from different worlds are about to connect.,,,ambas,app,
-reveal.ignite,Reveal de la chispa,Encender la chispa,Light the spark,,,ambas,app,Botón principal negro con el punto rosa.
-reveal.ignite_hint,Reveal de la chispa,Revela la chispa,Reveals the spark,,,ambas,app,Hint de accesibilidad.
-reveal.panel_daily,Reveal de la chispa,Tu chispa de hoy,Your spark for today,,,ambas,app,"En el widget va debajo de ""Chispa de hoy"": no tiene que repetirlo."
-reveal.panel_extra,Reveal de la chispa,Tu chispa extra,Your extra spark,,,ambas,app,
-reveal.a11y_summary,Reveal de la chispa,"Chispa: %@. %@ Combina %@, de %@, con %@, de %@.","Spark: %1$@. %2$@ It combines %3$@, from %4$@, with %5$@, from %6$@.",,,ambas,app,"Lo que anuncia VoiceOver al revelar. Título, cuerpo, hallazgo A, categoría A, hallazgo B, categoría B."
-chispa.share,"Chispa: acciones, detalle, guardar y compartir",Compartir,Share,,,ambas,app,
-chispa.why_not,"Chispa: acciones, detalle, guardar y compartir",¿Por qué no te sirve?,Why isn't it useful?,,,ambas,app,
-chispa.why_not_body,"Chispa: acciones, detalle, guardar y compartir",Con esto elegimos mejor las próximas chispas.,This helps us pick better sparks next time.,,,ambas,app,
-chispa.feedback.obvious,"Chispa: acciones, detalle, guardar y compartir",Es obvia,It's obvious,,,ambas,app,
-chispa.feedback.too_far,"Chispa: acciones, detalle, guardar y compartir",Está demasiado lejos,It's too far-fetched,,,ambas,app,"Motivo de ""No me sirve"" (paso 97, flag too_far_reason): acerca la banda de distancia."
-chispa.feedback.irrelevant,"Chispa: acciones, detalle, guardar y compartir",No tiene que ver conmigo,It's not relevant to me,,,ambas,app,
-chispa.feedback.already_had,"Chispa: acciones, detalle, guardar y compartir",Ya la había tenido,I already had it,,,ambas,app,
-chispa.feedback.thanks,"Chispa: acciones, detalle, guardar y compartir",Gracias. Con esto elegimos mejor las próximas.,Thanks. This helps us pick better ones.,,,ambas,app,
-chispa.report_title,"Chispa: acciones, detalle, guardar y compartir",Reportar esta chispa,Report this spark,,,ambas,app,
-chispa.report.offensive,"Chispa: acciones, detalle, guardar y compartir",Es ofensiva,It's offensive,,,ambas,app,
-chispa.report.dangerous,"Chispa: acciones, detalle, guardar y compartir",Es peligrosa,It's dangerous,,,ambas,app,
-chispa.report.wrong,"Chispa: acciones, detalle, guardar y compartir",Dice algo falso,It says something false,,,ambas,app,
-chispa.report.other,"Chispa: acciones, detalle, guardar y compartir",Otro motivo,Something else,,,ambas,app,
-chispa.move_circuit,"Chispa: acciones, detalle, guardar y compartir",Mover a otro proyecto,Move to another project,,,ambas,app,
-chispa.detail_title,"Chispa: acciones, detalle, guardar y compartir",Chispa,Spark,,,ambas,app,
-chispa.the_two,"Chispa: acciones, detalle, guardar y compartir",Los dos hallazgos,The two discoveries,,,ambas,app,
-chispa.open_neuron_hint,"Chispa: acciones, detalle, guardar y compartir",Abre el hallazgo en tu colección,Opens the discovery in your collection,,,ambas,app,
-chispa.save.no_circuit,"Chispa: acciones, detalle, guardar y compartir",Sin proyecto,No project,,,ambas,app,
-chispa.save.no_circuit_body,"Chispa: acciones, detalle, guardar y compartir",Queda en tus ideas guardadas,It stays in your saved ideas,,,ambas,app,
-chispa.save.where,"Chispa: acciones, detalle, guardar y compartir",Dónde la guardás,Where to save it,,,ambas,app,
-chispa.save.another,"Chispa: acciones, detalle, guardar y compartir",Crear otro proyecto,Create another project,,,ambas,app,
-chispa.save.move_title,"Chispa: acciones, detalle, guardar y compartir",Mover idea,Move idea,,,ambas,app,
-chispa.share.title,"Chispa: acciones, detalle, guardar y compartir",Tarjeta para compartir,Share card,,,ambas,app,
-chispa.share.image,"Chispa: acciones, detalle, guardar y compartir",Compartir imagen,Share image,,,ambas,app,
-chispa.share.format,"Chispa: acciones, detalle, guardar y compartir",Formato,Format,,,ambas,app,Etiqueta del selector historias / publicaciones (la lee VoiceOver).
-chispa.share.failed,"Chispa: acciones, detalle, guardar y compartir",No pudimos armar la imagen. Probá de nuevo.,We couldn't make the image. Try again.,,,ambas,app,
-chispa.share.filename,"Chispa: acciones, detalle, guardar y compartir",Lumbre-chispa.png,Lumbre-spark.png,,,ambas,app,Nombre del archivo que se comparte.
-chispa.save.change_project,"Chispa: acciones, detalle, guardar y compartir",Cambiar,Change,,,ambas,app,Cambia el proyecto elegido al guardar la chispa.
+reveal.ready_extra,Reveal del gancho,Tu gancho extra está listo,Your extra hook is ready,,,ambas,app,También el aviso push si una extra se genera en segundo plano.
+reveal.about_to_connect,Reveal del gancho,Dos hallazgos tuyos de mundos distintos están por conectarse.,Two of your discoveries from different worlds are about to connect.,,,ambas,app,
+reveal.ignite,Reveal del gancho,Hacé gancho,Make the hook,,,ambas,app,Botón principal negro con el punto rosa.
+reveal.ignite_hint,Reveal del gancho,Revela el gancho,Reveals the hook,,,ambas,app,Hint de accesibilidad.
+reveal.panel_daily,Reveal del gancho,Tu gancho de hoy,Your hook for today,,,ambas,app,"En el widget va debajo de ""Gancho de hoy"": no tiene que repetirlo."
+reveal.panel_extra,Reveal del gancho,Tu gancho extra,Your extra hook,,,ambas,app,
+reveal.a11y_summary,Reveal del gancho,"Gancho: %@. %@ Combina %@, de %@, con %@, de %@.","Hook: %1$@. %2$@ It combines %3$@, from %4$@, with %5$@, from %6$@.",,,ambas,app,"Lo que anuncia VoiceOver al revelar. Título, cuerpo, hallazgo A, categoría A, hallazgo B, categoría B."
+chispa.share,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Compartir,Share,,,ambas,app,
+chispa.why_not,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",¿Por qué no te sirve?,Why isn't it useful?,,,ambas,app,
+chispa.why_not_body,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Con esto elegimos mejor los próximos ganchos.,This helps us pick better hooks next time.,,,ambas,app,
+chispa.feedback.obvious,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Es obvio,It's obvious,,,ambas,app,
+chispa.feedback.too_far,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Está demasiado lejos,It's too far-fetched,,,ambas,app,"Motivo de ""No me sirve"" (paso 97, flag too_far_reason): acerca la banda de distancia."
+chispa.feedback.irrelevant,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",No tiene que ver conmigo,It's not relevant to me,,,ambas,app,
+chispa.feedback.already_had,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Ya lo había tenido,I already had it,,,ambas,app,
+chispa.feedback.thanks,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Gracias. Con esto elegimos mejor los próximos.,Thanks. This helps us pick better ones.,,,ambas,app,
+chispa.report_title,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Reportar este gancho,Report this hook,,,ambas,app,
+chispa.report.offensive,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Es ofensivo,It's offensive,,,ambas,app,
+chispa.report.dangerous,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Es peligroso,It's dangerous,,,ambas,app,
+chispa.report.wrong,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Dice algo falso,It says something false,,,ambas,app,
+chispa.report.other,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Otro motivo,Something else,,,ambas,app,
+chispa.move_circuit,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Mover a otro proyecto,Move to another project,,,ambas,app,
+chispa.detail_title,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Gancho,Hook,,,ambas,app,
+chispa.the_two,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Los dos hallazgos,The two discoveries,,,ambas,app,
+chispa.open_neuron_hint,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Abre el hallazgo en tu colección,Opens the discovery in your collection,,,ambas,app,
+chispa.save.no_circuit,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Sin proyecto,No project,,,ambas,app,
+chispa.save.no_circuit_body,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Queda en tus ideas guardadas,It stays in your saved ideas,,,ambas,app,
+chispa.save.where,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Dónde lo guardás,Where to save it,,,ambas,app,
+chispa.save.another,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Crear otro proyecto,Create another project,,,ambas,app,
+chispa.save.move_title,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Mover idea,Move idea,,,ambas,app,
+chispa.share.title,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Tarjeta para compartir,Share card,,,ambas,app,
+chispa.share.image,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Compartir imagen,Share image,,,ambas,app,
+chispa.share.format,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Formato,Format,,,ambas,app,Etiqueta del selector historias / publicaciones (la lee VoiceOver).
+chispa.share.failed,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",No pudimos armar la imagen. Probá de nuevo.,We couldn't make the image. Try again.,,,ambas,app,
+chispa.share.filename,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Lumbre-gancho.png,Lumbre-hook.png,,,ambas,app,Nombre del archivo que se comparte.
+chispa.save.change_project,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Cambiar,Change,,,ambas,app,Cambia el proyecto elegido al guardar el gancho.
 planificador.report_reply,Planificador,Reportar esta respuesta,Report this reply,,,ambas,app,
 planificador.typing,Planificador,El planificador está escribiendo,The planner is typing,,,ambas,app,
 planificador.circuit,Planificador,Proyecto: %@,Project: %@,,,ambas,app,
@@ -305,7 +308,7 @@ planificador.chip.to_critic_msg,Planificador,Pasemos al siguiente cuarto: el Cr�
 planificador.chip.to_synthesis,Planificador,Pasemos a la síntesis,On to the synthesis,,,ambas,app,
 planificador.chip.to_synthesis_msg,Planificador,Pasemos al siguiente cuarto: la síntesis.,Let's move to the next room: the synthesis.,,,ambas,app,
 planificador.disney.title,Planificador,"Tres cuartos, de a uno","Three rooms, one at a time",,,ambas,app,
-planificador.disney.body,Planificador,Vamos a pasar esta chispa por el método de Walt Disney. No se entra al cuarto siguiente hasta terminar el actual.,We'll take this spark through the Walt Disney method. You don't enter the next room until you finish the current one.,,,ambas,app,
+planificador.disney.body,Planificador,Vamos a pasar este gancho por el método de Walt Disney. No se entra al cuarto siguiente hasta terminar el actual.,We'll take this hook through the Walt Disney method. You don't enter the next room until you finish the current one.,,,ambas,app,
 planificador.room.dreamer,Planificador,Soñador,Dreamer,,,ambas,app,
 planificador.room.dreamer_desc,Planificador,"Cómo se ve si funciona por completo, sin presupuesto ni reglas. Y después, más grande.","What it looks like if it fully works, with no budget and no rules. Then, bigger.",,,ambas,app,
 planificador.room.realist,Planificador,Realista,Realist,,,ambas,app,
@@ -335,16 +338,16 @@ planificador.intro_lenses,Planificador,"Preguntá lo que quieras sobre esta idea
 planificador.lens.business_model,Planificador,Modelo de negocio,Business model,,,ambas,app,
 planificador.lens.plot,Planificador,Trama,Plot,,,ambas,app,
 planificador.lens.post,Planificador,Post,Post,,,ambas,app,
-planificador.lens.business_model_msg,Planificador,Convertí esta chispa en un modelo de negocio.,Turn this spark into a business model.,,,ambas,app,Mensaje que manda la lente; el formato lo pide el servidor.
-planificador.lens.plot_msg,Planificador,Convertí esta chispa en una trama.,Turn this spark into a plot.,,,ambas,app,
-planificador.lens.post_msg,Planificador,Convertí esta chispa en un post.,Turn this spark into a post.,,,ambas,app,
+planificador.lens.business_model_msg,Planificador,Convertí este gancho en un modelo de negocio.,Turn this hook into a business model.,,,ambas,app,Mensaje que manda la lente; el formato lo pide el servidor.
+planificador.lens.plot_msg,Planificador,Convertí este gancho en una trama.,Turn this hook into a plot.,,,ambas,app,
+planificador.lens.post_msg,Planificador,Convertí este gancho en un post.,Turn this hook into a post.,,,ambas,app,
 planificador.lens.label,Planificador,Lente: %@,Lens: %@,,,ambas,app,Sobre la respuesta de una lente y en la etiqueta de VoiceOver del atajo.
 planificador.lens.intro_title,Planificador,O mirala con una lente,Or look at it through a lens,,,ambas,app,
 planificador.lens.intro_body,Planificador,"Un modelo de negocio, una trama o un post, cada uno con su formato.","A business model, a plot or a post, each in its own format.",,,ambas,app,
 planificador.lens.three_places,Planificador,Probarla en 3 lugares,Try it in 3 places,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
-planificador.lens.three_places_msg,Planificador,Probá esta chispa en tres lugares distintos.,Try this spark in three different places.,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.lens.three_places_msg,Planificador,Probá este gancho en tres lugares distintos.,Try this hook in three different places.,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
 planificador.lens.pitch,Planificador,Presentarla,Pitch it,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
-planificador.lens.pitch_msg,Planificador,Ayudame a presentar esta chispa.,Help me pitch this spark.,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
+planificador.lens.pitch_msg,Planificador,Ayudame a presentar este gancho.,Help me pitch this hook.,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
 planificador.lens.intro_body_v3,Planificador,"Un modelo de negocio, una trama, un post, tres lugares donde probarla o cómo presentarla, cada uno con su formato.","A business model, a plot, a post, three places to try it or how to pitch it, each in its own format.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
 planificador.room.instinct,Planificador,Tu opinión,Your take,,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
 planificador.room.dreamer_desc_v3,Planificador,"Cómo se ve si funciona por completo. Después, más grande, y dos versiones opuestas.","What it looks like if it fully works. Then bigger, and two opposite versions.",,,ambas,app,"Planificador v3 (paso 100), flag planner_v3."
@@ -355,6 +358,17 @@ planificador.room.plan_desc_v3,Planificador,"El sueño, el plan en cinco pasos, 
 planificador.principles.title,Planificador,Ya planificaste tres ideas,You've planned three ideas,,,ambas,app,"Principios propios (paso 101), flag own_principles."
 planificador.principles.body,Planificador,¿Con qué criterio decidís si una idea vale la pena? Escribí dos o tres principios y el planificador los va a usar para preguntarte.,How do you decide whether an idea is worth it? Write two or three principles and the planner will use them to ask you questions.,,,ambas,app,"Principios propios (paso 101), flag own_principles."
 planificador.principles.write,Planificador,Escribirlos,Write them,,,ambas,app,"Principios propios (paso 101), flag own_principles."
+planificador.trial.notice_title,Planificador,"Una prueba, un gancho","One trial, one hook",,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.notice_body,Planificador,"El cuervo de Nueva Caledonia prueba una ramita antes de hacerla herramienta. Acá tenés %lld mensajes para llevar este gancho a un plan, una sola vez.","A New Caledonian crow tests a twig before it turns it into a tool. Here you get %lld messages to take this hook to a plan, just once.",,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.notice_note,Planificador,La prueba queda con el primer gancho que planifiques.,The trial stays with the first hook you plan.,,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.quota_one,Planificador,Te queda 1 de %lld de la prueba,1 of %lld trial messages left,,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.quota,Planificador,Te quedan %lld de %lld de la prueba,%1$lld of %2$lld trial messages left,,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.end_title,Planificador,Hasta acá llegó la prueba,That’s the end of the trial,,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.end_body,Planificador,La herramienta ya tiene forma. Con Lumbre Pro seguís con este gancho y con todos los que vengan.,The tool has taken shape. With Lumbre Pro you keep going with this hook and every one that comes next.,,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.used_title,Planificador,Ya usaste tu prueba,You’ve used your trial,,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.used_body,Planificador,"La usaste con «%@». Para planificar este gancho y los que vengan, pasate a Lumbre Pro.","You used it on “%@”. To plan this hook and the ones that come next, switch to Lumbre Pro.",,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.used_body_untitled,Planificador,"Para planificar este gancho y los que vengan, pasate a Lumbre Pro.","To plan this hook and the ones that come next, switch to Lumbre Pro.",,,ambas,app,Paso 103: prueba del planificador en free.
+planificador.trial.back,Planificador,Volver a «%@»,Back to “%@”,,,ambas,app,Paso 103: prueba del planificador en free.
 capturar.title,Capturar,Nuevo hallazgo,New discovery,,,ambas,app,
 capturar.type,Capturar,Tipo,Type,,,ambas,app,
 capturar.kind.text,Capturar,Texto,Text,,,ambas,app,Tipo de captura y tipo de fuente en la Colección.
@@ -470,7 +484,7 @@ red.source.screenshot,Colección,Captura de pantalla,Screenshot,,,ambas,app,
 red.source.link,Colección,De un link,From a link,,,ambas,app,
 red.source.image,Colección,Imagen,Image,,,ambas,app,
 red.source.audio,Colección,Audio,Audio,,,ambas,app,
-red.source.spark,Colección,Nació de una chispa,Born from a spark,,,ambas,app,Fuente de un hallazgo que nació de una chispa guardada (flag spark_neuron)
+red.source.spark,Colección,Nació de un gancho,Born from a hook,,,ambas,app,Fuente de un hallazgo que nació de un gancho guardado (flag spark_neuron)
 red.draft_prefix,Colección,Borrador · ,Draft · ,,,ambas,app,
 red.cat.none_title,Colección,Todavía no tenés categorías,No categories yet,,,ambas,app,
 red.cat.none_body,Colección,Se crean a medida que guardás hallazgos.,They're created as you save discoveries.,,,ambas,app,
@@ -488,7 +502,7 @@ red.cat.many_neurons,Colección,%lld hallazgos,%lld discoveries,,,ambas,app,
 red.cat.options,Colección,Opciones de %@,Options for %@,,,ambas,app,
 neurona.delete_q,Detalle de hallazgo,¿Borrar este hallazgo?,Delete this discovery?,,,ambas,app,
 neurona.delete,Detalle de hallazgo,Borrar hallazgo,Delete discovery,,,ambas,app,
-neurona.delete_body,Detalle de hallazgo,Sale de tu colección y de las próximas chispas. No se puede deshacer.,It leaves your collection and future sparks. This can't be undone.,,,ambas,app,
+neurona.delete_body,Detalle de hallazgo,Sale de tu colección y de los próximos ganchos. No se puede deshacer.,It leaves your collection and future hooks. This can't be undone.,,,ambas,app,
 neurona.saved_on,Detalle de hallazgo,Guardado el %@,Saved on %@,,,ambas,app,
 neurona.distilled,Detalle de hallazgo,Conceptualizado por Lumbre,Conceptualized by Lumbre,,,ambas,app,
 neurona.from_library,Detalle de hallazgo,De la biblioteca de Lumbre,From the Lumbre library,,,ambas,app,
@@ -496,34 +510,34 @@ neurona.draft_notice,Detalle de hallazgo,Borrador. Lumbre no estaba del todo seg
 neurona.source,Detalle de hallazgo,Fuente,Source,,,ambas,app,
 neurona.open_link_hint,Detalle de hallazgo,Abre el link en Safari,Opens the link in Safari,Abre el link en el navegador,Opens the link in your browser,ambas,app,
 neurona.excerpt_a11y,Detalle de hallazgo,Fragmento subrayado: %@,Highlighted excerpt: %@,,,ambas,app,
-neurona.sparks,Detalle de hallazgo,Chispas donde aparece,Sparks it appears in,,,ambas,app,
-neurona.no_sparks,Detalle de hallazgo,"Todavía no se conectó con otro hallazgo. Cuando aparezca en una chispa, la vas a ver acá.","It hasn't connected with another discovery yet. When it shows up in a spark, you'll see it here.",,,ambas,app,
-neurona.open_spark_hint,Detalle de hallazgo,Abre la chispa,Opens the spark,,,ambas,app,
-neurona.origin_spark,Detalle de hallazgo,Ver la chispa original,See the original spark,,,ambas,app,
-neurona.origin_spark_hint,Detalle de hallazgo,Abre la chispa de la que nació este hallazgo,Opens the spark this discovery was born from,,,ambas,app,
+neurona.sparks,Detalle de hallazgo,Ganchos donde aparece,Hooks it appears in,,,ambas,app,
+neurona.no_sparks,Detalle de hallazgo,"Todavía no se conectó con otro hallazgo. Cuando aparezca en un gancho, lo vas a ver acá.","It hasn't connected with another discovery yet. When it shows up in a hook, you'll see it here.",,,ambas,app,
+neurona.open_spark_hint,Detalle de hallazgo,Abre el gancho,Opens the hook,,,ambas,app,
+neurona.origin_spark,Detalle de hallazgo,Ver el gancho original,See the original hook,,,ambas,app,
+neurona.origin_spark_hint,Detalle de hallazgo,Abre el gancho del que nació este hallazgo,Opens the hook this discovery was born from,,,ambas,app,
 neurona.combine,Detalle de hallazgo,Combinar con…,Combine with…,,,ambas,app,
-neurona.combine_body,Detalle de hallazgo,Elegí otro hallazgo y Lumbre enciende una chispa con los dos.,Pick another discovery and Lumbre lights a spark with both.,,,ambas,app,
+neurona.combine_body,Detalle de hallazgo,Elegí otro hallazgo y Lumbre hace un gancho con los dos.,Pick another discovery and Lumbre makes a hook with both.,,,ambas,app,
 neurona.combine_pro,Detalle de hallazgo,Con Lumbre Pro elegís qué hallazgos se conectan.,With Lumbre Pro you choose which discoveries connect.,,,ambas,app,
 neurona.thesis_limit,Detalle de hallazgo,La tesis puede tener hasta 600 caracteres.,The thesis can be up to 600 characters.,,,ambas,app,
 neurona.principle_locked,Detalle de hallazgo,El principio lo saca la conceptualización y no se edita.,The principle comes from conceptualization and can't be edited.,,,ambas,app,
 neurona.edit_title,Detalle de hallazgo,Editar hallazgo,Edit discovery,,,ambas,app,
 neurona.try_other_words,Detalle de hallazgo,Probá con otras palabras.,Try other words.,,,ambas,app,
 neurona.filter,Detalle de hallazgo,Filtrar hallazgos,Filter discoveries,,,ambas,app,
-neurona.ignite_failed,Detalle de hallazgo,No se pudo encender,Couldn't light it,,,ambas,app,
-neurona.all_sparks_used,Detalle de hallazgo,Ya pediste todas las chispas de hoy. Mañana podés seguir.,You've asked for all of today's sparks. You can keep going tomorrow.,,,ambas,app,
+neurona.ignite_failed,Detalle de hallazgo,No se pudo hacer el gancho,Couldn't make the hook,,,ambas,app,
+neurona.all_sparks_used,Detalle de hallazgo,Ya pediste todos los ganchos de hoy. Mañana podés seguir.,You've asked for all of today's hooks. You can keep going tomorrow.,,,ambas,app,
 circuitos.empty.title,Proyectos,Todavía no hay proyectos,No projects yet,,,ambas,app,
-circuitos.empty.body,Proyectos,Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla.,"A project gathers the ideas you want to move forward. Create one, or save a spark from Today and choose where to add it.",,,ambas,app,
+circuitos.empty.body,Proyectos,Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá un gancho desde Hoy y elegí dónde sumarlo.,"A project gathers the ideas you want to move forward. Create one, or save a hook from Today and choose where to add it.",,,ambas,app,
 circuitos.create,Proyectos,Crear proyecto,Create project,,,ambas,app,
 circuitos.save_failed,Proyectos,No pudimos guardar el proyecto,We couldn't save the project,,,ambas,app,
 circuitos.rename_title,Proyectos,Renombrar proyecto,Rename project,,,ambas,app,
 circuitos.detail.empty_title,Proyectos,Todavía no hay ideas en este proyecto,No ideas in this project yet,,,ambas,app,
-circuitos.detail.empty_body,Proyectos,"Cuando guardes una chispa, elegí este proyecto para sumarla.","When you save a spark, pick this project to add it.",,,ambas,app,
+circuitos.detail.empty_body,Proyectos,"Cuando guardes un gancho, elegí este proyecto para sumarlo.","When you save a hook, pick this project to add it.",,,ambas,app,
 circuitos.detail.go_today,Proyectos,Ir a Hoy,Go to Today,,,ambas,app,
 circuitos.export_empty,Proyectos,Todavía no hay ideas en este proyecto.,There are no ideas in this project yet.,,,ambas,app,Va dentro del Markdown exportado.
 perfil.subscription,Perfil y ajustes,Suscripción,Subscription,,,ambas,app,
-perfil.pro_pitch,Perfil y ajustes,"Hasta 10 chispas por día, conceptualización automática y el planificador","Up to 10 sparks a day, automatic conceptualization and the planner",,,ambas,app,
-perfil.your_spark,Perfil y ajustes,Tu chispa,Your spark,,,ambas,app,
-perfil.your_spark_body,Perfil y ajustes,La chispa del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.,Your daily spark waits for you at this time. Your creative profile is the lens used to pick the ideas.,,,ambas,app,
+perfil.pro_pitch,Perfil y ajustes,"Hasta 10 ganchos por día, conceptualización automática y el planificador","Up to 10 hooks a day, automatic conceptualization and the planner",,,ambas,app,
+perfil.your_spark,Perfil y ajustes,Tu gancho,Your hook,,,ambas,app,
+perfil.your_spark_body,Perfil y ajustes,El gancho del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.,Your daily hook waits for you at this time. Your creative profile is the lens used to pick the ideas.,,,ambas,app,
 perfil.notifications,Perfil y ajustes,Avisos,Notifications,,,ambas,app,
 perfil.notifications_on,Perfil y ajustes,Activados,On,,,ambas,app,
 perfil.notifications_settings,Perfil y ajustes,Activalos en Ajustes,Turn them on in Settings,Activalos en Configuración,Turn them on in Settings,ambas,app,
@@ -543,21 +557,21 @@ perfil.quota_value,Perfil y ajustes,%lld de %lld,%lld of %lld,,,ambas,app,
 perfil.quota_a11y,Perfil y ajustes,Te quedan %lld de %lld,%lld of %lld left,,,ambas,app,
 perfil.quota.captures,Perfil y ajustes,Capturas de hoy,Captures today,,,ambas,app,
 perfil.quota.distill,Perfil y ajustes,Conceptualizaciones del mes,Conceptualizations this month,,,ambas,app,
-perfil.quota.extra,Perfil y ajustes,Chispas extra de hoy,Extra sparks today,,,ambas,app,
+perfil.quota.extra,Perfil y ajustes,Ganchos extra de hoy,Extra hooks today,,,ambas,app,
 perfil.quota.planner,Perfil y ajustes,Planificador este mes,Planner this month,,,ambas,app,
 perfil.quota.deep,Perfil y ajustes,Planes profundos este mes,Deep plans this month,,,ambas,app,
 perfil.theme.graphite,Perfil y ajustes,Grafito,Graphite,,,ambas,app,Tema oscuro.
 perfil.theme.gray,Perfil y ajustes,Gris,Gray,,,ambas,app,"Tema claro, el de marca."
 perfil.theme.system,Perfil y ajustes,Como el sistema,Match system,,,ambas,app,
-perfil.creative.subtitle,Perfil y ajustes,Elegí hasta dos. Son la lente con la que se eligen y escriben tus chispas.,Pick up to two. They're the lens used to choose and write your sparks.,,,ambas,app,
-perfil.ai.title,Perfil y ajustes,Chispas y conceptualización con IA,Sparks and conceptualizing with AI,,,ambas,app,
-perfil.ai.body,Perfil y ajustes,"Para conceptualizar tus ideas y encender las chispas, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se encienden chispas, y el planificador no responde.","To conceptualize your ideas and light your sparks, Lumbre sends the text of your ideas and your creative profile to Claude, an AI by Anthropic. Without this permission you can still save discoveries, but nothing gets conceptualized, no sparks are lit and the planner won't reply.",,,ambas,app,
+perfil.creative.subtitle,Perfil y ajustes,Elegí hasta dos. Son la lente con la que se eligen y escriben tus ganchos.,Pick up to two. They're the lens used to choose and write your hooks.,,,ambas,app,
+perfil.ai.title,Perfil y ajustes,Ganchos y conceptualización con IA,Hooks and conceptualizing with AI,,,ambas,app,
+perfil.ai.body,Perfil y ajustes,"Para conceptualizar tus ideas y hacer los ganchos, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se hacen ganchos, y el planificador no responde.","To conceptualize your ideas and make your hooks, Lumbre sends the text of your ideas and your creative profile to Claude, an AI by Anthropic. Without this permission you can still save discoveries, but nothing gets conceptualized, no hooks are made and the planner won't reply.",,,ambas,app,
 perfil.export,Perfil y ajustes,Exportar mis datos,Export my data,,,ambas,app,
-perfil.export_body,Perfil y ajustes,"Un archivo JSON con tu perfil, categorías, hallazgos, chispas, proyectos y conversaciones del planificador.","A JSON file with your profile, categories, discoveries, sparks, projects and planner conversations.",,,ambas,app,
+perfil.export_body,Perfil y ajustes,"Un archivo JSON con tu perfil, categorías, hallazgos, ganchos, proyectos y conversaciones del planificador.","A JSON file with your profile, categories, discoveries, hooks, projects and planner conversations.",,,ambas,app,
 perfil.delete_body,Perfil y ajustes,Borra tu cuenta y todo lo que guardaste. No se puede deshacer.,Deletes your account and everything you saved. This can't be undone.,,,ambas,app,
 perfil.delete.word,Perfil y ajustes,BORRAR,DELETE,,,ambas,app,Palabra que hay que escribir para confirmar. Única excepción a sentence case.
 perfil.delete.cant_undo,Perfil y ajustes,Esto no se puede deshacer,This can't be undone,,,ambas,app,
-perfil.delete.what,Perfil y ajustes,"Se borran tu cuenta, tus hallazgos, chispas, proyectos y conversaciones del planificador, en todos tus dispositivos.","Your account, discoveries, sparks, projects and planner conversations are deleted, on all your devices.",,,ambas,app,
+perfil.delete.what,Perfil y ajustes,"Se borran tu cuenta, tus hallazgos, ganchos, proyectos y conversaciones del planificador, en todos tus dispositivos.","Your account, discoveries, hooks, projects and planner conversations are deleted, on all your devices.",,,ambas,app,
 perfil.delete.subscription,Perfil y ajustes,Borrar la cuenta no cancela tu suscripción a Pro. Cancelala en Ajustes > tu nombre > Suscripciones.,Deleting your account doesn't cancel your Pro subscription. Cancel it in Settings > your name > Subscriptions.,Borrar la cuenta no cancela tu suscripción a Pro. Cancelala en Google Play > Pagos y suscripciones > Suscripciones.,Deleting your account doesn't cancel your Pro subscription. Cancel it in Google Play > Payments & subscriptions > Subscriptions.,ambas,app,
 perfil.delete.export_first,Perfil y ajustes,"Si querés quedarte con una copia, exportá tus datos antes.","If you want to keep a copy, export your data first.",,,ambas,app,
 perfil.delete.type_to_confirm,Perfil y ajustes,"Para confirmar, escribí %@","To confirm, type %@",,,ambas,app,
@@ -570,8 +584,9 @@ perfil.principles.intro,Perfil y ajustes,"Dos o tres frases con las que decidís
 perfil.principles.field,Perfil y ajustes,Principio %lld,Principle %lld,,,ambas,app,"Principios propios (paso 101), flag own_principles."
 perfil.principles.example,Perfil y ajustes,Por ejemplo: «Nada que no pueda explicar en una frase» o «Primero lo que se puede probar esta semana».,"For example: ""Nothing I can't explain in one sentence"" or ""First, what I can test this week.""",,,ambas,app,"Principios propios (paso 101), flag own_principles."
 perfil.principles.limit,Perfil y ajustes,Hasta %lld caracteres.,Up to %lld characters.,,,ambas,app,"Principios propios (paso 101), flag own_principles."
-paywall.subtitle,Paywall,Más chispas por día y un plan para cada idea.,More sparks a day and a plan for every idea.,,,ambas,app,
-paywall.benefit.sparks,Paywall,"Hasta 10 chispas por día, y elegís qué hallazgos se conectan","Up to 10 sparks a day, and you choose which discoveries connect",,,ambas,app,
+perfil.quota.planner_trial,Perfil y ajustes,Prueba del planificador,Planner trial,,,ambas,app,Paso 103: prueba del planificador en free.
+paywall.subtitle,Paywall,Más ganchos por día y un plan para cada idea.,More hooks a day and a plan for every idea.,,,ambas,app,
+paywall.benefit.sparks,Paywall,"Hasta 10 ganchos por día, y elegís qué hallazgos se conectan","Up to 10 hooks a day, and you choose which discoveries connect",,,ambas,app,
 paywall.benefit.distill,Paywall,"Conceptualización automática de links, fotos y PDFs","Automatic conceptualization of links, photos and PDFs",,,ambas,app,
 paywall.benefit.planner,Paywall,Planificador para bajar cada idea a tareas,A planner to turn each idea into tasks,,,ambas,app,
 paywall.benefit.circuits,Paywall,Proyectos ilimitados,Unlimited projects,,,ambas,app,
@@ -623,8 +638,8 @@ errores.api.invalid_code,Errores y carga,El código no es correcto o ya venció.
 errores.api.email_in_use,Errores y carga,Ya hay una cuenta con ese email. Entrá con esa cuenta.,There's already an account with that email. Sign in to that account.,,,ambas,app,
 estados.search_secundaria_con_filtro,"Estados vacíos, error, offline y contenido inaccesible",Sacar el filtro,Remove filter,,,ambas,nuevo,Estado empty.search (Secundaria con filtro). Ver design/estados/README.md.
 estados.category_secundaria,"Estados vacíos, error, offline y contenido inaccesible",Ver todas,See all,,,ambas,nuevo,Estado empty.category (Secundaria). Ver design/estados/README.md.
-estados.hoy_sin_permiso_titulo,"Estados vacíos, error, offline y contenido inaccesible",Las chispas necesitan tu permiso,Sparks need your permission,,,ambas,app,Estado empty.hoy_sin_permiso (Título). Ver design/estados/README.md.
-estados.hoy_sin_permiso_cuerpo,"Estados vacíos, error, offline y contenido inaccesible","Para encender chispas, Lumbre manda el texto de tus ideas a Claude, una IA de Anthropic. Lo activás en Perfil › Privacidad.","To light sparks, Lumbre sends the text of your ideas to Claude, an AI by Anthropic. You can turn it on in Profile › Privacy.",,,ambas,nuevo,Estado empty.hoy_sin_permiso (Cuerpo). Ver design/estados/README.md.
+estados.hoy_sin_permiso_titulo,"Estados vacíos, error, offline y contenido inaccesible",Los ganchos necesitan tu permiso,Hooks need your permission,,,ambas,app,Estado empty.hoy_sin_permiso (Título). Ver design/estados/README.md.
+estados.hoy_sin_permiso_cuerpo,"Estados vacíos, error, offline y contenido inaccesible","Para hacer ganchos, Lumbre manda el texto de tus ideas a Claude, una IA de Anthropic. Lo activás en Perfil › Privacidad.","To make hooks, Lumbre sends the text of your ideas to Claude, an AI by Anthropic. You can turn it on in Profile › Privacy.",,,ambas,nuevo,Estado empty.hoy_sin_permiso (Cuerpo). Ver design/estados/README.md.
 estados.hoy_sin_permiso_principal,"Estados vacíos, error, offline y contenido inaccesible",Revisar el permiso,Review permission,,,ambas,app,Estado empty.hoy_sin_permiso (Principal). Ver design/estados/README.md.
 estados.not_found_titulo,"Estados vacíos, error, offline y contenido inaccesible",Esto ya no está en tu colección,This is no longer in your collection,,,ambas,nuevo,Estado error.not_found (Título). Ver design/estados/README.md.
 estados.not_found_cuerpo,"Estados vacíos, error, offline y contenido inaccesible",Puede que se haya borrado desde otro dispositivo.,It may have been deleted on another device.,,,ambas,nuevo,Estado error.not_found (Cuerpo). Ver design/estados/README.md.
@@ -632,15 +647,15 @@ estados.not_found_secundaria,"Estados vacíos, error, offline y contenido inacce
 estados.load_offline_cuerpo,"Estados vacíos, error, offline y contenido inaccesible",Revisá tu conexión y probá de nuevo. Lo que captures mientras tanto queda guardado en el teléfono.,Check your connection and try again. Anything you capture in the meantime stays saved on your phone.,,,ambas,nuevo,Estado error.load_offline (Cuerpo). Ver design/estados/README.md.
 estados.quota_distill_pro_cuerpo,"Estados vacíos, error, offline y contenido inaccesible",Llegaste al uso justo de conceptualización de este mes. Se renueva el mes que viene.,You've reached this month's fair use for conceptualization. It renews next month.,,,ambas,nuevo,Estado error.quota_distill_pro (Cuerpo). Ver design/estados/README.md.
 estados.store_failed_cuerpo,"Estados vacíos, error, offline y contenido inaccesible",La tienda no respondió. Probá de nuevo en un rato.,The store didn't respond. Try again in a bit.,,,ambas,nuevo,Estado error.store_failed (Cuerpo). Ver design/estados/README.md.
-estados.ai_spark_titulo,"Estados vacíos, error, offline y contenido inaccesible",No se pudo encender la chispa,Couldn't light the spark,,,ambas,nuevo,Estado error.ai_spark (Título). Ver design/estados/README.md.
+estados.ai_spark_titulo,"Estados vacíos, error, offline y contenido inaccesible",No salió el gancho,The hook didn't come through,,,ambas,nuevo,Estado error.ai_spark (Título). Ver design/estados/README.md.
 estados.ai_planner_titulo,"Estados vacíos, error, offline y contenido inaccesible",La respuesta no llegó,The reply didn't come through,,,ambas,nuevo,Estado error.ai_planner (Título). Ver design/estados/README.md.
 estados.ai_planner_cuerpo,"Estados vacíos, error, offline y contenido inaccesible",Probá de nuevo.,Try again.,,,ambas,nuevo,Estado error.ai_planner (Cuerpo). Ver design/estados/README.md.
 estados.session_expired_titulo,"Estados vacíos, error, offline y contenido inaccesible",Tu sesión se cerró,You've been signed out,,,ambas,nuevo,Estado error.session_expired (Título). Ver design/estados/README.md.
-estados.session_expired_cuerpo,"Estados vacíos, error, offline y contenido inaccesible","Entrá de nuevo con tu email para seguir. Tus hallazgos, chispas y proyectos están guardados en tu cuenta.","Sign in again with your email to keep going. Your discoveries, sparks and projects are saved in your account.",,,ambas,nuevo,Estado error.session_expired (Cuerpo). Ver design/estados/README.md.
+estados.session_expired_cuerpo,"Estados vacíos, error, offline y contenido inaccesible","Entrá de nuevo con tu email para seguir. Tus hallazgos, ganchos y proyectos están guardados en tu cuenta.","Sign in again with your email to keep going. Your discoveries, hooks and projects are saved in your account.",,,ambas,nuevo,Estado error.session_expired (Cuerpo). Ver design/estados/README.md.
 estados.banner_cuerpo,"Estados vacíos, error, offline y contenido inaccesible",Ves lo último que se cargó. Lo que captures se guarda y se manda cuando vuelva.,You're seeing what last loaded. Anything you capture is saved and sent when you're back online.,,,ambas,nuevo,Estado offline.banner (Cuerpo). Ver design/estados/README.md.
-estados.extra_spark_nota,"Estados vacíos, error, offline y contenido inaccesible",Para encender otra chispa hace falta conexión.,Lighting another spark needs a connection.,,,ambas,nuevo,Estado offline.extra_spark (Nota). Ver design/estados/README.md.
-estados.reveal_titulo,"Estados vacíos, error, offline y contenido inaccesible",Tu chispa de hoy te espera,Today's spark is waiting for you,,,ambas,nuevo,Estado offline.reveal (Título). Ver design/estados/README.md.
-estados.reveal_cuerpo,"Estados vacíos, error, offline y contenido inaccesible",Se enciende cuando vuelva la conexión.,It lights up when you're back online.,,,ambas,nuevo,Estado offline.reveal (Cuerpo). Ver design/estados/README.md.
+estados.extra_spark_nota,"Estados vacíos, error, offline y contenido inaccesible",Para hacer otro gancho hace falta conexión.,Making another hook needs a connection.,,,ambas,nuevo,Estado offline.extra_spark (Nota). Ver design/estados/README.md.
+estados.reveal_titulo,"Estados vacíos, error, offline y contenido inaccesible",Tu gancho de hoy te espera,Today's hook is waiting for you,,,ambas,nuevo,Estado offline.reveal (Título). Ver design/estados/README.md.
+estados.reveal_cuerpo,"Estados vacíos, error, offline y contenido inaccesible",Sale cuando vuelva la conexión.,It'll be ready when you're back online.,,,ambas,nuevo,Estado offline.reveal (Cuerpo). Ver design/estados/README.md.
 estados.queue_flushed_una,"Estados vacíos, error, offline y contenido inaccesible",Se guardó 1 captura que esperaba conexión,1 capture that was waiting for a connection was saved,,,ambas,nuevo,Estado offline.queue_flushed (Una). Ver design/estados/README.md.
 estados.queue_flushed_varias,"Estados vacíos, error, offline y contenido inaccesible",Se guardaron %lld capturas que esperaban conexión,%lld captures that were waiting for a connection were saved,,,ambas,nuevo,Estado offline.queue_flushed (Varias). Ver design/estados/README.md.
 estados.queue_discarded_reason_1,"Estados vacíos, error, offline y contenido inaccesible",Llegaste a las capturas de ese día.,You'd reached that day's captures.,,,ambas,nuevo,Motivo que se agrega al aviso de captura descartada.
@@ -660,39 +675,39 @@ estados.ocr_no_text_sin_conceptualizacion,"Estados vacíos, error, offline y con
 estados.pdf_no_text_aviso,"Estados vacíos, error, offline y contenido inaccesible","Este PDF no tiene texto seleccionable. Escaneá las páginas que te importan con Escanear página, o escribí qué idea te deja.","This PDF has no selectable text. Scan the pages you care about with Scan page, or write what idea it leaves you with.",,,ambas,nuevo,Estado inaccessible.pdf_no_text (Aviso). Ver design/estados/README.md.
 estados.file_unreadable_pdf_con_contrasena,"Estados vacíos, error, offline y contenido inaccesible",Este PDF tiene contraseña. Sacásela o probá con otro.,This PDF is password-protected. Remove the password or try another one.,,,ambas,nuevo,Estado inaccessible.file_unreadable (PDF con contraseña). Ver design/estados/README.md.
 estados.unsupported_format_aviso,"Estados vacíos, error, offline y contenido inaccesible","Lumbre no lee archivos de Word, PowerPoint ni videos. Guardá un PDF o el link, o escribí qué idea te deja.","Lumbre doesn't read Word, PowerPoint or video files. Save a PDF or the link, or write what idea it leaves you with.",,,ambas,nuevo,Estado inaccessible.unsupported_format (Aviso). Ver design/estados/README.md.
-estados.hoy_sin_permiso_app_body,"Estados vacíos, error, offline y contenido inaccesible",Las chispas usan IA para conectar tus hallazgos. Para encenderlas necesitamos tu permiso.,"Sparks use AI to connect your discoveries. To light them, we need your permission.",,,ambas,app,Versión que usa la app (AIConsent.swift) para empty.hoy_sin_permiso.
+estados.hoy_sin_permiso_app_body,"Estados vacíos, error, offline y contenido inaccesible",Los ganchos usan IA para conectar tus hallazgos. Para hacerlos necesitamos tu permiso.,"Hooks use AI to connect your discoveries. To make them, we need your permission.",,,ambas,app,Versión que usa la app (AIConsent.swift) para empty.hoy_sin_permiso.
 estados.hoy_sin_permiso_meanwhile,"Estados vacíos, error, offline y contenido inaccesible","Mientras tanto, podés seguir guardando hallazgos.","Meanwhile, you can keep saving discoveries.",,,ambas,app,
-widget.spark_name,Widget,Chispa de hoy,Today's spark,,,ambas,app,Nombre del widget en la galería y encabezado en la pantalla bloqueada.
-widget.spark_description,Widget,Los dos hallazgos que se conectaron hoy y la chispa que salió.,The two discoveries that connected today and the spark they made.,,,ambas,app,Descripción en la galería de widgets.
+widget.spark_name,Widget,Gancho de hoy,Today's hook,,,ambas,app,Nombre del widget en la galería y encabezado en la pantalla bloqueada.
+widget.spark_description,Widget,Los dos hallazgos que se conectaron hoy y el gancho que salió.,The two discoveries that connected today and the hook they made.,,,ambas,app,Descripción en la galería de widgets.
 widget.capture_name,Widget,Guardar una idea,Save an idea,,,ambas,app,"Nombre del widget de captura, su texto y el botón del widget grande. También título corto del atajo."
 widget.capture_description,Widget,Abre Capturar para sumar un hallazgo a tu colección.,Opens Capture to add a discovery to your collection.,,,ambas,app,Descripción del widget de captura en la galería.
 widget.capture_hint,Widget,Va directo a tu colección,Into your collection,,,ambas,app,"Debajo de ""Guardar una idea"" en el widget de captura chico: una sola línea."
 widget.control_capture,Widget,Capturar en Lumbre,Capture in Lumbre,,,ambas,app,Control del Centro de control (iOS 18) y título del App Intent que abre Capturar.
-widget.pending_lock,Widget,Tu chispa está lista,Your spark is ready,,,ambas,app,Chispa sin encender: título del widget e inline de pantalla bloqueada.
-widget.pending_short,Widget,Lista para encender,Ready to light,,,ambas,app,"Chispa sin encender, widget rectangular de pantalla bloqueada."
-widget.ready_title,Widget,Tu chispa de hoy ya está lista,Today's spark is ready,,,ambas,app,Chispa lista que el widget todavía no conoce: título.
-widget.ready_short,Widget,Ya está lista,It's ready,,,ambas,app,"Lo mismo, widget rectangular."
-widget.ready_body,Widget,Abrí Lumbre para encenderla,Open Lumbre to light it,,,ambas,app,"Lo mismo, debajo del título."
-widget.tap_to_light,Widget,Tocá para encenderla,Tap to light it,,,ambas,app,Debajo del título cuando hay chispa.
-widget.next_lock_title,Widget,Próxima chispa,Next spark,,,ambas,app,"Inline de pantalla bloqueada, seguido de la hora."
-widget.next_title,Widget,Tu próxima chispa,Your next spark,,,ambas,app,Esperando la chispa de mañana: título.
+widget.pending_lock,Widget,Tu gancho está listo,Your hook is ready,,,ambas,app,Gancho sin hacer: título del widget e inline de pantalla bloqueada.
+widget.pending_short,Widget,Listo para hacer,Ready to make,,,ambas,app,"Gancho sin hacer, widget rectangular de pantalla bloqueada."
+widget.ready_title,Widget,Tu gancho de hoy ya está listo,Today's hook is ready,,,ambas,app,Gancho listo que el widget todavía no conoce: título.
+widget.ready_short,Widget,Ya está listo,It's ready,,,ambas,app,"Lo mismo, widget rectangular."
+widget.ready_body,Widget,Abrí Lumbre para hacerlo,Open Lumbre to make it,,,ambas,app,"Lo mismo, debajo del título."
+widget.tap_to_light,Widget,Tocá para hacerlo,Tap to make it,,,ambas,app,Debajo del título cuando hay gancho.
+widget.next_lock_title,Widget,Próximo gancho,Next hook,,,ambas,app,"Inline de pantalla bloqueada, seguido de la hora."
+widget.next_title,Widget,Tu próximo gancho,Your next hook,,,ambas,app,Esperando el gancho de mañana: título.
 widget.next_when,Widget,Llega a las,Arrives at,,,ambas,app,"Seguido de la hora, que formatea el sistema."
 widget.open,Widget,Abrí Lumbre,Open Lumbre,,,ambas,app,"Sin datos, widget rectangular."
-widget.no_data_body,Widget,Abrí Lumbre para ver la chispa del día,Open Lumbre to see today's spark,,,ambas,app,"Sin datos, debajo del título (""Tu chispa de hoy"")."
+widget.no_data_body,Widget,Abrí Lumbre para ver el gancho del día,Open Lumbre to see today's hook,,,ambas,app,"Sin datos, debajo del título (""Tu gancho de hoy"")."
 widget.unavailable,Widget,Pronto en Lumbre,Coming soon to Lumbre,,,ambas,app,Con el feature flag apagado.
 widget.no_material_body,Widget,Guardá hallazgos de temas distintos.,Save discoveries from different topics.,,,ambas,nuevo,
 widget.signed_out_title,Widget,Abrí Lumbre para empezar,Open Lumbre to get started,,,ambas,nuevo,
-widget.guest_title,Widget,Creá tu cuenta para recibir tu chispa diaria,Create your account to get your daily spark,,,ambas,nuevo,Solo si no se confirma que el invitado recibe la chispa (design/prototipo/invitado.md).
+widget.guest_title,Widget,Creá tu cuenta para recibir tu gancho diario,Create your account to get your daily hook,,,ambas,nuevo,Solo si no se confirma que el invitado recibe el gancho (design/prototipo/invitado.md).
 widget.guest_body,Widget,"Mientras tanto, podés capturar hallazgos como invitado.","Meanwhile, you can capture discoveries as a guest.",,,ambas,nuevo,
-widget.a11y_pending,Widget,"Chispa por encender: %@, de %@, con %@, de %@. Tocá para encenderla.","Spark to light: %1$@, from %2$@, with %3$@, from %4$@. Tap to light it.",,,ambas,nuevo,
-widget.share_text,Widget,Mi chispa de hoy en Lumbre: %@,Today's spark from Lumbre: %@,,,ambas,nuevo,"Texto que acompaña la imagen al compartir (provisorio, espera el dominio)."
+widget.a11y_pending,Widget,"Gancho por hacer: %@, de %@, con %@, de %@. Tocá para hacerlo.","Hook to make: %1$@, from %2$@, with %3$@, from %4$@. Tap to make it.",,,ambas,nuevo,
+widget.share_text,Widget,Mi gancho de hoy en Lumbre: %@,Today's hook from Lumbre: %@,,,ambas,nuevo,"Texto que acompaña la imagen al compartir (provisorio, espera el dominio)."
 widget.share_story,Widget,Para historias,For stories,,,ambas,app,"Selector de formato en la hoja de la tarjeta para compartir. No usar ""Historia"" a secas: choca con la categoría Historia, que en inglés es History."
 widget.share_feed,Widget,Para publicaciones,For posts,,,ambas,app,Selector de formato en la hoja de la tarjeta para compartir.
-widget.material_title,Widget,Faltan hallazgos para conectar,Not enough discoveries to connect,,,ambas,app,Sin material para la chispa: título.
+widget.material_title,Widget,Faltan hallazgos para conectar,Not enough discoveries to connect,,,ambas,app,Sin material para el gancho: título.
 widget.material_short,Widget,Faltan hallazgos,Need more discoveries,,,ambas,app,"Pantalla bloqueada, sin material."
-widget.material_inline,Widget,Faltan hallazgos para tu chispa,Your spark needs more discoveries,,,ambas,app,"Línea de la pantalla bloqueada, sin material."
+widget.material_inline,Widget,Faltan hallazgos para tu gancho,Your hook needs more discoveries,,,ambas,app,"Línea de la pantalla bloqueada, sin material."
 widget.nopair_detail,Widget,Guardá hallazgos de otros temas,Save discoveries on other topics,,,ambas,app,Sin buen par: detalle.
-widget.nopair_title,Widget,Hoy no salió chispa,No spark today,,,ambas,app,Hoy no hubo un buen par: título.
+widget.nopair_title,Widget,Hoy no salió gancho,No hook today,,,ambas,app,Hoy no hubo un buen par: título.
 widget.nopair_short,Widget,Hoy no salió,None today,,,ambas,app,"Pantalla bloqueada, sin buen par."
 widget.material_detail,Widget,Guardá ideas de temas distintos,Save ideas on different topics,,,ambas,app,Sin material: detalle.
 siri.save_title,"Siri, Atajos y App Intents",Guardar una idea en Lumbre,Save an idea in Lumbre,,,ios,app,Título del intent y etiqueta del widget circular.
@@ -702,8 +717,8 @@ siri.category_prompt,"Siri, Atajos y App Intents",¿En qué categoría?,Which ca
 siri.save_summary,"Siri, Atajos y App Intents",Guardar ${idea} en ${category},Save ${idea} in ${category},,,ios,app,Resumen del intent en Atajos.
 siri.saved,"Siri, Atajos y App Intents",Hallazgo guardado en tu colección.,Discovery saved to your collection.,,,ios,app,
 siri.queued,"Siri, Atajos y App Intents",Guardado. Se suma a tu colección la próxima vez que abras Lumbre.,Saved. It joins your collection next time you open Lumbre.,,,ios,app,
-siri.today_title,"Siri, Atajos y App Intents",Ver la chispa de hoy,See today's spark,,,ios,app,
-siri.today_description,"Siri, Atajos y App Intents",Abre Lumbre en la chispa del día.,Opens Lumbre on today's spark.,,,ios,app,
+siri.today_title,"Siri, Atajos y App Intents",Ver el gancho de hoy,See today's hook,,,ios,app,
+siri.today_description,"Siri, Atajos y App Intents",Abre Lumbre en el gancho del día.,Opens Lumbre on today's hook.,,,ios,app,
 siri.capture_description,"Siri, Atajos y App Intents",Abre Lumbre listo para guardar una idea.,Opens Lumbre ready to save an idea.,,,ios,app,
 siri.unavailable,"Siri, Atajos y App Intents",Esto todavía no está disponible en Lumbre.,This isn't available in Lumbre yet.,,,ios,app,Con el feature flag apagado.
 siri.empty_idea,"Siri, Atajos y App Intents",Escribí la idea que querés guardar.,Write the idea you want to save.,,,ios,app,
@@ -712,9 +727,9 @@ siri.empty_category,"Siri, Atajos y App Intents",Elegí una categoría.,Pick a c
 siri.phrase_save_1,"Siri, Atajos y App Intents",Guardar una idea en ${applicationName},Save an idea in ${applicationName},,,ios,app,
 siri.phrase_save_2,"Siri, Atajos y App Intents",Guardá una idea en ${applicationName},Save a thought in ${applicationName},,,ios,app,
 siri.phrase_save_3,"Siri, Atajos y App Intents",Anotar una idea en ${applicationName},Note an idea in ${applicationName},,,ios,app,
-siri.phrase_today_1,"Siri, Atajos y App Intents",Ver la chispa de hoy en ${applicationName},See today's spark in ${applicationName},,,ios,app,
-siri.phrase_today_2,"Siri, Atajos y App Intents",Mostrame la chispa de ${applicationName},Show me my ${applicationName} spark,,,ios,app,
-siri.phrase_today_3,"Siri, Atajos y App Intents",Qué chispa salió hoy en ${applicationName},What's today's spark in ${applicationName},,,ios,app,
+siri.phrase_today_1,"Siri, Atajos y App Intents",Ver el gancho de hoy en ${applicationName},See today's hook in ${applicationName},,,ios,app,
+siri.phrase_today_2,"Siri, Atajos y App Intents",Mostrame el gancho de ${applicationName},Show me my ${applicationName} hook,,,ios,app,
+siri.phrase_today_3,"Siri, Atajos y App Intents",Qué gancho salió hoy en ${applicationName},What's today's hook in ${applicationName},,,ios,app,
 siri.phrase_capture_1,"Siri, Atajos y App Intents",Capturar en ${applicationName},Capture in ${applicationName},,,ios,app,
 siri.phrase_capture_2,"Siri, Atajos y App Intents",Abrir Capturar en ${applicationName},Open Capture in ${applicationName},,,ios,app,
 compartir.title,Compartir hacia Lumbre (Share Extension),Guardar en Lumbre,Save to Lumbre,,,ambas,app,

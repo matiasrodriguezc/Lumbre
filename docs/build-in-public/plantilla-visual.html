@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- Plantilla visual de la "chispa del día" para el build in public (paso 7).
+<!-- Plantilla visual del "gancho del día" para el build in public (paso 7).
      Generada desde plantilla-visual.src.html + chispas-del-dia.md con generar.py. Editá la fuente y regenerá.
-     Uso: abrila en Chrome al 100%, elegí chispa, formato y tema, y tocá "Descargar PNG" (o capturá el nodo #card desde las DevTools).
+     Uso: abrila en Chrome al 100%, elegí gancho, formato y tema, y tocá "Descargar PNG" (o capturá el nodo #card desde las DevTools).
      Parámetros: ?n=1..20 · ?formato=x|feed|historia · ?tema=gris|grafito · ?limpio=1 (sin panel). -->
 <html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chispa del día</title>
+<title>Gancho del día</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,0..1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../design/system/tokens.css">
@@ -66,7 +66,7 @@
 </style></head>
 <body>
 <div class="panel">
-  <label>Chispa <select id="n"></select></label>
+  <label>Gancho <select id="n"></select></label>
   <label>Formato <select id="formato"><option value="x">X · 1600×900</option><option value="feed">Feed · 1080×1350</option><option value="historia">Historia / Reels · 1080×1920</option></select></label>
   <label>Tema <select id="tema"><option value="gris">Gris (default)</option><option value="grafito">Grafito</option></select></label>
   <button id="png" type="button"><i></i>Descargar PNG</button>
@@ -284,7 +284,7 @@ $('tema').value = q.get('tema') || 'gris';
 
 function render() {
   const c = CHISPAS[$('n').value - 1];
-  $('kicker').textContent = `Chispa del día #${$('n').value}`;
+  $('kicker').textContent = `Gancho del día #${$('n').value}`;
   $('clash').textContent = c.clash;
   $('da').textContent = c.da; $('ia').textContent = c.ia;
   $('db').textContent = c.db; $('ib').textContent = c.ib;
@@ -310,7 +310,7 @@ $('png').addEventListener('click', async () => {
     await document.fonts.ready;
     const url = await htmlToImage.toPng(card, { pixelRatio: 1, width: card.offsetWidth, height: card.offsetHeight });
     const a = document.createElement('a');
-    a.download = `chispa-${$('n').value}-${$('formato').value}-${$('tema').value}.png`;
+    a.download = `gancho-${$('n').value}-${$('formato').value}-${$('tema').value}.png`;
     a.href = url; a.click();
   } finally { $('scaler').style.transform = prev; }
 });

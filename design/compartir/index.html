@@ -204,8 +204,8 @@
 <header class="doc-head"><div class="doc-head__net" data-art="red-horizontal"></div><div class="doc-head__inner">
   <p class="doc-head__crumb"><a href="../README.md">Lumbre · Diseño</a> · Paso 13 · MAT-228, MAT-229</p>
   <h1>Tarjeta para compartir y widget</h1>
-  <p>La chispa sale de la app de dos maneras: como imagen para historias (el loop de crecimiento) y como widget en la pantalla de inicio y la bloqueada. Todo a tamaño real; la especificación en texto está en <a href="README.md">README.md</a>.</p>
-  <div class="aviso-cuervo" role="note" style="margin:16px 0;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);font:500 15px/1.45 var(--font-text,system-ui,sans-serif)"><b>Aviso.</b> Las piezas visuales de esta maqueta son del mundo neuronal anterior; las vigentes están en <code>design/exploraciones/universo-cuervo/</code> y en la app con el flag <code>crow_world</code>.</div>
+  <p>El gancho sale de la app de dos maneras: como imagen para historias (el loop de crecimiento) y como widget en la pantalla de inicio y la bloqueada. Todo a tamaño real; la especificación en texto está en <a href="README.md">README.md</a>.</p>
+  <div class="aviso-cuervo" role="note" style="margin:16px 0;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);font:500 15px/1.45 var(--font-text,system-ui,sans-serif)"><b>Aviso.</b> Las piezas visuales de esta maqueta son del mundo neuronal anterior; las vigentes están en <code>design/exploraciones/universo-cuervo/</code> (la horquilla y el gancho, en <code>universo-cuervo-2/</code>) y en la app con el flag <code>crow_world</code>.</div>
   <div class="toolbar">
     <div class="seg" role="group" aria-label="Tema"><button data-set-theme="light">Gris</button><button data-set-theme="dark">Grafito</button></div>
     <div class="seg" role="group" aria-label="Idioma de los widgets"><button data-lang="es">es</button><button data-lang="en">en</button></div>
@@ -216,7 +216,7 @@
 
 <!-- ============================================================ TARJETA ============================================================ -->
 <h2 class="sec" id="tarjeta">Tarjeta para compartir</h2>
-<p class="lead">Historia vertical de 1080 × 1920 px, siempre en el tema gris, con la chispa centrada y la firma abajo. Es la misma vista que se renderiza en <code>ShareCard.swift</code>. Cada miniatura es <a href="tarjeta.html">tarjeta.html</a> achicada; el botón la abre al 100% para revisar o sacar el PNG.</p>
+<p class="lead">Historia vertical de 1080 × 1920 px, siempre en el tema gris, con el gancho centrado y la firma abajo. Es la misma vista que se renderiza en <code>ShareCard.swift</code>. Cada miniatura es <a href="tarjeta.html">tarjeta.html</a> achicada; el botón la abre al 100% para revisar o sacar el PNG.</p>
 <div class="toolbar" style="margin:0 0 20px">
   <div class="seg seg--wrap" role="group" aria-label="Guías de zona segura">
     <button data-guias="">Sin guías</button><button data-guias="medidas">Medidas</button><button data-guias="ig">Instagram</button><button data-guias="tiktok">TikTok</button><button data-guias="wa">WhatsApp</button><button data-guias="todas">Todas</button>
@@ -240,11 +240,11 @@
       <dt>Márgenes</dt><dd>96 a los costados, 250 arriba, 200 abajo (ancho útil 888)</dd>
       <dt>Fondo</dt><dd>La rama (<code>.tall</code>) de 1000 de alto, recortada al centro, opaca hasta 500 y desvanecida a 1000</dd>
       <dt>Hallazgos</dt><dd>Dos columnas con 48 entre ellas; categoría 34 medium al 65%, 12, título 48 semibold hasta 3 líneas; la B a la derecha; 40 abajo</dd>
-      <dt>El roce</dt><dd>Dos ramitas cruzadas con la estrella, 880 de ancho (≈ 293 de alto), centrada; 96 abajo</dd>
+      <dt>La horquilla</dt><dd>Dos ramitas que se juntan en un nudo, y del nudo sale el gancho; el rosa en el nudo. 880 de ancho (≈ 293 de alto), centrada; 96 abajo</dd>
       <dt>Título</dt><dd>Fraunces 104 (<code>spark-hero</code>, WONK 1), interlineado +6, hasta 4 líneas, escala mínima 0,6; 48 abajo</dd>
       <dt>Cuerpo</dt><dd>Sistema 46 regular al 85%, interlineado +12, hasta 7 líneas, escala mínima 0,7</dd>
       <dt>Firma</dt><dd>El cuervo de 96 · 24 · "Lumbre" Fraunces 72 + punto <code>spark</code> de 18 · frase 32 medium al 65% a la derecha. Mínimo 96 entre el cuerpo y la firma</dd>
-      <dt>Centrado</dt><dd>El bloque de la chispa queda centrado entre el margen de arriba y la firma</dd>
+      <dt>Centrado</dt><dd>El bloque del gancho queda centrado entre el margen de arriba y la firma</dd>
     </dl>
   </div>
   <div class="card">
@@ -261,7 +261,7 @@
     <h3>Qué se comparte además de la imagen <span class="prov">Provisorio</span></h3>
     <ul>
       <li>Hoy se comparte solo el PNG (<code>Lumbre-chispa.png</code>). Instagram y TikTok ignoran el texto.</li>
-      <li>Propuesta: en destinos que aceptan texto (WhatsApp, Mensajes, X, mail) sumar una línea: <i>"Mi chispa de hoy en Lumbre: Podcast × ruinas"</i> + link a la landing con <code>utm_source=share_card</code>.</li>
+      <li>Propuesta: en destinos que aceptan texto (WhatsApp, Mensajes, X, mail) sumar una línea: <i>"Mi gancho de hoy en Lumbre: Podcast × ruinas"</i> + link a la landing con <code>utm_source=share_card</code>.</li>
       <li>El link espera al dominio definitivo (H3, búsqueda de marca). Hasta entonces, solo la imagen.</li>
       <li>Sin link en la imagen hasta tener dominio; cuando exista, va en la firma en 28 medium al 65%.</li>
     </ul>
@@ -270,7 +270,7 @@
 
 <!-- ============================================================ WIDGET iOS ============================================================ -->
 <h2 class="sec" id="ios">Widget de iOS (WidgetKit)</h2>
-<p class="lead">Dos widgets: <b>Chispa de hoy</b> (chico, mediano y grande, más los accesorios de la pantalla bloqueada) y <b>Capturar</b> (chico, una sola acción). Siguen el tema del sistema: gris de día, grafito de noche. Medidas en puntos de la tabla de Apple (Human Interface Guidelines, Widgets).</p>
+<p class="lead">Dos widgets: <b>Gancho de hoy</b> (chico, mediano y grande, más los accesorios de la pantalla bloqueada) y <b>Capturar</b> (chico, una sola acción). Siguen el tema del sistema: gris de día, grafito de noche. Medidas en puntos de la tabla de Apple (Human Interface Guidelines, Widgets).</p>
 
 <div class="tels" id="ios-home"></div>
 
@@ -282,11 +282,11 @@
 <div class="scrollx"><div class="stage wall" id="ios-matrix" style="display:block"></div></div>
 
 <h3 class="sub">Modos de render</h3>
-<p class="lead">En gris y grafito el widget va a todo color. En tintado y transparente (iOS 18 y Liquid Glass de iOS 26) el sistema saca el fondo y pinta todo de un solo color: ahí no hay rosa, la estrella y el botón pasan al grupo de acento (<code>.widgetAccentable()</code>) y el botón negro se vuelve contorno, porque un relleno se tiñe y se come el texto.</p>
+<p class="lead">En gris y grafito el widget va a todo color. En tintado y transparente (iOS 18 y Liquid Glass de iOS 26) el sistema saca el fondo y pinta todo de un solo color: ahí no hay rosa, el nudo y el botón pasan al grupo de acento (<code>.widgetAccentable()</code>) y el botón negro se vuelve contorno, porque un relleno se tiñe y se come el texto.</p>
 <div class="scrollx"><div class="row-wrap" id="ios-modes"></div></div>
 
 <h3 class="sub">StandBy</h3>
-<p class="lead">El chico aparece agrandado sobre negro y sin fondo (<code>containerBackground</code> removible). Es el único lugar donde la estrella rosa queda apoyada en negro de verdad. Con poca luz el sistema lo pinta todo en rojo monocromo: no hay que hacer nada.</p>
+<p class="lead">El chico aparece agrandado sobre negro y sin fondo (<code>containerBackground</code> removible). Es el único lugar donde el rosa de la pieza queda apoyada en negro de verdad. Con poca luz el sistema lo pinta todo en rojo monocromo: no hay que hacer nada.</p>
 <div class="scrollx"><div class="standby-wrap"><div class="standby" id="standby"></div></div></div>
 
 <h3 class="sub">Pantalla bloqueada</h3>
@@ -318,48 +318,48 @@
 
   // ---------------- Copy (ids sugeridos). ex: true = ya existe en la app. ----------------
   var COPY = [
-    ['widget.spark.name', 'Chispa de hoy', "Today's spark", 'Galería de widgets'],
-    ['widget.spark.description', 'Tu chispa del día y un atajo para capturar.', 'Your daily spark and a shortcut to capture.', 'Galería de widgets'],
+    ['widget.spark.name', 'Gancho de hoy', "Today's hook", 'Galería de widgets'],
+    ['widget.spark.description', 'Tu gancho del día y un atajo para capturar.', 'Your daily hook and a shortcut to capture.', 'Galería de widgets'],
     ['widget.capture.name', 'Capturar', 'Capture', 'Galería de widgets', 1],
     ['widget.capture.description', 'Abrí Capturar directo desde la pantalla de inicio.', 'Open Capture straight from your Home Screen.', 'Galería de widgets'],
-    ['widget.pending.title', 'Tu chispa de hoy está lista', 'Your spark for today is ready', 'Por encender (grande, mediano)', 1],
-    ['widget.pending.extra.title', 'Tu chispa extra está lista', 'Your extra spark is ready', 'Por encender, chispa extra', 1],
-    ['widget.pending.body', 'Dos hallazgos tuyos de mundos distintos están por conectarse.', 'Two of your discoveries from different worlds are about to connect.', 'Por encender (grande)', 1],
-    ['widget.pending.cta', 'Encender la chispa', 'Light the spark', 'Botón principal (mediano, grande)', 1],
-    ['widget.pending.cta.short', 'Encender', 'Light it', 'Botón del chico y del 2×2'],
-    ['widget.pending.lock', 'Tu chispa está lista', 'Your spark is ready', 'Accesorios rectangular e inline'],
+    ['widget.pending.title', 'Tu gancho de hoy está listo', 'Your hook for today is ready', 'Por hacer (grande, mediano)', 1],
+    ['widget.pending.extra.title', 'Tu gancho extra está listo', 'Your extra hook is ready', 'Por hacer, gancho extra', 1],
+    ['widget.pending.body', 'Dos hallazgos tuyos de mundos distintos están por conectarse.', 'Two of your discoveries from different worlds are about to connect.', 'Por hacer (grande)', 1],
+    ['widget.pending.cta', 'Hacé gancho', 'Make the hook', 'Botón principal (mediano, grande)', 1],
+    ['widget.pending.cta.short', 'Hacé gancho', 'Make the hook', 'Botón del chico y del 2×2'],
+    ['widget.pending.lock', 'Tu gancho está listo', 'Your hook is ready', 'Accesorios rectangular e inline'],
     ['widget.pending.pair', '{a} y {b}', '{a} and {b}', 'Rectangular y fila 4×1'],
-    ['widget.revealed.label', 'Tu chispa de hoy', "Today's spark", 'Revelada (mediano)', 1],
-    ['widget.meter.available', '1 chispa para encender', '1 spark to light', 'Contador (grande)', 1],
-    ['widget.meter.lit', 'Chispa de hoy encendida', "Today's spark is lit", 'Contador (grande)', 1],
-    ['widget.meter.used', 'Usaste las chispas de hoy', "You've used today's sparks", 'Contador (grande)', 1],
+    ['widget.revealed.label', 'Tu gancho de hoy', "Today's hook", 'Revelado (mediano)', 1],
+    ['widget.meter.available', '1 gancho para hacer', '1 hook to make', 'Contador (grande)', 1],
+    ['widget.meter.lit', 'Gancho de hoy hecho', "Today's hook is made", 'Contador (grande)', 1],
+    ['widget.meter.used', 'Usaste los ganchos de hoy', "You've used today's hooks", 'Contador (grande)', 1],
     ['widget.refill.tomorrow', 'Se recarga mañana a las {time}', 'Refills tomorrow at {time}', 'Contador', 1],
-    ['widget.next.tomorrow', 'La próxima, mañana a las {time}', 'Next one tomorrow at {time}', 'Revelada y sin chispa', 1],
-    ['widget.next.lock', 'Próxima chispa: mañana {time}', 'Next spark: tomorrow {time}', 'Inline'],
-    ['widget.next.lock.title', 'Próxima chispa', 'Next spark', 'Rectangular, sin chispa'],
-    ['widget.next.lock.when', 'Mañana a las {time}', 'Tomorrow at {time}', 'Rectangular, sin chispa'],
-    ['widget.used.title', 'Ya usaste la chispa de hoy', "You've used today's spark", 'Sin chispa', 1],
-    ['widget.used.earn', 'Guardá {n} hallazgos para ganar 1 extra', 'Save {n} discoveries to earn 1 extra', 'Sin chispa (grande, mediano)', 1],
+    ['widget.next.tomorrow', 'El próximo, mañana a las {time}', 'Next one tomorrow at {time}', 'Revelado y sin gancho', 1],
+    ['widget.next.lock', 'Próximo gancho: mañana {time}', 'Next hook: tomorrow {time}', 'Inline'],
+    ['widget.next.lock.title', 'Próximo gancho', 'Next hook', 'Rectangular, sin gancho'],
+    ['widget.next.lock.when', 'Mañana a las {time}', 'Tomorrow at {time}', 'Rectangular, sin gancho'],
+    ['widget.used.title', 'Ya hiciste el gancho de hoy', "You've made today's hook", 'Sin gancho', 1],
+    ['widget.used.earn', 'Guardá {n} hallazgos para ganar 1 extra', 'Save {n} discoveries to earn 1 extra', 'Sin gancho (grande, mediano)', 1],
     ['widget.noMaterial.title', 'Todavía no hay material para combinar', 'Nothing to connect yet', 'Sin material', 1],
     ['widget.noMaterial.body', 'Guardá hallazgos de temas distintos.', 'Save discoveries from different topics.', 'Sin material (mediano)'],
-    ['widget.noMaterial.body.long', 'Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa.', 'Save a few discoveries from different topics: a quote, a link or a voice note. That gives Lumbre what it needs to light your first spark.', 'Sin material (grande)', 1],
+    ['widget.noMaterial.body.long', 'Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre hace tu primer gancho.', 'Save a few discoveries from different topics: a quote, a link or a voice note. That gives Lumbre what it needs to make your first hook.', 'Sin material (grande)', 1],
     ['widget.capture.cta', 'Capturar', 'Capture', 'Botón de captura', 1],
     ['widget.capture.cta.long', 'Capturar una idea', 'Capture an idea', 'Botón de captura (grande)', 1],
-    ['widget.capture.cta.neurons', 'Capturar hallazgos', 'Capture discoveries', 'Sin material, sin chispa', 1],
+    ['widget.capture.cta.neurons', 'Capturar hallazgos', 'Capture discoveries', 'Sin material, sin gancho', 1],
     ['widget.capture.hint', 'Una frase, un link o una nota de voz', 'A quote, a link or a voice note', 'Widget Capturar'],
     ['widget.signedOut.title', 'Abrí Lumbre para empezar', 'Open Lumbre to get started', 'Sin sesión'],
-    ['widget.signedOut.body', 'Guardá lo que te inspira. Cada mañana, dos de tus hallazgos se conectan y salta una chispa.', 'Save what inspires you. Every morning, two of your discoveries connect and a spark flies.', 'Sin sesión (mediano, grande)', 1],
-    ['widget.guest.title', 'Creá tu cuenta para recibir tu chispa diaria', 'Create your account to get your daily spark', 'Invitado sin chispa (provisorio)'],
-    ['widget.guest.body', 'Mientras tanto, podés capturar hallazgos como invitado.', 'Meanwhile, you can capture discoveries as a guest.', 'Invitado sin chispa (provisorio)'],
-    ['widget.noData.title', 'Tu chispa nueva te espera', 'Your new spark is waiting', 'Sin datos (después de la recarga)'],
-    ['widget.noData.body', 'Abrí Lumbre para traerla.', 'Open Lumbre to load it.', 'Sin datos'],
+    ['widget.signedOut.body', 'Guardá lo que te inspira. Cada mañana, dos de tus hallazgos de mundos distintos hacen gancho.', 'Save what inspires you. Every morning, two of your discoveries from different worlds make a hook.', 'Sin sesión (mediano, grande)', 1],
+    ['widget.guest.title', 'Creá tu cuenta para recibir tu gancho diario', 'Create your account to get your daily hook', 'Invitado sin gancho (provisorio)'],
+    ['widget.guest.body', 'Mientras tanto, podés capturar hallazgos como invitado.', 'Meanwhile, you can capture discoveries as a guest.', 'Invitado sin gancho (provisorio)'],
+    ['widget.noData.title', 'Tu gancho nuevo te espera', 'Your new hook is waiting', 'Sin datos (después de la recarga)'],
+    ['widget.noData.body', 'Abrí Lumbre para traerlo.', 'Open Lumbre to load it.', 'Sin datos'],
     ['widget.open', 'Abrir', 'Open', 'Sin datos'],
-    ['widget.a11y.pending', 'Chispa por encender: {a}, de {catA}, con {b}, de {catB}. Tocá para encenderla.', 'Spark to light: {a}, from {catA}, with {b}, from {catB}. Tap to light it.', 'VoiceOver y TalkBack'],
-    ['widget.a11y.revealed', 'Chispa: {title}. {body} Combina {a}, de {catA}, con {b}, de {catB}.', 'Spark: {title}. {body} Combines {a}, from {catA}, with {b}, from {catB}.', 'VoiceOver y TalkBack', 1],
+    ['widget.a11y.pending', 'Gancho por hacer: {a}, de {catA}, con {b}, de {catB}. Tocá para hacerlo.', 'Hook to make: {a}, from {catA}, with {b}, from {catB}. Tap to make it.', 'VoiceOver y TalkBack'],
+    ['widget.a11y.revealed', 'Gancho: {title}. {body} Combina {a}, de {catA}, con {b}, de {catB}.', 'Hook: {title}. {body} Combines {a}, from {catA}, with {b}, from {catB}.', 'VoiceOver y TalkBack', 1],
     ['widget.a11y.capture', 'Capturar una idea', 'Capture an idea', 'Botón de captura', 1],
     ['control.capture.title', 'Capturar idea', 'Capture idea', 'Control de iOS 18 (propuesta)'],
     ['share.tagline', 'Donde se encienden las ideas', 'Where ideas catch fire', 'Firma de la tarjeta', 1],
-    ['share.text', 'Mi chispa de hoy en Lumbre: {title}', "Today's spark from Lumbre: {title}", 'Texto que acompaña la imagen (provisorio)'],
+    ['share.text', 'Mi gancho de hoy en Lumbre: {title}', "Today's hook from Lumbre: {title}", 'Texto que acompaña la imagen (provisorio)'],
     ['share.button', 'Compartir imagen', 'Share image', 'Hoja de la tarjeta', 1],
     ['share.sheet.title', 'Tarjeta para compartir', 'Share card', 'Hoja de la tarjeta', 1],
     ['share.format.story', 'Para historias', 'For stories', 'Selector de formato (propuesta)'],
@@ -382,14 +382,14 @@
   var AND = { s: [130, 220], row: [276, 102], m: [276, 220], l: [276, 337], cap: [130, 102] };
 
   var STATES = [
-    ['pending', 'Por encender', 'No la revela: los dos hallazgos y el llamado a encender'],
-    ['revealed', 'Revelada', 'Título y la primera línea'],
-    ['used', 'Sin chispa', 'Ya usada, descartada o sin par: cuándo se recarga'],
+    ['pending', 'Por hacer', 'No lo revela: los dos hallazgos y el llamado a hacer gancho'],
+    ['revealed', 'Revelado', 'Título y la primera línea'],
+    ['used', 'Sin gancho', 'Ya usado, descartado o sin par: cuándo se recarga'],
     ['nomaterial', 'Sin material', 'Invita a capturar'],
     ['signedout', 'Sin sesión', 'Antes del onboarding o después de cerrar sesión'],
-    ['guest', 'Invitado sin chispa', 'Respaldo: según prototipo/invitado.md el invitado recibe la chispa y ve los estados normales'],
+    ['guest', 'Invitado sin gancho', 'Respaldo: según prototipo/invitado.md el invitado recibe el gancho y ve los estados normales'],
     ['loading', 'Cargando', 'Placeholder del sistema (redacted)'],
-    ['nodata', 'Sin datos', 'Pasó la recarga y la app todavía no trajo la nueva']
+    ['nodata', 'Sin datos', 'Pasó la recarga y la app todavía no trajo el nuevo']
   ];
 
   var st = { lang: 'es', dev: 393 };
@@ -412,7 +412,7 @@
   function capPill(text, cls, tap) { return '<span class="cta ' + (cls || 'cta--line') + '" data-tap="' + (tap || LINK.capture) + '">' + PLUS + esc(text) + '</span>'; }
   function capBtn(cls) { return '<span class="capbtn ' + (cls || '') + '" data-tap="' + LINK.capture + '" role="button" aria-label="' + esc(t('widget.a11y.capture')) + '">' + PLUS + '</span>'; }
   function meter(kind) {
-    // En el widget el contador no lleva el ojo rosa: la chispa de la pieza es el botón o la estrella.
+    // En el widget el contador no lleva el ojo rosa: el rosa de la pieza es el botón o la estrella (el nudo, en la horquilla).
     var m = kind === 'avail' ? mn({ size: 26 }) : mn({ dim: true, size: 26 });
     var s = kind === 'avail' ? t('widget.meter.available') : kind === 'lit' ? t('widget.meter.lit') : t('widget.meter.used');
     var d = kind === 'lit' ? t('widget.next.tomorrow', { time: sp().time }) : t('widget.refill.tomorrow', { time: sp().time });
@@ -516,7 +516,7 @@
   }
 
   function large(state) {
-    // El fondo solo acompaña a la chispa (por encender y revelada); en los vacíos ya hay ilustración.
+    // El fondo solo acompaña al gancho (por hacer y revelado); en los vacíos ya hay ilustración.
     var s = sp(), h = '', tap = LINK.spark, net = state === 'pending' || state === 'revealed';
     switch (state) {
       case 'pending':
@@ -672,7 +672,7 @@
     }
     return '<div class="tel-wrap"><div class="tel" style="--tel-w:' + tw + 'px;--tel-h:' + th + 'px"><div class="home wall--dark">' + body +
       '<div class="dock">' + lumbreIcon() + icons(3, 62) + '</div></div>' + status() + '<div class="tel__home" style="background:var(--bone)"></div></div>' +
-      '<p class="tel-cap"><b>' + top + '</b>' + (devKey === '393' ? 'Mediano por encender, chico revelado y el widget Capturar' : 'Grande revelado y chico por encender') + '</p></div>';
+      '<p class="tel-cap"><b>' + top + '</b>' + (devKey === '393' ? 'Mediano por hacer, chico revelado y el widget Capturar' : 'Grande revelado y chico por hacer') + '</p></div>';
   }
 
   function iosLock() {
@@ -682,7 +682,7 @@
       '<div class="lock-clock">9:41</div>' +
       '<div class="lock-acc">' + accRect('pending', d.rect) + accCirc('pending', d.circ) + accCirc('capture', d.circ) + '</div>' +
       '<div class="lock-foot"><i></i><i></i></div></div>' + status() + '<div class="tel__home" style="background:var(--bone)"></div></div>' +
-      '<p class="tel-cap"><b>Pantalla bloqueada · 393 × 852 pt</b>Inline junto a la fecha, rectangular y dos circulares (chispa y Capturar)</p></div>';
+      '<p class="tel-cap"><b>Pantalla bloqueada · 393 × 852 pt</b>Inline junto a la fecha, rectangular y dos circulares (gancho y Capturar)</p></div>';
   }
 
   function andHome() {
@@ -696,7 +696,7 @@
       '<div style="' + pos(2, 3) + ';display:flex;gap:16px">' + icons(3, 57) + '</div>';
     return '<div class="tel-wrap"><div class="tel tel--android"><div class="home wall--dark">' + b +
       '<div class="dock">' + lumbreIcon() + icons(3, 56) + '</div></div>' + status(true) + '<div class="tel__home" style="background:var(--bone)"></div></div>' +
-      '<p class="tel-cap"><b>Pantalla de inicio · 412 × 892 dp</b>4×2 por encender, 2×2 revelado y Capturar 2×1 (grilla de 5 columnas)</p></div>';
+      '<p class="tel-cap"><b>Pantalla de inicio · 412 × 892 dp</b>4×2 por hacer, 2×2 revelado y Capturar 2×1 (grilla de 5 columnas)</p></div>';
   }
 
   // ---------------- Render ----------------
@@ -740,7 +740,7 @@
     document.getElementById('ios-lock').innerHTML = iosLock();
     var a = document.getElementById('acc-matrix');
     var ah = '<span class="lbl">Accesorios · ' + st.dev + ' pt</span>';
-    [['pending', 'Por encender'], ['revealed', 'Revelada'], ['used', 'Sin chispa'], ['capture', 'Capturar']].forEach(function (s) {
+    [['pending', 'Por hacer'], ['revealed', 'Revelado'], ['used', 'Sin gancho'], ['capture', 'Capturar']].forEach(function (s) {
       ah += '<div><p class="t13" style="color:var(--bone);margin:0 0 8px;font-weight:600">' + s[1] + '</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">' +
         accCirc(s[0], d.circ) + accRect(s[0], d.rect) + accInline(s[0], d.inline) + '</div></div>';
     });

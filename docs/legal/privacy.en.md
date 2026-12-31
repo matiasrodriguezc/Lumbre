@@ -19,7 +19,7 @@ This policy covers the Lumbre app for iOS and Android, the website [DOMAIN], the
 - If you sign in with Apple or Google, what they send us: your email (or Apple's private relay email) and sometimes your name and profile picture. We don't use the name or picture for anything.
 - If you continue as a guest, we don't ask for any data: an anonymous account is created.
 
-**Your profile.** The creative profiles you choose, the time you want your daily spark, your time zone, your language and your plan (free or Pro). We don't use your location: the app reads the time zone from your phone.
+**Your profile.** The creative profiles you choose, the time you want your daily hook, your time zone, your language and your plan (free or Pro). We don't use your location: the app reads the time zone from your phone.
 
 **What you save in Lumbre.**
 - Your discoveries: the text of each idea, its title, principle and category.
@@ -27,7 +27,7 @@ This policy covers the Lumbre app for iOS and Android, the website [DOMAIN], the
 - The full text of what you captured, for 30 days only (see 6).
 - If you save a photo or screenshot, a reference to show it again on your phone. The photo stays on your phone.
 - A numeric representation of each idea (an "embedding") used for search and for choosing which ideas to connect. It can't be read as text.
-- Your sparks, whether you saved or dismissed them, and the reason when you tap "Not useful".
+- Your hooks, whether you saved or dismissed them, and the reason when you tap "Not useful".
 - Your projects and your conversations with the planner.
 - Any reports you make about AI-generated content.
 
@@ -35,24 +35,24 @@ This policy covers the Lumbre app for iOS and Android, the website [DOMAIN], the
 
 **Voice.** Voice dictation is transcribed on your phone by the operating system. Only the text reaches Lumbre.
 
-**App usage.** Usage events such as "saved a discovery" or "opened a spark", with your user ID, the type of action, counts in ranges and technical data (platform, version, language, theme). **They never include what you write**: no text, titles, links, searches or messages.
+**App usage.** Usage events such as "saved a discovery" or "opened a hook", with your user ID, the type of action, counts in ranges and technical data (platform, version, language, theme). **They never include what you write**: no text, titles, links, searches or messages.
 
 **Errors.** When the app fails, a technical crash or error report (device, OS, app version, where it failed), without the content of your notes.
 
-**Notifications.** The token Apple or Google assigns to your phone so it can receive the daily spark.
+**Notifications.** The token Apple or Google assigns to your phone so it can receive the daily hook.
 
 **Purchases.** If you subscribe to Pro, Apple or Google processes the payment. We never see your card: we receive from them (through RevenueCat) the subscription type, status and dates.
 
 **AI usage.** For each AI call we log the feature, model, number of tokens, cost and latency, to control costs and abuse. We don't log the content.
 
-**Waitlist and web demo.** If you join the waitlist, we store your email, your referral code, who invited you (if anyone), your language and which campaign brought you. In the web demo, the two ideas you paste are sent to the AI to create the spark and **are not stored**; we only record that the email already used today's demo. To prevent abuse we keep your IP address in hashed form (it can't be recovered) for one day.
+**Waitlist and web demo.** If you join the waitlist, we store your email, your referral code, who invited you (if anyone), your language and which campaign brought you. In the web demo, the two ideas you paste are sent to the AI to create the hook and **are not stored**; we only record that the email already used today's demo. To prevent abuse we keep your IP address in hashed form (it can't be recovered) for one day.
 
 ## 3. Why we use it
 
 | Purpose | Data | Legal basis |
 |---|---|---|
-| Providing the service: saving, conceptualizing, sparks, search, planner, syncing across devices | Account, profile, your content | Performance of the contract (the terms) and your consent to AI processing (section 4) |
-| Sending your spark at the time you chose | Push token, time, time zone | Performance of the contract; you can turn notifications off on your phone |
+| Providing the service: saving, conceptualizing, hooks, search, planner, syncing across devices | Account, profile, your content | Performance of the contract (the terms) and your consent to AI processing (section 4) |
+| Sending your hook at the time you chose | Push token, time, time zone | Performance of the contract; you can turn notifications off on your phone |
 | Charging for and activating Pro | Purchases | Performance of the contract |
 | Enforcing plan limits and preventing abuse | Quotas, AI call log, hashed IP (web) | Legitimate interest in a working, abuse-free service |
 | Moderating AI-generated content | Reports | Legitimate interest and app store requirements |
@@ -65,16 +65,16 @@ We don't use your data for advertising, we don't sell it, we don't build profile
 
 Lumbre uses **Claude**, by **Anthropic, PBC** (United States), to:
 - **Conceptualize:** turn what you save (text, a link, an image or a PDF) into a discovery with a title, thesis and principle.
-- **Generate sparks:** from two of your discoveries and your creative profile.
-- **The planner** (Pro): your messages, the spark, the two discoveries behind it and your creative profile.
+- **Generate hooks:** from two of your discoveries and your creative profile.
+- **The planner** (Pro): your messages, the hook, the two discoveries behind it and your creative profile.
 
 To search and pair ideas, the text of each discovery and each search is sent to an embeddings provider, [EMBEDDINGS PROVIDER] (United States), which turns it into numbers.
 
-Before sending your content to the AI, the app asks for your permission. If you decline, you can still use Lumbre to save ideas, but they won't be conceptualized and no sparks will be generated. You can change your answer at any time in Profile › Privacy and data.
+Before sending your content to the AI, the app asks for your permission. If you decline, you can still use Lumbre to save ideas, but they won't be conceptualized and no hooks will be generated. You can change your answer at any time in Profile › Privacy and data.
 
 Only what each task needs is sent. Under its current commercial terms, Anthropic does not use data received through its API to train its models and keeps it for a limited time for safety purposes. [VERIFY current wording and retention period before publishing.]
 
-Sparks and planner replies are produced by an AI: they can be inaccurate, incomplete or obvious. Use them as a starting point, not as professional advice.
+Hooks and planner replies are produced by an AI: they can be inaccurate, incomplete or obvious. Use them as a starting point, not as professional advice.
 
 ## 5. Who we share data with
 
@@ -83,7 +83,7 @@ Only with providers that process it on our behalf to run the service, under cont
 | Provider | Purpose | Location |
 |---|---|---|
 | Supabase | Database, authentication and temporary storage | [PROD REGION] |
-| Anthropic | AI: conceptualizing, sparks, planner, web demo | United States |
+| Anthropic | AI: conceptualizing, hooks, planner, web demo | United States |
 | [EMBEDDINGS PROVIDER] | Embeddings for search and pairing | United States |
 | PostHog | Usage analytics, no content | European Union |
 | Sentry | Error reports | United States |
@@ -110,9 +110,9 @@ We may also disclose data when a competent authority requires it by law, or to d
 ## 7. Your rights
 
 At any time you can:
-- **Export your data** from the app (Profile › Privacy and data › Export my data): a JSON file with your profile, categories, discoveries, sparks, projects and planner conversations.
+- **Export your data** from the app (Profile › Privacy and data › Export my data): a JSON file with your profile, categories, discoveries, hooks, projects and planner conversations.
 - **Correct** your discoveries, categories and profile in the app.
-- **Delete** a discovery, spark or project in the app.
+- **Delete** a discovery, hook or project in the app.
 - **Delete your account** in the app (Profile › Privacy and data › Delete account) or at [DOMAIN]/delete-account. Your account and everything you saved are deleted immediately and permanently, including your profile in our analytics tool. If you have a subscription, cancel it in your Apple or Google account: deleting your Lumbre account doesn't cancel it.
 - **Withdraw consent** to AI processing in the app.
 - **Request access, rectification, erasure, objection or portability**, or ask anything, by writing to [PRIVACY EMAIL]. We reply within one month at the latest.

@@ -147,7 +147,7 @@ public struct LumbreMark: View {
     }
 }
 
-/// Neurona chica: el estado de la chispa en el contador y el nodo de una neurona en las listas.
+/// Neurona chica: el estado del gancho (la chispa en el código) en el contador y el nodo de una neurona en las listas.
 /// `isLit` le pone el núcleo `spark` (el rosa siempre va sobre la neurona negra); `isDim` la deja dormida.
 public struct MiniNeuron: View {
     let isLit: Bool
@@ -162,7 +162,7 @@ public struct MiniNeuron: View {
 
     public var body: some View {
         if crowWorld {
-            // Mundo del cuervo: la chispa lista es la cabeza con el ojo rosa; lo demás, una ramita (un hallazgo).
+            // Mundo del cuervo: el gancho listo es la cabeza con el ojo rosa; lo demás, una ramita (un hallazgo).
             if isLit && !isDim { CrowCounter(isAwake: true) } else { Twig(isDim: isDim) }
         } else {
             neuron

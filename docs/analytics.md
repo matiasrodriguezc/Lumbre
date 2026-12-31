@@ -11,24 +11,24 @@ Herramienta: PostHog para producto y experimentos, Sentry para errores y crashes
 **Ideas guardadas por usuario activo semanal.** Objetivo: 2 o más.
 
 ```
-norte (semana) = chispas guardadas en la semana / usuarios activos en la semana
+norte (semana) = ganchos guardados en la semana / usuarios activos en la semana
 ```
 
-- **Idea guardada:** una chispa que pasa a `status = 'saved'` (evento `spark_saved`). Cuentan todos los modos: diaria, extra, elegir y problema. El tablero la muestra también separada por modo.
-- **Usuario activo:** en el período agregó algo a la bóveda o vio al menos una chispa. Abrir la app sola no cuenta, y tampoco buscar o usar el planificador sin hacer ninguna de esas dos cosas.
+- **Idea guardada:** un gancho que pasa a `status = 'saved'` (evento `spark_saved`). Cuentan todos los modos: diaria, extra, elegir y problema. El tablero la muestra también separada por modo.
+- **Usuario activo:** en el período agregó algo a la bóveda o vio al menos un gancho. Abrir la app sola no cuenta, y tampoco buscar o usar el planificador sin hacer ninguna de esas dos cosas.
 
 Acciones de valor:
 
 | Evento | Qué significa |
 |---|---|
 | `concept_saved` | Agregó información a la bóveda |
-| `spark_revealed` | Vio una conexión (una chispa) |
+| `spark_revealed` | Vio una conexión (un gancho) |
 
 Los invitados cuentan como activos igual que los usuarios con cuenta. El tablero los separa con la propiedad `is_guest`.
 
 Esta misma definición de "activo" se usa en la retención, en los activos mensuales y en el porcentaje que inicia la prueba de Pro.
 
-Por qué esta métrica: sube solo si funcionan las tres partes del loop. Hace falta que se capture (sin conceptos no hay pares), que la chispa sea buena (si no, no se guarda) y que haya hábito (si no, no hay semana activa).
+Por qué esta métrica: sube solo si funcionan las tres partes del loop. Hace falta que se capture (sin conceptos no hay pares), que el gancho sea bueno (si no, no se guarda) y que haya hábito (si no, no hay semana activa).
 
 ## 2. Métricas de soporte
 
@@ -42,7 +42,7 @@ Por qué esta métrica: sube solo si funcionan las tres partes del loop. Hace fa
 | Inicio de prueba | Usuarios que empezaron la prueba en el mes / activos del mes | ≥ 8% | RevenueCat → PostHog |
 | Prueba a pago | Pruebas que pasan a pago / pruebas que terminaron | ≥ 40% | RevenueCat |
 | Conversión a Pro | Pro pagos / usuarios dados de alta hace 90 días o más | ≥ 3% | RevenueCat |
-| Calidad de la chispa | `spark_feedback_given` / `spark_revealed` | ≤ 25% | PostHog |
+| Calidad del gancho | `spark_feedback_given` / `spark_revealed` | ≤ 25% | PostHog |
 | Costo de IA | Suma de `llm_calls.cost_usd` del mes / activos del mes | ≤ US$ 0,15 | Postgres (tablero del paso 38) |
 
 Métricas de diagnóstico, sin objetivo por ahora:
@@ -131,25 +131,25 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `concept_draft_resolved` | A | `action`: `confirmed`, `edited`, `discarded` | Resuelve un borrador de confianza media |
 | `concept_category_changed` | A | `context`: `review`, `detail` | Mueve un concepto a otra de sus categorías |
 | `category_created` | S | `categories_count` | Se crea una categoría nueva al guardar un concepto |
-| `extra_spark_earned` | S | `earned_today` (1 o 2) | Guardar 3 conceptos le dio una chispa extra |
+| `extra_spark_earned` | S | `earned_today` (1 o 2) | Guardar 3 conceptos le dio un gancho extra |
 | `import_previewed` | A | `source`: `markdown_files`, `obsidian_folder`, `apple_notes`; `notes_bucket`: `1-10`, `11-50`, `51-200`, `201+`; `already_imported` | Se abre la vista previa de importar notas (paso 89) |
 | `import_submitted` | A | `source`, `selected`, `discarded` (las que se sacaron de la vista previa), `categories_count` | Toca Importar: las notas entran a la cola offline |
 
-### Chispa
+### Gancho
 
 | Evento | Fuente | Propiedades | Cuándo |
 |---|---|---|---|
-| `spark_generated` | S | `mode`: `daily`, `extra`, `pick`, `problem`; `batch`, `distance_percentile` (0–100 respecto del propio usuario), `uses_library_concept`, `candidates_count` | Se genera una chispa |
-| `spark_notification_sent` | S | `scheduled_hour` | Sale la push de la chispa diaria |
+| `spark_generated` | S | `mode`: `daily`, `extra`, `pick`, `problem`; `batch`, `distance_percentile` (0–100 respecto del propio usuario), `uses_library_concept`, `candidates_count` | Se genera un gancho |
+| `spark_notification_sent` | S | `scheduled_hour` | Sale la push del gancho diario |
 | `notification_opened` | A | `type`: `daily_spark`, `weekly_summary`; `minutes_after_sent` | Abre la app desde una push |
 | `spark_revealed` | A | `mode`, `is_first`, `entry`: `push`, `widget`, `app`; `minutes_since_available`, `reduce_motion` | Termina el reveal |
-| `spark_saved` | S | `mode`, `entry` (lo manda la app en la llamada), `is_first`, `has_project` | La chispa pasa a guardada. **Evento de la métrica norte** |
+| `spark_saved` | S | `mode`, `entry` (lo manda la app en la llamada), `is_first`, `has_project` | El gancho pasa a guardado. **Evento de la métrica norte** |
 | `spark_feedback_given` | S | `mode`, `reason`: `obvious`, `too_far` (flag `too_far_reason`), `irrelevant`, `already_had`; `distance_percentile`, `uses_library_concept` | "No me sirve" con motivo |
 | `spark_swiped` | A | `mode`, `direction`: `save`, `dismiss`; `input`: `gesture`, `accessibility_action` | En el modal del reveal, suelta la tarjeta pasado el umbral o usa la acción de VoiceOver, antes de que se abra la acción (flag `reveal_swipe`, design/reveal §12). El resultado sigue en `spark_saved` y `spark_feedback_given` |
-| `spark_extra_requested` | A | `mode`, `source`: `earned`, `pro` | Pide una chispa más |
-| `spark_empty_state_shown` | A | `reason`: `used_today`, `no_candidates`, `few_concepts` | Hoy no tiene chispa para mostrar |
+| `spark_extra_requested` | A | `mode`, `source`: `earned`, `pro` | Pide un gancho más |
+| `spark_empty_state_shown` | A | `reason`: `used_today`, `no_candidates`, `few_concepts` | Hoy no tiene gancho para mostrar |
 | `catch_up_shown` | A | `count`: 1 a 3 | Hoy muestra el repaso de diarias sin abrir (flag `return_no_guilt`) |
-| `catch_up_action` | A | `action`: `saved`, `skipped`, `opened`; `position`: desde 1 | En el repaso, guarda, deja pasar o abre la chispa entera |
+| `catch_up_action` | A | `action`: `saved`, `skipped`, `opened`; `position`: desde 1 | En el repaso, guarda, deja pasar o abre el gancho entero |
 | `share_card_created` | A | `mode`, `format`: `story`, `feed` | Se genera la tarjeta para compartir (historias o publicaciones) |
 | `spark_shared` | A | `activity_type` (el que devuelve la hoja del sistema, si lo da) | Termina de compartir |
 | `ai_content_reported` | A | `object`: `spark`, `planner_message`; `reason` | Reporta contenido generado (requisito de Google Play) |
@@ -162,8 +162,8 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `vault_filtered` | A | `domain` | Aplica un filtro de dominio |
 | `concept_opened` | A | `entry`: `vault`, `search`, `spark_detail` | Abre el detalle de un concepto |
 | `concept_deleted` | S | `source_type`, `age_days_bucket` | Borra un concepto |
-| `spark_neuron_created` | S | `mode` (el de la chispa), `parent_is_spark_neuron` | Al guardar una chispa nace su neurona (`save_spark`, flag `spark_neuron`). No cuenta como `concept_saved`: no es información nueva que agregó la persona |
-| `spark_origin_opened` | A | — | Desde una neurona que nació de una chispa, abre la chispa original (flag `spark_neuron`) |
+| `spark_neuron_created` | S | `mode` (el del gancho), `parent_is_spark_neuron` | Al guardar un gancho nace su hallazgo (`save_spark`, flag `spark_neuron`). No cuenta como `concept_saved`: no es información nueva que agregó la persona |
+| `spark_origin_opened` | A | — | Desde un hallazgo que nació de un gancho, abre el gancho original (flag `spark_neuron`) |
 | `bridge_topics_shown` | A | `screen`: `vault`, `today`; `topics_count`: 2 o 3; `domain_a`, `domain_b` (slugs de la lista cerrada) | Se ve la tarjeta de temas puente (Pro, flag `bridge_topics`): en la Red, o en Hoy cuando quedan pocos pares buenos. Una vez por sugerencia y pantalla. Nunca los temas |
 | `bridge_topic_tapped` | A | `screen`: `vault`, `today`; `index`: 1 a 3; `action`: `search` (buscar en la web), `copy` | Toca un tema puente y elige qué hacer con él |
 
@@ -178,13 +178,13 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `principles_saved` | A | `count`; `source`: `prompt`, `profile` | Guarda sus principios (nunca el texto) |
 | `principles_dismissed` | A | `planned_ideas` | Toca "Ahora no" en el pedido de principios |
 | `weekly_summary_generated` | S | `sparks` | Se generó el resumen de la semana (una vez por semana como mucho, flag `weekly_summary`) |
-| `weekly_summary_notification_sent` | S | — | Se mandó la push del resumen (domingo, a la hora de la chispa) |
+| `weekly_summary_notification_sent` | S | — | Se mandó la push del resumen (domingo, a la hora del gancho) |
 | `weekly_summary_shown` | A | `sparks` | La tarjeta del resumen se vio en Hoy |
 | `planner_trial_started` | S | `method`, `mode` | Un usuario free manda el primer mensaje de su prueba del planificador (paso 103) |
-| `planner_trial_notice_shown` | A | — | Se vio el aviso «Una prueba, una chispa» antes de usar la prueba |
+| `planner_trial_notice_shown` | A | — | Se vio el aviso «Una prueba, un gancho» antes de usar la prueba |
 | `planner_trial_ended` | A | `messages` | La prueba llegó a 0 y se muestra la tarjeta de cierre |
-| `weekly_summary_opened` | A | `sparks` | Abre "Comparar" (las cuatro preguntas para cada chispa) |
-| `weekly_summary_spark_opened` | A | `recommended` | Abre una chispa desde el resumen (si era la recomendada) |
+| `weekly_summary_opened` | A | `sparks` | Abre "Comparar" (las cuatro preguntas para cada gancho) |
+| `weekly_summary_spark_opened` | A | `recommended` | Abre un gancho desde el resumen (si era el recomendado) |
 | `idea_followup_notification_sent` | S | `attempt`: `1`, `2` | Se mandó la push de seguimiento (7 y 21 días después de la primera respuesta del planificador) |
 | `idea_followup_shown` | A | `attempt` | La pregunta "¿Hiciste algo con esto?" se vio en Hoy |
 | `idea_followup_answered` | S | `answer`: `done`, `not_yet`, `dropped`; `attempt`; `days_after_plan` | Responde el seguimiento. `done` sobre ideas con plan es la métrica de §13 de `plan.md` |
@@ -220,8 +220,8 @@ Para las suscripciones se usa la integración nativa de RevenueCat con PostHog e
 |---|---|---|---|
 | `waitlist_joined` | W | `referred`, `utm_source`, `utm_medium`, `utm_campaign` | Se anota en la waitlist |
 | `referral_link_copied` | W | `channel`: `copy`, `whatsapp`, `x`, `email` | Comparte su link de referido |
-| `demo_spark_generated` | W | `ideas_length_bucket` | Genera una chispa en la demo |
-| `demo_daily_subscribed` | W | — | Se anota para recibir una chispa por día por email |
+| `demo_spark_generated` | W | `ideas_length_bucket` | Genera un gancho en la demo |
+| `demo_daily_subscribed` | W | — | Se anota para recibir un gancho por día por email |
 
 En la web el `distinct_id` es el id de la fila de la waitlist, nunca el email.
 
@@ -233,12 +233,12 @@ En la web el `distinct_id` es el id de la fila de la waitlist, nunca el email.
 
 Se arman en PostHog en el paso 44 y se validan con los primeros datos de TestFlight (paso 59).
 
-1. **Norte y salud semanal:** norte, usuarios activos por semana, D1/D7/D30, chispas guardadas por modo.
+1. **Norte y salud semanal:** norte, usuarios activos por semana, D1/D7/D30, ganchos guardados por modo.
 2. **Onboarding:** `onboarding_started` → cada `onboarding_step_completed` → `push_permission_responded` → `spark_revealed` (`is_first`). Muestra dónde se cae la gente, separado entre cuenta e invitado.
 3. **De invitado a cuenta:** `guest_entered` → `account_prompt_shown` → `account_linked`, y cuántos días tarda.
 4. **Activación:** `signed_up` → `spark_saved` dentro de las 24 h.
 5. **Captura:** `capture_opened` → `capture_submitted` → `concept_saved`, separado por `entry` y `source_type`. Incluye aceptación de categoría y borradores resueltos.
-6. **Chispas y calidad:** feedback por motivo, por modo, por `distance_percentile` y según si usa un concepto de la biblioteca; apertura de push según la hora.
+6. **Ganchos y calidad:** feedback por motivo, por modo, por `distance_percentile` y según si usa un concepto de la biblioteca; apertura de push según la hora.
 7. **Pro:** `paywall_shown` por `trigger` → `purchase_started` → prueba iniciada → pago.
    Prueba del planificador en free: `planner_trial_started` → `planner_trial_ended` → `paywall_shown` con `trigger` `planner_trial_end` o `planner_trial` → `purchase_started`.
 8. **Beta (F4):** cohorte de TestFlight externo, D7 y porcentaje con al menos una idea guardada en la primera semana. Es la compuerta que decide si se hace Android.
@@ -248,7 +248,7 @@ El costo de IA no va en PostHog: sale de `llm_calls` en el tablero del paso 38.
 ## 8. Experimentos previstos
 
 Con feature flags de PostHog, recién cuando haya volumen (F9):
-- Hora por defecto de la chispa (`spark_hour_default`). Mide `notification_opened` y D7.
+- Hora por defecto del gancho (`spark_hour_default`). Mide `notification_opened` y D7.
 - Variante de paywall (`paywall_variant`). Mide `purchase_started` / `paywall_shown` y prueba a pago.
 - Momento del pedido de push (`push_prompt_timing`). Mide `push_permission_responded` y D7.
 
@@ -260,6 +260,6 @@ Con feature flags de PostHog, recién cuando haya volumen (F9):
 
 ## 10. Decisiones tomadas
 
-1. **Usuario activo** (27/9/2026): en la semana agregó algo a la bóveda o vio al menos una chispa (sección 1).
+1. **Usuario activo** (27/9/2026): en la semana agregó algo a la bóveda o vio al menos un gancho (sección 1).
 2. **Región de PostHog** (27/9/2026): nube de la UE. Simplifica GDPR y es compatible con la Ley 25.326.
 3. **Cuenta en el onboarding** (27/9/2026): se puede crear en el onboarding o entrar como invitado con una sesión anónima y crearla después, sin perder datos. Qué puede hacer el invitado y cuándo se le pide la cuenta se define en el prototipo (paso 14); de eso sale el `trigger` de `account_prompt_shown`.

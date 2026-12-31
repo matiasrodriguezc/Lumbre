@@ -124,7 +124,7 @@ struct CreativeRoleEditor: View {
                     .lumbreDisplay(.title1)
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("Contá a qué te dedicás o qué querés crear. Lo usamos solo para que las chispas y el planificador te hablen a vos.")
+                Text("Contá a qué te dedicás o qué querés crear. Lo usamos solo para que los ganchos y el planificador te hablen a vos.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)

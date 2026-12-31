@@ -25,7 +25,7 @@ extension SourceType {
         case .image: return String(localized: "Imagen")
         case .pdf: return String(localized: "PDF")
         case .audio: return String(localized: "Audio")
-        case .spark: return String(localized: "Nació de una chispa")
+        case .spark: return String(localized: "Nació de un gancho")
         }
     }
 

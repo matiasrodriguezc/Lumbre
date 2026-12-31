@@ -9,6 +9,8 @@ info:
     - Todas las llamadas de la app van con `Authorization: Bearer <access token del usuario>` y `apikey: <clave publicable>`.
     - Las funciones marcadas como **internas** solo aceptan la clave de servicio (las llama pg_cron).
     - Los errores siempre son `{ "error": "<código>" }`. La app traduce el código; nunca muestra el texto del servidor.
+    - Vocabulario: lo que el código llama `spark` es el **gancho** que ve la persona (en inglés, *hook*): dos hallazgos
+      de mundos distintos que hacen gancho. Los nombres de campos y rutas no cambian.
     - JSON en snake_case. Fechas en ISO 8601; días (`scheduled_for`) como `YYYY-MM-DD` en la zona del usuario.
     - Ninguna clave de IA vive en la app: toda llamada a un modelo pasa por acá y por `consume_credit()`.
     - Integridad del dispositivo (paso 40): `capture`, `today`, `spark`, `search`, `planner` y `bridge-topics` aceptan los headers
@@ -113,9 +115,9 @@ paths:
     post:
       summary: Todo lo que muestra Hoy
       description: |
-        Devuelve la chispa diaria de hoy (en la zona del usuario). Si el batch nocturno no la generó,
-        la genera en el momento. Si el usuario no tiene material, `spark` es null. Sin consentimiento para la IA
-        (`profiles.ai_consent_at` null) no la genera: devuelve la que ya hubiera o null.
+        Devuelve el gancho diario de hoy (en la zona del usuario). Si el batch nocturno no lo generó,
+        lo genera en el momento. Si el usuario no tiene material, `spark` es null. Sin consentimiento para la IA
+        (`profiles.ai_consent_at` null) no lo genera: devuelve el que ya hubiera o null.
       requestBody:
         content:
           application/json:
@@ -134,10 +136,10 @@ paths:
 
   /spark:
     post:
-      summary: Chispa extra en tiempo real
+      summary: Gancho extra en tiempo real
       description: |
         Descuenta `spark_extra`. `pick` (Pro) combina los dos conceptos elegidos por el usuario.
-        Los dos tienen que ser de mundos distintos y no puede ser una neurona nacida de una chispa con uno de sus
+        Los dos tienen que ser de mundos distintos y no puede ser una neurona nacida de un gancho con uno de sus
         padres (400 `invalid_request`).
         Si la IA falla, devuelve el crédito.
       requestBody:
@@ -156,7 +158,7 @@ paths:
                   items: { type: string, format: uuid }
       responses:
         '200':
-          description: Chispa nueva
+          description: Gancho nuevo
           content:
             application/json:
               schema:
@@ -209,9 +211,9 @@ paths:
       description: |
         Descuenta `planner` (rápido, Haiku) o `planner_deep` (plan profundo, Sonnet). Sin cupo en el plan: 402 `pro_required`.
         Free (paso 103): una prueba de un solo hilo, unos 10 mensajes en total (`planner` con período `total` en
-        `plan_limits`), atada a la primera chispa que planifica. Otra chispa o plan profundo: 402 `pro_required`.
+        `plan_limits`), atada al primer gancho que planifica. Otro gancho o plan profundo: 402 `pro_required`.
         El estado de la prueba sale de `rpc/planner_trial` (`spark_id`, `spark_title`, `remaining`, `total`; sin filas para Pro).
-        El contexto fijo (perfil, los dos conceptos, la chispa y el proyecto) va con prompt caching;
+        El contexto fijo (perfil, los dos conceptos, el gancho y el proyecto) va con prompt caching;
         el hilo se resume de forma incremental cada 10 mensajes.
         Respuesta `text/event-stream` con eventos:
         - `delta`: `{ "text": "..." }`
@@ -241,7 +243,7 @@ paths:
                   type: string
                   enum: [business_model, plot, post, three_places, pitch]
                   description: |
-                    Lente (planner_lens.v2, flags planner_lenses y planner_v3 en la app): la respuesta convierte la chispa
+                    Lente (planner_lens.v2, flags planner_lenses y planner_v3 en la app): la respuesta convierte el gancho
                     en un modelo de negocio, una trama, un post, la prueba en 3 lugares o la presentación (historia en
                     5 líneas y objeciones), con su formato. Empieza con la marca `[[lens:…]]` y no avanza los cuartos
                     del método. Sirve con todos los métodos.
@@ -261,7 +263,7 @@ paths:
     post:
       summary: Temas puente de la semana (Pro, flag bridge_topics)
       description: |
-        Si la Red tiene mucho de dos dominios que casi no se cruzaron en sus chispas (`bridge_domain_pair()`),
+        Si la Red tiene mucho de dos dominios que casi no hicieron gancho entre sí (`bridge_domain_pair()`),
         sugiere 2 o 3 temas para leer que los unan. Solo temas: nunca obras, autores ni links (se validan en la salida).
         Solo Pro. Descuenta `bridge_topics` (1 por semana): la sugerencia de la semana queda guardada y se devuelve
         sin volver a llamar a la IA. Si la IA falla antes de responder, devuelve el cupo.
@@ -294,13 +296,13 @@ paths:
     post:
       summary: Resumen semanal con elección (free y Pro, flag weekly_summary)
       description: |
-        Compara las chispas guardadas en los 7 días que terminan el domingo (zona del usuario) con cuatro preguntas
-        del oficio (insight, idea o ejecución, piezas, qué la distingue) y recomienda cuál seguir, con 2 o 3 razones
+        Compara los ganchos guardados en los 7 días que terminan el domingo (zona del usuario) con cuatro preguntas
+        del oficio (insight, idea o ejecución, piezas, qué lo distingue) y recomienda cuál seguir, con 2 o 3 razones
         y sin puntajes. Se genera una vez por semana y se devuelve guardado hasta el sábado. Descuenta
         `weekly_summary` (1 por día); si la IA falla antes de responder, devuelve el cupo.
         La primera llamada marca `profiles.weekly_summary_since`: desde ahí llegan las push de resumen (domingo, a la
-        hora de la chispa) y de seguimiento (a los 7 y 21 días de la primera respuesta del planificador).
-        `summary` es null para invitados, sin consentimiento para la IA, con menos de 2 chispas guardadas en la
+        hora del gancho) y de seguimiento (a los 7 y 21 días de la primera respuesta del planificador).
+        `summary` es null para invitados, sin consentimiento para la IA, con menos de 2 ganchos guardados en la
         semana, con el cupo del día usado o si la IA falló. El seguimiento se lee y se responde por PostgREST:
         `rpc/pending_followup` y `rpc/answer_followup` (`done`, `not_yet`, `dropped`).
       requestBody:
@@ -385,9 +387,9 @@ paths:
 
   /daily-sparks:
     post:
-      summary: Interna — batch nocturno de chispas diarias por zona horaria
+      summary: Interna — batch nocturno de ganchos diarios por zona horaria
       description: |
-        Elige el par de cada usuario cuyo día local ya empezó y no tiene chispa diaria, y genera el texto.
+        Elige el par de cada usuario cuyo día local ya empezó y no tiene gancho diario, y genera el texto.
         Con Anthropic usa la Batches API (50% menos) y `collect` levanta los resultados; con el proveedor local, en el momento.
       security:
         - serviceKey: []
@@ -404,7 +406,7 @@ paths:
 
   /send-pushes:
     post:
-      summary: Interna — avisa por push a quien le llegó la hora de su chispa
+      summary: Interna — avisa por push a quien le llegó la hora de su gancho
       security:
         - serviceKey: []
       responses:
@@ -505,7 +507,7 @@ components:
         origin_spark_id:
           type: [string, 'null']
           format: uuid
-          description: La chispa guardada de la que nació esta neurona (`source_type = spark`, flag `spark_neuron`).
+          description: El gancho guardado del que nació esta neurona (`source_type = spark`, flag `spark_neuron`).
         created_at: { type: string, format: date-time }
         category:
           oneOf:
@@ -533,9 +535,9 @@ components:
       type: object
       required: [available, total, refills_at, concepts_until_extra, extra_remaining]
       properties:
-        available: { type: integer, description: "Diaria sin abrir/guardar/descartar (0 o 1) + extras que quedan" }
+        available: { type: integer, description: "Diario sin abrir/guardar/descartar (0 o 1) + extras que quedan" }
         total: { type: integer }
-        refills_at: { type: string, format: date-time, description: "Próxima hora de la chispa" }
+        refills_at: { type: string, format: date-time, description: "Próxima hora del gancho" }
         concepts_until_extra: { type: integer, description: "Free: conceptos que faltan hoy para ganar una extra" }
         extra_remaining: { type: integer }
 
@@ -550,7 +552,7 @@ components:
         quota: { $ref: '#/components/schemas/Quota' }
         extras:
           type: array
-          description: Chispas extra y elegidas de hoy, de la más nueva a la más vieja
+          description: Ganchos extra y elegidos de hoy, del más nuevo al más viejo
           items: { $ref: '#/components/schemas/Spark' }
         runway_days: { type: integer, description: "Días de pares buenos que quedan; con menos de 7 la app pide capturar más" }
         concept_count: { type: integer }
@@ -565,7 +567,7 @@ components:
           type: array
           minItems: 2
           maxItems: 7
-          description: Solo las que siguen guardadas, de la más reciente a la más vieja
+          description: Solo los que siguen guardados, del más reciente al más viejo
           items:
             type: object
             required: [spark_id, title, insight, idea, pieces, distinct]

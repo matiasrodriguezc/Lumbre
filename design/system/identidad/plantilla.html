@@ -106,15 +106,20 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 @keyframes glow{from{filter:drop-shadow(0 0 0 transparent)}40%{filter:drop-shadow(0 0 10px var(--spark))}to{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--spark) 50%,transparent))}}
 @keyframes rise{from{transform:translateY(8px);opacity:0}}
 .imp-l,.imp-r{opacity:0}
-.reveal__syn svg,.today__roce svg,.share__syn svg{width:100%;height:auto;display:block}
-.today__roce{width:96px;flex:none}
-.roce-l,.roce-r,.roce-star{transform-box:fill-box;transform-origin:center}
+.reveal__syn svg,.today__fork svg,.share__syn svg{width:100%;height:auto;display:block}
+.today__fork{width:96px;flex:none}
+.fork-stem,.fork-twig,.fork-dot{transform-box:fill-box;transform-origin:center}
+.fork-hook{transform-box:fill-box;transform-origin:left center}
 .reveal__syn{overflow:hidden}
-.play .roce-l{animation:roceL 500ms 150ms cubic-bezier(.3,.7,.2,1) both}
-.play .roce-r{animation:roceR 500ms 150ms cubic-bezier(.3,.7,.2,1) both}
-.play .roce-star{animation:ignite 300ms 650ms cubic-bezier(.2,1.6,.4,1) both}
-@keyframes roceL{from{transform:translateX(-80px) rotate(-6deg)}}
-@keyframes roceR{from{transform:translateX(80px) rotate(6deg)}}
+.fork-twig{opacity:0}
+.play .fork-stem{animation:forkL 450ms 150ms cubic-bezier(.3,.7,.2,1) both}
+.play .fork-twig{animation:forkR 450ms 150ms cubic-bezier(.3,.7,.2,1) both,carveOut 200ms 600ms ease-in forwards}
+.play .fork-hook{animation:carveIn 250ms 600ms cubic-bezier(.2,1.3,.4,1) both}
+.play .fork-dot{animation:ignite 300ms 650ms cubic-bezier(.2,1.6,.4,1) both}
+@keyframes forkL{from{transform:translateX(-60px)}}
+@keyframes forkR{from{transform:translateX(60px);opacity:1}to{opacity:1}}
+@keyframes carveOut{from{opacity:1}to{opacity:0}}
+@keyframes carveIn{from{transform:scale(.2);opacity:0}}
 .reduced.play .reveal *{animation:none!important}
 .reduced.play .reveal,.reduced.play .reveal__title{animation:fade 200ms ease-out both}
 @keyframes fade{from{opacity:0}}
@@ -133,37 +138,38 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
   <button class="ch-btn ch-btn--secondary theme" id="theme" type="button">Ver en grafito</button>
   <div class="hero__inner">
     <div class="hero__mark" aria-hidden="true">{{mark-nucleus}}</div>
-    <h1>Dos ramitas que se cruzan</h1>
-    <p>La identidad visual de Lumbre sale del cuervo de Nueva Caledonia, que hace herramientas con ramitas. Cada idea que guardás es un hallazgo, una ramita; todas juntas, tu Colección; y la chispa del día salta cuando dos ramitas de mundos distintos se cruzan. Con chispas se hace la lumbre.</p>
+    <h1>Dos ramitas que hacen gancho</h1>
+    <p>La identidad visual de Lumbre sale del cuervo de Nueva Caledonia, que hace herramientas con ramitas. Cada idea que guardás es un hallazgo, una ramita; todas juntas, tu Colección. Cada día, dos ramitas de mundos distintos se juntan en un nudo y del nudo se talla el gancho del día, como hace el cuervo con una horquilla.</p>
   </div>
 </header>
 <main>
 
 <h2>La idea</h2>
-<p class="lead">Recombinar ideas es tomar algo que sirve en un mundo y llevarlo a otro. El cuervo de Nueva Caledonia hace algo parecido con lo que encuentra: talla ganchos en ramitas y, en experimentos, unió piezas que solas no alcanzaban (la tabla con fuentes está en <code>exploraciones/universo-cuervo/</code>). Lumbre lo vuelve una sola metáfora, sostenida en todo el producto: la interfaz habla de hallazgos, de tu Colección y de Proyectos, y la chispa salta en el roce de dos ramitas.</p>
+<p class="lead">Recombinar ideas es tomar algo que sirve en un mundo y llevarlo a otro. El cuervo de Nueva Caledonia hace algo parecido con lo que encuentra: elige una horquilla, corta una de las ramitas debajo del nudo y talla la madera de la unión hasta dejar un gancho (Hunt y Gray 2004; Klump et al. 2015). Las fuentes están en <code>exploraciones/universo-cuervo/investigacion.md</code>. Lumbre lo vuelve una sola metáfora, sostenida en todo el producto: la interfaz habla de hallazgos, de tu Colección, de Proyectos y del gancho del día.</p>
 <div class="grid">
   <div class="card"><dl class="map">
     <dt>Hallazgo</dt><dd>la idea que guardás: una <b>ramita</b>.</dd>
     <dt>Colección</dt><dd>todos tus hallazgos.</dd>
-    <dt>Chispa</dt><dd>lo que salta en el <b>roce</b> de dos ramitas de mundos distintos.</dd>
+    <dt>Gancho</dt><dd>la idea del día: dos ramitas de mundos distintos que se juntan en la <b>horquilla</b>; del nudo se talla el gancho. Se dice "hacer gancho".</dd>
     <dt>Conceptualizar</dt><dd>el cuervo <b>picotea</b> hasta sacar los hallazgos.</dd>
-    <dt>Proyecto</dt><dd>hallazgos y chispas juntos para algo: la <b>herramienta con gancho</b>.</dd>
+    <dt>Proyecto</dt><dd>hallazgos y ganchos juntos para algo: la <b>herramienta escalonada</b> de pandano.</dd>
+    <dt>Anteriores</dt><dd>la <b>hoja de pandano</b>: cada gancho hecho deja su negativo.</dd>
   </dl></div>
-  <div class="card"><h3>Por qué funciona</h3><p>La identidad anterior era una neurona: hablaba de lo que pasa en la cabeza. El cuervo habla de lo que hace el usuario con Lumbre: junta material, lo combina y arma algo que sirve. La luz no desaparece: sigue en la chispa rosa y en el ojo del cuervo, siempre sobre negro. El cuervo no tiene nombre.</p></div>
+  <div class="card"><h3>Por qué funciona</h3><p>La identidad anterior era una neurona: hablaba de lo que pasa en la cabeza. El cuervo habla de lo que hace el usuario con Lumbre: junta material, lo combina y arma algo que sirve. Lumbre se queda como nombre: lo une la luz, que sigue en el ojo rosa del cuervo y en el nudo del gancho, siempre sobre negro. El cuervo no tiene nombre.</p></div>
   <div class="card no"><h3>Lo que no decimos</h3><p>Del cuervo real solo contamos lo que tiene fuente. No decimos que junta cosas brillantes, que enseña a sus crías, que se reconoce en el espejo ni que hace fuego. El ladeo de cabeza es nuestro gesto para "algo nuevo": no decimos que el cuervo lo haga así.</p></div>
 </div>
 
 <h2>Pestañas</h2>
 <p class="lead">Íconos propios en la barra, en plantilla como un SF Symbol. Perfil y Capturar siguen con los símbolos del sistema.</p>
 <div class="grid">
-  <div class="card"><div class="fig"><div style="width:72px">{{tab-cuervo}}</div></div><h3>Hoy</h3><p>La cabeza del cuervo: la chispa del día.</p></div>
+  <div class="card"><div class="fig"><div style="width:72px">{{tab-cuervo}}</div></div><h3>Hoy</h3><p>La cabeza del cuervo: el gancho del día.</p></div>
   <div class="card"><div class="fig"><div style="width:72px">{{tab-ramitas}}</div></div><h3>Colección</h3><p>Tres ramitas: todo lo que guardaste.</p></div>
-  <div class="card"><div class="fig"><div style="width:72px">{{tab-gancho}}</div></div><h3>Proyectos</h3><p>La herramienta con gancho: hallazgos que ya sirven para algo.</p></div>
+  <div class="card"><div class="fig"><div style="width:72px">{{tab-escalonada}}</div></div><h3>Proyectos</h3><p>La herramienta escalonada que el cuervo corta del borde de una hoja de pandano: un proyecto avanza por pasos.</p></div>
   <div class="card"><div class="fig"><svg viewBox="0 0 25 25" width="72" height="72" aria-hidden="true"><circle cx="12.5" cy="12.5" r="11" fill="currentColor"/><circle cx="12.5" cy="9.6" r="4" fill="var(--surface)"/><path d="M5.2 20.2c1.6-3.2 4.2-4.6 7.3-4.6s5.7 1.4 7.3 4.6" fill="var(--surface)"/></svg></div><h3>Perfil</h3><p>Una persona (<code>person.crop.circle</code>). Ya no lleva el cerebro.</p></div>
 </div>
 
 <h2>Símbolo</h2>
-<p class="lead">Un cuervo de Nueva Caledonia de perfil, negro y plano, con el ojo en <code>spark</code>. Es el ave que talla ganchos en ramitas: convierte lo que encuentra en algo que sirve, como cada chispa. El wordmark no cambia: "Lumbre" en Fraunces seguido del punto <code>spark</code>. Junto al wordmark el ojo va calado, para que el punto sea el único rosa.</p>
+<p class="lead">Un cuervo de Nueva Caledonia de perfil, negro y plano, con el ojo en <code>spark</code>. Es el ave que talla ganchos en ramitas: convierte lo que encuentra en algo que sirve, como cada gancho. El pico es de cincel, casi recto arriba y con la mandíbula de abajo que sube hacia la punta, como el de la especie (Kenward 2004; Matsui 2016): es lo que lo separa de un cuervo cualquiera. El wordmark no cambia: "Lumbre" en Fraunces seguido del punto <code>spark</code>. Junto al wordmark el ojo va calado, para que el punto sea el único rosa.</p>
 <div class="lockups">{{lockup-dark}}{{lockup-light}}</div>
 <div class="grid" style="margin-top:16px">
   <div class="card"><div class="fig" style="padding:24px 40px">{{mark}}</div><h3>Símbolo</h3><p>Para el wordmark, el splash y la web. Siempre mirando hacia la izquierda, con la palabra a su derecha. Mínimo 24px de alto.</p></div>
@@ -178,7 +184,7 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 <div class="grid">
   <div class="card"><h3>Ramas que se afinan</h3><p>Cada rama nace gruesa en el cuerpo y termina fina o en un botón redondo. Nunca hay un trazo de grosor constante.</p></div>
   <div class="card"><h3>Uniones blandas, contorno en tramos rectos</h3><p>Donde una rama se une a otra, la curva es suave. El borde exterior está hecho de segmentos rectos cortos, como un recorte en papel. Es la marca de la casa.</p></div>
-  <div class="card"><h3>Solo rellenos planos</h3><p>Sin degradés, sin brillos, sin contornos. La profundidad sale del cambio de color entre el fondo y lo protagonista. El único resplandor permitido es <code>glow-spark</code>, en el roce.</p></div>
+  <div class="card"><h3>Solo rellenos planos</h3><p>Sin degradés, sin brillos, sin contornos. La profundidad sale del cambio de color entre el fondo y lo protagonista. El único resplandor permitido es <code>glow-spark</code>, en el nudo del gancho.</p></div>
 </div>
 
 <h2>Color en la ilustración</h2>
@@ -186,56 +192,58 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 <div class="swatches">
   <div class="sw"><i style="background:var(--surface-alt)"></i><b>Fondo</b><code>surface-alt</code><span>La rama del splash y las ramitas caídas de los encabezados.</span></div>
   <div class="sw"><i style="background:var(--border)"></i><b>Suelo</b><code>border</code><span>La línea del suelo en los estados vacíos; las ramitas que faltan.</span></div>
-  <div class="sw"><i style="background:var(--ink)"></i><b>Protagonista</b><code>ink</code><span>El cuervo, las ramitas del roce y el símbolo.</span></div>
-  <div class="sw"><i style="background:var(--border-strong)"></i><b>Dormido</b><code>border-strong</code><span>La cabeza del contador cuando no hay chispa.</span></div>
-  <div class="sw"><i style="background:var(--spark)"></i><b>Chispa</b><code>spark</code><span>El ojo del cuervo y la estrella del roce. Siempre sobre negro, uno por pantalla.</span></div>
+  <div class="sw"><i style="background:var(--ink)"></i><b>Protagonista</b><code>ink</code><span>El cuervo, la horquilla y el gancho, y el símbolo.</span></div>
+  <div class="sw"><i style="background:var(--border-strong)"></i><b>Dormido</b><code>border-strong</code><span>La cabeza del contador cuando no hay gancho. La hoja de pandano.</span></div>
+  <div class="sw"><i style="background:var(--spark)"></i><b>Rosa</b><code>spark</code><span>El ojo del cuervo y el nudo del gancho. Siempre sobre negro, uno por pantalla.</span></div>
 </div>
 
-<h2>El roce</h2>
-<p class="lead">Dos ramitas de mundos distintos que se cruzan; en el cruce salta la chispa. Reemplaza a la sinapsis en la chispa del día, el reveal, el widget y la tarjeta para compartir. Mismo lienzo de 3:1.</p>
+<h2>La horquilla</h2>
+<p class="lead">Dos ramitas de mundos distintos se juntan en un nudo; del nudo se talla el gancho. Un hallazgo es el mango y el otro se vuelve el gancho. Reemplaza al roce (y antes, a la sinapsis) en el gancho del día, el reveal, el widget y la tarjeta para compartir. Mismo lienzo de 3:1.</p>
 <div class="grid">
-  <div class="card"><div class="fig">{{roce}}</div><h3>Encendido</h3><p>Ramitas en <code>ink</code>, estrella en <code>spark</code> justo en el cruce.</p></div>
-  <div class="card"><div class="fig">{{roce-off}}</div><h3>En espera</h3><p>Cada ramita en su mitad, buscándose. Para la chispa lista sin encender y la cuenta regresiva.</p></div>
+  <div class="card"><div class="fig">{{fork-done}}</div><h3>Hecho</h3><p>El mango y el gancho en <code>ink</code>; el rosa en el nudo, sobre negro.</p></div>
+  <div class="card"><div class="fig">{{fork-off}}</div><h3>En espera</h3><p>Cada ramita en su lado, todavía sin nudo. Para el gancho listo sin hacer y la cuenta regresiva.</p></div>
+  <div class="card no"><h3>Lo que no es</h3><p>No es fuego ni una chispa: el cuervo no hace fuego. Tampoco es la pesca de la larva, que queda fuera del producto por ahora.</p></div>
 </div>
 
 <h2>El cuervo y la ramita</h2>
-<p class="lead">El cuervo es el único personaje. Aparece entero en los estados vacíos y en avisos de una vez; en el contador de Hoy y en el widget, solo la cabeza. La ramita es el hallazgo: el nodo de cada fila de la Colección.</p>
+<p class="lead">El cuervo es el único personaje. Aparece entero en los estados vacíos y en avisos de una vez; en el contador de Hoy y en el widget, solo la cabeza. La ramita es el hallazgo: el nodo de cada fila de la Colección. La hoja de pandano es el historial.</p>
 <div class="grid">
   <div class="card"><div class="fig"><div style="width:120px">{{crow-full}}</div></div><h3>El cuervo</h3><p>De perfil, mirando a la izquierda, con el ojo en <code>spark</code>. La cabeza va aparte para poder ladearse y picotear sobre el cuello.</p></div>
-  <div class="card"><div class="fig"><div style="display:flex;gap:24px;align-items:center"><div style="width:40px">{{crow-awake}}</div><div style="width:40px">{{crow-asleep}}</div></div></div><h3>El contador</h3><p>Ojo rosa si hay chispa para encender (parpadea una vez); gris y con el ojo cerrado si ya la usaste.</p></div>
-  <div class="card"><div class="fig"><div style="width:44px">{{twig-icon}}</div></div><h3>La ramita</h3><p>Cada hallazgo. En gris, las que faltan para la chispa extra.</p></div>
+  <div class="card"><div class="fig"><div style="display:flex;gap:24px;align-items:center"><div style="width:40px">{{crow-awake}}</div><div style="width:40px">{{crow-asleep}}</div></div></div><h3>El contador</h3><p>Ojo rosa si hay un gancho para hacer (parpadea una vez); gris y con el ojo cerrado si ya lo hiciste.</p></div>
+  <div class="card"><div class="fig"><div style="width:44px">{{twig-icon}}</div></div><h3>La ramita</h3><p>Cada hallazgo. En gris, las que faltan para el gancho extra.</p></div>
+  <div class="card"><div class="fig">{{leaf}}</div><h3>La hoja de pandano</h3><p>Arriba de Anteriores. Cuando el cuervo arranca una herramienta escalonada de la hoja, deja su negativo, que dura años (Hunt 2000). Cada gancho hecho es un negativo más, hasta siete.</p></div>
 </div>
 
 <h2>Fondos</h2>
 <div class="grid">
   <div class="card"><h3>Dónde va</h3><ul><li>Splash y onboarding: <b>la rama</b>, a pantalla completa.</li><li>Pantallas principales: <b>ramitas caídas</b> en una franja arriba, detrás del título, que se desvanece hacia el contenido.</li><li>La tarjeta para compartir.</li></ul></div>
-  <div class="card no"><h3>Dónde no</h3><ul><li>A pleno detrás de listas, formularios o texto corrido.</li><li>Compitiendo con el cuervo o el roce: el fondo nunca es contenido.</li><li>Animado: el fondo es estático.</li></ul></div>
+  <div class="card no"><h3>Dónde no</h3><ul><li>A pleno detrás de listas, formularios o texto corrido.</li><li>Compitiendo con el cuervo o la horquilla: el fondo nunca es contenido.</li><li>Animado: el fondo es estático.</li></ul></div>
 </div>
 
 <h2>Movimiento</h2>
-<p class="lead">El reveal de 900ms es el roce: las dos ramitas entran desde los costados, se deslizan hasta cruzarse y en el cruce salta la chispa. El háptico <code>.success</code> (iOS) / <code>CONFIRM</code> (Android) cae justo cuando se enciende la estrella.</p>
+<p class="lead">El reveal de 900ms es la horquilla: las dos ramitas entran desde los costados y se juntan en el nudo; la de la derecha se vuelve el gancho y el nudo se pone rosa. El háptico <code>.success</code> (iOS) / <code>CONFIRM</code> (Android) cae justo cuando aparece el rosa.</p>
 <div class="grid">
   <div class="card" style="grid-column:1/-1">
     <div class="stage" id="stage">
       <div class="reveal">
         <div class="ch-spark__atom a">Medios<b>Formato podcast</b></div>
-        <div class="reveal__syn" aria-hidden="true">{{roce}}</div>
+        <div class="reveal__syn" aria-hidden="true">{{fork}}</div>
         <div class="ch-spark__atom b">Historia<b>Ruinas romanas</b></div>
       </div>
       <p class="reveal__title">Podcast × ruinas</p>
-      <div class="ctrls"><button class="ch-btn ch-btn--primary" id="play" type="button">Encender</button><button class="ch-btn ch-btn--secondary" id="reduce" type="button" aria-pressed="false">Reducir movimiento: no</button></div>
+      <div class="ctrls"><button class="ch-btn ch-btn--primary" id="play" type="button">Hacé gancho</button><button class="ch-btn ch-btn--secondary" id="reduce" type="button" aria-pressed="false">Reducir movimiento: no</button></div>
       <div class="timeline">
         <b>0–250ms</b><span>Los dos hallazgos entran desde los costados.</span>
-        <b>150–650ms</b><span>Las ramitas se deslizan, cada una desde su borde, hasta cruzarse.</span>
-        <b>650ms</b><span>La estrella se enciende en el cruce con <code>glow-spark</code> y el háptico.</span>
-        <b>650–900ms</b><span>Sube el título de la chispa.</span>
+        <b>150–600ms</b><span>Las ramitas se deslizan, cada una desde su borde, hasta juntarse en el nudo.</span>
+        <b>600–850ms</b><span>Se talla el gancho: la ramita de la derecha se vuelve gancho; el rosa aparece en el nudo con el háptico.</span>
+        <b>650–900ms</b><span>Sube el título del gancho.</span>
         <b>Reducido</b><span>Todo aparece con un fundido de 200ms, sin desplazamiento.</span>
       </div>
     </div>
   </div>
-  <div class="card"><h3>Los gestos del cuervo</h3><ul><li><b>Ladeo</b>: algo nuevo. La cabeza gira unos 11° sobre el cuello y vuelve, una vez.</li><li><b>Picoteo</b>: cargando. Baja la cabeza en un ciclo de 1,1s.</li><li><b>Parpadeo</b> del ojo rosa: hay una chispa lista. Una vez.</li><li><b>Pisar la ramita</b>: guardado. El cuervo baja sobre la ramita en el aviso de "Guardado", como guarda su herramienta bajo la pata entre un uso y otro.</li></ul><p>De a uno por vez. Con Reducir movimiento, ninguno.</p></div>
+  <div class="card"><h3>Los gestos del cuervo</h3><ul><li><b>Ladeo</b>: algo nuevo. La cabeza gira unos 11° sobre el cuello y vuelve, una vez.</li><li><b>Picoteo</b>: cargando. Baja la cabeza en un ciclo de 1,1s.</li><li><b>Parpadeo</b> del ojo rosa: hay un gancho listo. Una vez.</li><li><b>Pisar la ramita</b>: guardado. El cuervo baja sobre la ramita en el aviso de "Guardado", como guarda su herramienta bajo la pata entre un uso y otro.</li></ul><p>De a uno por vez. Con Reducir movimiento, ninguno.</p></div>
   <div class="card"><div class="fig"><div class="loader"><div style="width:52px">{{crow-full}}</div><p>Conceptualizando…</p></div></div><h3>El picoteo</h3><p>Indicador de carga propio para conceptualizar: el cuervo picotea sobre una línea de suelo. Para el resto de las cargas, el spinner del sistema. Con Reducir movimiento queda quieto y el texto alcanza.</p></div>
-  <div class="card"><h3>Lo que no se mueve</h3><p>La navegación, los sheets y las transiciones siguen siendo las del sistema. Los fondos son estáticos. El único momento coreografiado sigue siendo uno: la chispa.</p></div>
+  <div class="card"><h3>Lo que no se mueve</h3><p>La navegación, los sheets y las transiciones siguen siendo las del sistema. Los fondos son estáticos. El único momento coreografiado sigue siendo uno: hacer gancho.</p></div>
 </div>
 
 <h2>Estados vacíos</h2>
@@ -243,7 +251,7 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 <div class="grid">
   <div class="card empty"><div>{{scene-collection}}</div><h3>Colección vacía</h3><p>El cuervo solo en el suelo, ladeando la cabeza. Guardá una frase, un link o una nota de voz para tener material que conectar.</p></div>
   <div class="card empty"><div>{{scene-projects}}</div><h3>Sin proyectos</h3><p>El cuervo con tres ramitas sueltas. Un proyecto junta las ideas que querés llevar adelante.</p></div>
-  <div class="card empty"><div>{{scene-before}}</div><h3>Antes de la chispa</h3><p>El cuervo dormido junto a dos ramitas. Tu próxima chispa se enciende mañana a las 8:00.</p></div>
+  <div class="card empty"><div>{{scene-before}}</div><h3>Antes del gancho</h3><p>El cuervo dormido junto a dos ramitas. Tu próximo gancho llega mañana a las 8:00.</p></div>
   <div class="card empty"><div>{{scene-offline}}</div><h3>Sin conexión</h3><p>Ramitas partidas. Lo que guardes ahora se sube cuando vuelva la conexión.</p></div>
 </div>
 
@@ -253,19 +261,19 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
   <div><div class="phone"><div class="splash"><div class="net" aria-hidden="true">{{branch-tall}}</div><div class="wm">{{mark-nucleus}}</div></div></div><p class="phone__cap">Splash</p></div>
   <div><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="today">
     <div class="today__head"><div class="net" aria-hidden="true">{{twigs-quiet}}</div><h1>Hoy</h1><p>Martes 13 de octubre</p></div>
-    <article class="ch-spark"><div class="pair"><div class="ch-spark__atom">Medios<b>Formato podcast</b></div><div class="today__roce">{{roce}}</div><div class="ch-spark__atom">Historia<b>Ruinas romanas</b></div></div>
+    <article class="ch-spark"><div class="pair"><div class="ch-spark__atom">Medios<b>Formato podcast</b></div><div class="today__fork">{{fork-done}}</div><div class="ch-spark__atom">Historia<b>Ruinas romanas</b></div></div>
       <h3>Podcast × ruinas</h3><p>Grabá cada episodio en un sitio histórico distinto y dejá que el lugar marque el tema.</p>
       <div class="ch-spark__actions"><button class="ch-btn ch-btn--primary" type="button">Guardar idea</button><button class="ch-btn ch-btn--secondary" type="button">Planificar</button></div></article>
   </div></div><p class="phone__cap">Hoy</p></div>
   <div><div class="phone" data-share><div class="share"><div class="net" aria-hidden="true">{{branch-tall}}</div><div class="share__body">
-    <div class="share__syn">{{roce}}</div><h3>Podcast × ruinas</h3><p>Grabá cada episodio en un sitio histórico distinto y dejá que el lugar marque el tema.</p>
+    <div class="share__syn">{{fork-done}}</div><h3>Podcast × ruinas</h3><p>Grabá cada episodio en un sitio histórico distinto y dejá que el lugar marque el tema.</p>
     <div class="share__brand"><span>{{mark}}</span><span>Lumbre<i>.</i></span></div></div></div></div><p class="phone__cap">Tarjeta para compartir (historia 1080×1920)</p></div>
 </div>
 
 <h2>Qué cambia y qué no</h2>
 <div class="grid">
-  <div class="card"><h3>Cambia (del mundo neuronal al cuervo)</h3><ul><li>Símbolo: de neurona a cuervo de Nueva Caledonia.</li><li>Vocabulario: hallazgo, Colección y Proyectos.</li><li>La sinapsis pasa a ser el roce de dos ramitas.</li><li>Contador de Hoy: la cabeza del cuervo.</li><li>Hallazgos colgados de ramitas en las listas.</li><li>Carga: el picoteo, en vez del impulso por un axón.</li><li>Fondos: la rama y las ramitas caídas.</li><li>Estados vacíos: escenas del cuervo.</li><li>Pestañas: cabeza, ramitas y gancho; Perfil sin cerebro.</li></ul></div>
-  <div class="card"><h3>No cambia</h3><ul><li>La paleta "Gris neurona": gris, negro y un solo color, el rosa chispa, siempre apoyado en negro.</li><li>Los nombres de los tokens semánticos (bg, surface, ink, accent…).</li><li>Fraunces + fuente del sistema.</li><li>Una sola chispa por pantalla, y la estrella de cuatro puntas.</li><li>Navegación y controles del sistema.</li><li>La voz: se "conceptualiza" y se "enciende".</li><li>En el código, los nombres de los componentes (<code>Synapse</code>, <code>MiniNeuron</code>…): con el flag <code>crow_world</code> dibujan el cuervo; apagado, la identidad neuronal de respaldo.</li></ul></div>
+  <div class="card"><h3>Cambia (del mundo neuronal al cuervo)</h3><ul><li>Símbolo: de neurona a cuervo de Nueva Caledonia.</li><li>Vocabulario: hallazgo, Colección y Proyectos.</li><li>La sinapsis pasa a ser la horquilla: dos ramitas que hacen gancho (antes, el roce).</li><li>La chispa pasa a ser el gancho, y "encender", "hacer gancho".</li><li>El pico del cuervo pasa a ser de cincel.</li><li>Anteriores: la hoja de pandano.</li><li>Contador de Hoy: la cabeza del cuervo.</li><li>Hallazgos colgados de ramitas en las listas.</li><li>Carga: el picoteo, en vez del impulso por un axón.</li><li>Fondos: la rama y las ramitas caídas.</li><li>Estados vacíos: escenas del cuervo.</li><li>Pestañas: cabeza, ramitas y herramienta escalonada; Perfil sin cerebro.</li></ul></div>
+  <div class="card"><h3>No cambia</h3><ul><li>La paleta "Gris neurona": gris, negro y un solo color, el rosa <code>spark</code>, siempre apoyado en negro.</li><li>El nombre Lumbre.</li><li>Los nombres de los tokens semánticos (bg, surface, ink, accent…).</li><li>Fraunces + fuente del sistema.</li><li>Un solo rosa por pantalla.</li><li>Navegación y controles del sistema.</li><li>La voz: se "conceptualiza".</li><li>En el código, los nombres de los componentes (<code>Synapse</code>, <code>MiniNeuron</code>…): con el flag <code>crow_world</code> dibujan el cuervo (y con <code>fork_hook</code>, la horquilla); apagado, la identidad neuronal de respaldo.</li></ul></div>
 </div>
 
 <h2>Archivos</h2>
@@ -275,6 +283,7 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
   <li><code>logo/lumbre-logo-dark.svg</code>, <code>-light.svg</code>: wordmark</li>
   <li><code>logo/lumbre-app-icon.svg</code>, <code>-mono.svg</code>: ícono</li>
   <li><code>../exploraciones/universo-cuervo/</code>: la propuesta del mundo del cuervo, con las fuentes y los gestos animados</li>
+  <li><code>../exploraciones/universo-cuervo-2/</code>: la horquilla, la pesca, el plumaje y la hoja de pandano</li>
   <li><code>identidad/sinapsis.svg</code>, <code>red-*.svg</code>, <code>estado-*.svg</code>: piezas del mundo neuronal, de respaldo (flag <code>crow_world</code> apagado)</li>
   <li><code>identidad/generar.py</code>: genera todo lo anterior</li>
 </ul>

@@ -1,4 +1,4 @@
-"""Genera la identidad de Lumbre: el cuervo (logo, ícono y el mundo del cuervo: roce, ramitas, escenas y pestañas)
+"""Genera la identidad de Lumbre: el cuervo (logo, ícono y el mundo del cuervo: horquilla, gancho, ramitas, hoja, escenas y pestañas)
 y, de respaldo con el flag `crow_world` apagado, el mundo neuronal (sinapsis, red e ilustraciones).
 
 Uso (requiere shapely 2, fonttools, uharfbuzz y pillow):
@@ -137,9 +137,11 @@ def neuron_compact():
 
 # El cuervo de Nueva Caledonia, de perfil y mirando a la izquierda (plan.md §3, decidido el 2026-12-30).
 # Borrador en design/exploraciones/opciones-cuervo/. Lienzo de 120.
-CROW = ("M12 40 C20 37 30 33 38 31 C42 24 52 21 60 25 C66 29 68 36 70 44 "
+# Pico de cincel (paso 95d): el culmen casi recto y la mandíbula de abajo más gruesa, con el borde que sube
+# hacia la punta, como el pico real de la especie (Kenward 2004; Matsui 2016).
+CROW = ("M11 41 L38 31 C42 24 52 21 60 25 C66 29 68 36 70 44 "
         "C76 56 84 66 92 76 L112 96 L106 101 L86 86 C80 92 74 96 66 98 "
-        "C52 98 44 88 42 76 C41 64 42 54 44 47 C38 44 30 43 22 42 C18 42 14 41 12 40 Z")
+        "C52 98 44 88 42 76 C41 64 42 54 44 48 C38 48 30 47.5 23 46 C18 45 14 43.5 11 41 Z")
 CROW_EYE, CROW_EYE_R = (51, 32), 3.4
 
 
@@ -505,8 +507,10 @@ def tab_icons():
                        for L, dx, dy in [(64, 6, -22), (84, 0, 0), (58, 14, 22)]], 1.0, 0.4)
     gancho = place(organic([taper([(0, 0), (60, -2), (100, 0)], 10, 7), Point(52, -1).buffer(8, 8),
                             taper([(100, 0), (110, -1), (114, -10), (108, -19)], 7, 5)], 1.5, 0.4), -45, 0, 0)
+    # Paso 95d: "gancho" nombra a la idea del día, así que Proyectos pasa a la herramienta escalonada de pandano.
+    escalonada = place(stepped_tool(), -45, 0, 0)
     return {"tab-hoy": hoy, "tab-red": red, "tab-circuitos": circuito,
-            "tab-cuervo": cabeza, "tab-ramitas": ramitas, "tab-gancho": gancho}
+            "tab-cuervo": cabeza, "tab-ramitas": ramitas, "tab-gancho": gancho, "tab-escalonada": escalonada}
 
 
 def export_tab_icons():
@@ -539,9 +543,10 @@ def write_previews(frag):
     head = ('<!doctype html><html data-theme="light"><head><link rel="stylesheet" href="../../tokens.css">'
             '<link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>{t}</title></head><body>\n')
     # Mundo del cuervo (paso 95c): los componentes conservan su nombre y dibujan el roce, la ramita y el cuervo.
-    syn = frag["roce"].replace("<svg ", '<svg class="ch-syn" aria-hidden="true" ', 1)
-    syn_full = frag["roce"].replace("<svg ", '<svg class="ch-syn-full" aria-hidden="true" ', 1)
-    syn_off = frag["roce-off"].replace("<svg ", '<svg class="ch-syn" aria-hidden="true" ', 1)
+    # Paso 95d: la horquilla y el gancho reemplazan al roce.
+    syn = frag["fork-done"].replace("<svg ", '<svg class="ch-syn" aria-hidden="true" ', 1)
+    syn_full = frag["fork-done"].replace("<svg ", '<svg class="ch-syn-full" aria-hidden="true" ', 1)
+    syn_off = frag["fork-off"].replace("<svg ", '<svg class="ch-syn" aria-hidden="true" ', 1)
     twig_i = frag["twig-icon"].replace("<svg ", '<svg class="mini" ', 1)
     twig_dim = frag["twig-icon"].replace("<svg ", '<svg class="mini mini-dim" ', 1)
     head_on = frag["crow-awake"].replace("<svg ", '<svg class="mini" ', 1)
@@ -558,9 +563,9 @@ def write_previews(frag):
             '</article></div>')),
         "SparkMeter": ('<!-- @dsCard group="Contenido" height=180 -->', (
             '<div class="ch-pad ch-col">'
-            f'<div class="ch-mline">{head_on}<div><b>1 chispa para encender</b><span>Se recarga mañana a las 08:00</span></div>'
-            f'<div class="x" aria-label="1 de 3 hallazgos para la próxima chispa extra">{twig_i}{twig_dim}{twig_dim}</div></div>'
-            f'<div class="ch-mline">{head_off}<div><b>Usaste las chispas de hoy</b><span>Guardá 2 hallazgos para ganar 1 extra</span></div></div>'
+            f'<div class="ch-mline">{head_on}<div><b>1 gancho para hacer</b><span>Se recarga mañana a las 08:00</span></div>'
+            f'<div class="x" aria-label="1 de 3 hallazgos para el próximo gancho extra">{twig_i}{twig_dim}{twig_dim}</div></div>'
+            f'<div class="ch-mline">{head_off}<div><b>Hiciste los ganchos de hoy</b><span>Guardá 2 hallazgos para ganar 1 extra</span></div></div>'
             '</div>')),
         "ConceptCard": ('<!-- @dsCard group="Contenido" height=260 -->', (
             '<div class="ch-pad"><ol class="ch-axon">'
@@ -569,7 +574,7 @@ def write_previews(frag):
             '</ol></div>')),
         "Synapse": ('<!-- @dsCard group="Identidad" height=120 -->', (
             '<div class="ch-pad" style="align-items:center;gap:var(--space-8)">'
-            f'<div class="ch-col"><span class="ch-lbl">Encendido</span>{syn.replace("ch-syn", "ch-syn ch-syn--lg")}</div>'
+            f'<div class="ch-col"><span class="ch-lbl">Hecho</span>{syn.replace("ch-syn", "ch-syn ch-syn--lg")}</div>'
             f'<div class="ch-col"><span class="ch-lbl">En espera</span>{syn_off.replace("ch-syn", "ch-syn ch-syn--lg")}</div>'
             '</div>')),
         "ImpulseLoader": ('<!-- @dsCard group="Identidad" height=120 -->', (
@@ -579,7 +584,7 @@ def write_previews(frag):
             f'<div class="ch-empty">{frag["scene-collection"]}<b>Todavía no hay hallazgos</b>'
             '<span>Guardá una frase, un link o una nota de voz para tener material que combinar.</span></div>'
             f'<div class="ch-empty">{frag["scene-before"]}<b>Hoy no encontramos un buen par</b>'
-            '<span>Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan las mejores chispas.</span></div>'
+            '<span>Guardá hallazgos de otros temas. Los mundos distintos hacen los mejores ganchos.</span></div>'
             f'<div class="ch-empty">{frag["scene-offline"]}<b>Sin conexión</b><span>Revisá tu conexión y probá de nuevo.</span></div>'
             f'<div class="ch-empty">{frag["scene-projects"]}<b>Todavía no hay proyectos</b>'
             '<span>Un proyecto junta las ideas que querés llevar adelante.</span></div>'
@@ -596,7 +601,7 @@ def write_previews(frag):
               '<path d="M5.2 20.2c1.6-3.2 4.2-4.6 7.3-4.6s5.7 1.4 7.3 4.6" fill="var(--surface)"/></svg>')
     plus = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>'
     items = (f'<span class="ch-nav__i is-on">{icon("tab-cuervo")}Hoy</span><span class="ch-nav__i">{icon("tab-ramitas")}Colección</span>'
-             f'<span class="ch-nav__i">{icon("tab-gancho")}Proyectos</span><span class="ch-nav__i">{perfil}Perfil</span>')
+             f'<span class="ch-nav__i">{icon("tab-escalonada")}Proyectos</span><span class="ch-nav__i">{perfil}Perfil</span>')
     stage = '<div class="ch-stage"><div class="ch-stage__bg"><div></div><div></div><div></div></div><div class="ch-float">'
     pages["NavBar"] = ('<!-- @dsCard group="Navegación" height=400 -->', (
         '<div class="ch-pad ch-col">\n<p class="ch-lbl">iOS: tab bar flotante de Liquid Glass + botón Capturar separado</p>\n'
@@ -715,6 +720,83 @@ def crow_world(art, extras, frag):
     frag["scene-before"] = scene("sceneBeforeSpark", extras["sceneCrowBeforeSpark"], asleep=True)
     frag["scene-offline"] = scene("sceneOffline", extras["sceneCrowOffline"])
     frag["scene-projects"] = scene("sceneProjects", extras["sceneCrowProjects"])
+
+
+# ---------- la horquilla y el gancho (paso 95d; plan.md §3, "La horquilla y el gancho") ----------
+
+KNOT = (150, 40)  # el nudo de la horquilla, en el lienzo de 240 × 80
+
+
+def fork_parts():
+    """La horquilla: el mango (un hallazgo), la otra ramita que llega al nudo y el gancho tallado en el nudo.
+
+    El cuervo elige una horquilla, corta una de las ramitas debajo del nudo y talla la madera de la unión
+    hasta dejar el gancho (Hunt y Gray 2004; Klump et al. 2015). Lienzo de 240 × 80, nudo en KNOT.
+    """
+    kx, ky = KNOT
+    knot = Point(KNOT).buffer(8.5, 14)
+    stem = organic([taper([(14, 60), (80, 50), (kx - 2, ky + 1)], 9.5, 7.5), knot], 1.2, 0.3)
+    other = organic([taper([(232, 74), (190, 58), (kx + 2, ky + 1)], 5, 7.5)], 1.2, 0.3)
+    curve = sample_path(f"M{kx} {ky} C{kx + 18} {ky - 18} {kx + 42} {ky - 26} {kx + 52} {ky - 16} "
+                        f"C{kx + 60} {ky - 8} {kx + 56} {ky + 4} {kx + 44} {ky + 7}", steps=16)
+    hook = organic([taper(curve, 8.6, 4.0)], 1.0, 0.05)
+    return stem, other, hook
+
+
+def stepped_tool():
+    """La herramienta escalonada que el cuervo corta del borde de una hoja de pandano: ancha en la base y
+    angosta en la punta, en escalones (Hunt 1996; Hunt y Gray 2004). Largo 100, de base a punta."""
+    pts = [(0, 0), (100, 0), (100, 9), (68, 9), (68, 18), (36, 18), (36, 27), (0, 27)]
+    return organic([Polygon(pts).buffer(0)], 1.6, 0.2)
+
+
+LEAF = (400, 64)
+LEAF_EDGE = 15  # alto del borde de arriba de la hoja entre x = 50 y x = 340
+
+
+def pandanus_leaf():
+    """La hoja de pandano del historial: larga y angosta, en punta a los dos lados. Lienzo de 400 × 64."""
+    outline = Polygon([(4, 34), (40, 22), (120, 16), (220, 14), (320, 16), (372, 22), (398, 30),
+                       (372, 40), (320, 48), (220, 52), (120, 52), (40, 46)])
+    return organic([outline], 1.0, 0.2)
+
+
+def leaf_cut():
+    """El negativo que deja una herramienta escalonada en el borde de la hoja (Hunt 2000): un tramo largo,
+    hondo en la punta ancha y cada vez menos hondo hacia la angosta. Mide 34 de largo; y = 0 es el borde."""
+    pts = [(0, -6), (34, -6), (34, 4), (23, 4), (23, 8), (11, 8), (11, 13), (0, 13)]
+    return organic([Polygon(pts)], 0.8, 0.1)
+
+
+def hook_world(art, extras, frag):
+    """Las formas de la horquilla, el gancho y la hoja para LumbreDesign y la página de identidad."""
+    stem, other, hook = fork_parts()
+    art["forkStem"] = (240, 80, [("active", stem)])
+    art["forkTwig"] = (240, 80, [("active", other)])
+    art["forkHook"] = (240, 80, [("active", hook)])
+    extras["forkKnot"] = f"CGPoint(x: {KNOT[0]}, y: {KNOT[1]})"
+    extras["forkKnotRadius"] = "CGFloat(3.6)"
+    art["pandanusLeaf"] = (LEAF[0], LEAF[1], [("dormant", pandanus_leaf())])
+    # El negativo, en un lienzo de 34 × 20 con el borde de la hoja en y = 6.
+    art["pandanusCut"] = (34, 20, [("active", affine_transform(leaf_cut(), [1, 0, 0, 1, 0, 6]))])
+    # Dónde va cada negativo sobre el borde de arriba, de izquierda a derecha (hasta 7).
+    xs = [62 + i * 40 for i in range(7)]
+    extras["pandanusCutsX"] = "[" + ", ".join(f"CGFloat({x})" for x in xs) + "]"
+    extras["pandanusCutTop"] = f"CGFloat({LEAF_EDGE - 6})"
+
+    knot_dot = f'<circle class="n-spark" cx="{KNOT[0]}" cy="{KNOT[1]}" r="3.6"/>'
+    frag["fork"] = svg(240, 80, f'<g class="fork-stem"><path class="n-active" d="{path_d(stem)}"/></g>'
+                                f'<g class="fork-twig"><path class="n-active" d="{path_d(other)}"/></g>'
+                                f'<g class="fork-hook"><path class="n-active" d="{path_d(hook)}"/></g>'
+                                f'<g class="fork-dot">{knot_dot}</g>')
+    frag["fork-off"] = svg(240, 80, f'<path class="n-active" d="{path_d(stem, -60, 0)}"/>'
+                                    f'<path class="n-active" d="{path_d(other, 40, 0)}"/>')
+    frag["fork-done"] = svg(240, 80, f'<path class="n-active" d="{path_d(unary_union([stem, hook]))}"/>{knot_dot}')
+    cut = leaf_cut()
+    leaf = pandanus_leaf()
+    for x in xs[:4]:
+        leaf = leaf.difference(affine_transform(cut, [1, 0, 0, 1, x, LEAF_EDGE]))
+    frag["leaf"] = svg(LEAF[0], LEAF[1], f'<path class="n-dormant" d="{path_d(leaf)}"/>')
 
 
 def extras_circle(center, radius):
@@ -890,6 +972,7 @@ def main():
         write(OUT / f"{name}.svg", frag[key].replace(">", ">" + ILLU_STYLE, 1))
 
     crow_world(art, extras, frag)
+    hook_world(art, extras, frag)
     write_swift(art, extras)
     for name, preview in export_tab_icons().items():
         frag[name] = preview

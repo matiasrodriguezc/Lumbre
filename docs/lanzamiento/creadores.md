@@ -21,7 +21,7 @@ Acabo de lanzar Lumbre, una app de iPhone que hace algo que vos [hacés / contas
 Te dejo un código de un año de Pro, por si te dan ganas de probarla: [CÓDIGO]
 Se canjea en el App Store › tu foto › Canjear tarjeta o código.
 
-No te pido nada a cambio. Si después de una semana te sirve, me encantaría saber qué chispa te tocó. Y si no, también: me ayuda igual.
+No te pido nada a cambio. Si después de una semana te sirve, me encantaría saber qué gancho te tocó. Y si no, también: me ayuda igual.
 
 [tu nombre] · [link]
 ```
@@ -36,15 +36,15 @@ I just launched Lumbre, an iPhone app that does something you [do / mentioned do
 Here's a code for a year of Pro, in case you want to try it: [CODE]
 Redeem it in the App Store › your photo › Redeem Gift Card or Code.
 
-No strings attached. If it's useful after a week, I'd love to hear which spark you got. If it isn't, I'd love to hear that too.
+No strings attached. If it's useful after a week, I'd love to hear which hook you got. If it isn't, I'd love to hear that too.
 
 [your name] · [link]
 ```
 
 ## Seguimiento
 
-- **Una sola vez**, a los 7 días, y solo si canjearon el código: "¿Te llegó alguna chispa que te sirviera?". Si no canjearon, no se insiste.
-- Si alguien publica: agradecer en público, compartir su post y ofrecerle armar una chispa en vivo con dos ideas suyas.
+- **Una sola vez**, a los 7 días, y solo si canjearon el código: "¿Te llegó algún gancho que te sirviera?". Si no canjearon, no se insiste.
+- Si alguien publica: agradecer en público, compartir su post y ofrecerle armar un gancho en vivo con dos ideas suyas.
 
 ## Planilla
 

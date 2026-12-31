@@ -9,7 +9,7 @@ import WidgetKit
 // Identidad: la chispa del día no va en tarjeta; las dos neuronas a los costados de la sinapsis y el título en
 // Fraunces. El rosa aparece solo en la estrella de la sinapsis (entre las terminales negras) y en el núcleo de la neurona.
 
-/// Widget "Chispa de hoy" en todas sus familias.
+/// Widget "Gancho de hoy" en todas sus familias.
 struct TodaySparkWidgetView: View {
     let state: TodayWidgetState
     let family: WidgetFamily
@@ -46,7 +46,7 @@ struct TodaySparkWidgetView: View {
                     if crowWorld { CrowCounter(isAwake: isSparkLit || state.isPendingSpark) } else { MiniNeuron(isLit: isSparkLit) }
                 }
                     .frame(width: 16, height: 16)
-                WidgetCaption(text: extensionsText("Chispa de hoy"))
+                WidgetCaption(text: extensionsText("Gancho de hoy"))
             }
             smallStatus
             Spacer(minLength: Space.s2)
@@ -69,11 +69,11 @@ struct TodaySparkWidgetView: View {
     private var smallStatus: some View {
         let text: String = switch state {
         case .spark(let snapshot): snapshot.title
-        case .pending, .ready: extensionsText("Tu chispa está lista")
-        case .waiting: extensionsText("Tu próxima chispa")
+        case .pending, .ready: extensionsText("Tu gancho está listo")
+        case .waiting: extensionsText("Tu próximo gancho")
         case .noSpark(true): extensionsText("Faltan hallazgos para conectar")
-        case .noSpark(false): extensionsText("Hoy no salió chispa")
-        case .empty: extensionsText("Tu chispa de hoy")
+        case .noSpark(false): extensionsText("Hoy no salió gancho")
+        case .empty: extensionsText("Tu gancho de hoy")
         }
         return Text(text)
             .font(.footnote.weight(.semibold))
@@ -96,7 +96,7 @@ struct TodaySparkWidgetView: View {
                     NeuronName(concept: snapshot.conceptB, alignment: .trailing)
                 }
             } else {
-                WidgetCaption(text: extensionsText("Chispa de hoy"))
+                WidgetCaption(text: extensionsText("Gancho de hoy"))
                 Synapse(stage)
                     .frame(height: 22)
             }
@@ -117,7 +117,7 @@ struct TodaySparkWidgetView: View {
 
     private var large: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            WidgetCaption(text: extensionsText("Chispa de hoy"))
+            WidgetCaption(text: extensionsText("Gancho de hoy"))
             if let snapshot {
                 HStack(alignment: .top, spacing: Space.s3) {
                     NeuronName(concept: snapshot.conceptA, alignment: .leading)
@@ -153,14 +153,14 @@ struct TodaySparkWidgetView: View {
 
     private var rectangular: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Label(extensionsText("Chispa de hoy"), systemImage: "sparkle")
+            Label(extensionsText("Gancho de hoy"), systemImage: "sparkle")
                 .font(.caption2.weight(.semibold))
                 .widgetAccentable()
             Group {
                 switch state {
                 case .spark(let snapshot): Text(snapshot.title)
-                case .pending: Text(extensionsText("Lista para encender"))
-                case .ready: Text(extensionsText("Ya está lista"))
+                case .pending: Text(extensionsText("Listo para hacer"))
+                case .ready: Text(extensionsText("Ya está listo"))
                 case .waiting(let date): Text(date, style: .time)
                 case .noSpark(true): Text(extensionsText("Faltan hallazgos"))
                 case .noSpark(false): Text(extensionsText("Hoy no salió"))
@@ -184,11 +184,11 @@ struct TodaySparkWidgetView: View {
         Label {
             switch state {
             case .spark(let snapshot): Text(snapshot.title).privacySensitive()
-            case .pending, .ready: Text(extensionsText("Tu chispa está lista"))
-            case .waiting(let date): Text(extensionsText("Próxima chispa")) + Text(" ") + Text(date, style: .time)
-            case .noSpark(true): Text(extensionsText("Faltan hallazgos para tu chispa"))
-            case .noSpark(false): Text(extensionsText("Hoy no salió chispa"))
-            case .empty: Text(extensionsText("Chispa de hoy"))
+            case .pending, .ready: Text(extensionsText("Tu gancho está listo"))
+            case .waiting(let date): Text(extensionsText("Próximo gancho")) + Text(" ") + Text(date, style: .time)
+            case .noSpark(true): Text(extensionsText("Faltan hallazgos para tu gancho"))
+            case .noSpark(false): Text(extensionsText("Hoy no salió gancho"))
+            case .empty: Text(extensionsText("Gancho de hoy"))
             }
         } icon: {
             Image(systemName: "sparkle")
@@ -218,12 +218,12 @@ struct TodaySparkWidgetView: View {
     private func headline(size: CGFloat, lines: Int) -> some View {
         let text: String = switch state {
         case .spark(let snapshot): snapshot.title
-        case .pending: extensionsText("Tu chispa está lista")
-        case .ready: extensionsText("Tu chispa de hoy ya está lista")
-        case .waiting: extensionsText("Tu próxima chispa")
+        case .pending: extensionsText("Tu gancho está listo")
+        case .ready: extensionsText("Tu gancho de hoy ya está listo")
+        case .waiting: extensionsText("Tu próximo gancho")
         case .noSpark(true): extensionsText("Faltan hallazgos para conectar")
-        case .noSpark(false): extensionsText("Hoy no salió chispa")
-        case .empty: extensionsText("Tu chispa de hoy")
+        case .noSpark(false): extensionsText("Hoy no salió gancho")
+        case .empty: extensionsText("Tu gancho de hoy")
         }
         Text(text)
             .font(Font(LumbreFont.uiDisplay(.sparkHero, size: size) as CTFont))
@@ -238,12 +238,12 @@ struct TodaySparkWidgetView: View {
     private var detail: some View {
         Group {
             switch state {
-            case .spark, .pending: Text(extensionsText("Tocá para encenderla"))
-            case .ready: Text(extensionsText("Abrí Lumbre para encenderla"))
+            case .spark, .pending: Text(extensionsText("Tocá para hacerlo"))
+            case .ready: Text(extensionsText("Abrí Lumbre para hacerlo"))
             case .waiting(let date): Text(extensionsText("Llega a las")) + Text(" ") + Text(date, style: .time)
             case .noSpark(true): Text(extensionsText("Guardá ideas de temas distintos"))
             case .noSpark(false): Text(extensionsText("Guardá hallazgos de otros temas"))
-            case .empty: Text(extensionsText("Abrí Lumbre para ver la chispa del día"))
+            case .empty: Text(extensionsText("Abrí Lumbre para ver el gancho del día"))
             }
         }
         .font(.caption)

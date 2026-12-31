@@ -56,35 +56,35 @@
         }
       }
     },
-    "Mostrame la chispa de ${applicationName}" : {
+    "Mostrame el gancho de ${applicationName}" : {
       "comment" : "[siri.phrase_today_2]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show me my ${applicationName} spark"
+            "value" : "Show me my ${applicationName} hook"
           }
         }
       }
     },
-    "Qué chispa salió hoy en ${applicationName}" : {
+    "Qué gancho salió hoy en ${applicationName}" : {
       "comment" : "[siri.phrase_today_3]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What's today's spark in ${applicationName}"
+            "value" : "What's today's hook in ${applicationName}"
           }
         }
       }
     },
-    "Ver la chispa de hoy en ${applicationName}" : {
+    "Ver el gancho de hoy en ${applicationName}" : {
       "comment" : "[siri.phrase_today_1]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See today's spark in ${applicationName}"
+            "value" : "See today's hook in ${applicationName}"
           }
         }
       }

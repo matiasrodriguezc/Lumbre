@@ -1,16 +1,16 @@
 // POST /weekly-summary — resumen semanal con elección (paso 102, contrato: WeeklySummary).
 //
-// Compara las chispas que la persona guardó en la semana con cuatro preguntas del oficio y recomienda cuál seguir,
+// Compara los ganchos que la persona guardó en la semana con cuatro preguntas del oficio y recomienda cuál seguir,
 // con razones y sin puntajes (weekly.v1). Free y Pro; los invitados no tienen resumen.
 // - La app la pide al abrir Hoy, solo con el flag weekly_summary. La primera llamada marca
 //   profiles.weekly_summary_since: desde ahí le llegan las push de resumen y de seguimiento (send-pushes).
 // - La semana termina el domingo en la zona del usuario: el domingo se genera el de esa semana y se sigue mostrando
-//   hasta el sábado. Si en esos 7 días guardó menos de 2 chispas, no hay resumen.
+//   hasta el sábado. Si en esos 7 días guardó menos de 2 ganchos, no hay resumen.
 // - Una llamada a la IA por semana como mucho: la fila de weekly_summaries es única por (usuario, domingo) y el cupo
 //   weekly_summary pasa por consume_credit(). Si la IA falla antes de responder se devuelve el cupo; si respondió
 //   algo inválido, no (se reintenta al día siguiente).
 // - Sin resumen posible responde { summary: null } y Hoy no muestra nada.
-// - Las chispas y los principios van al modelo como datos (weekly.v1); los logs nunca llevan contenido.
+// - Los ganchos y los principios van al modelo como datos (weekly.v1); los logs nunca llevan contenido.
 
 import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
 import { AIError } from "../_shared/ai/types.ts";
@@ -37,7 +37,7 @@ interface SparkRow {
   body: string;
 }
 
-/** Arma la respuesta con los títulos actuales; las chispas que ya no están guardadas no se muestran. */
+/** Arma la respuesta con los títulos actuales; los ganchos que ya no están guardados no se muestran. */
 async function present(row: SummaryRow) {
   const { data, error } = await admin().from("sparks").select("id,title,status").in("id", row.spark_ids);
   if (error) throw dbError(error);
@@ -72,7 +72,7 @@ Deno.serve(handler("weekly-summary", async (req) => {
     const { error } = await admin().from("profiles").update({ weekly_summary_since: new Date().toISOString() }).eq("id", user.id);
     if (error) throw dbError(error);
   }
-  // Sin el "Acepto", las chispas no van al modelo.
+  // Sin el "Acepto", los ganchos no van al modelo.
   if (!(await hasAIConsent(user.id))) return json({ summary: null });
 
   const weekOf = await rpc<string>(admin(), "weekly_summary_week", { p_user: user.id });

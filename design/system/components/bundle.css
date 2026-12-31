@@ -93,7 +93,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-text)
 .ch-empty b{font:600 17px/22px var(--font-text);color:var(--ink)}
 .ch-empty span{font:400 15px/20px var(--font-text);color:var(--ink-muted)}
 .ch-mark svg{display:block;width:100%;height:auto}
-/* Tema gris: chispa sin tarjeta, contador en línea, neuronas colgadas del axón */
+/* Tema gris: gancho sin tarjeta, contador en línea, neuronas colgadas del axón */
 .ch-spark{background:transparent;box-shadow:none;padding:var(--space-2) 0}
 .ch-pair{display:flex;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-2)}
 .ch-pair span{display:block;font:400 13px/18px var(--font-text);color:var(--ink-muted)}

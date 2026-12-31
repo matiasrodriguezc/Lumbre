@@ -88,7 +88,7 @@ struct PlannerView: View {
                 Button(reason.label) { report(message, reason: reason) }
             }
         } message: { _ in
-            Text("La revisamos y ajustamos lo que genera Lumbre.")
+            Text("Lo revisamos y ajustamos lo que genera Lumbre.")
         }
     }
 
@@ -130,7 +130,7 @@ struct PlannerView: View {
                         ActionNotice(text: "\(inlineError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
                     }
                     if didReport {
-                        ActionNotice(text: "Gracias por avisar. La vamos a revisar.")
+                        ActionNotice(text: "Gracias por avisar. Lo vamos a revisar.")
                     }
                     if isLargeText {
                         VStack(alignment: .leading, spacing: Space.s2) {
@@ -525,7 +525,7 @@ struct PlannerView: View {
             Text("Tres cuartos, de a uno")
                 .lumbreDisplay(.title2)
                 .foregroundStyle(Palette.ink)
-            Text("Vamos a pasar esta chispa por el método de Walt Disney. No se entra al cuarto siguiente hasta terminar el actual.")
+            Text("Vamos a pasar este gancho por el método de Walt Disney. No se entra al cuarto siguiente hasta terminar el actual.")
                 .font(.callout)
                 .foregroundStyle(Palette.inkMuted)
             if usesV3 {
@@ -822,11 +822,11 @@ extension PlannerLens {
     /// Mensaje que manda la lente (el formato lo pide el servidor con `lens`, no este texto).
     var prompt: String {
         switch self {
-        case .businessModel: String(localized: "Convertí esta chispa en un modelo de negocio.")
-        case .plot: String(localized: "Convertí esta chispa en una trama.")
-        case .post: String(localized: "Convertí esta chispa en un post.")
-        case .threePlaces: String(localized: "Probá esta chispa en tres lugares distintos.")
-        case .pitch: String(localized: "Ayudame a presentar esta chispa.")
+        case .businessModel: String(localized: "Convertí este gancho en un modelo de negocio.")
+        case .plot: String(localized: "Convertí este gancho en una trama.")
+        case .post: String(localized: "Convertí este gancho en un post.")
+        case .threePlaces: String(localized: "Probá este gancho en tres lugares distintos.")
+        case .pitch: String(localized: "Ayudame a presentar este gancho.")
         }
     }
 }

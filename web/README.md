@@ -1,6 +1,6 @@
 # Web
 
-Landing con la fila (waitlist con referidos) y la demo web de la chispa. Pasos 5 y 6 de `plan-ejecucion.md`.
+Landing con la fila (waitlist con referidos) y la demo web del gancho. Pasos 5 y 6 de `plan-ejecucion.md`.
 
 HTML, CSS y JS sin build: lo que está en esta carpeta es exactamente lo que se publica. Tema gris (Gris neurona), Fraunces solo para marca y títulos, fuente del sistema para todo lo demás.
 
@@ -8,7 +8,7 @@ HTML, CSS y JS sin build: lo que está en esta carpeta es exactamente lo que se 
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Landing: hero con la fila, cómo funciona, demo de la chispa (con el reveal de la sinapsis) y cierre con la fila |
+| `index.html` | Landing: hero con la fila, cómo funciona, demo del gancho (con el reveal de la sinapsis) y cierre con la fila |
 | `fila.html` | "Estás en el puesto N": confirma el email (link del mail), muestra el puesto, el link para compartir y permite salir de la fila |
 | `privacidad.html` | Aviso de privacidad (texto provisorio hasta la revisión legal) |
 | `404.html` | Página no encontrada (Netlify, Vercel y Cloudflare Pages la usan solas) |
@@ -26,17 +26,17 @@ Dos Edge Functions públicas (`verify_jwt = false`), sin ninguna clave en el fro
 | Función | Qué hace |
 |---|---|
 | `waitlist` | `join` (anota y manda el mail de confirmación), `status` (puesto; con el token del mail, confirma) y `leave` (borra el email) |
-| `demo-spark` | Dos ideas → una chispa por el gateway de IA (`_shared/ai`), una por email y por día, y el email entra a la fila |
+| `demo-spark` | Dos ideas → un gancho por el gateway de IA (`_shared/ai`), una por email y por día, y el email entra a la fila |
 
 - Base: `backend/supabase/migrations/20261014100000_waitlist.sql` (tablas `waitlist`, `demo_sparks`, `web_rate_limits`, todo solo service role) y sus tests en `tests/database/09_waitlist.sql`.
 - Lo compartido entre las dos funciones está en `backend/supabase/functions/_web/` (HTTP, anti-abuso, mails y alta).
 - **Fila:** orden de llegada; cada referido que confirma su email sube `waitlist_referral_boost` puestos (10) a quien lo invitó.
 - **Tokens:** cada persona tiene dos. El de su página vuelve al navegador al anotarse; el de confirmación viaja solo por mail. Confirmar exige el del mail. En la base se guarda solo el sha256 de cada uno. Los links usan el fragmento (`fila.html#c=…`), que no llega a los servidores ni a los logs.
 - **Email repetido:** la web no dice si estaba (responde "revisá tu mail") y le reenvía su link por mail, hasta 3 por día.
-- **Anti-abuso:** por IP (hasheada con sal) 10 altas por hora y 30 por día, 60 consultas por hora, 5 chispas por hora y 10 por día; campo trampa y tiempo mínimo de 1,5 s; máximo global de chispas por día (`web_demo_daily_max`, 500); tope diario en dólares del gateway.
+- **Anti-abuso:** por IP (hasheada con sal) 10 altas por hora y 30 por día, 60 consultas por hora, 5 ganchos por hora y 10 por día; campo trampa y tiempo mínimo de 1,5 s; máximo global de ganchos por día (`web_demo_daily_max`, 500); tope diario en dólares del gateway.
 - **Demo:** las ideas van delimitadas en el prompt (`demo-spark/prompt.ts`, versión `demo_spark.v0`) y se tratan como datos; moderación de entrada y salida; no se guardan ni se loguean. Se registra en `llm_calls` como `demo_spark`, sin usuario.
 - **Flags:** en el servidor, `app_config.web_waitlist_enabled` y `web_demo_enabled` (se cambian sin publicar). En la web, `web_waitlist` y `web_demo_spark` de PostHog (si hay clave), con los valores por defecto de `config.js`.
-- **Limpieza diaria** (`limpiar-web`, 06:37 UTC): ventanas de límites de más de 2 días, chispas de la demo de más de 30 y emails sin confirmar de más de 30.
+- **Limpieza diaria** (`limpiar-web`, 06:37 UTC): ventanas de límites de más de 2 días, ganchos de la demo de más de 30 y emails sin confirmar de más de 30.
 - **Analytics** (`docs/analytics.md`, fuente W): `waitlist_joined` y `demo_spark_generated` salen del servidor con el id de la fila; `referral_link_copied` sale de la web solo si hay clave de PostHog, sin cookies. Nunca el email.
 
 ## Correrlo en local
@@ -56,7 +56,7 @@ Dos Edge Functions públicas (`verify_jwt = false`), sin ninguna clave en el fro
 
 3. Abrir http://localhost:55580. Los mails llegan a Mailpit: http://127.0.0.1:55524. El link del mail apunta a `http://localhost:55580/fila.html#c=…` (cambiar con `LUMBRE_SITE_URL`).
 
-En local las funciones mandan los mails a Mailpit solas (detectan el stack local) y la chispa sale del proveedor `local` del gateway (determinístico y sin costo). Para probar los límites otra vez: `delete from web_rate_limits;` en la base local.
+En local las funciones mandan los mails a Mailpit solas (detectan el stack local) y el gancho sale del proveedor `local` del gateway (determinístico y sin costo). Para probar los límites otra vez: `delete from web_rate_limits;` en la base local.
 
 ## Variables de entorno (Edge Functions)
 

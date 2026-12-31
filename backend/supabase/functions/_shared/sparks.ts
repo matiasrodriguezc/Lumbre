@@ -1,5 +1,5 @@
-// Generar una chispa: elegir el par (SQL), escribir el texto (IA) y guardarla.
-// Lo usan Hoy (si falta la diaria), la chispa extra y el batch nocturno con el proveedor local.
+// Generar un gancho (una chispa en el código): elegir el par (SQL), escribir el texto (IA) y guardarlo.
+// Lo usan Hoy (si falta el diario), el gancho extra y el batch nocturno con el proveedor local.
 
 import type { Analytics } from "./analytics.ts";
 import { writeSpark } from "./ai/tasks.ts";
@@ -45,8 +45,8 @@ export interface CreatedSpark {
 }
 
 /**
- * Crea una chispa con un par ya elegido. Devuelve id null si otra llamada ganó la carrera
- * (la diaria ya existe o el par ya es chispa).
+ * Crea un gancho con un par ya elegido. Devuelve id null si otra llamada ganó la carrera
+ * (el diario ya existe o el par ya es gancho).
  * - daily: si la IA falla, usa la plantilla local (Hoy nunca queda vacía).
  * - extra / pick: si la IA falla, el error sube y la función devuelve el crédito.
  */
@@ -86,7 +86,7 @@ export async function createSparkFromPair(
   return { id, pair };
 }
 
-/** Par + texto + guardado. Null si el usuario no tiene material para una chispa. */
+/** Par + texto + guardado. Null si el usuario no tiene material para un gancho. */
 export async function generateSpark(
   userId: string,
   mode: "daily" | "extra",

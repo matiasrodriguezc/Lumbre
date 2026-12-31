@@ -1,11 +1,11 @@
 // POST /today — todo lo que muestra Hoy (contrato: Today).
 //
-// - La chispa diaria del día local del usuario. Si el batch nocturno no la generó, se genera en el momento
-//   (par por SQL + texto). La diaria no gasta cupos: tampoco la del invitado, que es el loop principal.
+// - El gancho diario (la chispa diaria en el código) del día local del usuario. Si el batch nocturno no lo generó,
+//   se genera en el momento (par por SQL + texto). El diario no gasta cupos: tampoco el del invitado, que es el loop principal.
 //   Con el proveedor local no cuesta nada; con Anthropic cuenta para el tope diario en dólares.
 //   Sin consentimiento para la IA (profiles.ai_consent_at) no se genera: spark queda null.
-// - Cupo: la diaria cuenta como disponible mientras está pending o revealed, más las extra que quedan.
-// - refills_at: la próxima hora de la chispa en su zona (la de mañana si la de hoy ya salió). concepts_until_extra: lo que falta hoy para ganar una extra (free).
+// - Cupo: el diario cuenta como disponible mientras está pending o revealed, más las extra que quedan.
+// - refills_at: la próxima hora del gancho en su zona (la de mañana si la de hoy ya salió). concepts_until_extra: lo que falta hoy para ganar una extra (free).
 
 import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
 import { Analytics } from "../_shared/analytics.ts";
@@ -38,7 +38,7 @@ const TODAY_PER_HOUR = Number(Deno.env.get("LUMBRE_TODAY_PER_HOUR") ?? 300);
 Deno.serve(handler("today", async (req) => {
   const user = await requireUser(req);
   await requireDeviceIntegrity(req, "today", user.id);
-  // Hoy se abre muchas veces por día y puede generar la chispa: tope anti-abuso generoso (provisorio, 300 por hora).
+  // Hoy se abre muchas veces por día y puede generar el gancho: tope anti-abuso generoso (provisorio, 300 por hora).
   if (!(await rpc<boolean>(admin(), "hit_rate_limit", { p_key: `today:${user.id}`, p_max: TODAY_PER_HOUR, p_window_seconds: 3600 }))) {
     throw new ApiError("rate_limited");
   }

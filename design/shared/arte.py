@@ -60,7 +60,7 @@ def main() -> None:
         "marca-compacta": clean((SYSTEM / "logo" / "lumbre-mark-compacto.svg").read_text(), {"#0E0E10": "n-active"}),
         "icono-app": clean((SYSTEM / "logo" / "lumbre-app-icon.svg").read_text()),
         "wordmark": clean((SYSTEM / "logo" / "lumbre-wordmark.svg").read_text(), ink),
-        # Sinapsis: terminales (conector chico) y neuronas enteras (chispa, reveal, compartir)
+        # Sinapsis: terminales (conector chico) y neuronas enteras (gancho, reveal, compartir)
         "sinapsis": clean((SYSTEM / "identidad" / "sinapsis.svg").read_text()),
         "sinapsis-completa": clean(first_svg_after(spark_card, 'class="ch-pair"')),
         # Red de fondo
@@ -69,7 +69,7 @@ def main() -> None:
         "red-encabezado": clean(first_svg_after(ident, 'class="today__head"')),
         "red-historia": clean(first_svg_after(ident, 'class="share"')),
         "red-splash": clean(first_svg_after(ident, 'class="splash"')),
-        # Pulso (axón) para conceptualizar y encender
+        # Pulso (axón) para conceptualizar y hacer gancho
         "axon": clean(first_svg_after(ident, 'class="loader"')),
         # Estados vacíos
         "estado-red-vacia": clean((SYSTEM / "identidad" / "estado-boveda-vacia.svg").read_text()),

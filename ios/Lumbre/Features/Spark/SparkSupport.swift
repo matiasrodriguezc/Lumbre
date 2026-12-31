@@ -31,10 +31,10 @@ extension SparkSide {
 extension SparkFeedback {
     var label: LocalizedStringKey {
         switch self {
-        case .obvious: "Es obvia"
+        case .obvious: "Es obvio"
         case .tooFar: "Está demasiado lejos"
         case .irrelevant: "No tiene que ver conmigo"
-        case .alreadyHad: "Ya la había tenido"
+        case .alreadyHad: "Ya lo había tenido"
         }
     }
 }
@@ -42,8 +42,8 @@ extension SparkFeedback {
 extension ReportReason {
     var label: LocalizedStringKey {
         switch self {
-        case .offensive: "Es ofensiva"
-        case .dangerous: "Es peligrosa"
+        case .offensive: "Es ofensivo"
+        case .dangerous: "Es peligroso"
         case .wrong: "Dice algo falso"
         case .other: "Otro motivo"
         }
@@ -51,12 +51,12 @@ extension ReportReason {
 }
 
 extension Spark {
-    /// "Guardada en “Canal de YouTube”", "Guardada", "No te sirvió" o la fecha.
+    /// "Guardado en “Canal de YouTube”", "Guardado", "No te sirvió" o la fecha.
     var statusLine: Text {
         switch status {
         case .saved:
-            if let projectName { return Text("Guardada en “\(projectName)”") }
-            return Text("Guardada")
+            if let projectName { return Text("Guardado en “\(projectName)”") }
+            return Text("Guardado")
         case .discarded:
             return Text("Marcaste que no te sirve")
         case .pending, .revealed:
@@ -74,7 +74,7 @@ extension Spark {
 
     /// Lo que lee VoiceOver: la chispa como una unidad.
     var accessibilitySummary: String {
-        String(localized: "Chispa: \(title). \(body) Combina \(conceptA.title), de \(conceptA.categoryName), con \(conceptB.title), de \(conceptB.categoryName).")
+        String(localized: "Gancho: \(title). \(body) Combina \(conceptA.title), de \(conceptA.categoryName), con \(conceptB.title), de \(conceptB.categoryName).")
     }
 }
 

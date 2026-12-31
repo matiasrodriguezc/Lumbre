@@ -57,7 +57,7 @@ public struct SparkMeter: View {
                     }
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text("\(earned) de \(goal) hallazgos para la próxima chispa extra"))
+                .accessibilityLabel(Text("\(earned) de \(goal) hallazgos para el próximo gancho extra"))
             }
         }
         .padding(.vertical, Space.s3)
@@ -94,8 +94,8 @@ public struct SparkMeter: View {
 
 #Preview {
     VStack(spacing: Space.s4) {
-        SparkMeter(available: 1, total: 1, status: Text("1 chispa para encender"), detail: Text(verbatim: "Se recarga mañana a las 08:00"), earned: 1)
-        SparkMeter(available: 0, total: 1, status: Text("Chispa de hoy encendida"), detail: Text(verbatim: "La próxima, mañana a las 08:00"))
+        SparkMeter(available: 1, total: 1, status: Text("1 gancho por hacer"), detail: Text(verbatim: "Se recarga mañana a las 08:00"), earned: 1)
+        SparkMeter(available: 0, total: 1, status: Text("Gancho de hoy hecho"), detail: Text(verbatim: "El próximo, mañana a las 08:00"))
     }
     .padding()
     .background(Palette.bg)

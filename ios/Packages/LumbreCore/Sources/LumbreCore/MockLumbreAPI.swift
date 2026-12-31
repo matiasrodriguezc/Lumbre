@@ -856,7 +856,7 @@ public enum MockData {
 
         switch current {
         case nil:
-            return mark(.dreamer, "Entramos al cuarto del Soñador. Imaginá que esta chispa funciona por completo: sin presupuesto, sin reglas y sin nadie que diga que no. ¿Cómo se ve? ¿Quién la usa y qué cambia en su día?")
+            return mark(.dreamer, "Entramos al cuarto del Soñador. Imaginá que este gancho funciona por completo: sin presupuesto, sin reglas y sin nadie que diga que no. ¿Cómo se ve? ¿Quién lo usa y qué cambia en su día?")
         case .dreamer where !skip && answers(.dreamer) == 1:
             return mark(.dreamer, "Me encanta. Ahora más grande: ¿qué pasa si en vez de unas pocas personas lo usa todo un país?")
         case .dreamer where !skip && answers(.dreamer) == 2:
@@ -878,7 +878,7 @@ public enum MockData {
             let least = [PlannerRoom.dreamer, .realist, .critic].min { (turns[$0] ?? 0) < (turns[$1] ?? 0) } ?? .dreamer
             let names: [PlannerRoom: String] = [.dreamer: "Soñador", .realist: "Realista", .critic: "Crítico"]
             return mark(.plan, """
-            **El sueño**: que esta chispa sea lo que todos usan sin pensarlo.
+            **El sueño**: que este gancho sea lo que todos usan sin pensarlo.
 
             **El plan**:
             1. Esta semana: probar la versión más chica con 3 personas.
@@ -986,7 +986,7 @@ public enum MockData {
                 "**Tu instinto**: antes del Crítico dijiste «\($0.trimmingCharacters(in: .whitespacesAndNewlines))». Lo que contestaste después lo matiza, no lo contradice."
             } ?? "**Tu instinto**: no lo dijiste antes del Crítico."
             return mark(.plan, """
-            **El sueño**: que esta chispa sea algo que todos usan sin pensarlo.
+            **El sueño**: que este gancho sea algo que todos usan sin pensarlo.
 
             **El plan**:
             1. Esta semana: probar la versión más chica con 3 personas.
@@ -1015,7 +1015,7 @@ public enum MockData {
         case .businessModel: """
             **Para quién**: quien hoy resuelve a mano lo que toca el primer hallazgo y lo sufre cada semana.
             **El problema**: hay algo valioso en esa idea y hoy no hay una forma simple de aprovecharlo.
-            **La propuesta**: esta chispa, una forma de usar eso con la regla del segundo hallazgo.
+            **La propuesta**: este gancho, una forma de usar eso con la regla del segundo hallazgo.
             **Por qué estos dos hallazgos**: uno pone el mecanismo y el otro el detalle que lo hace distinto. Juntos son difíciles de copiar.
             **Cómo llega**: una comunidad donde ya estén esas personas, un contenido que muestre el cruce y el boca a boca de las primeras diez.
             **Cómo cobra**: suscripción mensual que paga quien lo usa. Precio: supuesto a validar.
@@ -1049,7 +1049,7 @@ public enum MockData {
             - ¿Qué pasa si mirás un podcast con los ojos de un arqueólogo?
             """
         case .threePlaces: """
-            **Lugar 1**: un producto. La chispa como algo que se usa todos los días; lo del primer hallazgo es lo que se toca.
+            **Lugar 1**: un producto. El gancho como algo que se usa todos los días; lo del primer hallazgo es lo que se toca.
             **Lugar 2**: un evento. Una noche donde la gente vive la regla del segundo hallazgo en el cuerpo, no en una pantalla.
             **Lugar 3**: una pieza de contenido. Una serie corta que muestra el cruce con un caso por semana.
             **Dónde se sostiene mejor**: en el evento la idea sigue siendo la misma sin forzarla; en el producto se achica a una función. Si solo funcionara en uno, sería una ejecución y no una idea.
@@ -1059,7 +1059,7 @@ public enum MockData {
             1. Había una vez gente que vivía según el primer hallazgo.
             2. Todos los días hacían lo mismo, aunque algo no cerraba.
             3. Hasta que un día alguien probó la regla del segundo hallazgo.
-            4. Por eso nació esta chispa.
+            4. Por eso nació este gancho.
             5. Hasta que finalmente lo raro pasó a ser lo normal.
             **Las tres objeciones**:
             - «Ya existe algo parecido.» Respuesta: lo que existe toma uno de los dos hallazgos; esto toma los dos.

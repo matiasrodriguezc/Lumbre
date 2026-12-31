@@ -28,7 +28,7 @@ struct CatchUpCard: View {
             let position = total - sparks.count + 1
             VStack(alignment: .leading, spacing: Space.s3) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Chispas sin abrir")
+                    Text("Ganchos sin abrir")
                         .font(.headline)
                         .foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
@@ -39,7 +39,7 @@ struct CatchUpCard: View {
                             .foregroundStyle(Palette.inkMuted)
                     }
                 }
-                Text("Repasalas rápido: guardá la que te sirva y dejá pasar el resto.")
+                Text("Repasalos rápido: guardá el que te sirva y dejá pasar el resto.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -51,7 +51,7 @@ struct CatchUpCard: View {
                 .simultaneousGesture(TapGesture().onEnded {
                     Analytics.track(.catchUpAction(action: "opened", position: position))
                 })
-                .accessibilityHint(Text("Abre la chispa entera"))
+                .accessibilityHint(Text("Abre el gancho entero"))
 
                 HStack(spacing: Space.s3) {
                     Button {
@@ -94,7 +94,7 @@ struct CatchUpCard: View {
             side(spark.conceptA)
             side(spark.conceptB)
             HStack(spacing: Space.s1) {
-                Text("Ver la chispa entera")
+                Text("Ver el gancho entero")
                 Image(systemName: "chevron.right")
                     .accessibilityHidden(true)
             }

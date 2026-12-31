@@ -20,7 +20,7 @@ struct SparkHero: View {
     @State private var collisions = 0
     /// Identidad neuronal: el reveal pasa en un modal sobre el fondo desenfocado.
     @State private var isShowingReveal = false
-    /// El toque en "Encender la chispa" con el flag `reveal_synapse`: el reloj de la coreografía del modal.
+    /// El toque en "Hacé gancho" con el flag `reveal_synapse`: el reloj de la coreografía del modal.
     @State private var revealStart: Date?
 
     enum Phase: Int, Comparable {
@@ -90,7 +90,7 @@ struct SparkHero: View {
                 .scaleEffect(phase >= .collided ? 1.08 : 1)
                 .padding(.vertical, Space.s2)
             VStack(spacing: Space.s1) {
-                Text(spark.mode == .daily ? "Tu chispa de hoy está lista" : "Tu chispa extra está lista")
+                Text(spark.mode == .daily ? "Tu gancho de hoy está listo" : "Tu gancho extra está listo")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
                 Text("Dos hallazgos tuyos de mundos distintos están por conectarse.")
@@ -101,7 +101,7 @@ struct SparkHero: View {
             .opacity(phase >= .collided ? 0 : 1)
             Button(action: ignite) {
                 Label {
-                    Text("Encender la chispa")
+                    Text("Hacé gancho")
                 } icon: {
                     Circle().fill(Palette.spark).frame(width: 10, height: 10)
                 }
@@ -109,7 +109,7 @@ struct SparkHero: View {
             .buttonStyle(.lumbre(.primary, fullWidth: true))
             .disabled(phase > .idle)
             .opacity(phase > .idle ? 0 : 1)
-            .accessibilityHint("Revela la chispa")
+            .accessibilityHint("Revela el gancho")
         }
         .padding(.vertical, Space.s2)
     }
@@ -117,7 +117,7 @@ struct SparkHero: View {
     private var stage: some View {
         VStack(spacing: Space.s6) {
             VStack(spacing: Space.s1) {
-                Text(spark.mode == .daily ? "Tu chispa de hoy está lista" : "Tu chispa extra está lista")
+                Text(spark.mode == .daily ? "Tu gancho de hoy está listo" : "Tu gancho extra está listo")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
                 Text("Dos hallazgos tuyos de mundos distintos están por conectarse.")
@@ -131,7 +131,7 @@ struct SparkHero: View {
 
             Button(action: ignite) {
                 Label {
-                    Text("Encender la chispa")
+                    Text("Hacé gancho")
                 } icon: {
                     SparkStar().frame(width: 16, height: 16)
                 }
@@ -140,7 +140,7 @@ struct SparkHero: View {
             .lumbreShadow(.glowSpark)
             .disabled(phase > .idle)
             .opacity(phase > .idle ? 0 : 1)
-            .accessibilityHint("Revela la chispa")
+            .accessibilityHint("Revela el gancho")
         }
         .padding(Space.s5)
         .frame(maxWidth: .infinity)
@@ -336,7 +336,7 @@ private struct SparkRevealModal: View {
     private var panel: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
             HStack(alignment: .top) {
-                Text(spark.mode == .daily ? "Tu chispa de hoy" : "Tu chispa extra")
+                Text(spark.mode == .daily ? "Tu gancho de hoy" : "Tu gancho extra")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
                 Spacer()
@@ -564,7 +564,7 @@ private struct SynapseRevealModal: View {
         let cross = motion ? T.track(t, from: T.duration, length: 0.1, .fade) : 1
         return VStack(alignment: .leading, spacing: Space.s4) {
             HStack(alignment: .top) {
-                Text(spark.mode == .daily ? "Tu chispa de hoy" : "Tu chispa extra")
+                Text(spark.mode == .daily ? "Tu gancho de hoy" : "Tu gancho extra")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
                 Spacer()

@@ -453,7 +453,7 @@ public struct TodayState: Hashable, Sendable {
     public var needsMoreConcepts: Bool { runwayDays < 7 }
 
     /// Volver sin culpa (paso 96): las diarias de días anteriores que nunca se abrieron, de la más nueva a la más vieja
-    /// y como mucho `limit`. Las más viejas no desaparecen: siguen en Anteriores como "Chispa por encender".
+    /// y como mucho `limit`. Las más viejas no desaparecen: siguen en Anteriores como "Gancho por hacer".
     public static func missedDailySparks(in sparks: [Spark], now: Date = .now, calendar: Calendar = .current, limit: Int = 3) -> [Spark] {
         let startOfToday = calendar.startOfDay(for: now)
         return Array(sparks
@@ -467,7 +467,7 @@ public struct TodayState: Hashable, Sendable {
 
     /// Chispas que quedan para encender hoy (el contador de Hoy): la diaria si sigue por encender y las extras que
     /// todavía se pueden pedir. `quota.available` cuenta también la diaria ya revelada, así que después del reveal
-    /// el contador seguiría en "1 chispa para encender".
+    /// el contador seguiría en "1 gancho por hacer".
     public var sparksToIgnite: Int {
         min(quota.available, (spark?.isPending == true ? 1 : 0) + quota.extraRemaining)
     }

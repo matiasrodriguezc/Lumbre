@@ -111,7 +111,7 @@ struct ProjectsView: View {
         ContentUnavailableView {
             EmptyStateLabel("Todavía no hay proyectos", systemImage: "square.grid.2x2", illustration: .emptyCircuits)
         } description: {
-            Text("Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla.")
+            Text("Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá un gancho desde Hoy y elegí dónde sumarlo.")
         } actions: {
             Button("Crear proyecto", action: startCreating)
                 .buttonStyle(.lumbre(.secondary))

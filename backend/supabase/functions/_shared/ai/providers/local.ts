@@ -3,7 +3,7 @@
 //
 // - Destilación: título de las primeras palabras, tesis de la primera oración, principio con plantilla,
 //   confianza según el largo del texto (baja si no hay texto: no puede leer imágenes ni PDFs).
-// - Chispa: "A × B" y 1–2 oraciones que cruzan los principios con plantillas elegidas por hash del par.
+// - Gancho (spark): "A × B" y 1–2 oraciones que cruzan los principios con plantillas elegidas por hash del par.
 // - Planificador: plantilla según el atajo (backlog, abogado del diablo, stack) o genérica, en streaming.
 //   Con el método de los tres cuartos, recorre Soñador, Realista y Crítico según el estado del hilo y cierra con la síntesis.
 //   Con una lente (modelo de negocio, trama, post, 3 lugares, presentarla), responde con su formato y la marca [[lens:…]].
@@ -70,7 +70,7 @@ export function localDistill(task: Extract<CompletionRequest["local"], { kind: "
 }
 
 // ---------------------------------------------------------------
-// Chispa
+// Gancho (spark en el código)
 // ---------------------------------------------------------------
 const SPARKS = [
   (a: ConceptBrief, b: ConceptBrief) =>
@@ -84,7 +84,7 @@ const SPARKS = [
   (a: ConceptBrief, b: ConceptBrief) =>
     `Si ${lowerFirst(stripEnd(a.thesis))}, ¿qué versión de «${b.title}» se apoyaría en eso en vez de pelearlo?`,
   (a: ConceptBrief, b: ConceptBrief) =>
-    `De «${a.title}» sacá que ${lowerFirst(core(a))}; de «${b.title}», que ${lowerFirst(core(b))}. La chispa está en hacer las dos cosas en el mismo lugar.`,
+    `De «${a.title}» sacá que ${lowerFirst(core(a))}; de «${b.title}», que ${lowerFirst(core(b))}. El gancho está en hacer las dos cosas en el mismo lugar.`,
 ];
 
 export function localSpark(a: ConceptBrief, b: ConceptBrief) {
@@ -141,7 +141,7 @@ export function localPlanner(task: Extract<CompletionRequest["local"], { kind: "
   }
 }
 
-/** Lentes sin modelo: el formato de planner_lens.v1 con plantillas que usan la chispa y las dos neuronas. */
+/** Lentes sin modelo: el formato de planner_lens.v1 con plantillas que usan el gancho y las dos neuronas. */
 function localLens(task: Extract<CompletionRequest["local"], { kind: "planner" }>): string {
   const { spark, a, b, deep } = task;
   const mark = (lines: string[]) => `[[lens:${task.lens}]]\n\n${lines.join("\n")}`;
@@ -418,14 +418,14 @@ export function localWeekly(task: Extract<CompletionRequest["local"], { kind: "w
     pieces: en ? "It could be a post, a short talk and a prototype." : "Podría ser un post, una charla corta y un prototipo.",
     distinct: en
       ? "Search for it before you start: it could be mistaken for something that already exists in that field."
-      : "Buscala antes de arrancar: se podría confundir con algo que ya existe en ese campo.",
+      : "Buscalo antes de arrancar: se podría confundir con algo que ya existe en ese campo.",
   }));
   const first = task.sparks[0];
   const reasons = [
     task.principles.length
       ? (en ? `It fits your principle "${clip(task.principles[0], 80)}".` : `Va con tu principio «${clip(task.principles[0], 80)}».`)
-      : (en ? "It's the most recent one: it's still fresh." : "Es la más reciente: todavía la tenés fresca."),
-    en ? "It gives you the most pieces to try this week." : "Es la que más piezas te da para probar esta semana.",
+      : (en ? "It's the most recent one: it's still fresh." : "Es el más reciente: todavía lo tenés fresco."),
+    en ? "It gives you the most pieces to try this week." : "Es el que más piezas te da para probar esta semana.",
   ];
   return { sparks, recommendation: { id: first?.id ?? "", reasons } };
 }

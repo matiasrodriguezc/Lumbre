@@ -84,7 +84,7 @@ export interface JoinInput {
   locale: unknown;
   source: "landing" | "demo";
   utm: unknown;
-  /** Si ya estaba, reenviarle su link por mail (la landing sí; la demo no, para no mandar un mail por chispa). */
+  /** Si ya estaba, reenviarle su link por mail (la landing sí; la demo no, para no mandar un mail por gancho). */
   resendIfExisting: boolean;
 }
 

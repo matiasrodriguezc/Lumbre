@@ -24,7 +24,7 @@ struct WeeklySummaryCard: View {
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
             }
-            Text("Guardaste \(summary.sparks.count) chispas. La que conviene seguir esta semana:")
+            Text("Guardaste \(summary.sparks.count) ganchos. El que conviene seguir esta semana:")
                 .font(.footnote)
                 .foregroundStyle(Palette.inkMuted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -49,7 +49,7 @@ struct WeeklySummaryCard: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint(Text("Abre la chispa"))
+                .accessibilityHint(Text("Abre el gancho"))
             }
 
             VStack(alignment: .leading, spacing: Space.s2) {
@@ -70,7 +70,7 @@ struct WeeklySummaryCard: View {
                 Analytics.track(.weeklySummaryOpened(sparks: summary.sparks.count))
                 isComparing = true
             } label: {
-                Text("Comparar las \(summary.sparks.count) chispas")
+                Text("Comparar los \(summary.sparks.count) ganchos")
             }
             .buttonStyle(.lumbre(.secondary, fullWidth: true))
         }
@@ -110,7 +110,7 @@ struct WeeklySummaryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s4) {
-                Text("Cuatro preguntas del oficio para cada chispa que guardaste. Sin puntajes: la decisión es tuya.")
+                Text("Cuatro preguntas del oficio para cada gancho que guardaste. Sin puntajes: la decisión es tuya.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -134,7 +134,7 @@ struct WeeklySummaryView: View {
     private func itemCard(_ item: WeeklySummary.Item) -> some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             if item.sparkID == summary.recommendation.sparkID {
-                Text("La que conviene seguir")
+                Text("El que conviene seguir")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
             }
@@ -156,7 +156,7 @@ struct WeeklySummaryView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityHint(Text("Abre la chispa"))
+            .accessibilityHint(Text("Abre el gancho"))
 
             answer("¿Hay insight o es una observación?", item.insight)
             answer("¿Es una idea o una ejecución?", item.idea)

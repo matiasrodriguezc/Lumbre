@@ -1,4 +1,4 @@
-// Tareas de IA de Lumbre sobre el gateway: destilar, escribir la chispa, resumir el hilo del planificador
+// Tareas de IA de Lumbre sobre el gateway: destilar, escribir el gancho (la chispa en el código), resumir el hilo del planificador
 // y sugerir temas puente.
 // Arman el pedido con el prompt versionado y la tarea para el proveedor local.
 
@@ -77,7 +77,7 @@ export async function distill(input: DistillInput, attachment: Attachment | null
 }
 
 // ---------------------------------------------------------------
-// Chispa
+// Gancho (spark en el código)
 // ---------------------------------------------------------------
 export interface SparkText {
   title: string;
@@ -104,7 +104,7 @@ export async function checkSparkJson(json: unknown, a: ConceptBrief, b: ConceptB
   const value = json as { title?: string; body?: string } | null;
   const title = clip(value?.title?.trim() || `${a.title} × ${b.title}`, 80);
   const body = clip(value?.body?.trim() ?? "", 600);
-  if (!body) throw new AIError("retryable", "chispa vacía");
+  if (!body) throw new AIError("retryable", "gancho vacío");
   const check = await moderate(`${title} ${body}`);
   logModeration("spark", "output", check);
   if (check.flagged) throw new AIError("fatal", "moderated");
@@ -112,7 +112,7 @@ export async function checkSparkJson(json: unknown, a: ConceptBrief, b: ConceptB
 }
 
 /**
- * Escribe el texto de la chispa. Con `localFallback`, si la IA falla, usa la plantilla local
+ * Escribe el texto del gancho. Con `localFallback`, si la IA falla, usa la plantilla local
  * (para que Hoy nunca quede vacía); sin él, el error sube y la función devuelve el crédito.
  */
 export async function writeSpark(
@@ -257,8 +257,8 @@ export interface WeeklySummaryResult extends WeeklySummaryContent {
 const SCORE = /\b\d+(?:[.,]\d+)?\s*(?:\/|de|out of)\s*\d+\b|\d+\s*%|★|⭐/i;
 
 /**
- * Valida y limpia la respuesta del modelo: una entrada por chispa de la lista (en su orden), las cuatro respuestas
- * sin puntajes, y una recomendación que sea una de esas chispas con 2 o 3 razones. Si no alcanza, lanza.
+ * Valida y limpia la respuesta del modelo: una entrada por gancho de la lista (en su orden), las cuatro respuestas
+ * sin puntajes, y una recomendación que sea uno de esos ganchos con 2 o 3 razones. Si no alcanza, lanza.
  */
 export async function checkWeeklySummary(json: unknown, sparkIds: string[]): Promise<WeeklySummaryContent> {
   const raw = json as { sparks?: unknown; recommendation?: { id?: unknown; reasons?: unknown } } | null;

@@ -172,7 +172,7 @@ footer p { margin: 0; }
 footer a { color: var(--ink-muted); }
 
 /* ---------------------------------------------------------------
-   Reveal: la chispa como una sinapsis (900 ms), en un modal sobre el fondo desenfocado
+   Reveal: el gancho como una sinapsis (900 ms), en un modal sobre el fondo desenfocado
    --------------------------------------------------------------- */
 .veil {
   position: fixed; inset: 0; z-index: 50;
@@ -245,7 +245,7 @@ footer a { color: var(--ink-muted); }
   .imp-l, .imp-r { display: none; }
 }
 
-/* El pulso: carga propia solo para encender */
+/* El pulso: carga propia solo para hacer gancho */
 .pulse { display: inline-flex; align-items: center; gap: var(--space-2); }
 .pulse svg { width: 46px; height: 12px; }
 .pulse .imp { animation: travel 1.2s linear infinite; }

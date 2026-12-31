@@ -1,11 +1,11 @@
-// POST /daily-sparks — interna: batch nocturno de chispas diarias por zona horaria (paso 32).
+// POST /daily-sparks — interna: batch nocturno de ganchos diarios (chispas en el código) por zona horaria (paso 32).
 //
-// Cada 15 minutos busca a los usuarios cuyo día local ya empezó y no tienen chispa diaria (ni un batch en curso).
+// Cada 15 minutos busca a los usuarios cuyo día local ya empezó y no tienen gancho diario (ni un batch en curso).
 // - Proveedor local: par + texto en el momento.
 // - Anthropic: elige y reserva el par (spark_jobs + last_used_at) y manda todo en un batch de la Batches API (50% menos).
-// Con { collect: true } (cada 10 minutos) levanta los resultados de los batches terminados y crea las chispas.
+// Con { collect: true } (cada 10 minutos) levanta los resultados de los batches terminados y crea los ganchos.
 // Si un resultado falla, usa la plantilla local: Hoy nunca queda vacía.
-// Los invitados también reciben su diaria: no consume cupos (tampoco de IA del usuario).
+// Los invitados también reciben su diario: no consume cupos (tampoco de IA del usuario).
 // Quien no aceptó mandar su contenido a la IA (profiles.ai_consent_at null) no entra: lo filtra users_needing_daily_spark().
 
 import { Analytics } from "../_shared/analytics.ts";
@@ -145,7 +145,7 @@ async function generate(analytics: Analytics) {
         summary.skipped++;
         continue;
       }
-      // Reserva: el descanso de 3 días corre desde ahora, aunque la chispa se cree al levantar el batch.
+      // Reserva: el descanso de 3 días corre desde ahora, aunque el gancho se cree al levantar el batch.
       await admin().from("concepts").update({ last_used_at: new Date().toISOString() }).in("id", [pair.concept_lo, pair.concept_hi]);
       const briefs = await conceptBriefs(admin(), [pair.concept_lo, pair.concept_hi]);
       items.push(sparkBatchItem(job.id, briefs.get(pair.concept_lo)!, briefs.get(pair.concept_hi)!, await creativeProfiles(user_id), user_id));

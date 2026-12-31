@@ -12,7 +12,7 @@ public enum Palette {
     public static let graphite = Color("graphite", bundle: .module)
     /// Marca: hueso. La neurona y la tinta en el modo oscuro. Fijo en ambos temas.
     public static let bone = Color("bone", bundle: .module)
-    /// Marca: rosa chispa. El único color. Siempre apoyado en negro (o en la neurona): el núcleo, el punto del botón principal, la chispa en la sinapsis. Sobre gris no alcanza contraste (2,5:1): nunca como texto ni relleno grande sobre bg.
+    /// Marca: el rosa. El único color. Siempre apoyado en negro (o en el cuervo): el ojo del cuervo, el punto del botón principal, el nudo de la horquilla. Sobre gris no alcanza contraste (2,5:1): nunca como texto ni relleno grande sobre bg.
     public static let spark = Color("spark", bundle: .module)
     /// Fondo de pantalla (window/scaffold).
     public static let bg = Color("bg", bundle: .module)
@@ -20,7 +20,7 @@ public enum Palette {
     public static let surface = Color("surface", bundle: .module)
     /// Inputs, campos de búsqueda, chips inactivos y neuronas dormidas de las ilustraciones.
     public static let surfaceAlt = Color("surface-alt", bundle: .module)
-    /// Texto principal, íconos y neuronas encendidas (≥9:1 en ambos temas).
+    /// Texto principal, íconos, el cuervo y las ramitas (≥9:1 en ambos temas).
     public static let ink = Color("ink", bundle: .module)
     /// Texto secundario y metadatos (≥4.4:1 en todas las superficies).
     public static let inkMuted = Color("ink-muted", bundle: .module)
@@ -32,7 +32,7 @@ public enum Palette {
     public static let accent = Color("accent", bundle: .module)
     /// Texto e íconos sobre accent.
     public static let onAccent = Color("on-accent", bundle: .module)
-    /// Rosa como texto chico cuando hace falta (links de la chispa). 5.3:1 sobre bg.
+    /// Rosa como texto chico cuando hace falta (links del gancho). 5.3:1 sobre bg.
     public static let accentText = Color("accent-text", bundle: .module)
     /// Fondo de selección. El elegido de verdad va en accent (negro) con on-accent.
     public static let accentSoft = Color("accent-soft", bundle: .module)

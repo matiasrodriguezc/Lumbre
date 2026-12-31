@@ -17,11 +17,11 @@ struct LumbreShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: OpenTodaySparkIntent(),
             phrases: [
-                "Ver la chispa de hoy en \(.applicationName)",
-                "Mostrame la chispa de \(.applicationName)",
-                "Qué chispa salió hoy en \(.applicationName)",
+                "Ver el gancho de hoy en \(.applicationName)",
+                "Mostrame el gancho de \(.applicationName)",
+                "Qué gancho salió hoy en \(.applicationName)",
             ],
-            shortTitle: LocalizedStringResource("Chispa de hoy", table: "Extensions"),
+            shortTitle: LocalizedStringResource("Gancho de hoy", table: "Extensions"),
             systemImageName: "sparkle"
         )
         AppShortcut(

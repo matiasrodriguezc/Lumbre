@@ -32,7 +32,7 @@ Para cada uno: **Linked to the user** = Yes (todo se asocia al id de la cuenta).
 | User Content | Emails or Text Messages | No | — | — |
 | User Content | Gameplay Content | No | — | — |
 | User Content | Customer Support | No (provisorio) | — | Pasa a Sí si se agrega un formulario de soporte dentro de la app |
-| User Content | **Other User Content** | Sí | App Functionality | Neuronas, textos, links, PDFs, chispas, circuitos, mensajes del planificador y reportes de contenido |
+| User Content | **Other User Content** | Sí | App Functionality | Hallazgos, textos, links, PDFs, ganchos, proyectos, mensajes del planificador y reportes de contenido |
 | Browsing History | — | No | — | Los links los guarda el usuario a propósito: son User Content |
 | Search History | — | No | — | La búsqueda se embebe y se responde en el momento; no se guarda |
 | Identifiers | **User ID** | Sí | App Functionality, Analytics | Id de Supabase, también en PostHog, Sentry y RevenueCat |

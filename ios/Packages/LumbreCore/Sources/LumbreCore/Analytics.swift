@@ -382,7 +382,7 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case revealButtons = "reveal_buttons"
     /// El splash animado: el punto rosa sale del núcleo de la neurona y escribe "Lumbre".
     case splashDot = "splash_dot"
-    /// La chispa guardada se vuelve neurona (paso 88): `save_spark` con `p_as_neuron`, "Nació de una chispa" en la Red
+    /// La chispa guardada se vuelve neurona (paso 88): `save_spark` con `p_as_neuron`, "Nació de un gancho" en la Red
     /// y el camino a la chispa original. El servidor también lo apaga con `app_config.spark_neuron_enabled`.
     case sparkNeuron = "spark_neuron"
     /// Tarjeta para compartir con las zonas seguras de design/compartir: margen de abajo de 340 y categoría en una línea.
@@ -413,6 +413,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Mundo del cuervo (paso 95c): el roce de dos ramitas en el reveal, la cabeza del cuervo en el contador, la ramita
     /// como hallazgo, el picoteo al cargar, las escenas del cuervo en los estados vacíos, la rama de fondo y las pestañas.
     case crowWorld = "crow_world"
+    /// La horquilla y el gancho (paso 95d): la horquilla en vez del roce, la hoja de pandano en Anteriores y la
+    /// herramienta escalonada en la pestaña Proyectos. Necesita `crow_world`.
+    case forkHook = "fork_hook"
 
     public var defaultValue: Bool { true }
 

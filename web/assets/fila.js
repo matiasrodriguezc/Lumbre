@@ -35,7 +35,7 @@ function render(entry) {
   }
 
   const url = `${siteRoot}?ref=${entry.referral_code}`;
-  const text = "Me anoté en Lumbre: cada mañana conecta dos de tus ideas y salta una chispa nueva. Anotate con mi link:";
+  const text = "Me anoté en Lumbre: cada mañana, dos de tus ideas de mundos distintos hacen gancho. Anotate con mi link:";
   $("[data-share-url]").value = url;
   $('[data-channel="whatsapp"]').href = `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;
   $('[data-channel="x"]').href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;

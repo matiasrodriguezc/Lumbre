@@ -1,4 +1,4 @@
-// Landing: alta en la fila y demo de la chispa con el reveal de la sinapsis.
+// Landing: alta en la fila y demo del gancho con el reveal de la sinapsis.
 
 import { api, busy, campaign, captureCampaign, copyText, elapsedMs, errorText, loadFlags, locale, setStatus, store, t } from "./lumbre.js";
 

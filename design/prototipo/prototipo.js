@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  // ---------- Íconos (trazo, currentColor). La estrella de cuatro puntas es solo de la chispa: no está acá. ----------
+  // ---------- Íconos (trazo, currentColor). La estrella de cuatro puntas es solo del gancho: no está acá. ----------
   var I = {
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
@@ -56,7 +56,7 @@
     { id: 'e4', title: 'Fermentación lenta', thesis: 'El tiempo transforma ingredientes simples en sabores complejos sin agregar nada.', principle: 'La espera es un ingrediente.', cat: 'Cocina', source: 'Nota de voz' }
   ];
   var GATES = { // cuenta.gate.*
-    spark_extra: 'Las chispas extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.',
+    spark_extra: 'Los ganchos extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.',
     distill: 'Conceptualizar lee links, fotos y PDFs y saca los hallazgos por vos. Con una cuenta gratis tenés pruebas todos los meses.',
     planner: 'El planificador es parte de Lumbre Pro, y Pro va con una cuenta. Creala primero: lo que guardaste pasa con vos.',
     pro: 'Para suscribirte a Lumbre Pro necesitás una cuenta, así Pro te sigue a cualquier teléfono.',
@@ -66,8 +66,8 @@
     { id: 'onboarding_completed', text: 'Completa el onboarding' },
     { id: 'neuron_saved', text: 'Guarda una idea desde Capturar' },
     { id: 'neuron_opened', text: 'La encuentra en la Colección y la abre' },
-    { id: 'spark_revealed', text: 'Enciende la chispa de hoy' },
-    { id: 'spark_saved', text: 'Guarda la chispa' },
+    { id: 'spark_revealed', text: 'Hace el gancho de hoy' },
+    { id: 'spark_saved', text: 'Guarda el gancho' },
     { id: 'paywall_viewed', text: 'Encuentra qué tiene Pro' },
     { id: 'account_created', text: 'Crea su cuenta (si quiere)' }
   ];
@@ -141,7 +141,7 @@
         '<div class="welcome__syn" data-art="sinapsis"></div>' +
         '<div class="welcome__card"><span>Software</span><b>Code review</b></div></div>' +
       '<h1>Donde se encienden las ideas</h1>' +
-      '<p>Guardá lo que te inspira. Cada mañana, dos de tus hallazgos se conectan y salta una chispa.</p></div>' +
+      '<p>Guardá lo que te inspira. Cada mañana, dos de tus hallazgos de mundos distintos hacen gancho.</p></div>' +
       '<div class="footer-bar">' + primary('Empezar', 'start') + secondary('Crear cuenta o entrar', 'entry-account') + '</div>';
   }
   function progress(n) {
@@ -173,7 +173,7 @@
   }
   function obSeeds() {
     var p = PROFILES.filter(function (x) { return x.id === S.profiles[0]; })[0] || PROFILES[0];
-    var h = obBack() + progress(2) + '<h1 class="ob-title">Tus primeros hallazgos</h1><p class="ob-sub">Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estas sale tu primera chispa.</p>';
+    var h = obBack() + progress(2) + '<h1 class="ob-title">Tus primeros hallazgos</h1><p class="ob-sub">Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primer gancho.</p>';
     S.seeds.forEach(function (s, i) {
       h += '<div class="seed"><div class="seed__lbl"><span>Hallazgo ' + (i + 1) + '</span></div>' +
         '<textarea class="field" rows="2" data-seed="' + i + '" placeholder="' + esc(i === 0 ? p.ex : 'Algo que leíste, viste o pensaste') + '" aria-label="Hallazgo ' + (i + 1) + '">' + esc(s.text) + '</textarea>' +
@@ -185,21 +185,21 @@
     h += '<p class="tip">Mejor si son de temas distintos: así se conectan mundos lejanos. Podés dictarlas con el micrófono del teclado.</p>';
     var n = seedCount();
     return '<div class="has-footer">' + h + '</div><div class="footer-bar">' +
-      '<p class="tip" id="seedNote" style="margin:0 0 4px;' + (n > 0 && n < 3 ? '' : 'display:none') + '">Con tres la primera chispa sale mejor, pero podés seguir y sumar más después.</p>' +
+      '<p class="tip" id="seedNote" style="margin:0 0 4px;' + (n > 0 && n < 3 ? '' : 'display:none') + '">Con tres el primer gancho sale mejor, pero podés seguir y sumar más después.</p>' +
       primary('<span id="seedBtn">' + seedButtonLabel() + '</span>', 'to-hour', n ? '' : ' disabled id="seedGo"').replace('data-act="to-hour"', 'data-act="to-hour" id="seedGo"') + '</div>';
   }
   function obHour() {
-    return obBack() + progress(3) + '<h1 class="ob-title">¿A qué hora querés tu chispa?</h1>' +
-      '<p class="ob-sub">Todos los días, a esta hora, dos de tus hallazgos se conectan y salta una chispa.</p>' +
-      '<div class="timebox" role="group" aria-label="Hora de la chispa"><button data-act="hour" data-arg="-1" aria-label="Más temprano">−</button><output>' + hourText() + '</output><button data-act="hour" data-arg="1" aria-label="Más tarde">+</button></div>' +
+    return obBack() + progress(3) + '<h1 class="ob-title">¿A qué hora querés tu gancho?</h1>' +
+      '<p class="ob-sub">Todos los días, a esta hora, dos de tus hallazgos de mundos distintos hacen gancho.</p>' +
+      '<div class="timebox" role="group" aria-label="Hora del gancho"><button data-act="hour" data-arg="-1" aria-label="Más temprano">−</button><output>' + hourText() + '</output><button data-act="hour" data-arg="1" aria-label="Más tarde">+</button></div>' +
       '<p class="tip" style="margin-top:12px">La mayoría la elige a la mañana, antes de arrancar el día. La podés cambiar en Perfil.</p>' +
       '<div class="footer-bar">' + primary('Continuar', 'to-push') + '</div>';
   }
   function obPush() {
-    return obBack() + progress(4) + '<h1 class="ob-title">Te avisamos cuando esté lista</h1>' +
+    return obBack() + progress(4) + '<h1 class="ob-title">Te avisamos cuando esté listo</h1>' +
       '<p class="ob-sub">Un aviso por día, a la hora que elegiste. Nada más.</p>' +
-      '<div class="notif" aria-label="Ejemplo de aviso"><div class="notif__ic" data-art="icono-app"></div><div style="flex:1"><b>Lumbre <small>' + hourText() + '</small></b><span style="font-weight:600">Tu chispa de hoy está lista</span><span>Dos hallazgos de tu colección se conectaron. Entrá a ver qué chispa salió.</span></div></div>' +
-      '<p class="tip">Si preferís sin avisos, la chispa te espera igual en Hoy.</p>' +
+      '<div class="notif" aria-label="Ejemplo de aviso"><div class="notif__ic" data-art="icono-app"></div><div style="flex:1"><b>Lumbre <small>' + hourText() + '</small></b><span style="font-weight:600">Tu gancho de hoy está listo</span><span>Dos hallazgos de tu colección hicieron gancho. Entrá a ver qué salió.</span></div></div>' +
+      '<p class="tip">Si preferís sin avisos, el gancho te espera igual en Hoy.</p>' +
       '<div class="footer-bar">' + primary('Avisame', 'push-yes') + secondary('Ahora no', 'push-no') + '</div>';
   }
 
@@ -207,16 +207,16 @@
   function meter() {
     var refill = 'Se recarga mañana a las ' + hourText();
     if (S.spark === 'pending') {
-      return '<div class="meter">' + mini({ lit: true }) + '<div><b>1 chispa para encender</b><span>' + refill + '</span></div></div>';
+      return '<div class="meter">' + mini({ lit: true }) + '<div><b>1 gancho para hacer</b><span>' + refill + '</span></div></div>';
     }
     var earn = '';
     if (S.plan === 'free') {
       var got = S.savedToday % 3;
-      earn = '<div class="dots" aria-label="' + got + ' de 3 hallazgos para la próxima chispa extra">' + [0, 1, 2].map(function (i) { return mini({ dim: i >= got, size: 18 }); }).join('') + '</div>';
+      earn = '<div class="dots" aria-label="' + got + ' de 3 hallazgos para el próximo gancho extra">' + [0, 1, 2].map(function (i) { return mini({ dim: i >= got, size: 18 }); }).join('') + '</div>';
       var left = 3 - got;
-      return '<div class="meter">' + mini({ dim: true }) + '<div><b>Usaste las chispas de hoy</b><span>Guardá ' + left + (left === 1 ? ' hallazgo' : ' hallazgos') + ' para ganar 1 extra</span></div>' + earn + '</div>';
+      return '<div class="meter">' + mini({ dim: true }) + '<div><b>Usaste los ganchos de hoy</b><span>Guardá ' + left + (left === 1 ? ' hallazgo' : ' hallazgos') + ' para ganar 1 extra</span></div>' + earn + '</div>';
     }
-    return '<div class="meter">' + mini({ dim: true }) + '<div><b>Usaste las chispas de hoy</b><span>' + refill + '</span></div></div>';
+    return '<div class="meter">' + mini({ dim: true }) + '<div><b>Usaste los ganchos de hoy</b><span>' + refill + '</span></div></div>';
   }
   function sparkActions() {
     return '<div class="row-actions">' +
@@ -228,27 +228,27 @@
   function todayScreen() {
     var h = '<div class="scr__net" data-art="red-encabezado"></div><h1 class="large-title">Hoy</h1><p class="date">' + today() + '</p>';
     if (S.nudge === 'show') {
-      h += '<div class="nudge" role="note"><b>Tu primera chispa ya está. Creá tu cuenta para que tu colección no dependa de este teléfono.</b>' +
+      h += '<div class="nudge" role="note"><b>Tu primer gancho ya está. Creá tu cuenta para que tu colección no dependa de este teléfono.</b>' +
         '<div class="row-actions"><button class="ch-btn ch-btn--primary" data-act="account-create" data-arg="nudge">Crear cuenta</button><button class="ch-btn ch-btn--secondary" data-act="nudge-later">Más tarde</button></div></div>';
     }
     h += '<div class="pad">' + meter();
     if (S.spark === 'pending') {
-      h += '<div class="stage">' + pairhead() + synapse() + '<b>Tu chispa de hoy está lista</b><span>Dos hallazgos tuyos de mundos distintos están por conectarse.</span>' +
-        '<button class="ch-btn ch-btn--primary btn-full" data-act="ignite"><i class="ch-dot"></i>Encender la chispa</button></div>';
+      h += '<div class="stage">' + pairhead() + synapse() + '<b>Tu gancho de hoy está listo</b><span>Dos hallazgos tuyos de mundos distintos están por conectarse.</span>' +
+        '<button class="ch-btn ch-btn--primary btn-full" data-act="ignite"><i class="ch-dot"></i>Hacé gancho</button></div>';
     } else if (S.spark === 'discarded') {
-      h += '<div class="empty-block"><div data-art="estado-sin-chispa"></div><h3>Ya usaste la chispa de hoy</h3><p>Marcaste que esta no te sirve. Con eso elegimos mejor la de mañana.</p></div>';
+      h += '<div class="empty-block"><div data-art="estado-sin-chispa"></div><h3>Ya hiciste el gancho de hoy</h3><p>Marcaste que este no te sirve. Con eso elegimos mejor el de mañana.</p></div>';
     } else {
       h += '<article class="sparkopen">' + pairhead() + synapse() + '<h2 class="spark-title">' + SPARK.title + '</h2><p class="spark-body">' + SPARK.body + '</p>' + sparkActions() +
         (S.spark === 'saved' ? '<div class="statusline">' + I.bookmark + (S.sparkCircuit ? 'Guardada en “' + esc(S.sparkCircuit) + '”' : 'Guardada') + '</div>' : '') + '</article>';
-      h += '<h3 class="sub-h">Otra chispa</h3>';
+      h += '<h3 class="sub-h">Otro gancho</h3>';
       if (isGuest()) {
-        h += '<p class="muted" style="margin-bottom:12px">Creá tu cuenta para ganar chispas extra guardando hallazgos.</p>' + secondary('Pedir otra chispa', 'extra');
+        h += '<p class="muted" style="margin-bottom:12px">Creá tu cuenta para ganar ganchos extra guardando hallazgos.</p>' + secondary('Pedir otro gancho', 'extra');
       } else if (S.plan === 'pro') {
-        h += secondary('Pedir otra chispa', 'extra') + '<p class="muted" style="margin-top:8px;font-size:13px">Te quedan 9 chispas extra hoy.</p>';
+        h += secondary('Pedir otro gancho', 'extra') + '<p class="muted" style="margin-top:8px;font-size:13px">Te quedan 9 ganchos extra hoy.</p>';
       } else {
         var extras = Math.min(2, Math.floor(S.savedToday / 3));
-        h += extras ? secondary('Pedir otra chispa', 'extra') + '<p class="muted" style="margin-top:8px;font-size:13px">' + (extras === 1 ? 'Te queda 1 chispa extra hoy.' : 'Te quedan 2 chispas extra hoy.') + '</p>'
-          : '<p class="muted">Cada 3 hallazgos que guardás hoy ganás una chispa extra, hasta 2 por día.</p><button class="ch-btn ch-btn--ghost" style="padding-left:0" data-act="paywall">Con Pro, hasta 10 por día</button>';
+        h += extras ? secondary('Pedir otro gancho', 'extra') + '<p class="muted" style="margin-top:8px;font-size:13px">' + (extras === 1 ? 'Te queda 1 gancho extra hoy.' : 'Te quedan 2 ganchos extra hoy.') + '</p>'
+          : '<p class="muted">Cada 3 hallazgos que guardás hoy ganás un gancho extra, hasta 2 por día.</p><button class="ch-btn ch-btn--ghost" style="padding-left:0" data-act="paywall">Con Pro, hasta 10 por día</button>';
       }
     }
     return h + '</div>';
@@ -285,17 +285,17 @@
       '<p class="cat">' + esc(n.cat || 'Sin categoría') + '</p><h1>' + esc(n.title) + '</h1><p class="thesis">' + esc(n.thesis) + '</p>';
     if (n.principle) h += '<h4>Principio</h4><p class="principle">' + esc(n.principle) + '</p>';
     h += '<h4>Fuente</h4><p class="muted">' + esc(n.source) + (n.source.indexOf('biblioteca') >= 0 ? '' : ' · Guardado el ' + longDate()) + '</p>';
-    h += '<h4>Chispas donde aparece</h4>';
+    h += '<h4>Ganchos donde aparece</h4>';
     h += n.spark && S.spark !== 'pending'
       ? '<ul class="axonlist"><li>' + mini({ lit: true }) + '<div><b>' + SPARK.title + '</b><span>Hoy</span></div></li></ul>'
-      : '<p class="muted">Todavía no se conectó con otro hallazgo. Cuando aparezca en una chispa, la vas a ver acá.</p>';
-    h += '<div style="margin-top:24px">' + secondary('Combinar con…', 'combine') + '<p class="muted" style="font-size:13px;margin-top:8px">' + (S.plan === 'pro' ? 'Elegí otro hallazgo y Lumbre enciende una chispa con las dos.' : 'Con Lumbre Pro elegís qué hallazgos se conectan.') + '</p></div></div>';
+      : '<p class="muted">Todavía no se conectó con otro hallazgo. Cuando aparezca en un gancho, lo vas a ver acá.</p>';
+    h += '<div style="margin-top:24px">' + secondary('Combinar con…', 'combine') + '<p class="muted" style="font-size:13px;margin-top:8px">' + (S.plan === 'pro' ? 'Elegí otro hallazgo y Lumbre hace gancho con los dos.' : 'Con Lumbre Pro elegís qué hallazgos se conectan.') + '</p></div></div>';
     return h;
   }
   function circuitsScreen() {
     var h = '<div class="scr__net" data-art="red-encabezado"></div><h1 class="large-title">Proyectos</h1>';
     if (!S.circuits.length) {
-      return h + '<div class="empty-block" style="padding-top:40px"><div data-art="estado-sin-circuitos"></div><h3>Todavía no hay proyectos</h3><p>Un circuito junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla.</p><button class="ch-btn ch-btn--primary" data-act="new-circuit">Crear circuito</button></div>';
+      return h + '<div class="empty-block" style="padding-top:40px"><div data-art="estado-sin-circuitos"></div><h3>Todavía no hay proyectos</h3><p>Un circuito junta las ideas que querés llevar adelante. Creá uno o guardá un gancho desde Hoy y elegí dónde sumarlo.</p><button class="ch-btn ch-btn--primary" data-act="new-circuit">Crear circuito</button></div>';
     }
     h += '<ul class="axonlist pad">';
     S.circuits.forEach(function (c) {
@@ -317,8 +317,8 @@
         '<button class="ch-btn ch-btn--primary" data-act="account-create" data-arg="profile">Crear cuenta</button></div>';
     }
     h += '<p class="section-label">Suscripción</p><div class="list-group"><div class="li">Plan<small>' + planName + '</small></div>' +
-      (S.plan === 'pro' ? '<button class="li">Administrar suscripción' + I.chevR + '</button>' : '<button class="li" data-act="paywall"><span><b style="font-weight:600">Lumbre Pro</b><br><small style="text-align:left;display:block">Hasta 10 chispas por día, conceptualización automática y el planificador</small></span>' + I.chevR + '</button>') + '</div>';
-    h += '<p class="section-label">Tu chispa</p><div class="list-group"><div class="li">Perfil creativo<small>' + esc(profNames) + '</small></div><div class="li">Hora de la chispa<small>' + hourText() + '</small></div><div class="li">Avisos<small>' + (S.push ? 'Activados' : isAndroid() ? 'Activalos en Configuración' : 'Activalos en Ajustes') + '</small></div></div>';
+      (S.plan === 'pro' ? '<button class="li">Administrar suscripción' + I.chevR + '</button>' : '<button class="li" data-act="paywall"><span><b style="font-weight:600">Lumbre Pro</b><br><small style="text-align:left;display:block">Hasta 10 ganchos por día, conceptualización automática y el planificador</small></span>' + I.chevR + '</button>') + '</div>';
+    h += '<p class="section-label">Tu gancho</p><div class="list-group"><div class="li">Perfil creativo<small>' + esc(profNames) + '</small></div><div class="li">Hora del gancho<small>' + hourText() + '</small></div><div class="li">Avisos<small>' + (S.push ? 'Activados' : isAndroid() ? 'Activalos en Configuración' : 'Activalos en Ajustes') + '</small></div></div>';
     h += '<p class="section-label">Tus cupos</p><div class="list-group"><div class="li">Capturas de hoy<small>' + (limit - S.captures) + ' de ' + limit + '</small></div>' +
       (isGuest() ? '' : '<div class="li">Conceptualizaciones del mes<small>' + (S.plan === 'pro' ? '300 de 300' : '3 de 3') + '</small></div>') +
       '<div class="li">Proyectos<small>' + S.circuits.length + ' de ' + (S.plan === 'pro' ? '∞' : '1') + '</small></div></div>';
@@ -344,9 +344,9 @@
     return '<div class="scrim" data-act="close-overlay"></div><div class="sheet' + (full ? ' sheet--full' : '') + '" role="dialog" aria-modal="true"><div class="sheet__grab"></div>' + inner + '</div>';
   }
   function consentSheet() {
-    return sheet('<h2>Tus ideas y la IA</h2><div class="sheet-body"><p>Para conceptualizar lo que guardás y encender las chispas, Lumbre manda el texto de tus ideas a Claude, una IA de Anthropic.</p>' +
-      '<p class="muted">Solo se manda lo necesario para cada chispa: tus ideas y tu perfil creativo.</p><p class="muted">Podés cambiar esto cuando quieras en Perfil &gt; Privacidad.</p>' +
-      '<p class="muted">Si no aceptás, podés guardar ideas igual, pero las chispas y la conceptualización necesitan este permiso.</p>' +
+    return sheet('<h2>Tus ideas y la IA</h2><div class="sheet-body"><p>Para conceptualizar lo que guardás y hacer los ganchos, Lumbre manda el texto de tus ideas a Claude, una IA de Anthropic.</p>' +
+      '<p class="muted">Solo se manda lo necesario para cada gancho: tus ideas y tu perfil creativo.</p><p class="muted">Podés cambiar esto cuando quieras en Perfil &gt; Privacidad.</p>' +
+      '<p class="muted">Si no aceptás, podés guardar ideas igual, pero los ganchos y la conceptualización necesitan este permiso.</p>' +
       '<p><a href="#" data-act="noop" style="font-size:15px">Leer la política de privacidad</a></p></div>' +
       '<div class="btns">' + primary('Acepto', 'consent-yes') + secondary('No acepto', 'consent-no') + '</div>');
   }
@@ -378,8 +378,8 @@
       '<div class="sheet-body"><p>' + GATES[S.gate] + '</p></div><div class="btns">' + primary('Crear cuenta', 'account-create', ' data-arg="gate-' + S.gate + '"') + secondary('Ahora no', 'close-overlay') + '</div>');
   }
   function revealOverlay() {
-    return '<div class="reveal-veil" data-act="reveal-outside"><div class="reveal-panel' + (opts.reduced ? ' is-done' : ' play') + '" id="rpanel" role="dialog" aria-modal="true" aria-label="Tu chispa de hoy">' +
-      '<div class="reveal-panel__top"><span>Tu chispa de hoy</span><button class="circlebtn" data-act="close-reveal" aria-label="Cerrar">' + I.close + '</button></div>' +
+    return '<div class="reveal-veil" data-act="reveal-outside"><div class="reveal-panel' + (opts.reduced ? ' is-done' : ' play') + '" id="rpanel" role="dialog" aria-modal="true" aria-label="Tu gancho de hoy">' +
+      '<div class="reveal-panel__top"><span>Tu gancho de hoy</span><button class="circlebtn" data-act="close-reveal" aria-label="Cerrar">' + I.close + '</button></div>' +
       '<div style="margin-top:12px">' + pairhead() + '</div>' + synapse() +
       '<h2 class="spark-title reveal-title" style="margin:8px 0 10px">' + SPARK.title + '</h2><p class="spark-body reveal-body">' + SPARK.body + '</p>' +
       '<div class="after" style="margin-top:16px">' + sparkActions() + '</div></div></div>';
@@ -401,7 +401,7 @@
     return sheet(h);
   }
   function feedbackSheet() {
-    return sheet('<h2>¿Por qué no te sirve?</h2><div class="sheet-body"><p class="muted">Con esto elegimos mejor las próximas chispas.</p></div><div class="list-group">' +
+    return sheet('<h2>¿Por qué no te sirve?</h2><div class="sheet-body"><p class="muted">Con esto elegimos mejor los próximos ganchos.</p></div><div class="list-group">' +
       ['Es obvia', 'No tiene que ver conmigo', 'Ya la había tenido'].map(function (r) { return '<button class="li" data-act="feedback" data-arg="' + r + '">' + r + I.chevR + '</button>'; }).join('') +
       '</div><div class="btns">' + secondary('Cancelar', 'close-overlay') + '</div>');
   }
@@ -441,12 +441,12 @@
   }
   function paywallSheet() {
     var annual = S.planChoice !== 'monthly';
-    var benefits = ['Hasta 10 chispas por día, y elegís qué hallazgos se conectan', 'Conceptualización automática de links, fotos y PDFs', 'Planificador para bajar cada idea a tareas', 'Circuitos ilimitados'];
+    var benefits = ['Hasta 10 ganchos por día, y elegís qué hallazgos se conectan', 'Conceptualización automática de links, fotos y PDFs', 'Planificador para bajar cada idea a tareas', 'Circuitos ilimitados'];
     var h = '<div class="sheet-nav"><span></span><button class="circlebtn" data-act="close-overlay" aria-label="Cerrar">' + I.close + '</button></div><div class="paywall">';
     if (S.plan === 'pro') {
       return sheet(h + '<h1>Ya tenés Lumbre Pro</h1><p class="lead2">Gracias por bancar Lumbre. Tu suscripción se administra desde ' + (isAndroid() ? 'Google Play.' : 'tu cuenta de Apple.') + '</p>' + primary('Listo', 'close-overlay') + '</div>', true);
     }
-    h += '<h1>Lumbre Pro</h1><p class="lead2">Más chispas por día y un plan para cada idea.</p><ul class="benefits">' + benefits.map(function (b) { return '<li>' + I.check + '<span>' + b + '</span></li>'; }).join('') + '</ul>' +
+    h += '<h1>Lumbre Pro</h1><p class="lead2">Más ganchos por día y un plan para cada idea.</p><ul class="benefits">' + benefits.map(function (b) { return '<li>' + I.check + '<span>' + b + '</span></li>'; }).join('') + '</ul>' +
       '<div class="plans" role="radiogroup" aria-label="Planes">' +
       '<button class="plan' + (annual ? ' is-on' : '') + '" role="radio" aria-checked="' + annual + '" data-act="plan-choice" data-arg="annual"><span class="badge">Ahorrás 40%</span><b>Anual</b><div class="price">US$ 49,99</div><span>por año</span><span>US$ 4,17 por mes · 7 días gratis</span></button>' +
       '<button class="plan' + (!annual ? ' is-on' : '') + '" role="radio" aria-checked="' + !annual + '" data-act="plan-choice" data-arg="monthly"><b style="margin-top:22px">Mensual</b><div class="price">US$ 6,99</div><span>por mes</span><span>Cancelás cuando quieras</span></button></div>' +
@@ -498,7 +498,7 @@
     $('#chrome').classList.toggle('is-veiled', o === 'reveal');
     var map = { consent: consentSheet, account: accountSheet, gate: gateSheet, reveal: revealOverlay, save: saveSheet, feedback: feedbackSheet, share: shareSheet, capture: captureSheet, paywall: paywallSheet, 'new-circuit': newCircuitSheet, push: sysPush };
     if (o === 'signout') {
-      h = alertBox('¿Cerrar sesión?', isGuest() ? 'Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, chispas y proyectos.' : 'Tus ideas quedan guardadas en tu cuenta. Vas a poder volver a entrar cuando quieras.',
+      h = alertBox('¿Cerrar sesión?', isGuest() ? 'Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, ganchos y proyectos.' : 'Tus ideas quedan guardadas en tu cuenta. Vas a poder volver a entrar cuando quieras.',
         '<button data-act="close-overlay">Cancelar</button><button class="danger" data-act="signout-yes">Cerrar sesión</button>');
     } else if (o && map[o]) h = map[o]();
     $('#overlay').innerHTML = h;
@@ -651,8 +651,8 @@
     share: function () { log('share_opened'); open('share'); },
     'share-go': function () { log('spark_shared'); close(); toast('Imagen lista para compartir'); },
     'not-useful': function () { open('feedback'); },
-    feedback: function (r) { S.spark = 'discarded'; log('spark_feedback', r); S.overlay = null; render(); toast('Gracias. Con esto elegimos mejor las próximas.'); },
-    extra: function () { if (isGuest()) needAccount('spark_extra'); else toast('En el prototipo hay una sola chispa'); },
+    feedback: function (r) { S.spark = 'discarded'; log('spark_feedback', r); S.overlay = null; render(); toast('Gracias. Con esto elegimos mejor los próximos.'); },
+    extra: function () { if (isGuest()) needAccount('spark_extra'); else toast('En el prototipo hay un solo gancho'); },
     paywall: function () { log('paywall_viewed', S.tab); open('paywall'); },
     'plan-choice': function (p) { S.planChoice = p; renderOverlay(); },
     buy: function () { if (isGuest()) { needAccount('pro'); return; } S.plan = 'pro'; log('pro_started', S.planChoice === 'monthly' ? 'mensual' : 'anual con prueba'); render(); open('paywall'); },
@@ -746,7 +746,7 @@
       ['Avisos', function () { S.screen = 'ob-push'; }],
       ['Hoy (invitado)', function () { quickApp('guest'); }],
       ['Hoy (cuenta free)', function () { quickApp('free'); }],
-      ['Chispa revelada', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.spark = 'revealed'; }],
+      ['Gancho revelado', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.spark = 'revealed'; }],
       ['Capturar', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.overlay = 'capture'; S.capture = { kind: 'text', text: '', url: '', cat: '', distill: false }; }],
       ['Colección', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.tab = 'red'; }],
       ['Detalle de hallazgo', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.tab = 'red'; S.sub = S.neurons[0].id; }],

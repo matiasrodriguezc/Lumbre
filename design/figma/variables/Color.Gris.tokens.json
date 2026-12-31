@@ -112,7 +112,7 @@
         "alpha": 1.0,
         "hex": "#FF3EA5"
       },
-      "$description": "Marca: rosa chispa. El único color. Siempre apoyado en negro (o en la neurona): el núcleo, el punto del botón principal, la chispa en la sinapsis. Sobre gris no alcanza contraste (2,5:1): nunca como texto ni relleno grande sobre bg.",
+      "$description": "Marca: el rosa. El único color. Siempre apoyado en negro (o en el cuervo): el ojo del cuervo, el punto del botón principal, el nudo de la horquilla. Sobre gris no alcanza contraste (2,5:1): nunca como texto ni relleno grande sobre bg.",
       "$extensions": {
         "com.figma.scopes": [
           "SHAPE_FILL",
@@ -237,7 +237,7 @@
         "alpha": 1.0,
         "hex": "#0E0E10"
       },
-      "$description": "Texto principal, íconos y neuronas encendidas (≥9:1 en ambos temas).",
+      "$description": "Texto principal, íconos, el cuervo y las ramitas (≥9:1 en ambos temas).",
       "$extensions": {
         "com.figma.scopes": [
           "TEXT_FILL",
@@ -287,7 +287,7 @@
         "alpha": 1.0,
         "hex": "#B0105E"
       },
-      "$description": "Rosa como texto chico cuando hace falta (links de la chispa). 5.3:1 sobre bg.",
+      "$description": "Rosa como texto chico cuando hace falta (links del gancho). 5.3:1 sobre bg.",
       "$extensions": {
         "com.figma.scopes": [
           "TEXT_FILL"

@@ -54,8 +54,8 @@ struct TodaySparkWidget: Widget {
         StaticConfiguration(kind: "today-spark", provider: TodayProvider()) { entry in
             TodaySparkEntryView(entry: entry)
         }
-        .configurationDisplayName(LocalizedStringResource("Chispa de hoy", table: "Extensions"))
-        .description(LocalizedStringResource("Los dos hallazgos que se conectaron hoy y la chispa que salió.", table: "Extensions"))
+        .configurationDisplayName(LocalizedStringResource("Gancho de hoy", table: "Extensions"))
+        .description(LocalizedStringResource("Los dos hallazgos que se conectaron hoy y el gancho que salió.", table: "Extensions"))
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -67,6 +67,7 @@ private struct TodaySparkEntryView: View {
     var body: some View {
         TodaySparkWidgetView(state: entry.state, family: family, isEnabled: entry.isEnabled)
             .environment(\.crowWorld, FeatureFlag.crowWorld.isEnabled)
+            .environment(\.forkHook, FeatureFlag.forkHook.isEnabled)
             .widgetBackground()
             .themed(entry.colorScheme)
     }
@@ -112,6 +113,7 @@ private struct QuickCaptureEntryView: View {
     var body: some View {
         QuickCaptureWidgetView(family: family, isEnabled: entry.isEnabled)
             .environment(\.crowWorld, FeatureFlag.crowWorld.isEnabled)
+            .environment(\.forkHook, FeatureFlag.forkHook.isEnabled)
             .widgetBackground()
             .themed(entry.colorScheme)
     }

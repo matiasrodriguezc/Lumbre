@@ -72,8 +72,8 @@ Después de cada tarea: **"Del 1 al 7, ¿qué tan fácil o difícil fue?"** (1 =
 | T1 | "Acabás de bajar esta app. Empezá a usarla como lo harías en tu teléfono, hasta que llegues a la pantalla principal." | Llega a Hoy (el registro marca `onboarding_completed`) | ¿Entiende la propuesta de la bienvenida? ¿Elige "Empezar" o "Crear cuenta o entrar", y por qué? ¿Cómo reacciona al consentimiento de IA? ¿Cuántas ideas semilla escribe y cuánto tarda? ¿Acepta los avisos? |
 | T2 | "Pensá en algo que leíste, escuchaste o pensaste esta semana y que te quedó dando vueltas. Guardalo en la app." | Guarda un hallazgo desde Capturar (`neuron_saved`) | ¿Encuentra el +? ¿Entiende "hallazgo"? ¿Usa categoría? ¿Prueba Link o Voz? |
 | T3 | "Ahora buscá eso que acabás de guardar y abrilo." | Abre su hallazgo en la Colección (`neuron_opened`) | ¿Va a Colección sin dudar? ¿Entiende que la Colección es donde están sus ideas? ¿Usa la búsqueda? |
-| T4 | "La app dice que hoy tenés algo esperándote. Encontralo y fijate qué es." | Enciende la chispa (`spark_revealed`) | ¿Entiende qué es una chispa antes de encenderla? Después: "¿Qué te está diciendo esta pantalla?" |
-| T5 | "Si esa idea te gustara, ¿cómo harías para no perderla?" | Guarda la chispa (`spark_saved`) | ¿Confunde "Guardar idea" con capturar? ¿Entiende Proyectos? |
+| T4 | "La app dice que hoy tenés algo esperándote. Encontralo y fijate qué es." | Hace gancho (`spark_revealed`) | ¿Entiende qué es un gancho antes de hacerlo? Después: "¿Qué te está diciendo esta pantalla?" |
+| T5 | "Si esa idea te gustara, ¿cómo harías para no perderla?" | Guarda el gancho (`spark_saved`) | ¿Confunde "Guardar idea" con capturar? ¿Entiende Proyectos? |
 | T6 | "Imaginá que querés más de lo que te da la app gratis. ¿Dónde te fijarías qué incluye la versión paga?" | Abre el paywall (`paywall_viewed`) | ¿Por dónde llega (Perfil, Planificar, Combinar, "Con Pro…")? ¿Se entiende qué incluye y el precio? Si entró como invitado e intenta comprar: ¿cómo toma la hoja "Esto es con cuenta"? |
 
 T1 y T2 definen la compuerta. T3 a T6 son diagnóstico.
@@ -82,7 +82,7 @@ T1 y T2 definen la compuerta. T3 a T6 son diagnóstico.
 
 1. Con tus palabras, ¿para qué sirve esta app?
 2. ¿Qué es un "hallazgo" acá? ¿Y la "Colección"? ¿Y un "Proyecto"? (Anotar si lo dice bien, a medias o mal.)
-3. ¿Qué es una "chispa"? ¿Te gustaría recibir una todas las mañanas? ¿A qué hora?
+3. ¿Qué es un "gancho"? ¿Te gustaría recibir uno todas las mañanas? ¿A qué hora?
 4. Entraste sin cuenta (o con cuenta): ¿por qué elegiste eso? ¿En qué momento te parecería razonable que te pidan crear una cuenta? ¿Cuándo te molestaría?
 5. ¿Qué fue lo más confuso?
 6. ¿Qué fue lo que más te gustó?
@@ -110,6 +110,6 @@ En `problemas` de la planilla, uno por línea con este formato: `pantalla · qu�
 1. Contar cuántas personas tienen `onboarding_sin_ayuda = sí` **y** `guardo_idea_sin_ayuda = sí`. Si son 4 o 5: compuerta F1 cumplida.
 2. Ícono: contar `icono_lectura` = `cuervo` (o equivalente: pájaro negro) y las lecturas que confunden (paloma, pingüino). Aplicar el criterio de arriba.
 3. Agrupar los problemas repetidos (2 o más personas) y ordenarlos por severidad.
-4. Vocabulario: cuántas entendieron hallazgo, Colección, Proyecto y chispa.
+4. Vocabulario: cuántas entendieron hallazgo, Colección, Proyecto y gancho.
 5. Invitado: qué respondieron en la pregunta 4 y si alguna persona se frenó en la hoja de cuenta. Sirve para confirmar `prototipo/invitado.md`.
 6. Dejar la síntesis como comentario en MAT-224 (prototipo) y MAT-210 (ícono), con la planilla adjunta.

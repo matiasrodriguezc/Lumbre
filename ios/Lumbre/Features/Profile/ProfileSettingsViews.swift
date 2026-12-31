@@ -18,7 +18,7 @@ struct CreativeProfilesEditor: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s4) {
-                Text("Elegí hasta dos. Son la lente con la que se eligen y escriben tus chispas.")
+                Text("Elegí hasta dos. Son la lente con la que se eligen y escriben tus ganchos.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
                 CreativeProfilePicker(selection: $selection, role: $role)
@@ -85,12 +85,12 @@ struct PrivacyView: View {
     var body: some View {
         List {
             Section {
-                Toggle("Chispas y conceptualización con IA", isOn: Binding(
+                Toggle("Ganchos y conceptualización con IA", isOn: Binding(
                     get: { aiConsent ?? false },
                     set: { granted in AIConsent.record(granted, api: api) }
                 ))
             } footer: {
-                Text("Para conceptualizar tus ideas y encender las chispas, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se encienden chispas, y el planificador no responde.")
+                Text("Para conceptualizar tus ideas y hacer los ganchos, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se hacen ganchos, y el planificador no responde.")
             }
             .listRowBackground(Palette.surface)
 
@@ -107,7 +107,7 @@ struct PrivacyView: View {
                 .foregroundStyle(Palette.ink)
                 .disabled(isExporting)
             } footer: {
-                Text("Un archivo JSON con tu perfil, categorías, hallazgos, chispas, proyectos y conversaciones del planificador.")
+                Text("Un archivo JSON con tu perfil, categorías, hallazgos, ganchos, proyectos y conversaciones del planificador.")
             }
             .listRowBackground(Palette.surface)
 
@@ -209,7 +209,7 @@ struct DeleteAccountSheet: View {
                     }
                     .foregroundStyle(Palette.ink)
 
-                    Text("Se borran tu cuenta, tus hallazgos, chispas, proyectos y conversaciones del planificador, en todos tus dispositivos.")
+                    Text("Se borran tu cuenta, tus hallazgos, ganchos, proyectos y conversaciones del planificador, en todos tus dispositivos.")
                         .font(.body)
                         .foregroundStyle(Palette.ink)
                         .fixedSize(horizontal: false, vertical: true)

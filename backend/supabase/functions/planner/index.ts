@@ -2,10 +2,10 @@
 //
 // - Descuenta `planner` (rápido) o `planner_deep` (plan profundo). Invitado: 403 account_required.
 // - Free (paso 103, flag free_planner_trial en la app): una prueba de un solo hilo. El cupo es `planner` con período
-//   'total' en plan_limits (unos 10 mensajes, no se renueva) y la prueba queda atada a la primera chispa. Otra chispa,
+//   'total' en plan_limits (unos 10 mensajes, no se renueva) y la prueba queda atada al primer gancho. Otro gancho,
 //   o plan profundo: 402 pro_required.
 //   Sin consentimiento para la IA (profiles.ai_consent_at): 403 ai_consent_required, antes de cobrar.
-// - Contexto fijo del hilo (perfil, chispa, conceptos y proyecto) con prompt caching; después el resumen
+// - Contexto fijo del hilo (perfil, gancho, conceptos y proyecto) con prompt caching; después el resumen
 //   incremental y los últimos mensajes. Cada 10 mensajes nuevos se resume lo viejo.
 // - Si la IA falla antes de responder, devuelve el crédito. Los mensajes no se loguean.
 // - `method: "disney"` (flag planner_disney en la app) usa planner.v2: los tres cuartos de Walt Disney. El estado del
@@ -16,7 +16,7 @@
 // - Principios propios (paso 101): si la persona los escribió, van al contexto fijo de todos los métodos como datos.
 //   En el v3, la tercera pregunta del Crítico es sobre uno de ellos y la síntesis dice con cuáles encaja la idea.
 // - `lens` (flag planner_lenses en la app): modelo de negocio, trama, post y, desde planner_lens.v2, probarla en
-//   3 lugares y presentarla. Suma el pedido con su formato después del prefijo cacheado, con la chispa delimitada
+//   3 lugares y presentarla. Suma el pedido con su formato después del prefijo cacheado, con el gancho delimitado
 //   como datos. Sirve con todos los métodos.
 
 import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
@@ -124,10 +124,10 @@ Deno.serve(handler("planner", async (req) => {
   const plan = await effectivePlan(user.id);
   if (plan === "guest") throw new ApiError("account_required");
   if (!(await planHasKind(plan, kind))) throw new ApiError("pro_required");
-  // El mensaje, la chispa y el hilo van al modelo: sin el "Acepto", nada (403 ai_consent_required).
+  // El mensaje, el gancho y el hilo van al modelo: sin el "Acepto", nada (403 ai_consent_required).
   await requireAIConsent(user.id);
 
-  // Con el cliente del usuario: si la chispa no es suya, RLS no la devuelve.
+  // Con el cliente del usuario: si el gancho no es suyo, RLS no lo devuelve.
   const spark = await loadSpark(user.client, body.spark_id);
   if (!spark) throw new ApiError("not_found");
 
@@ -136,7 +136,7 @@ Deno.serve(handler("planner", async (req) => {
   if (inputCheck.flagged) throw new ApiError("invalid_request");
 
   const analytics = new Analytics();
-  // Prueba en free: un solo hilo. Se ata antes de cobrar para que otra chispa no gaste un mensaje.
+  // Prueba en free: un solo hilo. Se ata antes de cobrar para que otro gancho no gaste un mensaje.
   if (plan === "free") {
     const trial = await claimPlannerTrial(user.id, spark.id);
     if (trial === "used") throw new ApiError("pro_required");
@@ -148,7 +148,7 @@ Deno.serve(handler("planner", async (req) => {
     throw new ApiError("quota_exceeded");
   }
 
-  // Hilo de la chispa (uno solo) e historial desde el último resumen.
+  // Hilo del gancho (uno solo) e historial desde el último resumen.
   const { error: threadError } = await admin().from("planner_threads")
     .upsert({ user_id: user.id, spark_id: spark.id }, { onConflict: "spark_id", ignoreDuplicates: true });
   if (threadError) {

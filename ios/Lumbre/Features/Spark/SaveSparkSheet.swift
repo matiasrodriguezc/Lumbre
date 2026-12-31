@@ -35,7 +35,7 @@ struct SaveSparkSheet: View {
                         ProgressView().frame(maxWidth: .infinity)
                     }
                 } header: {
-                    Text("Dónde la guardás")
+                    Text("Dónde lo guardás")
                 }
 
                 Section {

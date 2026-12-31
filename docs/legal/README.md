@@ -28,19 +28,19 @@ Sacado de `backend/README.md` y de las migraciones de `backend/supabase/migratio
 | Email | Supabase Auth | Entrar (link mágico, Apple, Google) | Hasta borrar la cuenta |
 | Nombre y foto de perfil, si los manda Apple o Google | Supabase Auth (identidades) | Lo guarda Auth al entrar con esos proveedores; la app no los usa | Hasta borrar la cuenta |
 | Id de usuario | Toda la base, PostHog, Sentry, RevenueCat | Identificar la cuenta | Hasta borrar la cuenta; en PostHog se borra la persona por API |
-| Perfil: perfiles creativos, hora de la chispa, zona horaria, idioma, plan | `profiles` | Funcionamiento | Hasta borrar la cuenta |
-| Preferencia aprendida de distancia entre ideas | `profiles.target_distance` | Ajustar las chispas con el feedback | Hasta borrar la cuenta |
+| Perfil: perfiles creativos, hora del gancho, zona horaria, idioma, plan | `profiles` | Funcionamiento | Hasta borrar la cuenta |
+| Preferencia aprendida de distancia entre ideas | `profiles.target_distance` | Ajustar los ganchos con el feedback | Hasta borrar la cuenta |
 | Hallazgos: tesis (hasta 600 caracteres), título, principio, dominio, categoría | `concepts`, `categories` | El contenido del usuario | Hasta que la borre o borre la cuenta |
 | Fuente: tipo, URL, título (hasta 300), fragmento (hasta 500) | `concepts` | Mostrar de dónde salió | Ídem |
 | Texto crudo de lo capturado | `concepts.raw_text` | Conceptualizar y reprocesar | **30 días** (job diario `vencer-texto-crudo`) |
 | Referencia a la foto en el teléfono | `concepts.local_asset_id` | Volver a mostrarla en ese teléfono. La foto no sale del teléfono salvo para conceptualizarla | Ídem hallazgos |
 | Embedding (vector numérico) y modelo | `concepts` | Búsqueda y emparejamiento | Ídem hallazgos; no se exporta |
 | Adjuntos (imagen JPEG/PNG o PDF) | Storage `capture-temp` | Conceptualizar | **Se borran apenas se procesan**, salga bien o mal |
-| Chispas: el par, título, texto, estado, feedback | `sparks` | La chispa del día y el historial | Hasta borrar la cuenta |
+| Ganchos: el par, título, texto, estado, feedback | `sparks` | El gancho del día y el historial | Hasta borrar la cuenta |
 | Proyectos: nombre | `projects` | Organizar | Ídem |
 | Planificador: mensajes (hasta 20.000 caracteres) y resumen | `planner_threads`, `planner_messages` | Conversación con la IA | Ídem |
 | Reportes de contenido IA: motivo y nota | `content_reports` | Moderación (requisito de Play) | Ídem (se borran con la cuenta) |
-| Token de push | `push_tokens` | Mandar la chispa | Hasta borrarlo o borrar la cuenta |
+| Token de push | `push_tokens` | Mandar el gancho | Hasta borrarlo o borrar la cuenta |
 | Cupos usados | `usage_ledger` | Límites del plan | Ídem |
 | Registro de llamadas a la IA: función, modelo, tokens, costo, latencia | `llm_calls` | Costos y abuso | Se conserva; al borrar la cuenta pierde el id de usuario |
 | Eventos de suscripción (tipo, id de RevenueCat) | `subscription_events` | Aplicar el plan Pro | Se conserva (seudónimo) |
@@ -49,7 +49,7 @@ Sacado de `backend/README.md` y de las migraciones de `backend/supabase/migratio
 | Compras | Apple, Google y RevenueCat | Cobrar y validar Pro | Lo maneja cada uno |
 | Consentimiento para IA | En la cuenta (`profiles.ai_consent_at`, con la hora del servidor) y en el teléfono | Saber si se puede mandar contenido a la IA | Hasta cambiarlo o borrar la cuenta |
 | Waitlist: email, código de referido, quién te invitó, idioma, origen, UTM, confirmación | `waitlist` | Avisar del lanzamiento y la fila | Hasta el lanzamiento + [plazo a definir] o hasta que pida la baja |
-| Demo web: las dos ideas | No se guardan | Generar la chispa de la demo | Solo durante la llamada |
+| Demo web: las dos ideas | No se guardan | Generar el gancho de la demo | Solo durante la llamada |
 | IP (en forma de hash) | `web_rate_limits` | Límite anti-abuso de la web | [plazo a definir; ventana de 1 día] |
 | Invitados (sesión anónima) | Toda la base | Probar la app sin cuenta | Se borran solos a los **30 días sin sesión** |
 | Copias de seguridad | Supabase | Recuperación ante fallas | Según el plan (7 días en Pro) |
@@ -59,7 +59,7 @@ Sacado de `backend/README.md` y de las migraciones de `backend/supabase/migratio
 | Proveedor | Qué recibe | País |
 |---|---|---|
 | Supabase | Todo lo de la base y los adjuntos temporales | [REGIÓN DE PROD]; empresa de EE. UU. |
-| Anthropic (Claude) | Texto de los hallazgos, adjuntos para conceptualizar, perfil creativo, los dos hallazgos de cada chispa, mensajes del planificador, las ideas de la demo web | EE. UU. |
+| Anthropic (Claude) | Texto de los hallazgos, adjuntos para conceptualizar, perfil creativo, los dos hallazgos de cada gancho, mensajes del planificador, las ideas de la demo web | EE. UU. |
 | Proveedor de embeddings (a definir en el paso 22; hoy el código soporta Voyage AI) | Texto de cada hallazgo y de cada búsqueda | EE. UU. |
 | PostHog | Eventos sin contenido, id de usuario | UE |
 | Sentry | Diagnóstico de errores | EE. UU. |
@@ -75,4 +75,4 @@ Sacado de `backend/README.md` y de las migraciones de `backend/supabase/migratio
 2. **Ley y jurisdicción:** Argentina, tribunales ordinarios de la Ciudad de Buenos Aires, sin perjuicio de los derechos del consumidor.
 3. **Anthropic:** se afirma que, según sus términos comerciales, no usa los datos de la API para entrenar. Verificar el texto vigente de sus términos antes de publicar, y evaluar pedir retención cero.
 4. **Waitlist:** se borra [6 meses] después del lanzamiento si la persona no crea cuenta. El plazo es una propuesta.
-5. **El consentimiento para IA se guarda en el servidor** (`profiles.ai_consent_at`, desde el 2026-10-16) y las Edge Functions lo respetan: sin él no se conceptualiza, no se generan chispas y el planificador no responde. Para demostrarlo (GDPR, art. 7.1) falta guardar también la versión del texto aceptado.
+5. **El consentimiento para IA se guarda en el servidor** (`profiles.ai_consent_at`, desde el 2026-10-16) y las Edge Functions lo respetan: sin él no se conceptualiza, no se generan ganchos y el planificador no responde. Para demostrarlo (GDPR, art. 7.1) falta guardar también la versión del texto aceptado.

@@ -47,13 +47,13 @@ enum AIConsent {
 
 /// Aviso para cuando algo necesita IA y no hay permiso: explica y deja revisarlo.
 struct AIConsentNeededView: View {
-    var message: LocalizedStringKey = "Las chispas usan IA para conectar tus hallazgos. Para encenderlas necesitamos tu permiso."
+    var message: LocalizedStringKey = "Los ganchos usan IA para conectar tus hallazgos. Para hacerlos necesitamos tu permiso."
     @Environment(AppModel.self) private var appModel
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             Label {
-                Text("Las chispas necesitan tu permiso")
+                Text("Los ganchos necesitan tu permiso")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
             } icon: {

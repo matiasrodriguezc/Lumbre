@@ -16,12 +16,12 @@ Las claves de copy son las de `design/copy/copy.json` (paso 10). Lo que dice *nu
 | `empty.circuito` | Proyecto sin ideas | Pantalla | cambia |
 | `empty.hoy_material` | Hoy sin material | Pantalla | cambia |
 | `empty.hoy_sin_par` | Hoy sin par bueno | Pantalla | cambia |
-| `empty.hoy_usadas` | Chispas de hoy usadas | Inline | cambia |
+| `empty.hoy_usadas` | Ganchos de hoy usados | Inline | cambia |
 | `empty.hoy_pocas_combinaciones` | Pocas combinaciones nuevas | Banner | en la app |
-| `empty.hoy_descartada` | Chispa del día descartada | Inline | en la app |
+| `empty.hoy_descartada` | Gancho del día descartado | Inline | en la app |
 | `empty.hoy_sin_permiso` | Hoy sin permiso de IA | Pantalla | nuevo |
-| `empty.extra_sin_par` | Otra chispa sin par | Inline | cambia |
-| `empty.neurona_sin_chispas` | Hallazgo sin chispas | Inline | en la app |
+| `empty.extra_sin_par` | Otro gancho sin par | Inline | cambia |
+| `empty.neurona_sin_chispas` | Hallazgo sin ganchos | Inline | en la app |
 | `empty.combinar` | Combinar sin resultados | Inline | cambia |
 | `error.load` | No se pudo cargar | Pantalla | en la app |
 | `error.not_found` | Ya no existe | Pantalla | nuevo |
@@ -32,7 +32,7 @@ Las claves de copy son las de `design/copy/copy.json` (paso 10). Lo que dice *nu
 | `error.quota_capture` | Capturas de hoy agotadas | Alerta | cambia |
 | `error.quota_distill` | Conceptualizaciones del mes agotadas (free) | Pantalla en la sheet | cambia |
 | `error.quota_distill_pro` | Uso justo de conceptualización (Pro) | Pantalla en la sheet | nuevo |
-| `error.quota_spark_extra` | Chispas extra agotadas | Alerta | cambia |
+| `error.quota_spark_extra` | Ganchos extra agotados | Alerta | cambia |
 | `error.quota_planner` | Planificador sin cupo | Inline | cambia |
 | `error.quota_circuits` | Proyectos en free | Pie de lista + alerta | cambia |
 | `error.too_many_categories` | Demasiadas categorías | Alerta | cambia |
@@ -42,7 +42,7 @@ Las claves de copy son las de `design/copy/copy.json` (paso 10). Lo que dice *nu
 | `error.store_unverified` | Compra sin verificar | Alerta | cambia |
 | `error.store_pending` | Compra pendiente | Alerta | en la app |
 | `error.store_nothing_to_restore` | Nada para restaurar | Alerta | cambia |
-| `error.ai_spark` | La chispa no se encendió | Inline | cambia |
+| `error.ai_spark` | El gancho no salió | Inline | cambia |
 | `error.ai_distill` | No se pudo conceptualizar | Inline en la sheet / toast | cambia |
 | `error.ai_planner` | La respuesta no llegó | Inline | cambia |
 | `error.session_expired` | Sesión vencida | Sheet | nuevo |
@@ -51,7 +51,7 @@ Las claves de copy son las de `design/copy/copy.json` (paso 10). Lo que dice *nu
 | `error.dictation_permission` | Dictado sin permiso | Inline en la sheet | en la app |
 | `offline.banner` | Banner sin conexión | Banner | nuevo |
 | `offline.hoy_cache` | Hoy desde la caché | Pantalla con banner | nuevo |
-| `offline.extra_spark` | Otra chispa sin conexión | Inline | nuevo |
+| `offline.extra_spark` | Otro gancho sin conexión | Inline | nuevo |
 | `offline.reveal` | Reveal sin conexión | Pantalla con banner | cambia |
 | `offline.capture_queued` | Captura guardada en la cola | Toast | cambia |
 | `offline.capture_failed_local` | No se pudo guardar en el teléfono | Alerta | cambia |
@@ -82,7 +82,7 @@ Las claves de copy son las de `design/copy/copy.json` (paso 10). Lo que dice *nu
 
 ### Qué forma toma cada estado
 
-- **Pantalla.** Cuando la pantalla entera no tiene qué mostrar: Colección o Proyectos vacíos, Hoy sin chispa, un error de carga sin caché. Ocupa el área de contenido; el título grande, la barra y el + siguen ahí. Lleva ilustración solo si hay una escena del cuervo que cuente ese momento.
+- **Pantalla.** Cuando la pantalla entera no tiene qué mostrar: Colección o Proyectos vacíos, Hoy sin gancho, un error de carga sin caché. Ocupa el área de contenido; el título grande, la barra y el + siguen ahí. Lleva ilustración solo si hay una escena del cuervo que cuente ese momento.
 - **Inline.** Dentro de una pantalla que tiene otras cosas: resultados de búsqueda, una sección del detalle, un aviso en la sheet de Capturar, el error de un campo. Sin ilustración: ícono del sistema.
 - **Banner.** Una condición que dura: sin conexión, capturas en la cola, pocas combinaciones. Arriba del contenido, no se cierra a mano y desaparece sola cuando se resuelve. Uno por pantalla; si compiten, gana sin conexión.
 - **Toast / Snackbar.** Confirmación o falla leve de una acción de un toque, sin nada que se pierda. Unos 3 s (6 s con lector de pantalla). En Android puede llevar una acción (“Reintentar”). Nunca para algo que haya que leer dos veces.
@@ -99,13 +99,13 @@ Las claves de copy son las de `design/copy/copy.json` (paso 10). Lo que dice *nu
 - Lo escrito nunca se pierde: ante un error, la sheet queda abierta con el texto, y el cuerpo lo dice.
 - Un solo botón principal. Los vacíos que crean algo (Capturar, Crear proyecto) lo llevan como principal; los errores ponen “Reintentar” como secundario; la navegación (“Ir a Hoy”, “Volver”) va secundaria.
 - Botones con verbo y nombre estable: “Reintentar”, “Capturar”, “Crear cuenta”, “Entendido” (no “Aceptar” ni “OK”).
-- Vocabulario de la interfaz: hallazgo, Colección, Proyectos, chispa, conceptualizar, encender. “Cola”, “servidor”, “IA” y los códigos de error no se muestran (la IA se nombra solo donde se pide permiso).
+- Vocabulario de la interfaz: hallazgo, Colección, Proyectos, gancho, conceptualizar, hacer gancho. “Cola”, “servidor”, “IA” y los códigos de error no se muestran (la IA se nombra solo donde se pide permiso).
 - Sentence case, voseo, sin emoji, números con cifras. En inglés, el mismo tono: directo, cálido, sin “Oops” ni “Sorry”.
 
 ### Color, íconos y tipografía
 
-- En vacíos y errores no hay rosa. Lo único rosa que puede aparecer en estas pantallas es la estrella del roce de una chispa que ya existe (Hoy desde la caché).
-- En los vacíos de Hoy el contador se oculta, y cuando está va con la cabeza del cuervo gris y el ojo cerrado, sin rosa: no hay nada para encender.
+- En vacíos y errores no hay rosa. Lo único rosa que puede aparecer en estas pantallas es el nudo de la horquilla de un gancho que ya existe (Hoy desde la caché).
+- En los vacíos de Hoy el contador se oculta, y cuando está va con la cabeza del cuervo gris y el ojo cerrado, sin rosa: no hay gancho para hacer.
 - Falla: ícono en `danger` + título que lo dice. Límite o cupo: ícono neutro (`ink-muted`), nunca rojo. Sin conexión: ilustración o ícono neutro. Éxito: ícono en `success` + “Hallazgo guardado”.
 - El color nunca va solo: todo estado lleva ícono y palabra. Los avisos van en `surface-alt` con texto `ink`; el color queda en el ícono.
 - Fraunces solo en los títulos de pantalla. Los títulos de los estados van en la fuente del sistema (20 pt en pantalla, 17 pt inline).
@@ -138,7 +138,7 @@ El ladeo es el gesto de "algo nuevo": una vez, al aparecer, y nunca con Reducir 
 - iOS: ContentUnavailableView para vacíos y carga, `.alert`, sheets con detents, toast propio sobre la barra flotante, ProgressView para reintentos.
 - Android: Column centrada para vacíos (no hay equivalente del sistema), AlertDialog y ModalBottomSheet de Material 3, Snackbar con acción, CircularProgressIndicator.
 - Rutas y tienda: iOS dice Ajustes y cuenta de Apple; Android, Configuración y Google Play (reemplazos `android` de copy.json).
-- El pulso (ImpulseLoader) es solo para conceptualizar y encender; cualquier otra espera, spinner del sistema.
+- El pulso (ImpulseLoader) es solo para conceptualizar y hacer gancho; cualquier otra espera, spinner del sistema.
 
 ### De cada código de error a su estado
 
@@ -249,7 +249,7 @@ Pantallas o secciones sin contenido todavía. Dicen qué falta y cómo conseguir
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
 | Título | Todavía no hay proyectos | Todavía no hay proyectos | No projects yet | igual | `circuitos.empty.title` |
-| Cuerpo | Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla. | Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla. | A project gathers the ideas you want to move forward. Create one, or save a spark from Today and choose where to add it. | igual | `circuitos.empty.body` |
+| Cuerpo | Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá un gancho desde Hoy y elegí dónde sumarlo. | Un proyecto junta las ideas que querés llevar adelante. Creá uno o guardá un gancho desde Hoy y elegí dónde sumarlo. | A project gathers the ideas you want to move forward. Create one, or save a hook from Today and choose where to add it. | igual | `circuitos.empty.body` |
 | Principal | Crear proyecto | Crear proyecto | Create project | igual | `circuitos.create` |
 
 - **Por qué cambia:** El copy no cambia. El botón pasa a principal: es la única acción de la pantalla y crea algo (misma regla que la Colección vacía).
@@ -260,14 +260,14 @@ Pantallas o secciones sin contenido todavía. Dicen qué falta y cómo conseguir
 
 - **Forma:** Pantalla · **En la app:** cambia
 - **Dónde:** Detalle de un proyecto.
-- **Lo dispara:** El proyecto no tiene chispas guardadas.
+- **Lo dispara:** El proyecto no tiene ganchos guardados.
 - **Ilustración:** sin proyectos (ramitas sueltas; hoy: ícono bookmark) · **Ícono iOS / Android:** bookmark / bookmark
 - **Comportamiento:** “Ir a Hoy” cambia a la pestaña Hoy. Es navegación, así que queda secundario.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
 | Título | Todavía no hay ideas acá | Todavía no hay ideas en este proyecto | No ideas in this project yet | cambia | `circuitos.detail.empty_title (cambia)` |
-| Cuerpo | Cuando guardes una chispa, elegí este proyecto para sumarla. | Cuando guardes una chispa, elegí este proyecto para sumarla. | When you save a spark, pick this project to add it. | igual | `circuitos.detail.empty_body` |
+| Cuerpo | Cuando guardes un gancho, elegí este proyecto para sumarlo. | Cuando guardes un gancho, elegí este proyecto para sumarlo. | When you save a hook, pick this project to add it. | igual | `circuitos.detail.empty_body` |
 | Secundaria | Ir a Hoy | Ir a Hoy | Go to Today | igual | `circuitos.detail.go_today` |
 
 - **Por qué cambia:** “Acá” no dice dónde, y VoiceOver lo lee sin el título de la pantalla. La escena de las ramitas sueltas, todavía sin juntar, cuenta justo esto.
@@ -278,14 +278,14 @@ Pantallas o secciones sin contenido todavía. Dicen qué falta y cómo conseguir
 
 - **Forma:** Pantalla · **En la app:** cambia
 - **Dónde:** Hoy, en el primer uso o con muy pocos hallazgos.
-- **Lo dispara:** `/today` sin chispa y `conceptCount < 4`. Con al menos un hallazgo, el respaldo de la biblioteca (plan.md §5) casi siempre arma un par, así que este estado es sobre todo del primer día.
+- **Lo dispara:** `/today` sin gancho y `conceptCount < 4`. Con al menos un hallazgo, el respaldo de la biblioteca (plan.md §5) casi siempre arma un par, así que este estado es sobre todo del primer día.
 - **Ilustración:** Colección vacía (el cuervo solo) · **Ícono iOS / Android:** sparkles / auto_awesome
-- **Comportamiento:** “Capturar hallazgos” abre Capturar (entry `earn_extra`). Propuesta: el contador se oculta en los vacíos de Hoy, porque no hay nada que encender. El botón pasa a principal.
+- **Comportamiento:** “Capturar hallazgos” abre Capturar (entry `earn_extra`). Propuesta: el contador se oculta en los vacíos de Hoy, porque no hay gancho para hacer. El botón pasa a principal.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
 | Título | Todavía no hay material para combinar | Todavía no hay material para conectar | Nothing to connect yet | cambia | `hoy.empty.no_material (cambia)` |
-| Cuerpo | Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa. | Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa. | Save a few discoveries on different topics: a quote, a link or a voice note. That's what Lumbre needs to light your first spark. | igual | `hoy.empty.no_material_body` |
+| Cuerpo | Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre hace tu primer gancho. | Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre hace tu primer gancho. | Save a few discoveries on different topics: a quote, a link or a voice note. That's what Lumbre needs to make your first hook. | igual | `hoy.empty.no_material_body` |
 | Principal | Capturar hallazgos | Capturar hallazgos | Capture discoveries | igual | `comun.capture_neurons` |
 
 - **Por qué cambia:** Mismo verbo que la Colección vacía (“conectar”). Botón principal porque es la única acción y hace avanzar el loop.
@@ -297,14 +297,14 @@ Pantallas o secciones sin contenido todavía. Dicen qué falta y cómo conseguir
 
 - **Forma:** Pantalla · **En la app:** cambia
 - **Dónde:** Hoy.
-- **Lo dispara:** `/today` sin chispa con 4 o más hallazgos: no hay pares de dominios distintos en la banda (por ejemplo, todos del mismo tema).
-- **Ilustración:** antes de la chispa (el cuervo dormido) · **Ícono iOS / Android:** sparkles / auto_awesome
+- **Lo dispara:** `/today` sin gancho con 4 o más hallazgos: no hay pares de dominios distintos en la banda (por ejemplo, todos del mismo tema).
+- **Ilustración:** antes del gancho (el cuervo dormido) · **Ícono iOS / Android:** sparkles / auto_awesome
 - **Comportamiento:** Igual que `empty.hoy_material`: sin contador y con el botón como principal.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
 | Título | Hoy no encontramos un buen par | Hoy no encontramos un buen par | We couldn't find a good pair today | igual | `hoy.empty.no_pair` |
-| Cuerpo | Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan las mejores chispas. | Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan las mejores chispas. | Save discoveries on other topics. Connections between different worlds make the best sparks. | igual | `hoy.empty.no_pair_body` |
+| Cuerpo | Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan los mejores ganchos. | Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan los mejores ganchos. | Save discoveries on other topics. Connections between different worlds make the best hooks. | igual | `hoy.empty.no_pair_body` |
 | Principal | Capturar hallazgos | Capturar hallazgos | Capture discoveries | igual | `comun.capture_neurons` |
 
 - **Por qué cambia:** Solo cambia el estilo del botón (de secundario a principal).
@@ -312,22 +312,22 @@ Pantallas o secciones sin contenido todavía. Dicen qué falta y cómo conseguir
 - **iOS y Android:** iOS: ContentUnavailableView con EmptyStateLabel. Android: Column centrada en el área de contenido (no hay equivalente del sistema), mismo copy e ilustración.
 - **Analytics:** `spark_empty_state_shown` (reason `no_candidates`)
 
-### `empty.hoy_usadas` · Chispas de hoy usadas
+### `empty.hoy_usadas` · Ganchos de hoy usados
 
 - **Forma:** Inline · **En la app:** cambia · **Provisorio**
-- **Dónde:** Hoy, contador y sección “Otra chispa”.
-- **Lo dispara:** La chispa del día ya se reveló y no quedan extras (`quota.available == 0`, `extraRemaining == 0`).
-- **Ilustración:** Ninguna (la chispa sigue en pantalla) · **Ícono iOS / Android:** —
-- **Comportamiento:** La chispa revelada queda visible. El texto de “Otra chispa” depende del plan: Pro, free o invitado. En los tres, el contador va con la cabeza del cuervo gris y el ojo cerrado (sin rosa).
+- **Dónde:** Hoy, contador y sección “Otro gancho”.
+- **Lo dispara:** El gancho del día ya se reveló y no quedan extras (`quota.available == 0`, `extraRemaining == 0`).
+- **Ilustración:** Ninguna (el gancho sigue en pantalla) · **Ícono iOS / Android:** —
+- **Comportamiento:** El gancho revelado queda visible. El texto de “Otro gancho” depende del plan: Pro, free o invitado. En los tres, el contador va con la cabeza del cuervo gris y el ojo cerrado (sin rosa).
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
-| Contador | Usaste las chispas de hoy | Usaste las chispas de hoy | You've used today's sparks | igual | `hoy.meter.used` |
+| Contador | Usaste los ganchos de hoy | Usaste los ganchos de hoy | You've used today's hooks | igual | `hoy.meter.used` |
 | Detalle | Se recarga mañana a las %@ | Se recarga mañana a las %@ | Refills tomorrow at %@ | igual | `hoy.refill.tomorrow` |
-| Pro | Ya usaste las chispas extra de hoy. Mañana tenés más. | Ya usaste las chispas extra de hoy. Mañana tenés más. | You've used today's extra sparks. More tomorrow. | igual | `hoy.extra.used_pro` |
-| Free | Cada 3 hallazgos que guardás hoy ganás una chispa extra, hasta 2 por día. | Cada 3 hallazgos que guardás hoy ganás una chispa extra, hasta 2 por día. | Every 3 discoveries you save today earn you an extra spark, up to 2 a day. | igual | `hoy.extra.how_free` |
+| Pro | Ya usaste los ganchos extra de hoy. Mañana tenés más. | Ya usaste los ganchos extra de hoy. Mañana tenés más. | You've used today's extra hooks. More tomorrow. | igual | `hoy.extra.used_pro` |
+| Free | Cada 3 hallazgos que guardás hoy ganás un gancho extra, hasta 2 por día. | Cada 3 hallazgos que guardás hoy ganás un gancho extra, hasta 2 por día. | Every 3 discoveries you save today earn you an extra hook, up to 2 a day. | igual | `hoy.extra.how_free` |
 | Free, terciaria | Con Pro, hasta 10 por día | Con Pro, hasta 10 por día | With Pro, up to 10 a day | igual | `hoy.extra.pro_upsell` |
-| Invitado | Creá tu cuenta para ganar chispas extra guardando hallazgos. | Creá tu cuenta para ganar chispas extra guardando hallazgos. | Create your account to earn extra sparks by saving discoveries. | igual | `hoy.extra.guest` |
+| Invitado | Creá tu cuenta para ganar ganchos extra guardando hallazgos. | Creá tu cuenta para ganar ganchos extra guardando hallazgos. | Create your account to earn extra hooks by saving discoveries. | igual | `hoy.extra.guest` |
 | Invitado, terciaria | — | Crear cuenta | Create account | nuevo | `comun.create_account` |
 
 - **Por qué cambia:** Al invitado se le suma “Crear cuenta” como botón terciario: hoy el texto le pide crear la cuenta pero no le da cómo.
@@ -338,7 +338,7 @@ Pantallas o secciones sin contenido todavía. Dicen qué falta y cómo conseguir
 ### `empty.hoy_pocas_combinaciones` · Pocas combinaciones nuevas
 
 - **Forma:** Banner · **En la app:** en la app
-- **Dónde:** Hoy, debajo de la chispa.
+- **Dónde:** Hoy, debajo del gancho.
 - **Lo dispara:** `needsMoreConcepts`: menos de 7 días de pares buenos (`spark_runway_days`).
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** tray.and.arrow.down / move_to_inbox
 - **Comportamiento:** No se cierra a mano: desaparece cuando vuelve a haber pares. Si el contador ya ofrece Capturar (free ganando extras), el banner no repite el botón.
@@ -346,23 +346,23 @@ Pantallas o secciones sin contenido todavía. Dicen qué falta y cómo conseguir
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
 | Título | Te quedan pocas combinaciones nuevas | Te quedan pocas combinaciones nuevas | You're running low on new combinations | igual | `hoy.runway.title` |
-| Cuerpo | Guardá algunos hallazgos más para que las chispas sigan sorprendiendo. | Guardá algunos hallazgos más para que las chispas sigan sorprendiendo. | Save a few more discoveries so your sparks keep surprising you. | igual | `hoy.runway.body` |
+| Cuerpo | Guardá algunos hallazgos más para que los ganchos sigan sorprendiendo. | Guardá algunos hallazgos más para que los ganchos sigan sorprendiendo. | Save a few more discoveries so your hooks keep surprising you. | igual | `hoy.runway.body` |
 | Secundaria | Capturar hallazgos | Capturar hallazgos | Capture discoveries | igual | `comun.capture_neurons` |
 
 - **Accesibilidad:** Se anuncia una sola vez al aparecer, no en cada pantalla. Es un elemento combinado (título + cuerpo); el botón, si hay, es aparte.
 - **iOS y Android:** iOS y Android: mismo componente dentro de la lista o del formulario.
 
-### `empty.hoy_descartada` · Chispa del día descartada
+### `empty.hoy_descartada` · Gancho del día descartado
 
 - **Forma:** Inline · **En la app:** en la app
 - **Dónde:** Hoy.
-- **Lo dispara:** La chispa del día tiene `status = discarded` (“No me sirve”).
+- **Lo dispara:** El gancho del día tiene `status = discarded` (“No me sirve”).
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** —
-- **Comportamiento:** Debajo queda la fila de la chispa descartada, que abre el detalle.
+- **Comportamiento:** Debajo queda la fila del gancho descartado, que abre el detalle.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
-| Título | Ya usaste la chispa de hoy | Ya usaste la chispa de hoy | You've used today's spark | igual | `hoy.used.title` |
+| Título | Ya usaste el gancho de hoy | Ya usaste el gancho de hoy | You've used today's hook | igual | `hoy.used.title` |
 | Cuerpo | Marcaste que esta no te sirve. Con eso elegimos mejor la de mañana. | Marcaste que esta no te sirve. Con eso elegimos mejor la de mañana. | You marked this one as not useful. That helps us pick tomorrow's better. | igual | `hoy.used.discarded` |
 
 - **Accesibilidad:** Al aparecer se anuncia el título (VoiceOver: anuncio; Android: live region educada). El ícono es decorativo.
@@ -374,28 +374,28 @@ Pantallas o secciones sin contenido todavía. Dicen qué falta y cómo conseguir
 - **Forma:** Pantalla · **En la app:** nuevo · **Provisorio**
 - **Dónde:** Hoy.
 - **Lo dispara:** La persona no aceptó (o apagó) mandar sus ideas a la IA en Perfil › Privacidad.
-- **Ilustración:** antes de la chispa (el cuervo dormido) · **Ícono iOS / Android:** sparkles / auto_awesome
+- **Ilustración:** antes del gancho (el cuervo dormido) · **Ícono iOS / Android:** sparkles / auto_awesome
 - **Comportamiento:** “Revisar el permiso” abre Perfil › Privacidad y datos. Las capturas siguen funcionando.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
-| Título | — | Las chispas necesitan tu permiso | Sparks need your permission | nuevo | nueva |
-| Cuerpo | — | Para encender chispas, Lumbre manda el texto de tus ideas a Claude, una IA de Anthropic. Lo activás en Perfil › Privacidad. | To light sparks, Lumbre sends the text of your ideas to Claude, an AI by Anthropic. You can turn it on in Profile › Privacy. | nuevo | nueva |
+| Título | — | Los ganchos necesitan tu permiso | Hooks need your permission | nuevo | nueva |
+| Cuerpo | — | Para hacer ganchos, Lumbre manda el texto de tus ideas a Claude, una IA de Anthropic. Lo activás en Perfil › Privacidad. | To make hooks, Lumbre sends the text of your ideas to Claude, an AI by Anthropic. You can turn it on in Profile › Privacy. | nuevo | nueva |
 | Principal | — | Revisar el permiso | Review permission | nuevo | nueva |
 
 - **Por qué cambia:** Hoy no hay estado para este caso: Hoy quedaría vacío sin explicar por qué.
 - **Accesibilidad:** La ilustración es decorativa (oculta a VoiceOver y TalkBack). Título como encabezado; título y cuerpo se leen juntos; el botón es el siguiente elemento.
 - **iOS y Android:** iOS: ContentUnavailableView con EmptyStateLabel. Android: Column centrada en el área de contenido (no hay equivalente del sistema), mismo copy e ilustración.
 - **Analytics:** `spark_empty_state_shown` (reason nuevo: `no_consent`)
-- **Provisorio, a confirmar:** plan.md no dice qué ve Hoy sin el consentimiento de IA. Opción conservadora: no se genera la chispa y se explica por qué, sin insistir.
+- **Provisorio, a confirmar:** plan.md no dice qué ve Hoy sin el consentimiento de IA. Opción conservadora: no se genera el gancho y se explica por qué, sin insistir.
 
-### `empty.extra_sin_par` · Otra chispa sin par
+### `empty.extra_sin_par` · Otro gancho sin par
 
 - **Forma:** Inline · **En la app:** cambia
-- **Dónde:** Hoy, sección “Otra chispa”, y “Combinar con…”.
+- **Dónde:** Hoy, sección “Otro gancho”, y “Combinar con…”.
 - **Lo dispara:** `/spark` responde 409 `not_enough_concepts` (el crédito se devuelve).
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** tray.and.arrow.down / move_to_inbox
-- **Comportamiento:** Aviso debajo del botón “Pedir otra chispa”, con Capturar hallazgos. La chispa extra no se pierde.
+- **Comportamiento:** Aviso debajo del botón “Pedir otro gancho”, con Capturar hallazgos. El gancho extra no se pierde.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
@@ -406,17 +406,17 @@ Pantallas o secciones sin contenido todavía. Dicen qué falta y cómo conseguir
 - **Accesibilidad:** Al aparecer se anuncia el título (VoiceOver: anuncio; Android: live region educada). El ícono es decorativo.
 - **iOS y Android:** iOS y Android: mismo componente dentro de la lista o del formulario.
 
-### `empty.neurona_sin_chispas` · Hallazgo sin chispas
+### `empty.neurona_sin_chispas` · Hallazgo sin ganchos
 
 - **Forma:** Inline · **En la app:** en la app
-- **Dónde:** Detalle del hallazgo, sección “Chispas donde aparece”.
-- **Lo dispara:** El hallazgo no apareció en ninguna chispa.
+- **Dónde:** Detalle del hallazgo, sección “Ganchos donde aparece”.
+- **Lo dispara:** El hallazgo no apareció en ningún gancho.
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** —
 - **Comportamiento:** Debajo: “Combinar con…” (Pro) o el texto “Con Lumbre Pro elegís qué hallazgos se conectan.” (free).
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
-| Cuerpo | Todavía no se conectó con otro hallazgo. Cuando aparezca en una chispa, la vas a ver acá. | Todavía no se conectó con otro hallazgo. Cuando aparezca en una chispa, la vas a ver acá. | It hasn't connected with another discovery yet. When it shows up in a spark, you'll see it here. | igual | `neurona.no_sparks` |
+| Cuerpo | Todavía no se conectó con otro hallazgo. Cuando aparezca en un gancho, lo vas a ver acá. | Todavía no se conectó con otro hallazgo. Cuando aparezca en un gancho, lo vas a ver acá. | It hasn't connected with another discovery yet. When it shows up in a hook, you'll see it here. | igual | `neurona.no_sparks` |
 
 - **Accesibilidad:** Texto normal de la sección, sin anuncio.
 - **iOS y Android:** iOS y Android: mismo componente dentro de la lista o del formulario.
@@ -463,7 +463,7 @@ Algo falló o se llegó a un límite. El título dice qué pasó y el cuerpo, qu
 ### `error.not_found` · Ya no existe
 
 - **Forma:** Pantalla · **En la app:** nuevo
-- **Dónde:** Detalle del hallazgo, chispa o proyecto abierto desde una push, el widget o un link.
+- **Dónde:** Detalle del hallazgo, gancho o proyecto abierto desde una push, el widget o un link.
 - **Lo dispara:** 404 `not_found` (se borró en otro dispositivo o con la cuenta).
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** questionmark.folder / folder_off
 - **Comportamiento:** “Volver” cierra el detalle. No se registra como error de Sentry.
@@ -536,10 +536,10 @@ Algo falló o se llegó a un límite. El título dice qué pasó y el cuerpo, qu
 ### `error.share_card` · No se armó la tarjeta
 
 - **Forma:** Alerta · **En la app:** en la app
-- **Dónde:** Compartir una chispa.
+- **Dónde:** Compartir un gancho.
 - **Lo dispara:** La imagen de la tarjeta no se pudo renderizar.
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** —
-- **Comportamiento:** “Entendido” vuelve a la chispa; el botón Compartir sigue disponible.
+- **Comportamiento:** “Entendido” vuelve al gancho; el botón Compartir sigue disponible.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
@@ -611,18 +611,18 @@ Algo falló o se llegó a un límite. El título dice qué pasó y el cuerpo, qu
 - **iOS y Android:** Dentro de la sheet de Capturar. iOS: aviso arriba del campo. Android: igual, dentro de la ModalBottomSheet; el teclado no tapa el aviso.
 - **Analytics:** servidor: `quota_reached` (kind `distill`)
 
-### `error.quota_spark_extra` · Chispas extra agotadas
+### `error.quota_spark_extra` · Ganchos extra agotados
 
 - **Forma:** Alerta · **En la app:** cambia
-- **Dónde:** “Combinar con…” (Pro) y “Pedir otra chispa”, si el cupo se agotó entre que se cargó Hoy y el toque.
+- **Dónde:** “Combinar con…” (Pro) y “Pedir otro gancho”, si el cupo se agotó entre que se cargó Hoy y el toque.
 - **Lo dispara:** 429 `quota_exceeded` en `/spark`.
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** —
 - **Comportamiento:** En Hoy normalmente no llega a pasar: el botón desaparece y queda el texto de `empty.hoy_usadas`. La alerta cubre la carrera y Combinar.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
-| Título | No se pudo encender | Ya pediste las chispas de hoy | You've asked for all of today's sparks | cambia | `neurona.ignite_failed (cambia)` |
-| Cuerpo | Ya pediste todas las chispas de hoy. Mañana podés seguir. | Mañana podés pedir más. | You can ask for more tomorrow. | cambia | `neurona.all_sparks_used (cambia)` |
+| Título | No se pudo hacer el gancho | Ya pediste los ganchos de hoy | You've asked for all of today's hooks | cambia | `neurona.ignite_failed (cambia)` |
+| Cuerpo | Ya pediste todos los ganchos de hoy. Mañana podés seguir. | Mañana podés pedir más. | You can ask for more tomorrow. | cambia | `neurona.all_sparks_used (cambia)` |
 | Botón | Entendido | Entendido | Got it | igual | `comun.ok` |
 
 - **Por qué cambia:** El título dice qué pasó (un límite, no una falla) y el cuerpo deja de repetirlo.
@@ -651,7 +651,7 @@ Algo falló o se llegó a un límite. El título dice qué pasó y el cuerpo, qu
 ### `error.quota_circuits` · Proyectos en free
 
 - **Forma:** Pie de lista + alerta · **En la app:** cambia · **Provisorio**
-- **Dónde:** Proyectos (“Nuevo proyecto”) y “Crear otro proyecto” al guardar una chispa.
+- **Dónde:** Proyectos (“Nuevo proyecto”) y “Crear otro proyecto” al guardar un gancho.
 - **Lo dispara:** Free o invitado con 1 proyecto. La app abre el paywall antes de llamar; si el servidor igual responde 429 `too_many_projects`, alerta.
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** —
 - **Comportamiento:** El pie de lista avisa siempre. Tocar “Nuevo proyecto” abre el paywall (trigger `projects`). La alerta solo cubre la carrera.
@@ -689,7 +689,7 @@ Algo falló o se llegó a un límite. El título dice qué pasó y el cuerpo, qu
 ### `error.account_required` · Función con cuenta (invitado)
 
 - **Forma:** Sheet · **En la app:** cambia · **Provisorio**
-- **Dónde:** Invitado que toca Pedir otra chispa, Combinar con…, Planificar, Conceptualizar o Lumbre Pro.
+- **Dónde:** Invitado que toca Pedir otro gancho, Combinar con…, Planificar, Conceptualizar o Lumbre Pro.
 - **Lo dispara:** 403 `account_required` (o la app lo sabe antes por el plan `guest`).
 - **Ilustración:** Ninguna (una ramita de marca, `MiniNeuron`) · **Ícono iOS / Android:** —
 - **Comportamiento:** “Crear cuenta” abre el flujo de cuenta; al terminar, vuelve a la acción. “Ahora no” cierra. Mientras las cuentas no estén (H1), se muestra “Las cuentas llegan pronto”.
@@ -697,7 +697,7 @@ Algo falló o se llegó a un límite. El título dice qué pasó y el cuerpo, qu
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
 | Título | (alerta genérica) | Esto es con cuenta | This needs an account | cambia | `cuenta.gate.title` |
-| Cuerpo | Creá tu cuenta para usar esto. | Uno por función (copy.json `cuenta.gate.*`). Chispas extra: Las chispas extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos. | Extra sparks are earned by saving discoveries, and they're kept in your account. Create one for free: what you've saved comes with you. | cambia | `errores.api.account_required (cambia)` |
+| Cuerpo | Creá tu cuenta para usar esto. | Uno por función (copy.json `cuenta.gate.*`). Ganchos extra: Los ganchos extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos. | Extra hooks are earned by saving discoveries, and they're kept in your account. Create one for free: what you've saved comes with you. | cambia | `errores.api.account_required (cambia)` |
 | Principal | — | Crear cuenta | Create account | nuevo | `comun.create_account` |
 | Terciaria | — | Ahora no | Not now | nuevo | `onboarding.push.not_now` |
 
@@ -789,18 +789,18 @@ Algo falló o se llegó a un límite. El título dice qué pasó y el cuerpo, qu
 - **Accesibilidad:** Alerta del sistema: el lector la lee al abrirse y el foco queda en ella. El botón por defecto es el de la derecha (iOS) o el último (Android).
 - **iOS y Android:** iOS: .alert con botones del sistema. Android: AlertDialog de Material 3, título en la fuente del sistema, botones de texto a la derecha. El texto de Android nombra la cuenta de Google (copy.json `android`).
 
-### `error.ai_spark` · La chispa no se encendió
+### `error.ai_spark` · El gancho no salió
 
 - **Forma:** Inline · **En la app:** cambia
-- **Dónde:** Hoy (“Pedir otra chispa”); alerta con el mismo texto en “Combinar con…”.
+- **Dónde:** Hoy (“Pedir otro gancho”); alerta con el mismo texto en “Combinar con…”.
 - **Lo dispara:** 503 `ai_unavailable` en `/spark`: la IA falló o su salida no pasó la moderación. El servidor devuelve el crédito.
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** exclamationmark.triangle / error (en `danger`)
 - **Comportamiento:** Aviso debajo del botón con “Reintentar”. El contador no baja.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
-| Título | — | No se pudo encender la chispa | Couldn't light the spark | nuevo | nueva |
-| Cuerpo | Algo salió mal. Probá de nuevo. | No se descontó de tus chispas. Probá de nuevo en un rato. | It wasn't taken from your sparks. Try again in a bit. | cambia | `comun.something_wrong_retry (cambia)` |
+| Título | — | No se pudo hacer el gancho | Couldn't make the hook | nuevo | nueva |
+| Cuerpo | Algo salió mal. Probá de nuevo. | No se descontó de tus ganchos. Probá de nuevo en un rato. | It wasn't taken from your hooks. Try again in a bit. | cambia | `comun.something_wrong_retry (cambia)` |
 | Secundaria | — | Reintentar | Try again | nuevo | `comun.retry` |
 
 - **Por qué cambia:** `ai_unavailable` no está en `LumbreAPIError` y cae en el genérico. Decir que el crédito volvió evita que la persona crea que lo perdió.
@@ -857,7 +857,7 @@ Algo falló o se llegó a un límite. El título dice qué pasó y el cuerpo, qu
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
 | Título | — | Tu sesión se cerró | You've been signed out | nuevo | nueva |
-| Cuerpo | — | Entrá de nuevo con tu email para seguir. Tus hallazgos, chispas y proyectos están guardados en tu cuenta. | Sign in again with your email to keep going. Your discoveries, sparks and projects are saved in your account. | nuevo | nueva |
+| Cuerpo | — | Entrá de nuevo con tu email para seguir. Tus hallazgos, ganchos y proyectos están guardados en tu cuenta. | Sign in again with your email to keep going. Your discoveries, hooks and projects are saved in your account. | nuevo | nueva |
 | Principal | — | Entrar | Sign in | nuevo | `cuenta.sign_in` |
 
 - **Por qué cambia:** Hoy no hay estado: las pantallas mostrarían “No se pudo cargar” sin salida.
@@ -942,8 +942,8 @@ Sin red, la app muestra lo último que cargó, guarda las capturas en el teléfo
 - **Forma:** Pantalla con banner · **En la app:** nuevo · **Provisorio**
 - **Dónde:** Hoy.
 - **Lo dispara:** Sin red, con la respuesta de `/today` en la caché.
-- **Ilustración:** Ninguna (se ve la chispa) · **Ícono iOS / Android:** —
-- **Comportamiento:** La chispa revelada se ve completa. Guardar idea, Planificar y No me sirve quedan deshabilitados (no se encolan en v1).
+- **Ilustración:** Ninguna (se ve el gancho) · **Ícono iOS / Android:** —
+- **Comportamiento:** El gancho revelado se ve completo. Guardar idea, Planificar y No me sirve quedan deshabilitados (no se encolan en v1).
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
@@ -951,19 +951,19 @@ Sin red, la app muestra lo último que cargó, guarda las capturas en el teléfo
 
 - **Accesibilidad:** Los botones deshabilitados se leen como “atenuado” / “desactivado” y tienen como pista el texto de abajo.
 - **iOS y Android:** iOS y Android: mismo componente dentro de la lista o del formulario.
-- **Provisorio, a confirmar:** Que las acciones sobre la chispa no se encolen es una decisión de alcance: la cola de v1 es solo para capturas.
+- **Provisorio, a confirmar:** Que las acciones sobre el gancho no se encolen es una decisión de alcance: la cola de v1 es solo para capturas.
 
-### `offline.extra_spark` · Otra chispa sin conexión
+### `offline.extra_spark` · Otro gancho sin conexión
 
 - **Forma:** Inline · **En la app:** nuevo
-- **Dónde:** Hoy, sección “Otra chispa”.
+- **Dónde:** Hoy, sección “Otro gancho”.
 - **Lo dispara:** Sin red con extras disponibles.
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** —
-- **Comportamiento:** “Pedir otra chispa” queda deshabilitado con la nota debajo. Al volver la red se habilita solo.
+- **Comportamiento:** “Pedir otro gancho” queda deshabilitado con la nota debajo. Al volver la red se habilita solo.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
-| Nota | — | Para encender otra chispa hace falta conexión. | Lighting another spark needs a connection. | nuevo | nueva |
+| Nota | — | Para hacer otro gancho hace falta conexión. | Making another hook needs a connection. | nuevo | nueva |
 
 - **Por qué cambia:** Antes de tocar se sabe que va a fallar: mejor decirlo que mostrar un error.
 - **Accesibilidad:** La nota es la pista de accesibilidad del botón deshabilitado.
@@ -972,16 +972,16 @@ Sin red, la app muestra lo último que cargó, guarda las capturas en el teléfo
 ### `offline.reveal` · Reveal sin conexión
 
 - **Forma:** Pantalla con banner · **En la app:** cambia · **Provisorio**
-- **Dónde:** Hoy, con la chispa del día por revelar.
-- **Lo dispara:** Sin red. Si el contenido de la chispa está en la caché, se revela igual y el estado `revealed` se manda al volver. Si no llegó al teléfono, este estado.
-- **Ilustración:** antes de la chispa (el cuervo dormido) · **Ícono iOS / Android:** —
-- **Comportamiento:** “Encender la chispa” deshabilitado, sin punto rosa (no hay nada que encender todavía). Al volver la red, la pantalla se recarga y el botón se habilita.
+- **Dónde:** Hoy, con el gancho del día por revelar.
+- **Lo dispara:** Sin red. Si el contenido del gancho está en la caché, se revela igual y el estado `revealed` se manda al volver. Si no llegó al teléfono, este estado.
+- **Ilustración:** antes del gancho (el cuervo dormido) · **Ícono iOS / Android:** —
+- **Comportamiento:** “Hacé gancho” deshabilitado, sin punto rosa (no hay gancho para hacer todavía). Al volver la red, la pantalla se recarga y el botón se habilita.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
-| Título | — | Tu chispa de hoy te espera | Today's spark is waiting for you | nuevo | nueva |
+| Título | — | Tu gancho de hoy te espera | Today's hook is waiting for you | nuevo | nueva |
 | Cuerpo | — | Se enciende cuando vuelva la conexión. | It lights up when you're back online. | nuevo | nueva |
-| Principal (deshabilitado) | Encender la chispa | Encender la chispa | Light the spark | igual | `reveal.ignite` |
+| Principal (deshabilitado) | Hacé gancho | Hacé gancho | Make the hook | igual | `reveal.ignite` |
 
 - **Por qué cambia:** Hoy el reveal fallaría al tocar, en el momento más importante del día.
 - **Accesibilidad:** La ilustración es decorativa (oculta a VoiceOver y TalkBack). Título como encabezado; título y cuerpo se leen juntos; el botón es el siguiente elemento.
@@ -1167,7 +1167,7 @@ Links, fotos, PDFs y audios de los que no se puede sacar una idea. El contenido 
 | Capturar | No pudimos sacar una idea de esto. Escribí qué idea te deja y lo guardamos con tus palabras. | No pudimos sacar una idea de esto. Escribí qué idea te deja y lo guardamos con tus palabras. | We couldn't get an idea out of this. Write what idea it leaves you with and we'll save it in your words. | igual | `capturar.no_idea_found` |
 | Planificador | (texto genérico del error) | No podemos responder a ese mensaje. Probá planteándolo de otra forma. | We can't reply to that message. Try putting it another way. | cambia | nueva |
 
-- **Por qué cambia:** Nunca culpar: no decimos “tu contenido viola…”. El reporte de contenido generado sigue en la chispa y en el planificador.
+- **Por qué cambia:** Nunca culpar: no decimos “tu contenido viola…”. El reporte de contenido generado sigue en el gancho y en el planificador.
 - **Accesibilidad:** Al aparecer se anuncia el título (VoiceOver: anuncio; Android: live region educada). El ícono es decorativo.
 - **iOS y Android:** Dentro de la sheet de Capturar. iOS: aviso arriba del campo. Android: igual, dentro de la ModalBottomSheet; el teclado no tapa el aviso.
 - **Analytics:** log de moderación (solo categorías, sin texto)
@@ -1370,7 +1370,7 @@ Links, fotos, PDFs y audios de los que no se puede sacar una idea. El contenido 
 - **Dónde:** Capturar, después de conceptualizar; Colección (sección de borradores) y detalle del hallazgo.
 - **Lo dispara:** `distillation = medium`: el hallazgo se guarda con `status = draft`.
 - **Ilustración:** Ninguna · **Ícono iOS / Android:** info.circle / info
-- **Comportamiento:** Confirmar la pasa a `ready`; Editar abre el editor; Descartar pide confirmación y la borra. Los borradores no entran en las chispas hasta confirmarlos.
+- **Comportamiento:** Confirmar la pasa a `ready`; Editar abre el editor; Descartar pide confirmación y la borra. Los borradores no entran en los ganchos hasta confirmarlos.
 
 | Campo | En la app hoy | Propuesto (es) | en | Estado | Clave |
 |---|---|---|---|---|---|
@@ -1402,13 +1402,13 @@ Links, fotos, PDFs y audios de los que no se puede sacar una idea. El contenido 
 ## Decisiones provisorias
 
 - `empty.hoy_usadas`: El botón “Crear cuenta” para el invitado depende de cuándo se le pide la cuenta (paso 14).
-- `empty.hoy_sin_permiso`: plan.md no dice qué ve Hoy sin el consentimiento de IA. Opción conservadora: no se genera la chispa y se explica por qué, sin insistir.
+- `empty.hoy_sin_permiso`: plan.md no dice qué ve Hoy sin el consentimiento de IA. Opción conservadora: no se genera el gancho y se explica por qué, sin insistir.
 - `error.quota_capture`: El texto del invitado sale de copy.json (`cuenta.gate.limit`, nuevo); qué ve el invitado se define en `design/prototipo/invitado.md` (propuesta del paso 14, a confirmar).
 - `error.quota_circuits`: Para el invitado, el segundo proyecto pide primero la cuenta (`cuenta.gate.pro`), no el paywall; se define en `design/prototipo/invitado.md` (propuesta del paso 14, a confirmar).
 - `error.account_required`: Cuándo se le pide la cuenta al invitado se define en `design/prototipo/invitado.md` (propuesta del paso 14, a confirmar).
 - `error.ai_planner`: Si el servidor manda `refunded: true` en el evento de error, sumar “No se descontó de tu planificador.”
 - `error.session_expired`: Para un invitado que pierde la sesión no hay forma de recuperar los datos; qué se le muestra se define en `design/prototipo/invitado.md` (propuesta del paso 14, a confirmar).
-- `offline.hoy_cache`: Que las acciones sobre la chispa no se encolen es una decisión de alcance: la cola de v1 es solo para capturas.
+- `offline.hoy_cache`: Que las acciones sobre el gancho no se encolen es una decisión de alcance: la cola de v1 es solo para capturas.
 - `offline.reveal`: Revelar desde la caché sin red y mandar el estado después es una decisión técnica que no está en plan.md.
 - `offline.search`: Un filtro local por palabras como respaldo sin red sería útil, pero no está en plan.md; queda como idea.
 - `inaccessible.audio_no_speech`: La captura de audios largos todavía no tiene pantalla en la app; el texto queda listo.

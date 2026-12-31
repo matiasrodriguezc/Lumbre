@@ -2,7 +2,7 @@
 <!-- Tarjeta para compartir a tamaño real (1080 × 1920 px), igual a ios/Lumbre/Features/Spark/ShareCard.swift.
      Parámetros: ?v=corto|largo|cuerpo|nombres|en  ·  ?guias=medidas|ig|tiktok|wa|todas  ·  ?formato=feed (propuesta 1080 × 1350)
      Mejoras propuestas aplicadas: ?propuesta=1  ·  Achicar para revisar: ?zoom=0.5
-     Chispa propia: ?titulo=…&cuerpo=…&a=…&ca=…&b=…&cb=…&lang=es|en  ·  ?limpio=1 oculta el panel (para sacar el PNG).
+     Gancho propio: ?titulo=…&cuerpo=…&a=…&ca=…&b=…&cb=…&lang=es|en  ·  ?limpio=1 oculta el panel (para sacar el PNG).
      Para el PNG: abrila al 100% y capturá el nodo #card (por ejemplo, con las DevTools: "Capture node screenshot"). -->
 <html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
 <title>Lumbre · Tarjeta para compartir</title>
@@ -100,8 +100,8 @@
 <aside class="panel" aria-label="Opciones de la tarjeta">
   <h1>Tarjeta para compartir</h1>
   <p>1080 × 1920 px, igual a ShareCard.swift. Para el PNG, capturá el nodo <code>#card</code>.</p>
-  <div class="aviso-cuervo" role="note" style="margin:0 0 12px;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);font:500 13px/1.4 var(--font-text,system-ui,sans-serif)"><b>Aviso.</b> Las piezas visuales de esta maqueta son del mundo neuronal anterior; las vigentes están en <code>design/exploraciones/universo-cuervo/</code> y en la app con el flag <code>crow_world</code>.</div>
-  <label for="sel-v">Chispa</label>
+  <div class="aviso-cuervo" role="note" style="margin:0 0 12px;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);font:500 13px/1.4 var(--font-text,system-ui,sans-serif)"><b>Aviso.</b> Las piezas visuales de esta maqueta son del mundo neuronal anterior; las vigentes están en <code>design/exploraciones/universo-cuervo/</code> (la horquilla y el gancho, en <code>universo-cuervo-2/</code>) y en la app con el flag <code>crow_world</code>.</div>
+  <label for="sel-v">Gancho</label>
   <select id="sel-v">
     <option value="corto">Título corto · Podcast × ruinas</option>
     <option value="largo">Título largo (límite de 4 líneas)</option>
@@ -173,10 +173,10 @@
   function set(id, t) { document.getElementById(id).textContent = t; }
   set('a', s.a); set('ca', s.ca); set('b', s.b); set('cb', s.cb);
   set('title', s.titulo); set('body', s.cuerpo); set('tagline', TAGLINE[s.lang] || TAGLINE.es);
-  // Lo que lee el lector de pantalla: la chispa como una unidad (accessibilitySummary de SparkSupport.swift).
+  // Lo que lee el lector de pantalla: el gancho como una unidad (accessibilitySummary de SparkSupport.swift).
   card.setAttribute('aria-label', s.lang === 'en'
-    ? 'Spark: ' + s.titulo + '. ' + s.cuerpo + ' Combines ' + s.a + ', from ' + s.ca + ', with ' + s.b + ', from ' + s.cb + '. Lumbre.'
-    : 'Chispa: ' + s.titulo + '. ' + s.cuerpo + ' Combina ' + s.a + ', de ' + s.ca + ', con ' + s.b + ', de ' + s.cb + '. Lumbre.');
+    ? 'Hook: ' + s.titulo + '. ' + s.cuerpo + ' Combines ' + s.a + ', from ' + s.ca + ', with ' + s.b + ', from ' + s.cb + '. Lumbre.'
+    : 'Gancho: ' + s.titulo + '. ' + s.cuerpo + ' Combina ' + s.a + ', de ' + s.ca + ', con ' + s.b + ', de ' + s.cb + '. Lumbre.');
 
   // ---- Ajuste como en SwiftUI: lineLimit + minimumScaleFactor ----
   function lines(el) {
@@ -213,7 +213,7 @@
       h.push('<span class="g-lbl" style="top:' + (pt + 20) + 'px;left:110px">96 a cada lado · ancho útil 888</span>');
       var se = document.querySelector('.syn'), sx = se.offsetLeft, sy = se.offsetTop, sw = se.offsetWidth, sh = se.offsetHeight;
       h.push('<div class="g-box" style="left:' + sx + 'px;top:' + sy + 'px;width:' + sw + 'px;height:' + sh + 'px"></div>');
-      h.push('<span class="g-lbl" style="left:' + (sx + 20) + 'px;top:' + (sy + 12) + 'px">Roce ' + sw + ' × ' + sh + '</span>');
+      h.push('<span class="g-lbl" style="left:' + (sx + 20) + 'px;top:' + (sy + 12) + 'px">Horquilla ' + sw + ' × ' + sh + '</span>');
       h.push('<span class="g-lbl" style="top:' + (H - 1000 + (feed ? 300 : 0)) + 'px;right:120px;display:' + (feed ? 'none' : 'block') + '">El fondo se desvanece hasta y = 1000</span>');
       h.push('<div class="g-line" style="top:1000px;display:' + (feed ? 'none' : 'block') + '"></div>');
     }

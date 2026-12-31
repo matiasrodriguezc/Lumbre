@@ -26,7 +26,7 @@
       "tamano": {
         "$type": "number",
         "$value": 34.0,
-        "$description": "Título de la chispa revelada. Uno por pantalla. Fraunces con SOFT 100.",
+        "$description": "Título del gancho revelado. Uno por pantalla. Fraunces con SOFT 100.",
         "$extensions": {
           "com.figma.scopes": [
             "FONT_SIZE"
@@ -36,7 +36,7 @@
       "interlineado": {
         "$type": "number",
         "$value": 38.0,
-        "$description": "Título de la chispa revelada. Uno por pantalla. Fraunces con SOFT 100.",
+        "$description": "Título del gancho revelado. Uno por pantalla. Fraunces con SOFT 100.",
         "$extensions": {
           "com.figma.scopes": [
             "LINE_HEIGHT"
@@ -48,7 +48,7 @@
       "tamano": {
         "$type": "number",
         "$value": 44.0,
-        "$description": "Contador de chispas y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums).",
+        "$description": "Contador de ganchos y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums).",
         "$extensions": {
           "com.figma.scopes": [
             "FONT_SIZE"
@@ -58,7 +58,7 @@
       "interlineado": {
         "$type": "number",
         "$value": 44.0,
-        "$description": "Contador de chispas y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums).",
+        "$description": "Contador de ganchos y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums).",
         "$extensions": {
           "com.figma.scopes": [
             "LINE_HEIGHT"

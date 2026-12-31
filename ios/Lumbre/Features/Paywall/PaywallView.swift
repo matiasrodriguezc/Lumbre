@@ -86,7 +86,7 @@ struct PaywallView: View {
                 .lumbreDisplay(.title1)
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text("Más chispas por día y un plan para cada idea.")
+            Text("Más ganchos por día y un plan para cada idea.")
                 .font(.body)
                 .foregroundStyle(Palette.inkMuted)
         }
@@ -95,7 +95,7 @@ struct PaywallView: View {
 
     private var benefits: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            benefit("Hasta 10 chispas por día, y elegís qué hallazgos se conectan")
+            benefit("Hasta 10 ganchos por día, y elegís qué hallazgos se conectan")
             benefit("Conceptualización automática de links, fotos y PDFs")
             benefit("Planificador para bajar cada idea a tareas")
             benefit("Proyectos ilimitados")

@@ -1,5 +1,5 @@
 // Clientes de Supabase para las Edge Functions.
-// - admin: service role, salta RLS. Solo para lo que la app no puede hacer (embeddings, chispas, cuotas).
+// - admin: service role, salta RLS. Solo para lo que la app no puede hacer (embeddings, ganchos, cuotas).
 // - del usuario: con su JWT, así RLS y las funciones con auth.uid() validan como si llamara la app.
 //
 // Se usa solo postgrest-js (mismo .from() y .rpc() que supabase-js) y fetch para Auth y Storage:
@@ -160,7 +160,7 @@ export async function consumeCredit(userId: string, kind: string): Promise<boole
   return await rpc<boolean>(admin(), "consume_credit", { p_user: userId, p_kind: kind });
 }
 
-/** Prueba del planificador en free (paso 103): ata la prueba a la chispa. "used" si ya se usó con otra. */
+/** Prueba del planificador en free (paso 103): ata la prueba al gancho. "used" si ya se usó con otro. */
 export async function claimPlannerTrial(userId: string, sparkId: string): Promise<"started" | "continued" | "used"> {
   return await rpc<"started" | "continued" | "used">(admin(), "claim_planner_trial", { p_user: userId, p_spark: sparkId });
 }

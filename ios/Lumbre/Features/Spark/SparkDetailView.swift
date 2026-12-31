@@ -30,7 +30,7 @@ struct SparkDetailView: View {
             .padding(.bottom, Space.s8)
         }
         .neuralBackground()
-        .navigationTitle("Chispa")
+        .navigationTitle("Gancho")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: dataVersion) { await load() }
         .onAppear { Analytics.screen("spark_detail") }

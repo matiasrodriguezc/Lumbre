@@ -161,7 +161,7 @@ struct CombinePickerSheet: View {
                 let current = all.first { $0.id == conceptID }
                 concepts = all.filter { other in other.id != conceptID && current?.isSparkRelative(of: other) != true }
             }
-            .alert("No se pudo encender", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
+            .alert("No se pudo hacer el gancho", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
                 Button("Entendido", role: .cancel) {}
             } message: {
                 Text(errorMessage ?? "")
@@ -193,7 +193,7 @@ struct CombinePickerSheet: View {
                 dismiss()
                 appModel.presentPaywall(trigger: "extra_sparks")
             } catch LumbreAPIError.quotaExceeded {
-                errorMessage = String(localized: "Ya pediste todas las chispas de hoy. Mañana podés seguir.")
+                errorMessage = String(localized: "Ya pediste todos los ganchos de hoy. Mañana podés seguir.")
             } catch {
                 errorMessage = error.localizedDescription
             }

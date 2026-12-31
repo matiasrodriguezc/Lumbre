@@ -8,6 +8,8 @@ struct TodayView: View {
     @Environment(AppModel.self) private var appModel
     @Environment(\.dataVersion) private var dataVersion
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowWorld) private var crowWorld
+    @Environment(\.forkHook) private var forkHook
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Sin un "Acepto" no se pide `/today`: generaría la chispa con IA.
     @AppStorage(AIConsent.storageKey) private var aiConsent: Bool?
@@ -66,7 +68,7 @@ struct TodayView: View {
     @ViewBuilder
     private func content(_ today: TodayState) -> some View {
         // Sin chispa del día (cuenta nueva o sin un buen par) no hubo nada que usar: el contador diría
-        // "Usaste las chispas de hoy". El estado vacío ya dice qué hacer.
+        // "Usaste los ganchos de hoy". El estado vacío ya dice qué hacer.
         if today.spark != nil || !today.extras.isEmpty {
             meter(today)
         }
@@ -124,7 +126,7 @@ struct TodayView: View {
         let missedIDs = Set(missed.map(\.id))
         let previous = previousSparks(excluding: today).filter { !missedIDs.contains($0.id) }
         if !previous.isEmpty {
-            sparkList(title: "Anteriores", sparks: previous)
+            sparkList(title: "Anteriores", sparks: previous, leaf: true)
         }
     }
 
@@ -134,13 +136,13 @@ struct TodayView: View {
         AIConsentNeededView()
             .onAppear { trackEmpty("no_ai_consent") }
         if !recent.isEmpty {
-            sparkList(title: "Anteriores", sparks: recent)
+            sparkList(title: "Anteriores", sparks: recent, leaf: true)
         }
     }
 
     private var placeholder: some View {
         VStack(alignment: .leading, spacing: Space.s6) {
-            SparkMeter(available: 1, total: 1, status: Text("1 chispa para encender"), detail: Text(verbatim: "Se recarga mañana a las 8:00"))
+            SparkMeter(available: 1, total: 1, status: Text("1 gancho por hacer"), detail: Text(verbatim: "Se recarga mañana a las 8:00"))
             SparkCard(a: SparkSide(MockData.todaySpark.conceptA), b: SparkSide(MockData.todaySpark.conceptB), title: MockData.todaySpark.title, explanation: MockData.todaySpark.body) {
                 EmptyView()
             }
@@ -161,8 +163,8 @@ struct TodayView: View {
                 available: available,
                 total: quota.total,
                 status: available > 1
-                    ? Text("\(available) chispas para encender")
-                    : available == 1 ? Text("1 chispa para encender") : Text("Usaste las chispas de hoy"),
+                    ? Text("\(available) ganchos por hacer")
+                    : available == 1 ? Text("1 gancho por hacer") : Text("Usaste los ganchos de hoy"),
                 detail: available == 0 && showsEarn
                     ? earnText(quota.conceptsUntilExtra)
                     : refillText(quota.refillsAt),
@@ -214,7 +216,7 @@ struct TodayView: View {
     @ViewBuilder
     private func extraSection(_ quota: SparkQuota) -> some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            Text("Otra chispa")
+            Text("Otro gancho")
                 .font(.headline)
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
@@ -226,33 +228,33 @@ struct TodayView: View {
                         } else {
                             Image(systemName: "sparkles")
                         }
-                        Text(isRequestingExtra ? "Encendiendo…" : "Pedir otra chispa")
+                        Text(isRequestingExtra ? "Haciendo gancho…" : "Pedir otro gancho")
                     }
                 }
                 .buttonStyle(.lumbre(.secondary, fullWidth: true))
                 .disabled(isRequestingExtra)
                 Group {
                     if quota.extraRemaining == 1 {
-                        Text("Te queda 1 chispa extra hoy.")
+                        Text("Te queda 1 gancho extra hoy.")
                     } else {
-                        Text("Te quedan \(quota.extraRemaining) chispas extra hoy.")
+                        Text("Te quedan \(quota.extraRemaining) ganchos extra hoy.")
                     }
                 }
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
             } else if appModel.isPro {
-                Text("Ya usaste las chispas extra de hoy. Mañana tenés más.")
+                Text("Ya usaste los ganchos extra de hoy. Mañana tenés más.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
             } else if !appModel.isGuest {
                 // Sin neuronas por guardar para la próxima: ya ganó (y usó) el máximo de hoy.
                 if quota.conceptsUntilExtra == 0 {
-                    Text("Ya ganaste y usaste tus 2 chispas extra de hoy. Mañana podés ganar más.")
+                    Text("Ya ganaste y usaste tus 2 ganchos extra de hoy. Mañana podés ganar más.")
                         .font(.callout)
                         .foregroundStyle(Palette.inkMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
-                    Text("Cada 3 hallazgos que guardás hoy ganás una chispa extra, hasta 2 por día.")
+                    Text("Cada 3 hallazgos que guardás hoy ganás un gancho extra, hasta 2 por día.")
                         .font(.callout)
                         .foregroundStyle(Palette.inkMuted)
                         .fixedSize(horizontal: false, vertical: true)
@@ -269,7 +271,7 @@ struct TodayView: View {
                     .frame(minHeight: 44)
                 }
             } else {
-                Text("Creá tu cuenta para ganar chispas extra guardando hallazgos.")
+                Text("Creá tu cuenta para ganar ganchos extra guardando hallazgos.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
             }
@@ -361,7 +363,7 @@ struct TodayView: View {
                 Text("Te quedan pocas combinaciones nuevas")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Palette.ink)
-                Text("Guardá algunos hallazgos más para que las chispas sigan sorprendiendo.")
+                Text("Guardá algunos hallazgos más para que los ganchos sigan sorprendiendo.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -379,10 +381,10 @@ struct TodayView: View {
 
     private func usedState(_ spark: Spark, quota: SparkQuota) -> some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            Text("Ya usaste la chispa de hoy")
+            Text("Ya usaste el gancho de hoy")
                 .font(.headline)
                 .foregroundStyle(Palette.ink)
-            Text("Marcaste que esta no te sirve. Con eso elegimos mejor la de mañana.")
+            Text("Marcaste que este no te sirve. Con eso elegimos mejor el de mañana.")
                 .font(.callout)
                 .foregroundStyle(Palette.inkMuted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -402,12 +404,12 @@ struct TodayView: View {
                             illustration: fewConcepts ? .emptyVault : .beforeSpark)
         } description: {
             if fewConcepts && recent.isEmpty {
-                Text("Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa.")
+                Text("Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre hace tu primer gancho.")
             } else if fewConcepts {
                 // Ya tuvo chispas: no es la primera.
-                Text("Guardá algunos hallazgos más, de temas distintos, para que Lumbre encienda la próxima chispa.")
+                Text("Guardá algunos hallazgos más, de temas distintos, para que Lumbre haga el próximo gancho.")
             } else {
-                Text("Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan las mejores chispas.")
+                Text("Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan los mejores ganchos.")
             }
         } actions: {
             Button("Capturar hallazgos") { appModel.presentCapture(entry: "earn_extra") }
@@ -424,8 +426,14 @@ struct TodayView: View {
 
     // MARK: Listas
 
-    private func sparkList(title: LocalizedStringKey, sparks: [Spark]) -> some View {
+    /// `leaf`: para Anteriores, la hoja de pandano con un negativo por cada gancho ya hecho (paso 95d, `fork_hook`).
+    private func sparkList(title: LocalizedStringKey, sparks: [Spark], leaf: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: neuralIdentity ? 0 : Space.s3) {
+            if leaf && crowWorld && forkHook {
+                PandanusLeaf(cuts: min(sparks.filter { !$0.isPending }.count, 7))
+                    .frame(maxWidth: 240)
+                    .padding(.bottom, Space.s2)
+            }
             Text(title)
                 .font(.headline)
                 .foregroundStyle(Palette.ink)
@@ -548,7 +556,7 @@ struct SparkRow: View {
     /// Un nodo del axón: la chispa por encender es una neurona con el núcleo rosa; las que no sirvieron quedan grises.
     private var node: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(spark.isPending ? String(localized: "Chispa por encender") : spark.title)
+            Text(spark.isPending ? String(localized: "Gancho por hacer") : spark.title)
                 .font(.headline)
                 .foregroundStyle(spark.status == .discarded ? Palette.inkMuted : Palette.ink)
                 .multilineTextAlignment(.leading)
@@ -587,7 +595,7 @@ struct SparkRow: View {
                 .frame(width: 28)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(spark.isPending ? String(localized: "Chispa por encender") : spark.title)
+                Text(spark.isPending ? String(localized: "Gancho por hacer") : spark.title)
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.leading)

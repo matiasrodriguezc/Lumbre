@@ -36,22 +36,22 @@ python3 design/copy/copy.py android --out android/app/src/main/res
 Cada texto:
 
 ```json
-{"id": "hoy.extra.many_left", "es": "Te quedan %lld chispas extra hoy.", "en": "You have %lld extra sparks left today."}
+{"id": "hoy.extra.many_left", "es": "Te quedan %lld ganchos extra hoy.", "en": "You have %lld extra hooks left today."}
 ```
 
 - **`id`**: `pantalla.elemento`, estable. En Android es el nombre del recurso (`hoy_extra_many_left`).
-- **`es`**: el texto fuente. **En iOS también es la clave**: SwiftUI usa el literal (`Text("Te quedan \(n) chispas extra hoy.")`) como clave del catálogo, así que tiene que coincidir con el código. Las interpolaciones se escriben como las escribe Xcode: `%lld` para enteros, `%@` para textos y fechas formateadas, `%%` para un % literal.
+- **`es`**: el texto fuente. **En iOS también es la clave**: SwiftUI usa el literal (`Text("Te quedan \(n) ganchos extra hoy.")`) como clave del catálogo, así que tiene que coincidir con el código. Las interpolaciones se escriben como las escribe Xcode: `%lld` para enteros, `%@` para textos y fechas formateadas, `%%` para un % literal.
 - **`en`**: la traducción, con los mismos placeholders. Si cambia el orden, posicionales: `%1$@`, `%2$@`.
 - Opcionales: `note` (contexto; va como comentario en el catálogo), `platform` (`ios` o `android` si existe en una sola), `android` (reemplazo de es/en solo para Android: rutas de Configuración, Google Play, galería), `plural` (formas `one`/`other` con `%d` y `%s`: `<plurals>` en Android y variaciones de plural del catálogo en iOS, en los dos idiomas), `status` (`nuevo` = definido en diseño y todavía no en el código).
 - Como en iOS la clave es el texto, **un mismo texto va una sola vez**. Lo que se repite entre pantallas vive en `comun`. `validar` falla si hay dos iguales.
 
-Pantallas: comunes, navegación, onboarding, perfiles creativos, cuenta e invitado, Hoy, reveal, chispa, planificador, Capturar, Colección, hallazgo, Proyectos, Perfil, paywall, errores, estados (vacíos, error, offline, contenido inaccesible), widget, Siri y App Intents, Share Extension, export a Markdown.
+Pantallas: comunes, navegación, onboarding, perfiles creativos, cuenta e invitado, Hoy, reveal, gancho (`chispa` en las claves), planificador, Capturar, Colección, hallazgo, Proyectos, Perfil, paywall, errores, estados (vacíos, error, offline, contenido inaccesible), widget, Siri y App Intents, Share Extension, export a Markdown.
 
 ## Voz en los dos idiomas
 
 - Español rioplatense con voseo, sentence case, sin emoji. En inglés, el mismo tono: directo y cálido, frases cortas, sentence case.
-- Vocabulario fijo (desde el 2026-12-30, `plan.md` §3): hallazgo / *discovery* (masculino: "el hallazgo guardado"), Colección / *Collection* ("tu colección" / *your collection*, con mayúscula solo como pestaña o título), Proyectos / *Projects*, chispa / *spark*. "Red" queda solo para la conexión a internet ("cuando vuelva la red"). Encender una chispa / *light a spark* ("Encender la chispa" → *Light the spark*, "Encendiendo…" → *Lighting…*). Conceptualizar / *conceptualize*. Capturar / *Capture*. Invitado / *guest*. "Sinapsis", "axón" y "dendrita" no van en la interfaz en ningún idioma.
-- La chispa se escribe "A × B" en los dos idiomas.
+- Vocabulario fijo (desde el 2026-12-30, `plan.md` §3): hallazgo / *discovery* (masculino: "el hallazgo guardado"), Colección / *Collection* ("tu colección" / *your collection*, con mayúscula solo como pestaña o título), Proyectos / *Projects*, gancho / *hook* (masculino: "el gancho de hoy", "un gancho extra"; antes chispa / *spark*, que sigue en las claves y en el código). "Red" queda solo para la conexión a internet ("cuando vuelva la red"). Hacé gancho / *make the hook* ("Hacé gancho" → *Make the hook*, "Haciendo gancho…" → *Making the hook…*, "Gancho hecho" → *Hook made*; nunca *hook up*, por el doble sentido). Conceptualizar / *conceptualize*. Capturar / *Capture*. Invitado / *guest*. "Sinapsis", "axón" y "dendrita" no van en la interfaz en ningún idioma.
+- El gancho se escribe "A × B" en los dos idiomas.
 - Rutas del sistema: iOS dice **Ajustes**, Android **Configuración** (en inglés, *Settings* en los dos). La tienda: cuenta de Apple en iOS, Google Play en Android. Esos textos llevan su reemplazo en `android`.
 
 ## Notas para quien implemente

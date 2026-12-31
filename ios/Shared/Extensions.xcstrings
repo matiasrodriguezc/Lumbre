@@ -12,13 +12,13 @@
         }
       }
     },
-    "Abre Lumbre en la chispa del día." : {
+    "Abre Lumbre en el gancho del día." : {
       "comment" : "[siri.today_description]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens Lumbre on today's spark."
+            "value" : "Opens Lumbre on today's hook."
           }
         }
       }
@@ -45,24 +45,24 @@
         }
       }
     },
-    "Abrí Lumbre para encenderla" : {
+    "Abrí Lumbre para hacerlo" : {
       "comment" : "Lo mismo, debajo del título. [widget.ready_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Lumbre to light it"
+            "value" : "Open Lumbre to make it"
           }
         }
       }
     },
-    "Abrí Lumbre para ver la chispa del día" : {
-      "comment" : "Sin datos, debajo del título (\"Tu chispa de hoy\"). [widget.no_data_body]",
+    "Abrí Lumbre para ver el gancho del día" : {
+      "comment" : "Sin datos, debajo del título (\"Tu gancho de hoy\"). [widget.no_data_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Lumbre to see today's spark"
+            "value" : "Open Lumbre to see today's hook"
           }
         }
       }
@@ -96,17 +96,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Category"
-          }
-        }
-      }
-    },
-    "Chispa de hoy" : {
-      "comment" : "Nombre del widget en la galería y encabezado en la pantalla bloqueada. [widget.spark_name]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today's spark"
           }
         }
       }
@@ -156,7 +145,7 @@
       }
     },
     "Faltan hallazgos para conectar" : {
-      "comment" : "Sin material para la chispa: título. [widget.material_title]",
+      "comment" : "Sin material para el gancho: título. [widget.material_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -166,13 +155,24 @@
         }
       }
     },
-    "Faltan hallazgos para tu chispa" : {
+    "Faltan hallazgos para tu gancho" : {
       "comment" : "Línea de la pantalla bloqueada, sin material. [widget.material_inline]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your spark needs more discoveries"
+            "value" : "Your hook needs more discoveries"
+          }
+        }
+      }
+    },
+    "Gancho de hoy" : {
+      "comment" : "Nombre del widget en la galería y encabezado en la pantalla bloqueada. [widget.spark_name]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's hook"
           }
         }
       }
@@ -211,7 +211,7 @@
       }
     },
     "Guardar idea" : {
-      "comment" : "Guarda una chispa (la idea que salió). [comun.save_idea]",
+      "comment" : "Guarda un gancho (la idea que salió). [comun.save_idea]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -287,13 +287,13 @@
         }
       }
     },
-    "Hoy no salió chispa" : {
+    "Hoy no salió gancho" : {
       "comment" : "Hoy no hubo un buen par: título. [widget.nopair_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No spark today"
+            "value" : "No hook today"
           }
         }
       }
@@ -320,13 +320,13 @@
         }
       }
     },
-    "Lista para encender" : {
-      "comment" : "Chispa sin encender, widget rectangular de pantalla bloqueada. [widget.pending_short]",
+    "Listo para hacer" : {
+      "comment" : "Gancho sin hacer, widget rectangular de pantalla bloqueada. [widget.pending_short]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ready to light"
+            "value" : "Ready to make"
           }
         }
       }
@@ -342,13 +342,13 @@
         }
       }
     },
-    "Los dos hallazgos que se conectaron hoy y la chispa que salió." : {
+    "Los dos hallazgos que se conectaron hoy y el gancho que salió." : {
       "comment" : "Descripción en la galería de widgets. [widget.spark_description]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The two discoveries that connected today and the spark they made."
+            "value" : "The two discoveries that connected today and the hook they made."
           }
         }
       }
@@ -375,68 +375,68 @@
         }
       }
     },
-    "Próxima chispa" : {
+    "Próximo gancho" : {
       "comment" : "Inline de pantalla bloqueada, seguido de la hora. [widget.next_lock_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Next spark"
+            "value" : "Next hook"
           }
         }
       }
     },
-    "Tocá para encenderla" : {
-      "comment" : "Debajo del título cuando hay chispa. [widget.tap_to_light]",
+    "Tocá para hacerlo" : {
+      "comment" : "Debajo del título cuando hay gancho. [widget.tap_to_light]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap to light it"
+            "value" : "Tap to make it"
           }
         }
       }
     },
-    "Tu chispa de hoy" : {
-      "comment" : "En el widget va debajo de \"Chispa de hoy\": no tiene que repetirlo. [reveal.panel_daily]",
+    "Tu gancho de hoy" : {
+      "comment" : "En el widget va debajo de \"Gancho de hoy\": no tiene que repetirlo. [reveal.panel_daily]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your spark for today"
+            "value" : "Your hook for today"
           }
         }
       }
     },
-    "Tu chispa de hoy ya está lista" : {
-      "comment" : "Chispa lista que el widget todavía no conoce: título. [widget.ready_title]",
+    "Tu gancho de hoy ya está listo" : {
+      "comment" : "Gancho listo que el widget todavía no conoce: título. [widget.ready_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Today's spark is ready"
+            "value" : "Today's hook is ready"
           }
         }
       }
     },
-    "Tu chispa está lista" : {
-      "comment" : "Chispa sin encender: título del widget e inline de pantalla bloqueada. [widget.pending_lock]",
+    "Tu gancho está listo" : {
+      "comment" : "Gancho sin hacer: título del widget e inline de pantalla bloqueada. [widget.pending_lock]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your spark is ready"
+            "value" : "Your hook is ready"
           }
         }
       }
     },
-    "Tu próxima chispa" : {
-      "comment" : "Esperando la chispa de mañana: título. [widget.next_title]",
+    "Tu próximo gancho" : {
+      "comment" : "Esperando el gancho de mañana: título. [widget.next_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your next spark"
+            "value" : "Your next hook"
           }
         }
       }
@@ -452,18 +452,18 @@
         }
       }
     },
-    "Ver la chispa de hoy" : {
+    "Ver el gancho de hoy" : {
       "comment" : "[siri.today_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See today's spark"
+            "value" : "See today's hook"
           }
         }
       }
     },
-    "Ya está lista" : {
+    "Ya está listo" : {
       "comment" : "Lo mismo, widget rectangular. [widget.ready_short]",
       "localizations" : {
         "en" : {

@@ -29,7 +29,7 @@ struct SeedsStepView: View {
     @State private var saveError: String?
 
     var body: some View {
-        OnboardingScaffold(step: .seeds, title: "Tus primeros hallazgos", subtitle: "Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primera chispa.") {
+        OnboardingScaffold(step: .seeds, title: "Tus primeros hallazgos", subtitle: "Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primer gancho.") {
             VStack(alignment: .leading, spacing: Space.s4) {
                 Label("Mejor si son de temas distintos: así se conectan mundos lejanos. Podés dictarlas con el micrófono del teclado.", systemImage: "lightbulb")
                     .font(.callout)
@@ -63,7 +63,7 @@ struct SeedsStepView: View {
             }
 
             if model.filledSeedCount > 0 && model.filledSeedCount < OnboardingModel.seedCount {
-                Text("Con tres la primera chispa sale mejor, pero podés seguir y sumar más después.")
+                Text("Con tres el primer gancho sale mejor, pero podés seguir y sumar más después.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .multilineTextAlignment(.center)
@@ -191,8 +191,8 @@ struct SparkHourStepView: View {
 
     var body: some View {
         @Bindable var model = model
-        OnboardingScaffold(step: .sparkHour, title: "¿A qué hora te avisamos?", subtitle: "Todos los días, a esta hora, te llega el aviso de tu chispa.") {
-            DatePicker("Hora de la chispa", selection: $model.sparkTime, displayedComponents: .hourAndMinute)
+        OnboardingScaffold(step: .sparkHour, title: "¿A qué hora te avisamos?", subtitle: "Todos los días, a esta hora, te llega el aviso de tu gancho.") {
+            DatePicker("Hora del gancho", selection: $model.sparkTime, displayedComponents: .hourAndMinute)
                 .datePickerStyle(.wheel)
                 .labelsHidden()
                 .frame(maxWidth: .infinity)
@@ -250,10 +250,10 @@ struct PushStepView: View {
     @ScaledMetric(relativeTo: .title3) private var iconBox: CGFloat = 36
 
     var body: some View {
-        OnboardingScaffold(step: .push, title: "¿Te avisamos cuando esté lista?", subtitle: "Un aviso por día, cuando sale tu chispa. Nada más.") {
+        OnboardingScaffold(step: .push, title: "¿Te avisamos cuando esté listo?", subtitle: "Un aviso por día, cuando sale tu gancho. Nada más.") {
             VStack(alignment: .leading, spacing: Space.s4) {
                 notificationPreview
-                Label("Si preferís sin avisos, la chispa te espera igual en Hoy.", systemImage: "sparkles")
+                Label("Si preferís sin avisos, el gancho te espera igual en Hoy.", systemImage: "sparkles")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
             }
@@ -319,9 +319,9 @@ struct PushStepView: View {
                         .font(.footnote)
                         .foregroundStyle(Palette.inkMuted)
                 }
-                Text("Tu chispa de hoy está lista")
+                Text("Tu gancho de hoy está listo")
                     .font(.subheadline)
-                Text("Dos hallazgos de tu colección se conectaron. Entrá a ver qué chispa salió.")
+                Text("Dos hallazgos de tu colección se conectaron. Entrá a ver qué gancho salió.")
                     .font(.subheadline)
                     .foregroundStyle(Palette.inkMuted)
             }

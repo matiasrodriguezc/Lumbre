@@ -19,14 +19,14 @@ Hola,
 
 Te anotaste en la fila de Lumbre y llegó tu turno: sos de las primeras [N] personas en probarla.
 
-Lumbre es una app para tener ideas. Guardás lo que te inspira (una frase, un link, una nota de voz, una captura) y cada mañana dos de tus ideas de mundos distintos se conectan y salta una chispa: una idea nueva, concreta, para hacer esta semana.
+Lumbre es una app para tener ideas. Guardás lo que te inspira (una frase, un link, una nota de voz, una captura) y cada mañana dos de tus ideas de mundos distintos hacen gancho: sale una idea nueva, concreta, para hacer esta semana.
 
 Cómo entrar (2 minutos, solo iPhone):
 1. Instalá TestFlight desde el App Store: https://apps.apple.com/app/testflight/id899247664
 2. Abrí este link desde el iPhone: [LINK DE TESTFLIGHT]
 3. Instalá Lumbre y guardá tres ideas que te hayan quedado dando vueltas esta semana.
 
-Tu primera chispa llega mañana a la hora que elijas.
+Tu primer gancho llega mañana a la hora que elijas.
 
 Lo que te pido a cambio:
 · Usala 7 días. Alcanza con un minuto por día.
@@ -68,14 +68,14 @@ Hi,
 
 You joined the Lumbre waitlist and it's your turn: you're one of the first [N] people to try it.
 
-Lumbre is an app for having ideas. You save what inspires you (a quote, a link, a voice note, a screenshot) and every morning two of your ideas from different worlds connect and a spark lights up: a fresh, concrete idea to act on this week.
+Lumbre is an app for having ideas. You save what inspires you (a quote, a link, a voice note, a screenshot) and every morning two of your ideas from different worlds hook together into a fresh, concrete idea to act on this week.
 
 How to get in (2 minutes, iPhone only):
 1. Install TestFlight from the App Store: https://apps.apple.com/app/testflight/id899247664
 2. Open this link on your iPhone: [TESTFLIGHT LINK]
 3. Install Lumbre and save three ideas that have been on your mind this week.
 
-Your first spark arrives tomorrow at the time you choose.
+Your first hook arrives tomorrow at the time you choose.
 
 What I ask in return:
 · Use it for 7 days. One minute a day is enough.

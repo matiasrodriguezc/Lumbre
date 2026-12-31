@@ -1,9 +1,9 @@
-// POST /spark — chispa extra en tiempo real (contrato: { mode: extra | pick, concept_ids? }).
+// POST /spark — gancho extra (chispa extra en el código) en tiempo real (contrato: { mode: extra | pick, concept_ids? }).
 //
 // - Descuenta `spark_extra` (free: las ganadas; pro: hasta 10 por día). Invitado: 403 account_required.
 // - Sin consentimiento para la IA (profiles.ai_consent_at): 403 ai_consent_required, antes de cobrar.
 // - pick (solo Pro): combina los dos conceptos elegidos, que tienen que ser suyos y de dominios (o categorías) distintos.
-//   Una neurona que nació de una chispa no se combina con sus dos padres (paso 88): 400 invalid_request.
+//   Una neurona que nació de un gancho no se combina con sus dos padres (paso 88): 400 invalid_request.
 // - Si no hay par posible: devuelve el crédito y 409 not_enough_concepts. Si la IA falla: devuelve el crédito y 503.
 
 import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
@@ -72,7 +72,7 @@ Deno.serve(handler("spark", async (req) => {
   // Elegir el par antes de cobrar: un pick inválido no gasta nada.
   const picked = mode === "pick" ? await pickedPair(user.id, ids) : null;
   if (picked && "existing" in picked) {
-    // Ese par ya fue chispa: se devuelve la que existe, sin cobrar.
+    // Ese par ya fue gancho: se devuelve el que existe, sin cobrar.
     return json({ spark: await loadSpark(admin(), picked.existing) });
   }
 

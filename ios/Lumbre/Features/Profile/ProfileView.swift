@@ -76,7 +76,7 @@ struct ProfileView: View {
                 Button("Cerrar sesión", role: .destructive) { Task { await signOut() } }
             } message: {
                 if appModel.isGuest {
-                    Text("Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, chispas y proyectos.")
+                    Text("Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, ganchos y proyectos.")
                 } else {
                     Text("Tus ideas quedan guardadas en tu cuenta. Vas a poder volver a entrar cuando quieras.")
                 }
@@ -126,7 +126,7 @@ struct ProfileView: View {
                     Text("Lumbre Pro")
                         .font(.headline)
                         .foregroundStyle(Palette.ink)
-                    Text("Hasta 10 chispas por día, conceptualización automática y el planificador")
+                    Text("Hasta 10 ganchos por día, conceptualización automática y el planificador")
                         .font(.footnote)
                         .foregroundStyle(Palette.inkMuted)
                 }
@@ -159,13 +159,13 @@ struct ProfileView: View {
                         .lineLimit(1)
                 }
             }
-            DatePicker("Hora de la chispa", selection: $sparkTime, displayedComponents: .hourAndMinute)
+            DatePicker("Hora del gancho", selection: $sparkTime, displayedComponents: .hourAndMinute)
                 .onChange(of: sparkTime) { _, newValue in scheduleSparkTimeSave(newValue) }
             pushRow
         } header: {
-            Text("Tu chispa")
+            Text("Tu gancho")
         } footer: {
-            Text("La chispa del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.")
+            Text("El gancho del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.")
         }
         .listRowBackground(Palette.surface)
     }
@@ -446,7 +446,7 @@ private struct CreditRow: View {
         switch credit.kind {
         case .capture: "Capturas de hoy"
         case .distill: "Conceptualizaciones del mes"
-        case .sparkExtra: "Chispas extra de hoy"
+        case .sparkExtra: "Ganchos extra de hoy"
         case .planner: credit.period == "total" ? "Prueba del planificador" : "Planificador este mes"
         case .plannerDeep: "Planes profundos este mes"
         case .projects: "Proyectos"

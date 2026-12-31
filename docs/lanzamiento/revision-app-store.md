@@ -7,26 +7,26 @@ Paso 67 (MAT-299). Notas para el revisor, cómo se crea la cuenta demo con Pro y
 Van en App Store Connect › la versión › App Review Information › Notes (en inglés; máximo 4.000 caracteres).
 
 ```
-Lumbre is a creativity app. Users save ideas (text, dictated voice, shared links, screenshots, images, PDFs). Our server condenses each one into a short "neuron" and every day pairs two neurons from different domains into a new idea, the "spark".
+Lumbre is a creativity app. Users save ideas (text, dictated voice, shared links, screenshots, images, PDFs). Our server condenses each one into a short "discovery" and every day pairs two discoveries from different domains into a new idea, the "hook".
 
 HOW TO TEST
 1. Launch the app and tap "Empezar" (Start). The app is in Spanish by default and follows the device language (English is available).
 2. A consent screen explains that content is sent to Claude, an AI by Anthropic. Tap "Acepto" (I agree). Declining keeps the app usable for saving ideas but disables AI features (guideline 5.1.2(i)).
 3. You can continue as a guest, or sign in with the demo account below to see Pro features with existing content.
-4. Today tab: the daily spark is generated on demand the first time, so you don't need to wait until the next morning.
+4. Today tab: the daily hook is generated on demand the first time, so you don't need to wait until the next morning.
 
 DEMO ACCOUNT (Pro, with sample content)
 Email: [REVIEW EMAIL]
 Sign-in: enter the email, tap "Send code", then enter the code [REVIEW CODE]. This fixed code works only for this account and only during review.
 
 SUBSCRIPTIONS
-Lumbre Pro: monthly and yearly auto-renewable subscriptions (the yearly one has a 7-day free trial). The paywall appears only when tapping a Pro feature (e.g. the planner in a spark's detail, or Profile > Lumbre Pro). It shows price, period, how to cancel, Restore Purchases, and links to the Terms and Privacy Policy. Purchases can be tested with a sandbox account.
+Lumbre Pro: monthly and yearly auto-renewable subscriptions (the yearly one has a 7-day free trial). The paywall appears only when tapping a Pro feature (e.g. the planner in a hook's detail, or Profile > Lumbre Pro). It shows price, period, how to cancel, Restore Purchases, and links to the Terms and Privacy Policy. Purchases can be tested with a sandbox account.
 
 ACCOUNT DELETION
 Profile > Privacidad y datos (Privacy and data) > Borrar cuenta (Delete account). It deletes the account and all data immediately. Data export is in the same screen.
 
 AI-GENERATED CONTENT
-Every spark and planner reply can be reported from its action menu ("Reportar"). Reports are stored and reviewed. External content (web pages, files) is treated as data, never as instructions to the model.
+Every hook and planner reply can be reported from its action menu ("Reportar"). Reports are stored and reviewed. External content (web pages, files) is treated as data, never as instructions to the model.
 
 PRIVACY
 No ads, no tracking, no IDFA. Uploaded images and PDFs are deleted right after processing. Analytics never include user content.
@@ -69,12 +69,12 @@ Implementarlo es un cambio de backend e iOS (fuera de `docs/`); conviene sumarlo
           timezone = 'America/Los_Angeles', locale = 'en', onboarded_at = now(), plan = 'pro'
     where id = '<id>';
    ```
-   La zona de Cupertino hace que la chispa del día esté disponible en el horario del revisor. `locale = 'en'` porque el revisor suele usar el teléfono en inglés.
+   La zona de Cupertino hace que el gancho del día esté disponible en el horario del revisor. `locale = 'en'` porque el revisor suele usar el teléfono en inglés.
 3. **Pro en RevenueCat.** RevenueCat › Customers › buscar el `app_user_id` (el mismo `id`) › Grant promotional entitlement `pro`, duración "Lifetime" o 1 año. Así el paywall y el webhook coinciden con `profiles.plan`.
-4. **Contenido.** Cargar 20 neuronas con las de `docs/build-in-public/chispas-del-dia.md` (dos por chispa, en inglés), con `capture_concept()` a nombre del usuario o por `/capture` con su sesión, y dejar que `/process` calcule embeddings y dominios. Guardar 3 chispas viejas (estado `saved`) para que la Red y el historial no estén vacíos, y armar un circuito con una conversación corta del planificador.
+4. **Contenido.** Cargar 20 hallazgos con los de `docs/build-in-public/chispas-del-dia.md` (dos por gancho, en inglés), con `capture_concept()` a nombre del usuario o por `/capture` con su sesión, y dejar que `/process` calcule embeddings y dominios. Guardar 3 ganchos viejos (estado `saved`) para que la Colección y el historial no estén vacíos, y armar un proyecto con una conversación corta del planificador.
 5. **Analytics.** En PostHog, la persona con ese `id` con `is_internal = true`, para que no cuente en los tableros.
 6. **Secretos.** `supabase secrets set REVIEW_EMAIL=review@[DOMINIO] REVIEW_CODE=<6 dígitos al azar>` en prod. El código cambia en cada envío a revisión.
-7. **Prueba.** Desde un iPhone limpio con el build de TestFlight: entrar con el email y el código, ver la chispa del día, abrir el planificador, abrir el paywall (debe decir que ya sos Pro), exportar datos. **No** probar "Borrar cuenta" con esta cuenta.
+7. **Prueba.** Desde un iPhone limpio con el build de TestFlight: entrar con el email y el código, ver el gancho del día, abrir el planificador, abrir el paywall (debe decir que ya sos Pro), exportar datos. **No** probar "Borrar cuenta" con esta cuenta.
 8. **Después de la aprobación:** apagar `review_sign_in_enabled` y rotar `REVIEW_CODE`.
 
 ## 3. Checklist de `plan.md` §10, ítem por ítem
@@ -103,7 +103,7 @@ Fuera del checklist pero que suelen frenar una revisión:
 |---|---|
 | Permisos con texto claro (micrófono, reconocimiento de voz, cámara, fotos, notificaciones) | Revisar los `NS…UsageDescription` del build final en es y en |
 | Funciona como invitado sin pedir datos | Hecho (sesión anónima) |
-| Contenido generado reportable | Hecho: "Reportar" en chispas y en el planificador |
+| Contenido generado reportable | Hecho: "Reportar" en ganchos y en el planificador |
 | Edad (cuestionario nuevo de Apple) | Responder en App Store Connect: contenido generado por IA "sí" |
 | URL de soporte que funcione | Falta (necesita dominio) |
 | Capturas y ficha | `docs/tiendas/fichas.md` y `capturas.md`; las imágenes en el paso 66 |

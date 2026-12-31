@@ -104,7 +104,7 @@ const DATA = {
   },
   {
    "name": "marca/spark",
-   "description": "Marca: rosa chispa. El único color. Siempre apoyado en negro (o en la neurona): el núcleo, el punto del botón principal, la chispa en la sinapsis. Sobre gris no alcanza contraste (2,5:1): nunca como texto ni relleno grande sobre bg.",
+   "description": "Marca: el rosa. El único color. Siempre apoyado en negro (o en el cuervo): el ojo del cuervo, el punto del botón principal, el nudo de la horquilla. Sobre gris no alcanza contraste (2,5:1): nunca como texto ni relleno grande sobre bg.",
    "scopes": [
     "SHAPE_FILL",
     "EFFECT_COLOR"
@@ -201,7 +201,7 @@ const DATA = {
   },
   {
    "name": "texto/ink",
-   "description": "Texto principal, íconos y neuronas encendidas (≥9:1 en ambos temas).",
+   "description": "Texto principal, íconos, el cuervo y las ramitas (≥9:1 en ambos temas).",
    "scopes": [
     "TEXT_FILL",
     "SHAPE_FILL",
@@ -335,7 +335,7 @@ const DATA = {
   },
   {
    "name": "texto/accent-text",
-   "description": "Rosa como texto chico cuando hace falta (links de la chispa). 5.3:1 sobre bg.",
+   "description": "Rosa como texto chico cuando hace falta (links del gancho). 5.3:1 sobre bg.",
    "scopes": [
     "TEXT_FILL"
    ],
@@ -657,7 +657,7 @@ const DATA = {
   {
    "name": "espacio/space-8",
    "value": 32.0,
-   "description": "Aire alrededor de la chispa revelada.",
+   "description": "Aire alrededor del gancho revelado.",
    "scopes": [
     "GAP",
     "WIDTH_HEIGHT"
@@ -699,7 +699,7 @@ const DATA = {
   {
    "name": "radio/radius-lg",
    "value": 24.0,
-   "description": "La tarjeta de la chispa del día y los sheets.",
+   "description": "La tarjeta del gancho del día y los sheets.",
    "scopes": [
     "CORNER_RADIUS"
    ],
@@ -752,7 +752,7 @@ const DATA = {
     "iOS": 34.0,
     "Android": 34.0
    },
-   "description": "Título de la chispa revelada. Uno por pantalla. Fraunces con SOFT 100."
+   "description": "Título del gancho revelado. Uno por pantalla. Fraunces con SOFT 100."
   },
   {
    "name": "texto/spark-hero/interlineado",
@@ -764,7 +764,7 @@ const DATA = {
     "iOS": 38.0,
     "Android": 38.0
    },
-   "description": "Título de la chispa revelada. Uno por pantalla. Fraunces con SOFT 100."
+   "description": "Título del gancho revelado. Uno por pantalla. Fraunces con SOFT 100."
   },
   {
    "name": "texto/counter/tamano",
@@ -776,7 +776,7 @@ const DATA = {
     "iOS": 44.0,
     "Android": 44.0
    },
-   "description": "Contador de chispas y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums)."
+   "description": "Contador de ganchos y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums)."
   },
   {
    "name": "texto/counter/interlineado",
@@ -788,7 +788,7 @@ const DATA = {
     "iOS": 44.0,
     "Android": 44.0
    },
-   "description": "Contador de chispas y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums)."
+   "description": "Contador de ganchos y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums)."
   },
   {
    "name": "texto/title-1/tamano",
@@ -943,7 +943,7 @@ const DATA = {
    "size": 34.0,
    "lineHeight": 38.0,
    "letterSpacing": -1.0,
-   "description": "Título de la chispa revelada. Uno por pantalla. Fraunces con SOFT 100. Muestra: Podcast × ruinas",
+   "description": "Título del gancho revelado. Uno por pantalla. Fraunces con SOFT 100. Muestra: Podcast × ruinas",
    "tabular": false
   },
   {
@@ -953,7 +953,7 @@ const DATA = {
    "size": 34.0,
    "lineHeight": 38.0,
    "letterSpacing": -1.0,
-   "description": "Título de la chispa revelada. Uno por pantalla. Fraunces con SOFT 100. Muestra: Podcast × ruinas",
+   "description": "Título del gancho revelado. Uno por pantalla. Fraunces con SOFT 100. Muestra: Podcast × ruinas",
    "tabular": false
   },
   {
@@ -963,7 +963,7 @@ const DATA = {
    "size": 44.0,
    "lineHeight": 44.0,
    "letterSpacing": -1.0,
-   "description": "Contador de chispas y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums). Muestra: 1/1",
+   "description": "Contador de ganchos y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums). Muestra: 1/1",
    "tabular": true
   },
   {
@@ -973,7 +973,7 @@ const DATA = {
    "size": 44.0,
    "lineHeight": 44.0,
    "letterSpacing": -1.0,
-   "description": "Contador de chispas y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums). Muestra: 1/1",
+   "description": "Contador de ganchos y números grandes. Siempre con cifras de caja alta y tabulares (lining-nums tabular-nums). Muestra: 1/1",
    "tabular": true
   },
   {
@@ -1113,7 +1113,7 @@ const DATA = {
      }
     }
    ],
-   "description": "Solo la chispa revelada y el botón principal en su primer segundo. Nunca en tarjetas comunes."
+   "description": "Solo el gancho revelado y el botón principal en su primer segundo. Nunca en tarjetas comunes."
   },
   {
    "name": "glow-spark/Grafito",
@@ -1130,7 +1130,7 @@ const DATA = {
      }
     }
    ],
-   "description": "Solo la chispa revelada y el botón principal en su primer segundo. Nunca en tarjetas comunes."
+   "description": "Solo el gancho revelado y el botón principal en su primer segundo. Nunca en tarjetas comunes."
   },
   {
    "name": "elev-card/Gris",

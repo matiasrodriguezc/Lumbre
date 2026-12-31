@@ -1,12 +1,12 @@
-// POST /send-pushes — interna (pg_cron cada 5 minutos): avisa a quien le llegó la hora de su chispa diaria.
+// POST /send-pushes — interna (pg_cron cada 5 minutos): avisa a quien le llegó la hora de su gancho diario (la chispa en el código).
 // Con el flag weekly_summary (profiles.weekly_summary_since, paso 102) también manda la push del resumen semanal
-// (el domingo a la hora de la chispa) y la del seguimiento de ideas con plan (a los 7 y 21 días, una por día).
+// (el domingo a la hora del gancho) y la del seguimiento de ideas con plan (a los 7 y 21 días, una por día).
 //
 // - APNs con token JWT (ES256): APNS_KEY_ID, APNS_TEAM_ID, APNS_PRIVATE_KEY (.p8) y APNS_BUNDLE_ID.
 //   El entorno (sandbox o producción) sale de cada token. Un token que APNs rechaza se borra.
 // - Sin claves de APNs: solo loguea (sin contenido) y marca igual, para que el flujo se pueda probar en local.
 // - Android (FCM) llega con la app de Android: por ahora sus tokens se loguean.
-// El texto de la push es genérico: el contenido de la chispa no sale del servidor. Las del resumen y el seguimiento
+// El texto de la push es genérico: el contenido del gancho no sale del servidor. Las del resumen y el seguimiento
 // no llevan spark_id: abren Hoy, donde está la tarjeta.
 
 import { Analytics } from "../_shared/analytics.ts";
@@ -24,12 +24,12 @@ type Kind = "daily_spark" | "weekly_summary" | "idea_followup";
 
 const COPY: Record<Kind, Record<string, { title: string; body: string }>> = {
   daily_spark: {
-    es: { title: "Tu chispa de hoy", body: "Dos ideas tuyas chocaron. Abrí Lumbre para verla." },
-    en: { title: "Today's spark", body: "Two of your ideas collided. Open Lumbre to see it." },
+    es: { title: "Tu gancho de hoy", body: "Dos hallazgos tuyos de mundos distintos hicieron gancho. Abrí Lumbre para verlo." },
+    en: { title: "Today's hook", body: "Two of your discoveries from different worlds made a hook. Open Lumbre to see it." },
   },
   weekly_summary: {
-    es: { title: "Tu semana en Lumbre", body: "Guardaste varias chispas. Mirá cuál conviene seguir." },
-    en: { title: "Your week in Lumbre", body: "You saved a few sparks. See which one to follow." },
+    es: { title: "Tu semana en Lumbre", body: "Guardaste varios ganchos. Mirá cuál conviene seguir." },
+    en: { title: "Your week in Lumbre", body: "You saved a few hooks. See which one to follow." },
   },
   idea_followup: {
     es: { title: "Una pregunta rápida", body: "¿Hiciste algo con una idea que planificaste? Contestá con un toque." },

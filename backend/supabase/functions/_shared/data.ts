@@ -1,4 +1,4 @@
-// Lectura de conceptos y chispas con la forma del contrato (Concept, Spark), embeddings y clasificación de dominio.
+// Lectura de conceptos y ganchos (chispas en el código) con la forma del contrato (Concept, Spark), embeddings y clasificación de dominio.
 
 import { gateway } from "./ai/gateway.ts";
 import { cosineSimilarity, fromPgVector, toPgVector } from "./ai/embeddings.ts";
@@ -56,7 +56,7 @@ export async function conceptBriefs(client: SupabaseClient, ids: string[]): Prom
 // ---------------------------------------------------------------
 /**
  * Con destilación se embebe principio + tesis; sin destilación, el texto limpio (plan.md §5).
- * Una neurona que nació de una chispa (paso 88) embebe su título y su cuerpo.
+ * Una neurona que nació de un gancho (paso 88) embebe su título y su cuerpo.
  */
 export interface EmbeddableConcept {
   title: string;

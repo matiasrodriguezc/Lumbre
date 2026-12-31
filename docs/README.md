@@ -12,7 +12,7 @@
 | Carpeta | Paso | Qué hay |
 |---|---|---|
 | `tramites/` | 4 | Chequeo de dominios, handles y tiendas (2026-10-13), brief para el abogado, cuentas en orden (D-U-N-S primero) y preguntas para el contador |
-| `build-in-public/` | 7 | Calendario de 4 semanas, 20 chispas del día, plantillas por red y la plantilla visual en HTML |
+| `build-in-public/` | 7 | Calendario de 4 semanas, 20 ganchos del día, plantillas por red y la plantilla visual en HTML |
 | `beta/` | 60 | Invitación, notas de TestFlight, encuesta de los 7 días, guion de llamadas y tablero de D1/D7 en PostHog |
 | `legal/` | 64 | **Borradores sin revisar** de privacidad, términos y consentimiento para IA (es/en), con el inventario de datos |
 | `tiendas/` | 65, 66 | Etiquetas de privacidad de App Store, Data safety de Play, fichas es/en y guion de capturas |

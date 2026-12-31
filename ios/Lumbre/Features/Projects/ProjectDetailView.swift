@@ -32,7 +32,7 @@ struct ProjectDetailView: View {
                     ContentUnavailableView {
                         Label("Todavía no hay ideas en este proyecto", systemImage: "bookmark")
                     } description: {
-                        Text("Cuando guardes una chispa, elegí este proyecto para sumarla.")
+                        Text("Cuando guardes un gancho, elegí este proyecto para sumarlo.")
                     } actions: {
                         Button("Ir a Hoy") { appModel.open(.today) }
                             .buttonStyle(.lumbre(.secondary))

@@ -38,11 +38,12 @@ struct SectionIcon: View {
             }
         }
 
-        var crowAsset: String {
+        /// Con `forkHook` (paso 95d), Proyectos pasa a la herramienta escalonada: "gancho" nombra a la idea del día.
+        func crowAsset(forkHook: Bool) -> String {
             switch self {
             case .today: "tab-cuervo"
             case .network: "tab-ramitas"
-            case .circuit: "tab-gancho"
+            case .circuit: forkHook ? "tab-escalonada" : "tab-gancho"
             }
         }
 
@@ -58,6 +59,7 @@ struct SectionIcon: View {
     let kind: Kind
     @Environment(\.neuralIdentity) private var neuralIdentity
     @Environment(\.crowWorld) private var crowWorld
+    @Environment(\.forkHook) private var forkHook
 
     init(_ kind: Kind) {
         self.kind = kind
@@ -65,7 +67,7 @@ struct SectionIcon: View {
 
     var body: some View {
         if crowWorld {
-            Image(kind.crowAsset)
+            Image(kind.crowAsset(forkHook: forkHook))
         } else if neuralIdentity {
             Image(kind.asset)
         } else {

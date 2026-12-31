@@ -19,21 +19,21 @@ Nombre del tablero: **Beta iOS (F4)**.
 | 1 | **Retención D1 / D7** (el de la compuerta) | Retention | Evento inicial: `signed_up` (primera vez). Evento de retorno: Action `valor`. Período: día. Mostrar día 1 y día 7. Cohorte: `beta-externa`. Separar por `beta-tanda-n` | D1 ≥ 35%, **D7 ≥ 15%** |
 | 2 | Primera semana con una idea guardada | Trends (fórmula) | Personas únicas de la cohorte con `spark_saved` en sus primeros 7 días / personas de la cohorte. En PostHog: Funnel `signed_up` → `spark_saved` con ventana de 7 días, mirar la conversión | ≥ 30% |
 | 3 | Activación (24 h) | Funnel | `signed_up` → `spark_saved`, ventana 24 h | ≥ 40% |
-| 4 | Onboarding | Funnel | `onboarding_started` → `onboarding_step_completed` (`step = profile`) → (`step = seeds`) → (`step = spark_hour`) → `push_permission_responded` → `spark_revealed` con `is_first = true`. Separar por `is_guest` | ≥ 75% llega a la primera chispa |
+| 4 | Onboarding | Funnel | `onboarding_started` → `onboarding_step_completed` (`step = profile`) → (`step = seeds`) → (`step = spark_hour`) → `push_permission_responded` → `spark_revealed` con `is_first = true`. Separar por `is_guest` | ≥ 75% llega al primer gancho |
 | 5 | Permiso de push | Trends | `push_permission_responded` con `granted = true` / total de `push_permission_responded` con `system_prompt_shown = true` | ≥ 55% |
 | 6 | Norte semanal | Trends (fórmula) | A = total de `spark_saved` por semana; B = personas únicas con Action `valor` por semana; A / B | ≥ 2 |
 | 7 | Push que se abre | Trends (fórmula) | `notification_opened` (`type = daily_spark`) / `spark_notification_sent`, por día. Breakdown por la persona `spark_hour` | Diagnóstico |
-| 8 | Calidad de la chispa | Trends (fórmula) | `spark_feedback_given` / `spark_revealed`, por semana. Breakdown por `reason` | ≤ 25% |
+| 8 | Calidad del gancho | Trends (fórmula) | `spark_feedback_given` / `spark_revealed`, por semana. Breakdown por `reason` | ≤ 25% |
 | 9 | Captura desde afuera | Trends | `capture_submitted` con breakdown por `entry` (ver qué parte es `share_extension`) | Diagnóstico |
 | 10 | Embudo de captura | Funnel | `capture_opened` → `capture_submitted` → `concept_saved`, breakdown por `source_type` | Diagnóstico |
 | 11 | Usuarios activos por día | Trends | Personas únicas con Action `valor`, por día, cohorte `beta-externa` | Diagnóstico |
 | 12 | Errores vistos | Trends | `error_shown`, breakdown por `screen` y `code`. Al lado, el link al proyecto de Sentry | Bajando semana a semana |
-| 13 | Consentimiento para IA | Trends | `ai_consent_responded`, breakdown por `granted` | Diagnóstico: si muchos dicen que no, no hay chispas |
+| 13 | Consentimiento para IA | Trends | `ai_consent_responded`, breakdown por `granted` | Diagnóstico: si muchos dicen que no, no hay ganchos |
 
 ## Lectura semanal (los lunes)
 
 1. Insight 1: D1 y D7 de cada tanda que ya cumplió 7 días.
-2. Insights 2 y 8: ¿las chispas sirven?
+2. Insights 2 y 8: ¿los ganchos sirven?
 3. Insight 4: el paso con más caída del onboarding.
 4. Anotar en la síntesis de la beta: número, comparación con la semana anterior y un cambio para probar.
 

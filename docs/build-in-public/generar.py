@@ -12,9 +12,9 @@ md = (HERE / "chispas-del-dia.md").read_text(encoding="utf-8")
 chispas = []
 for block in re.split(r"^## \d+\. ", md, flags=re.M)[1:]:
     clash = block.splitlines()[0].strip()
-    n1 = re.search(r"\*\*Neurona 1\*\* · ([^:]+): (.+)", block)
-    n2 = re.search(r"\*\*Neurona 2\*\* · ([^:]+): (.+)", block)
-    ch = re.search(r"\*\*Chispa: (.+?)\.\*\* (.+)", block)
+    n1 = re.search(r"\*\*Hallazgo 1\*\* · ([^:]+): (.+)", block)
+    n2 = re.search(r"\*\*Hallazgo 2\*\* · ([^:]+): (.+)", block)
+    ch = re.search(r"\*\*Gancho: (.+?)\.\*\* (.+)", block)
     chispas.append({
         "clash": clash,
         "da": n1.group(1), "ia": n1.group(2).strip(),
@@ -26,4 +26,4 @@ assert len(chispas) == 20, len(chispas)
 src = (HERE / "plantilla-visual.src.html").read_text(encoding="utf-8")
 out = src.replace("/*CHISPAS*/[]", json.dumps(chispas, ensure_ascii=False, indent=1))
 (HERE / "plantilla-visual.html").write_text(out, encoding="utf-8")
-print(f"plantilla-visual.html con {len(chispas)} chispas")
+print(f"plantilla-visual.html con {len(chispas)} ganchos")

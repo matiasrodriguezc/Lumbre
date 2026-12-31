@@ -14,7 +14,7 @@ python3 - "$sys" "$web" <<'PY'
 import re, sys
 from PIL import Image
 sys_dir, web = sys.argv[1], sys.argv[2]
-# La red del hero: toda dormida (la chispa de la página es la de la demo).
+# La red del hero: toda dormida (el gancho de la página es el de la demo).
 s = open(f"{sys_dir}/identidad/red-horizontal.svg").read()
 s = re.sub(r'<path class="n-spark"[^>]*/>', "", s).replace('class="n-active"', 'class="n-dormant"')
 open(f"{web}/assets/img/red-dormida.svg", "w").write(s)

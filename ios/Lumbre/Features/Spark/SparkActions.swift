@@ -54,14 +54,14 @@ struct SparkActions: View {
                 }
             }
         } message: {
-            Text("Con esto elegimos mejor las próximas chispas.")
+            Text("Con esto elegimos mejor los próximos ganchos.")
         }
-        .confirmationDialog("Reportar esta chispa", isPresented: $isAskingReport, titleVisibility: .visible) {
+        .confirmationDialog("Reportar este gancho", isPresented: $isAskingReport, titleVisibility: .visible) {
             ForEach(ReportReason.allCases, id: \.self) { reason in
                 Button(reason.label) { report(reason) }
             }
         } message: {
-            Text("La revisamos y ajustamos lo que genera Lumbre.")
+            Text("Lo revisamos y ajustamos lo que genera Lumbre.")
         }
         .onChange(of: request) { _, request in
             if let request { perform(request.action) }
@@ -96,7 +96,7 @@ struct SparkActions: View {
 
     /// Una sola acción principal según el estado, y lo demás abajo:
     /// - sin guardar: Guardar idea; abajo Planificar, Compartir y el menú;
-    /// - guardada: la línea "Guardada en … · Cambiar" y Planificar (el paso siguiente); abajo Compartir y el menú;
+    /// - guardada: la línea "Guardado en … · Cambiar" y Planificar (el paso siguiente); abajo Compartir y el menú;
     /// - descartada: Guardar idea igual; abajo Compartir y el menú.
     /// "No me sirve", Reportar y Exportar van en el menú: son acciones de una vez, no del día a día.
     @ViewBuilder
@@ -232,8 +232,8 @@ struct SparkActions: View {
     private func noticeView(_ notice: Notice) -> some View {
         switch notice {
         case .saved: ActionNotice(text: "Idea guardada")
-        case .feedback: ActionNotice(text: "Gracias. Con esto elegimos mejor las próximas.")
-        case .reported: ActionNotice(text: "Gracias por avisar. La vamos a revisar.")
+        case .feedback: ActionNotice(text: "Gracias. Con esto elegimos mejor los próximos.")
+        case .reported: ActionNotice(text: "Gracias por avisar. Lo vamos a revisar.")
         case .failed(let message): ActionNotice(text: "\(message)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
         }
     }

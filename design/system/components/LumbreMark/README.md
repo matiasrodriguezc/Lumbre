@@ -1,5 +1,5 @@
 # LumbreMark
-El símbolo de marca: el cuervo de Nueva Caledonia, de perfil, negro y plano, con el ojo en `spark`. No es un ícono de interfaz.
+El símbolo de marca: el cuervo de Nueva Caledonia, de perfil, negro y plano, con el ojo en `spark` y el pico de cincel del cuervo real (casi recto arriba, la mandíbula de abajo curvada hacia arriba; Matsui et al. 2016). No es un ícono de interfaz.
 
 - Símbolo (`lumbre-mark.svg`): wordmark, splash, tarjeta para compartir y web. Mínimo 24pt de alto.
 - En cuadrado (`lumbre-mark-compacto.svg`, el mismo cuervo centrado): espacios cuadrados como avatares, favicon y notificaciones.

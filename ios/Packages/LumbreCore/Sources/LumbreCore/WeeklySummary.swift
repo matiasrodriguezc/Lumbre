@@ -160,8 +160,8 @@ extension MockData {
             )
         }
         let firstReason = principles.first.map { english ? "It fits your principle \"\($0)\"." : "Va con tu principio «\($0)»." }
-            ?? (english ? "It's the most recent one: it's still fresh." : "Es la más reciente: todavía la tenés fresca.")
-        let reasons = [firstReason, english ? "It gives you the most pieces to try this week." : "Es la que más piezas te da para probar esta semana."]
+            ?? (english ? "It's the most recent one: it's still fresh." : "Es el más reciente: todavía lo tenés fresco.")
+        let reasons = [firstReason, english ? "It gives you the most pieces to try this week." : "Es el que más piezas te da para probar esta semana."]
         // El domingo de esta semana (o hoy si es domingo).
         let calendar = Calendar(identifier: .gregorian)
         let sunday = calendar.date(byAdding: .day, value: -(calendar.component(.weekday, from: .now) - 1), to: .now) ?? .now

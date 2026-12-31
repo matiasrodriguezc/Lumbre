@@ -58,10 +58,10 @@ struct CategoryOptions: DynamicOptionsProvider {
     }
 }
 
-/// "Ver la chispa de hoy": abre Lumbre en Hoy (o en el reveal, si todavía no se encendió).
+/// "Ver el gancho de hoy": abre Lumbre en Hoy (o en el reveal, si todavía no se encendió).
 struct OpenTodaySparkIntent: AppIntent {
-    static let title = LocalizedStringResource("Ver la chispa de hoy", table: "Extensions")
-    static let description = IntentDescription(LocalizedStringResource("Abre Lumbre en la chispa del día.", table: "Extensions"))
+    static let title = LocalizedStringResource("Ver el gancho de hoy", table: "Extensions")
+    static let description = IntentDescription(LocalizedStringResource("Abre Lumbre en el gancho del día.", table: "Extensions"))
     static let openAppWhenRun = true
 
     @MainActor
