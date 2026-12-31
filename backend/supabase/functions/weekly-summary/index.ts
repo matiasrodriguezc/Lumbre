@@ -28,6 +28,7 @@ interface SummaryRow {
   spark_ids: string[];
   recommended_spark_id: string;
   content: WeeklySummaryContent;
+  chosen_spark_id?: string | null;
   created_at: string;
 }
 
@@ -52,6 +53,8 @@ async function present(row: SummaryRow) {
     week_of: row.week_of,
     sparks: items,
     recommendation: { spark_id: row.recommended_spark_id, reasons: row.content.recommendation.reasons },
+    // La elección propia ("¿Con cuál seguirías vos?", choose_weekly_spark), si sigue guardada.
+    chosen_spark_id: row.chosen_spark_id && items.some((i) => i.spark_id === row.chosen_spark_id) ? row.chosen_spark_id : null,
     created_at: row.created_at,
   };
 }
@@ -77,7 +80,7 @@ Deno.serve(handler("weekly-summary", async (req) => {
 
   const weekOf = await rpc<string>(admin(), "weekly_summary_week", { p_user: user.id });
   const { data: existing, error: existingError } = await admin().from("weekly_summaries")
-    .select("id,week_of,spark_ids,recommended_spark_id,content,created_at")
+    .select("id,week_of,spark_ids,recommended_spark_id,content,chosen_spark_id,created_at")
     .eq("user_id", user.id).eq("week_of", weekOf).maybeSingle();
   if (existingError) throw dbError(existingError);
   if (existing) return json({ summary: await present(existing as SummaryRow) });
@@ -102,7 +105,7 @@ Deno.serve(handler("weekly-summary", async (req) => {
       locale,
       prompt_version: result.promptVersion,
       model: result.model,
-    }, { onConflict: "user_id,week_of", ignoreDuplicates: false }).select("id,week_of,spark_ids,recommended_spark_id,content,created_at").single();
+    }, { onConflict: "user_id,week_of", ignoreDuplicates: false }).select("id,week_of,spark_ids,recommended_spark_id,content,chosen_spark_id,created_at").single();
     if (insertError) throw dbError(insertError);
 
     const analytics = new Analytics();

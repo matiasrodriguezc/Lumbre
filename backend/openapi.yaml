@@ -326,7 +326,10 @@ paths:
         hora del gancho) y de seguimiento (a los 7 y 21 días de la primera respuesta del planificador).
         `summary` es null para invitados, sin consentimiento para la IA, con menos de 2 ganchos guardados en la
         semana, con el cupo del día usado o si la IA falló. El seguimiento se lee y se responde por PostgREST:
-        `rpc/pending_followup` y `rpc/answer_followup` (`done`, `not_yet`, `dropped`).
+        `rpc/pending_followup` y `rpc/answer_followup` (`done`, `not_yet`, `dropped`); lo que pasó o por qué la deja,
+        con `rpc/annotate_followup` (nota de hasta 280 y motivo), y se relee con `rpc/followup_notes`. La elección
+        propia ("¿Con cuál seguirías vos?") se guarda con `rpc/choose_weekly_spark`, que devuelve cuántas semanas
+        eligió en total. Las palabras que más se repiten en "¿Qué te gustó?", con `rpc/taste_echo` (sin IA).
       requestBody:
         content:
           application/json:
@@ -659,6 +662,11 @@ components:
           properties:
             spark_id: { type: string, format: uuid }
             reasons: { type: array, minItems: 2, maxItems: 3, items: { type: string, maxLength: 200 } }
+        chosen_spark_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: El gancho que la persona eligió antes de ver la recomendación (`rpc/choose_weekly_spark`).
         created_at: { type: string, format: date-time }
 
     BridgeTopics:
