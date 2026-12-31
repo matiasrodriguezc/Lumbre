@@ -5,12 +5,14 @@
 //   Con el proveedor local no cuesta nada; con Anthropic cuenta para el tope diario en dólares.
 //   Sin consentimiento para la IA (profiles.ai_consent_at) no se genera: spark queda null.
 // - Cupo: el diario cuenta como disponible mientras está pending o revealed, más las extra que quedan.
+// - Proyectos en la mira (paso 99): con { aim: { project_id } } pone ese proyecto en la mira y con { aim: { skip_today: true } }
+//   elige "Libre por hoy". Si el diario de hoy sigue sin abrir y era para otro proyecto (o para ninguno), se rehace.
 // - refills_at: la próxima hora del gancho en su zona (la de mañana si la de hoy ya salió). concepts_until_extra: lo que falta hoy para ganar una extra (free).
 
 import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
 import { Analytics } from "../_shared/analytics.ts";
 import { loadSpark, loadSparks } from "../_shared/data.ts";
-import { ApiError, describeError, handler, json } from "../_shared/http.ts";
+import { ApiError, describeError, handler, json, readJson } from "../_shared/http.ts";
 import { firstSparkRetriesLeft, generateSpark } from "../_shared/sparks.ts";
 import { admin, background, dbError, hasAIConsent, requireUser, rpc } from "../_shared/supabase.ts";
 
@@ -33,6 +35,7 @@ interface Credit {
   remaining: number;
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TODAY_PER_HOUR = Number(Deno.env.get("LUMBRE_TODAY_PER_HOUR") ?? 300);
 
 Deno.serve(handler("today", async (req) => {
@@ -48,6 +51,30 @@ Deno.serve(handler("today", async (req) => {
 
   const findDaily = async () =>
     (await loadSparks(admin(), (q) => q.eq("user_id", user.id).eq("mode", "daily").eq("scheduled_for", clock.local_date).limit(1)))[0] ?? null;
+
+  // Cambio de mira desde Hoy (paso 99).
+  const { aim } = await readJson<{ aim?: { project_id?: unknown; skip_today?: unknown } }>(req);
+  if (aim) {
+    let target: string | null;
+    if (aim.skip_today === true) {
+      const { error } = await admin().from("profiles").update({ aim_skip_date: clock.local_date }).eq("id", user.id);
+      if (error) throw dbError(error);
+      target = null;
+    } else if (typeof aim.project_id === "string" && UUID.test(aim.project_id)) {
+      const { error } = await user.client.rpc("set_project_aim", { p_project: aim.project_id });
+      if (error) throw dbError(error);
+      await admin().from("profiles").update({ aim_skip_date: null }).eq("id", user.id);
+      target = aim.project_id;
+    } else {
+      throw new ApiError("invalid_request");
+    }
+    // El diario sin abrir se rehace para la mira nueva: todavía no lo vio, así que no pierde nada.
+    const { data: unopened } = await admin().from("sparks").select("id,aimed_project_id")
+      .eq("user_id", user.id).eq("mode", "daily").eq("scheduled_for", clock.local_date).eq("status", "pending").maybeSingle();
+    if (unopened && (unopened.aimed_project_id ?? null) !== target) {
+      await admin().from("sparks").delete().eq("id", unopened.id);
+    }
+  }
 
   let spark = await findDaily();
   // Sin el "Acepto" no se genera (los conceptos irían al modelo): Hoy muestra lo que ya hubiera.

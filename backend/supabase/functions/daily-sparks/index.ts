@@ -6,6 +6,7 @@
 // Con { collect: true } (cada 10 minutos) levanta los resultados de los batches terminados y crea los ganchos.
 // Si un resultado falla, usa la plantilla local: Hoy nunca queda vacía.
 // Los invitados también reciben su diario: no consume cupos (tampoco de IA del usuario).
+// Con un proyecto en la mira, el gancho se genera en el momento (paso 99).
 // Quien no aceptó mandar su contenido a la IA (profiles.ai_consent_at null) no entra: lo filtra users_needing_daily_spark().
 
 import { Analytics } from "../_shared/analytics.ts";
@@ -16,6 +17,7 @@ import { checkSparkJson, sparkBatchItem } from "../_shared/ai/tasks.ts";
 import type { BatchItem } from "../_shared/ai/types.ts";
 import { conceptBriefs } from "../_shared/data.ts";
 import { describeError, handler, json, readJson } from "../_shared/http.ts";
+import { aimedProject } from "../_shared/projects.ts";
 import { creativeProfiles, generateSpark, pickPair } from "../_shared/sparks.ts";
 import { admin, dbError, requireService, rpc } from "../_shared/supabase.ts";
 
@@ -132,6 +134,14 @@ async function generate(analytics: Analytics) {
   const jobIds: string[] = [];
   for (const { user_id, local_date } of users) {
     try {
+      // Con un proyecto en la mira (paso 99), el gancho se hace en el momento y no en el batch: el par y el prompt
+      // dependen del problema. Cuesta el doble que en el batch, pero solo para quien tiene un proyecto en la mira.
+      if (await aimedProject(user_id, local_date)) {
+        const created = await generateSpark(user_id, "daily", analytics, { scheduledFor: local_date });
+        if (created?.id) summary.created++;
+        else summary.skipped++;
+        continue;
+      }
       const pair = await pickPair(user_id, "daily");
       if (!pair) {
         summary.skipped++;

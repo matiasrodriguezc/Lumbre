@@ -17,15 +17,22 @@ struct ProjectDetailView: View {
     @State private var loadError: Error?
     @State private var editor: ProjectEditor?
     @State private var isDeleting = false
+    /// Paso 99: el proyecto como está ahora (el problema cambia al editarlo) y "Estoy trabado".
+    @State private var current: Project
+    @State private var isStuck = false
+    @State private var stuckSpark: Spark?
+    private var aimOn: Bool { FeatureFlag.projectAim.isEnabled }
 
     init(project: Project) {
         self.project = project
         _name = State(initialValue: project.name)
+        _current = State(initialValue: project)
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s3) {
+                if aimOn && loadError == nil { problemHeader }
                 if let loadError {
                     LoadErrorView(error: loadError) { Task { await load() } }
                 } else if !isLoading && sparks.isEmpty {
@@ -37,7 +44,7 @@ struct ProjectDetailView: View {
                     }
                     .padding(.top, Space.s8)
                 } else {
-                    Text("\(sparks.count) ideas")
+                    Text(aimOn ? (sparks.count == 1 ? String(localized: "1 gancho") : String(localized: "\(sparks.count) ganchos")) : String(localized: "\(sparks.count) ideas"))
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(Palette.inkMuted)
                     ForEach(sparks) { spark in
@@ -69,10 +76,19 @@ struct ProjectDetailView: View {
                             Label("Exportar a Markdown", systemImage: "doc.text")
                         }
                     }
-                    Button {
-                        editor = .rename(Project(id: project.id, name: name, sparkCount: sparks.count, createdAt: project.createdAt))
-                    } label: {
-                        Label("Renombrar", systemImage: "pencil")
+                    if aimOn {
+                        if current.isAimed {
+                            Button { setAim(false) } label: { Label("Sacar de la mira", systemImage: "eye.slash") }
+                        } else if current.hasProblem {
+                            Button { setAim(true) } label: { Label("Poner en la mira", systemImage: "scope") }
+                        }
+                        Button { editor = .edit(current) } label: { Label("Editar", systemImage: "pencil") }
+                    } else {
+                        Button {
+                            editor = .rename(Project(id: project.id, name: name, sparkCount: sparks.count, createdAt: project.createdAt))
+                        } label: {
+                            Label("Renombrar", systemImage: "pencil")
+                        }
                     }
                     Button(role: .destructive) {
                         isDeleting = true
@@ -91,6 +107,18 @@ struct ProjectDetailView: View {
         .scrollBounceBehavior(.always)
         .onAppear { Analytics.screen("project_detail") }
         .projectEditor($editor) { await load() }
+        .sheet(isPresented: $isStuck) {
+            StuckSheet(project: current) { spark in
+                Task {
+                    // La hoja se cierra primero; después se abre el gancho nuevo.
+                    try? await Task.sleep(for: .milliseconds(450))
+                    stuckSpark = spark
+                }
+            }
+        }
+        .navigationDestination(item: $stuckSpark) { spark in
+            SparkDetailView(sparkID: spark.id)
+        }
         .confirmationDialog("¿Borrar este proyecto?", isPresented: $isDeleting, titleVisibility: .visible) {
             Button("Borrar proyecto", role: .destructive, action: delete)
         } message: {
@@ -105,8 +133,9 @@ struct ProjectDetailView: View {
             async let text = api.exportProjectMarkdown(id: project.id)
             let (loadedSparks, loadedProjects, loadedText) = try await (sparks, projects, text)
             self.sparks = loadedSparks
-            if let current = loadedProjects.first(where: { $0.id == project.id }) {
-                name = current.name
+            if let found = loadedProjects.first(where: { $0.id == project.id }) {
+                name = found.name
+                current = found
             }
             markdown = MarkdownDocument(title: name, text: loadedText, object: "project")
             loadError = nil
@@ -114,6 +143,67 @@ struct ProjectDetailView: View {
             loadError = error
         }
         isLoading = false
+    }
+
+    /// El problema en serif, quién y qué no se puede, la mira y "Estoy trabado".
+    @ViewBuilder
+    private var problemHeader: some View {
+        VStack(alignment: .leading, spacing: Space.s3) {
+            if current.isAimed {
+                HStack(spacing: Space.s2) {
+                    AimMark()
+                    Text("En la mira")
+                        .font(.caption.weight(.semibold))
+                        .textCase(.uppercase)
+                        .tracking(1.2)
+                        .foregroundStyle(Palette.inkMuted)
+                }
+            }
+            Button { editor = .edit(current) } label: {
+                if let problem = current.problem, current.hasProblem {
+                    Text(problem)
+                        .lumbreDisplay(.title2)
+                        .foregroundStyle(Palette.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Text("+ Contá qué querés resolver")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Palette.ink)
+                }
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(Text("Editar el proyecto"))
+            let details = [current.audience, current.constraints].compactMap { $0 }.filter { !$0.isEmpty }
+            if !details.isEmpty {
+                Text(details.joined(separator: " · "))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.inkMuted)
+            }
+            if FeatureFlag.stuckButton.isEnabled && current.hasProblem {
+                Button { isStuck = true } label: {
+                    Label { Text("Estoy trabado") } icon: { BrandIcon(.twig, system: "arrow.triangle.branch") }
+                }
+                .buttonStyle(.lumbre(.secondary))
+                .padding(.top, Space.s1)
+            }
+            Rectangle().fill(Palette.border).frame(height: 1).padding(.top, Space.s3)
+        }
+        .padding(.top, Space.s2)
+        .padding(.bottom, Space.s2)
+    }
+
+    private func setAim(_ aimed: Bool) {
+        Task {
+            do {
+                try await api.setProjectAim(aimed ? project.id : nil)
+                Analytics.track(.projectAimChanged(aimed: aimed, context: "project"))
+                appModel.dataChanged()
+                await load()
+            } catch {
+                loadError = error
+            }
+        }
     }
 
     private func delete() {

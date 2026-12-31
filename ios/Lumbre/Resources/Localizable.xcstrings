@@ -342,6 +342,28 @@
       },
       "shouldTranslate" : false
     },
+    "+ Contá qué querés resolver" : {
+      "comment" : "[circuitos.add_problem]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+ Say what you want to solve"
+          }
+        }
+      }
+    },
+    "+ Más detalle" : {
+      "comment" : "[circuitos.more_detail]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+ More detail"
+          }
+        }
+      }
+    },
     "+ Nuevo proyecto" : {
       "comment" : "Pantallas más simples (paso 95h). [circuitos.quiet.new]",
       "localizations" : {
@@ -1200,6 +1222,17 @@
         }
       }
     },
+    "Buscá a alguien que resolvió algo parecido en otro campo y copiale una sola cosa." : {
+      "comment" : "[circuitos.prompt_steal]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find someone who solved something similar in another field and borrow just one thing."
+          }
+        }
+      }
+    },
     "Cada 3 hallazgos que guardás hoy ganás un gancho extra, hasta 2 por día." : {
       "comment" : "[hoy.extra.how_free]",
       "localizations" : {
@@ -1273,6 +1306,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change category"
+          }
+        }
+      }
+    },
+    "Cambiar para qué proyecto es el gancho" : {
+      "comment" : "Hint de accesibilidad. [reveal.aim_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change which project the hook is for"
           }
         }
       }
@@ -1640,6 +1684,17 @@
         }
       }
     },
+    "Con el plan gratis, una vez por semana." : {
+      "comment" : "[circuitos.stuck_free]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once a week on the free plan."
+          }
+        }
+      }
+    },
     "Con esto elegimos mejor los próximos ganchos." : {
       "comment" : "[chispa.why_not_body]",
       "localizations" : {
@@ -1801,6 +1856,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meet the crow"
+          }
+        }
+      }
+    },
+    "Contale el problema a alguien en dos líneas. Si no entra, todavía es grande." : {
+      "comment" : "[circuitos.prompt_explain]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explain the problem to someone in two lines. If it doesn't fit, it's still too big."
+          }
+        }
+      }
+    },
+    "Contalo en una línea" : {
+      "comment" : "[circuitos.stuck_note]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say it in one line"
           }
         }
       }
@@ -2322,6 +2399,17 @@
         }
       }
     },
+    "Editar el proyecto" : {
+      "comment" : "Hint de accesibilidad. [circuitos.edit_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit the project"
+          }
+        }
+      }
+    },
     "Editar hallazgo" : {
       "comment" : "[neurona.edit_title]",
       "localizations" : {
@@ -2340,6 +2428,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edit thesis"
+          }
+        }
+      }
+    },
+    "Editar proyecto" : {
+      "comment" : "[circuitos.edit_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit project"
           }
         }
       }
@@ -2560,6 +2659,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The crow doesn't carve its hook just anywhere: it takes it from the knot where two twigs meet. Lumbre does the same. Every morning it brings together two discoveries from different worlds and shows you the idea that comes out of the cross: your hook of the day."
+          }
+        }
+      }
+    },
+    "El cuervo talla el gancho de cada mañana para el proyecto que tiene en la mira." : {
+      "comment" : "Encabezado de la lista de Proyectos con proyectos en la mira (paso 99). [circuitos.aim_header]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The crow carves each morning's hook for the project it has in its sights."
+          }
+        }
+      }
+    },
+    "El cuervo trae una ramita cerca del problema y otra de lejos." : {
+      "comment" : "[circuitos.aim_explain]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The crow brings one twig close to the problem and one from far away."
           }
         }
       }
@@ -2828,6 +2949,28 @@
         }
       }
     },
+    "En la mira" : {
+      "comment" : "Etiqueta arriba del problema, junto a la cabeza del cuervo. [circuitos.in_sight]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In its sights"
+          }
+        }
+      }
+    },
+    "En la mira · %@" : {
+      "comment" : "Subtítulo del proyecto en la mira. %@ es «N ganchos». [circuitos.aimed_count]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In its sights · %@"
+          }
+        }
+      }
+    },
     "En una isla del Pacífico, Nueva Caledonia, vive un cuervo que fabrica sus propias herramientas. Junta ramitas y les talla un gancho para sacar comida de los troncos." : {
       "comment" : "[onboarding.story.crow_body]",
       "localizations" : {
@@ -2982,6 +3125,17 @@
         }
       }
     },
+    "Escribí diez ideas malas a propósito. La séptima suele no ser tan mala." : {
+      "comment" : "[circuitos.prompt_ten_bad]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write ten bad ideas on purpose. The seventh usually isn't that bad."
+          }
+        }
+      }
+    },
     "Escribí o preguntá…" : {
       "comment" : "[planificador.input]",
       "localizations" : {
@@ -3066,6 +3220,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This can't be undone"
+          }
+        }
+      }
+    },
+    "Estoy trabado" : {
+      "comment" : "Botón del proyecto: pide un gancho extra o una consigna. [circuitos.stuck]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I'm stuck"
           }
         }
       }
@@ -3728,6 +3893,17 @@
         }
       }
     },
+    "Hacé la peor versión posible, rápido. Después mirá qué le cambiarías." : {
+      "comment" : "[circuitos.prompt_worst]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make the worst possible version, fast. Then see what you'd change."
+          }
+        }
+      }
+    },
     "Hacé otro gancho" : {
       "comment" : "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona. [hoy.retry.button]",
       "localizations" : {
@@ -4246,6 +4422,17 @@
         }
       }
     },
+    "La revista del barrio" : {
+      "comment" : "Ejemplo en el campo vacío. [circuitos.name_placeholder]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The neighborhood zine"
+          }
+        }
+      }
+    },
     "La suscripción se cobra en tu cuenta de Apple y se renueva sola al mismo precio, salvo que la canceles al menos 24 horas antes del fin del período." : {
       "comment" : "[paywall.legal_renewal]",
       "localizations" : {
@@ -4374,6 +4561,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reading your notes…"
+          }
+        }
+      }
+    },
+    "Libre por hoy" : {
+      "comment" : "En el menú del proyecto: el gancho de hoy sin proyecto. [reveal.free_today]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free for today"
           }
         }
       }
@@ -5352,6 +5550,17 @@
         }
       }
     },
+    "No sé por dónde empezar" : {
+      "comment" : "[circuitos.stuck_start]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I don't know where to start"
+          }
+        }
+      }
+    },
     "No te quedan conceptualizaciones este mes: las notas largas entran con su primera línea." : {
       "comment" : "[importar.preview.no_distill]",
       "localizations" : {
@@ -5550,6 +5759,17 @@
         }
       }
     },
+    "Opcional" : {
+      "comment" : "[circuitos.optional]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        }
+      }
+    },
     "Opcional. Si no, entran en “Notas importadas” y la cambiás en la vista previa." : {
       "comment" : "[importar.intent.category_description]",
       "localizations" : {
@@ -5557,6 +5777,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Optional. Otherwise they go to “Imported notes” and you can change it in the preview."
+          }
+        }
+      }
+    },
+    "Opcional: plata, tiempo, tono" : {
+      "comment" : "[circuitos.constraints_placeholder]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional: money, time, tone"
           }
         }
       }
@@ -5579,6 +5810,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Options for %@"
+          }
+        }
+      }
+    },
+    "Otra cosa…" : {
+      "comment" : "[circuitos.stuck_other]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something else…"
           }
         }
       }
@@ -5638,6 +5880,17 @@
         }
       }
     },
+    "Para %@" : {
+      "comment" : "Sobre el gancho pendiente, con un proyecto en la mira (paso 99). %@ es el proyecto. [reveal.for_project]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For %@"
+          }
+        }
+      }
+    },
     "Para conceptualizar lo que guardás y hacer los ganchos, Lumbre manda el texto de tus ideas a Claude, una IA de Anthropic." : {
       "comment" : "[onboarding.consent.body]",
       "localizations" : {
@@ -5693,6 +5946,17 @@
         }
       }
     },
+    "Para hoy" : {
+      "comment" : "Encima de la consigna de \"Estoy trabado\". [circuitos.for_today]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For today"
+          }
+        }
+      }
+    },
     "Para planificar este gancho y los que vengan, pasate a Lumbre Pro." : {
       "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.used_body_untitled]",
       "localizations" : {
@@ -5704,6 +5968,17 @@
         }
       }
     },
+    "Para ponerlo en la mira, contá qué querés resolver." : {
+      "comment" : "[circuitos.aim_needs_problem]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To put it in its sights, say what you want to solve."
+          }
+        }
+      }
+    },
     "Para publicaciones" : {
       "comment" : "Selector de formato en la hoja de la tarjeta para compartir. [widget.share_feed]",
       "localizations" : {
@@ -5711,6 +5986,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "For posts"
+          }
+        }
+      }
+    },
+    "Para quién es" : {
+      "comment" : "[circuitos.audience]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who it's for"
           }
         }
       }
@@ -5838,6 +6124,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Get another hook"
+          }
+        }
+      }
+    },
+    "Pedir un gancho" : {
+      "comment" : "[circuitos.stuck_ask]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask for a hook"
+          }
+        }
+      }
+    },
+    "Pensá en una sola persona que lo necesita. ¿Qué le resolvería esta semana?" : {
+      "comment" : "[circuitos.prompt_one_person]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Think of one person who needs it. What would solve their week?"
           }
         }
       }
@@ -6018,6 +6326,17 @@
         }
       }
     },
+    "Poner en la mira" : {
+      "comment" : "[circuitos.aim_on]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put in its sights"
+          }
+        }
+      }
+    },
     "Por ejemplo: Marketing" : {
       "comment" : "[capturar.category.placeholder]",
       "localizations" : {
@@ -6036,6 +6355,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "For example: \"Nothing I can't explain in one sentence\" or \"First, what I can test this week.\""
+          }
+        }
+      }
+    },
+    "Por hoy ya está. Mañana el cuervo vuelve." : {
+      "comment" : "[circuitos.stuck_used_pro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's it for today. The crow comes back tomorrow."
           }
         }
       }
@@ -6381,6 +6711,28 @@
         }
       }
     },
+    "Que el gancho de cada mañana trabaje para este proyecto" : {
+      "comment" : "[circuitos.aim_toggle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let each morning's hook work for this project"
+          }
+        }
+      }
+    },
+    "Que la lean más de diez personas" : {
+      "comment" : "[circuitos.problem_placeholder]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getting more than ten people to read it"
+          }
+        }
+      }
+    },
     "Queda en tus ideas guardadas" : {
       "comment" : "[chispa.save.no_circuit_body]",
       "localizations" : {
@@ -6421,6 +6773,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What's missing, what could go wrong and who would hate it."
+          }
+        }
+      }
+    },
+    "Qué no se puede" : {
+      "comment" : "[circuitos.constraints]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's off the table"
           }
         }
       }
@@ -6619,6 +6982,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quick"
+          }
+        }
+      }
+    },
+    "Sacar de la mira" : {
+      "comment" : "[circuitos.aim_off]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take out of its sights"
           }
         }
       }
@@ -6860,6 +7234,17 @@
         }
       }
     },
+    "Siempre se me ocurre lo mismo" : {
+      "comment" : "[circuitos.stuck_same]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I keep coming up with the same thing"
+          }
+        }
+      }
+    },
     "Siguiente" : {
       "comment" : "[onboarding.story.next]",
       "localizations" : {
@@ -6922,6 +7307,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not written yet"
+          }
+        }
+      }
+    },
+    "Sin límite con Pro" : {
+      "comment" : "[circuitos.stuck_pro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No limit with Pro"
           }
         }
       }
@@ -7412,6 +7808,17 @@
         }
       }
     },
+    "Tengo ideas, pero ninguna me cierra" : {
+      "comment" : "[circuitos.stuck_none_fit]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have ideas, but none of them click"
+          }
+        }
+      }
+    },
     "Tenés %lld días gratis. Si cancelás antes de que terminen, no se te cobra nada." : {
       "comment" : "[paywall.trial_note]",
       "localizations" : {
@@ -7584,6 +7991,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All"
+          }
+        }
+      }
+    },
+    "Todavía hay pocos hallazgos para cruzar. Guardá algunos más y volvé." : {
+      "comment" : "[circuitos.stuck_few]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There aren't enough discoveries to cross yet. Save a few more and come back."
           }
         }
       }
@@ -7859,6 +8277,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your extra hook is ready"
+          }
+        }
+      }
+    },
+    "Tu gancho para %@" : {
+      "comment" : "Encabezado del reveal con un proyecto en la mira. [reveal.panel_project]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hook for %@"
           }
         }
       }
@@ -8435,6 +8864,17 @@
         }
       }
     },
+    "Ya usaste el de esta semana." : {
+      "comment" : "[circuitos.stuck_used_free]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've used this week's."
+          }
+        }
+      }
+    },
     "Ya usaste el gancho de hoy" : {
       "comment" : "[hoy.used.title]",
       "localizations" : {
@@ -8595,6 +9035,17 @@
         }
       }
     },
+    "¿Cuál es la prueba más chica que podés hacer hoy, en menos de una hora?" : {
+      "comment" : "[circuitos.prompt_smallest_test]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's the smallest test you can run today, in under an hour?"
+          }
+        }
+      }
+    },
     "¿Da para muchas piezas?" : {
       "comment" : "[hoy.weekly.q_pieces]",
       "localizations" : {
@@ -8694,6 +9145,17 @@
         }
       }
     },
+    "¿Qué querés resolver?" : {
+      "comment" : "[circuitos.problem]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What do you want to solve?"
+          }
+        }
+      }
+    },
     "¿Qué stack usarías para construir esto?" : {
       "comment" : "[planificador.shortcut.stack_msg]",
       "localizations" : {
@@ -8712,6 +9174,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What stack would you use?"
+          }
+        }
+      }
+    },
+    "¿Qué te frena?" : {
+      "comment" : "[circuitos.stuck_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's holding you back?"
           }
         }
       }

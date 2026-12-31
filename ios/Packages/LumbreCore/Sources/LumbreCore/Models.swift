@@ -389,12 +389,15 @@ public struct Spark: Identifiable, Hashable, Sendable {
     /// Proyecto donde quedó guardada, si se guardó en uno.
     public var projectID: UUID?
     public var projectName: String?
+    /// Proyecto para el que se hizo (paso 99: en la mira o por "Estoy trabado"). Guardar la manda ahí sin preguntar.
+    public var aimedProject: ProjectRef?
     /// Día local en que se muestra (solo las diarias).
     public let scheduledFor: Date?
     public let createdAt: Date
 
-    public init(id: UUID = UUID(), conceptA: Concept, conceptB: Concept, title: String, body: String, mode: SparkMode = .daily, status: SparkStatus = .revealed, feedback: SparkFeedback? = nil, projectID: UUID? = nil, projectName: String? = nil, scheduledFor: Date? = nil, createdAt: Date) {
+    public init(id: UUID = UUID(), conceptA: Concept, conceptB: Concept, title: String, body: String, mode: SparkMode = .daily, status: SparkStatus = .revealed, feedback: SparkFeedback? = nil, projectID: UUID? = nil, projectName: String? = nil, aimedProject: ProjectRef? = nil, scheduledFor: Date? = nil, createdAt: Date) {
         self.id = id
+        self.aimedProject = aimedProject
         self.conceptA = conceptA
         self.conceptB = conceptB
         self.title = title
@@ -502,13 +505,102 @@ public struct Project: Identifiable, Hashable, Sendable {
     public var name: String
     public let sparkCount: Int
     public let createdAt: Date
+    /// Qué quiere resolver la persona (paso 99). Sin problema, el proyecto no se puede poner en la mira.
+    public var problem: String?
+    /// Para quién es (opcional).
+    public var audience: String?
+    /// Qué no se puede (opcional): plata, tiempo, tono.
+    public var constraints: String?
+    /// En la mira: orienta el gancho de cada mañana. Uno por persona.
+    public var isAimed: Bool
 
-    public init(id: UUID = UUID(), name: String, sparkCount: Int = 0, createdAt: Date) {
+    public init(id: UUID = UUID(), name: String, sparkCount: Int = 0, createdAt: Date, problem: String? = nil,
+                audience: String? = nil, constraints: String? = nil, isAimed: Bool = false) {
         self.id = id
         self.name = name
         self.sparkCount = sparkCount
         self.createdAt = createdAt
+        self.problem = problem
+        self.audience = audience
+        self.constraints = constraints
+        self.isAimed = isAimed
     }
+
+    public var hasProblem: Bool { !(problem ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    public var ref: ProjectRef { ProjectRef(id: id, name: name) }
+
+    /// Largos máximos que acepta la base.
+    public static let maxProblem = 280
+    public static let maxDetail = 140
+}
+
+/// Un proyecto por nombre: para qué proyecto se hizo un gancho.
+public struct ProjectRef: Identifiable, Hashable, Sendable, Codable {
+    public let id: UUID
+    public let name: String
+
+    public init(id: UUID, name: String) {
+        self.id = id
+        self.name = name
+    }
+}
+
+/// Lo que se edita de un proyecto: el nombre y el problema (paso 99).
+public struct ProjectDraft: Hashable, Sendable {
+    public var name: String
+    public var problem: String
+    public var audience: String
+    public var constraints: String
+
+    public init(name: String = "", problem: String = "", audience: String = "", constraints: String = "") {
+        self.name = name
+        self.problem = problem
+        self.audience = audience
+        self.constraints = constraints
+    }
+
+    public init(_ project: Project) {
+        self.init(name: project.name, problem: project.problem ?? "", audience: project.audience ?? "", constraints: project.constraints ?? "")
+    }
+
+    static func clean(_ text: String) -> String? {
+        let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return value.isEmpty ? nil : value
+    }
+}
+
+/// Qué frena a la persona en "Estoy trabado" (paso 99).
+public enum StuckReason: String, Sendable, CaseIterable, Codable {
+    /// No sabe por dónde empezar: una consigna para hoy, sin gancho.
+    case start
+    /// Tiene ideas y ninguna le cierra: un gancho con la ramita lejana más lejos.
+    case noneFit = "none_fit"
+    /// Siempre se le ocurre lo mismo: igual que `noneFit`.
+    case same
+    /// Otra cosa, en sus palabras (hasta 140).
+    case other
+}
+
+/// Consignas de "Estoy trabado": el servidor elige el id y la app tiene el texto.
+public enum StuckPrompt: String, Sendable, CaseIterable, Codable {
+    case tenBad = "ten_bad"
+    case smallestTest = "smallest_test"
+    case explainTwoLines = "explain_two_lines"
+    case stealOne = "steal_one"
+    case worstVersion = "worst_version"
+    case onePerson = "one_person"
+}
+
+/// Lo que devuelve "Estoy trabado": un gancho para el proyecto o una consigna para hoy.
+public enum StuckResult: Hashable, Sendable {
+    case spark(Spark)
+    case prompt(StuckPrompt)
+}
+
+/// El cambio de mira desde Hoy (paso 99).
+public enum AimChange: Hashable, Sendable {
+    case project(Project.ID)
+    case freeToday
 }
 
 public enum PlannerMode: String, Sendable, Codable, CaseIterable {

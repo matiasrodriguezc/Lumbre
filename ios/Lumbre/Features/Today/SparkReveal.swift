@@ -11,6 +11,8 @@ struct SparkHero: View {
     var onChange: (Spark) -> Void = { _ in }
     /// Abre el planificador en la navegación de Hoy (el modal del reveal no tiene una propia).
     var onPlan: (Spark.ID) -> Void = { _ in }
+    /// Proyectos en la mira (paso 99): cambiar de proyecto o "Libre por hoy" rearma el gancho pendiente.
+    var onAimChanged: (TodayState) -> Void = { _ in }
 
     @Environment(\.api) private var api
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -31,11 +33,13 @@ struct SparkHero: View {
         static func < (lhs: Phase, rhs: Phase) -> Bool { lhs.rawValue < rhs.rawValue }
     }
 
-    init(spark: Spark, entry: String = "app", onPlan: @escaping (Spark.ID) -> Void = { _ in }, onChange: @escaping (Spark) -> Void = { _ in }) {
+    init(spark: Spark, entry: String = "app", onPlan: @escaping (Spark.ID) -> Void = { _ in }, onChange: @escaping (Spark) -> Void = { _ in },
+         onAimChanged: @escaping (TodayState) -> Void = { _ in }) {
         self.spark = spark
         self.entry = entry
         self.onPlan = onPlan
         self.onChange = onChange
+        self.onAimChanged = onAimChanged
         _phase = State(initialValue: spark.isPending ? .idle : .revealed)
     }
 
@@ -105,6 +109,10 @@ struct SparkHero: View {
                     .padding(.vertical, Space.s2)
             }
             VStack(spacing: Space.s1) {
+                if FeatureFlag.projectAim.isEnabled, spark.mode == .daily, let aimed = spark.aimedProject {
+                    AimLine(project: aimed, onChanged: onAimChanged)
+                        .padding(.bottom, Space.s1)
+                }
                 Text(forkArrival ? (spark.mode == .daily ? "Tenés un gancho disponible" : "Tenés un gancho extra disponible")
                      : spark.mode == .daily ? "Tu gancho de hoy está listo" : "Tu gancho extra está listo")
                     .font(.headline)
@@ -362,7 +370,7 @@ private struct SparkRevealModal: View {
     private var panel: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
             HStack(alignment: .top) {
-                Text(spark.mode == .daily ? "Tu gancho de hoy" : "Tu gancho extra")
+                Text(spark.revealTitle)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
                 Spacer()
@@ -595,7 +603,7 @@ private struct SynapseRevealModal: View {
         let cross = motion ? T.track(t, from: T.duration, length: 0.1, .fade) : 1
         return VStack(alignment: .leading, spacing: Space.s4) {
             HStack(alignment: .top) {
-                Text(spark.mode == .daily ? "Tu gancho de hoy" : "Tu gancho extra")
+                Text(spark.revealTitle)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
                 Spacer()
@@ -1109,5 +1117,64 @@ private struct RevealRoundButtonStyle: ButtonStyle {
         configuration.label
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.92 : 1)
             .animation(reduceMotion ? nil : .spring(duration: 0.2, bounce: 0.4), value: configuration.isPressed)
+    }
+}
+
+/// "Para <proyecto>" sobre el gancho pendiente: tocarlo deja elegir otro proyecto o "Libre por hoy" (paso 99).
+private struct AimLine: View {
+    let project: ProjectRef
+    let onChanged: (TodayState) -> Void
+
+    @Environment(\.api) private var api
+    @Environment(AppModel.self) private var appModel
+    @State private var others: [Project] = []
+    @State private var isWorking = false
+
+    var body: some View {
+        Menu {
+            ForEach(others) { other in
+                Button(other.name) { change(.project(other.id), aimed: true) }
+            }
+            Button("Libre por hoy") { change(.freeToday, aimed: false) }
+        } label: {
+            HStack(spacing: Space.s1) {
+                Text("Para \(project.name)")
+                    .lineLimit(1)
+                BrandIcon(.down, system: "chevron.down", scale: 0.7)
+                    .accessibilityHidden(true)
+            }
+            .font(.caption.weight(.semibold))
+            .textCase(.uppercase)
+            .tracking(1.1)
+            .foregroundStyle(Palette.inkMuted)
+            .opacity(isWorking ? 0.4 : 1)
+        }
+        .disabled(isWorking)
+        .accessibilityHint(Text("Cambiar para qué proyecto es el gancho"))
+        .task {
+            others = ((try? await api.projects()) ?? []).filter { $0.hasProblem && $0.id != project.id }
+        }
+    }
+
+    private func change(_ change: AimChange, aimed: Bool) {
+        isWorking = true
+        Task {
+            defer { isWorking = false }
+            if let state = try? await api.changeAim(change) {
+                Analytics.track(.projectAimChanged(aimed: aimed, context: aimed ? "today" : "free_today"))
+                appModel.dataChanged()
+                onChanged(state)
+            }
+        }
+    }
+}
+
+extension Spark {
+    /// Encabezado del reveal: con un proyecto en la mira (paso 99), para quién es el gancho.
+    var revealTitle: String {
+        if FeatureFlag.projectAim.isEnabled, let aimed = aimedProject {
+            return String(localized: "Tu gancho para \(aimed.name)")
+        }
+        return mode == .daily ? String(localized: "Tu gancho de hoy") : String(localized: "Tu gancho extra")
     }
 }

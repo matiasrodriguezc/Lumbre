@@ -118,6 +118,10 @@ struct SparkDTO: Codable, Sendable {
     let projectId: UUID?
     let projectName: String?
     let project: ProjectName?
+    /// Paso 99: PostgREST trae `aimed_project_id` y `aimed(name)`; las Edge Functions, `aimed_project` armado.
+    let aimedProjectId: UUID?
+    let aimed: ProjectName?
+    let aimedProject: ProjectRef?
     let scheduledFor: Date?
     let createdAt: Date
     let conceptA: ConceptDTO
@@ -133,6 +137,9 @@ struct SparkDTO: Codable, Sendable {
         projectId = model.projectID
         projectName = model.projectName
         project = nil
+        aimedProjectId = model.aimedProject?.id
+        aimed = nil
+        aimedProject = model.aimedProject
         scheduledFor = model.scheduledFor
         createdAt = model.createdAt
         conceptA = ConceptDTO(model.conceptA)
@@ -151,6 +158,7 @@ struct SparkDTO: Codable, Sendable {
             feedback: feedback.flatMap(SparkFeedback.init(rawValue:)),
             projectID: projectId,
             projectName: projectName ?? project?.name,
+            aimedProject: aimedProject ?? aimedProjectId.map { ProjectRef(id: $0, name: aimed?.name ?? "") },
             scheduledFor: scheduledFor,
             createdAt: createdAt
         )
@@ -205,6 +213,21 @@ struct SparkEnvelopeDTO: Decodable, Sendable {
     let spark: SparkDTO
 }
 
+/// Respuesta de `POST /spark` con `mode: stuck` (paso 99): un gancho o una consigna.
+struct StuckDTO: Decodable, Sendable {
+    struct Prompt: Decodable, Sendable {
+        let id: String
+    }
+
+    let spark: SparkDTO?
+    let prompt: Prompt?
+
+    var model: StuckResult? {
+        if let spark { return .spark(spark.model) }
+        return prompt.flatMap { StuckPrompt(rawValue: $0.id) }.map(StuckResult.prompt)
+    }
+}
+
 /// Respuesta de `POST /search`.
 struct ConceptListDTO: Decodable, Sendable {
     let concepts: [ConceptDTO]
@@ -254,6 +277,10 @@ struct ProjectDTO: Codable, Sendable {
     let createdAt: Date
     let sparkCount: Int?
     let sparks: [Count]?
+    let problem: String?
+    let audience: String?
+    let constraints: String?
+    let aimedAt: Date?
 
     init(_ model: Project) {
         id = model.id
@@ -261,10 +288,15 @@ struct ProjectDTO: Codable, Sendable {
         createdAt = model.createdAt
         sparkCount = model.sparkCount
         sparks = nil
+        problem = model.problem
+        audience = model.audience
+        constraints = model.constraints
+        aimedAt = model.isAimed ? model.createdAt : nil
     }
 
     var model: Project {
-        Project(id: id, name: name, sparkCount: sparkCount ?? sparks?.first?.count ?? 0, createdAt: createdAt)
+        Project(id: id, name: name, sparkCount: sparkCount ?? sparks?.first?.count ?? 0, createdAt: createdAt,
+                problem: problem, audience: audience, constraints: constraints, isAimed: aimedAt != nil)
     }
 }
 

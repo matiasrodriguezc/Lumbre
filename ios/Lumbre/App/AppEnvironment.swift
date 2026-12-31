@@ -73,11 +73,14 @@ enum AppEnvironment {
         let weekly = arguments.contains("-mockWeekly")
         // `-mockFirstSpark`: solo el gancho de hoy, sin anteriores, para ver la segunda chance (paso 104).
         let firstSpark = arguments.contains("-mockFirstSpark")
+        // `-mockAim`: el proyecto tiene problema y está en la mira; el gancho de hoy es para él (paso 99).
+        let aim = arguments.contains("-mockAim")
         if arguments.contains("-mockPro") {
-            return MockLumbreAPI(plan: .pro, runwayDays: runway, missedSparks: missed, plannedIdeas: planned, weekly: weekly, firstSpark: firstSpark)
+            return MockLumbreAPI(plan: .pro, runwayDays: runway, missedSparks: missed, plannedIdeas: planned, weekly: weekly, firstSpark: firstSpark,
+                                 aim: aim)
         }
         if arguments.contains("-mock") {
-            return MockLumbreAPI(runwayDays: runway, missedSparks: missed, plannedIdeas: planned, weekly: weekly, firstSpark: firstSpark)
+            return MockLumbreAPI(runwayDays: runway, missedSparks: missed, plannedIdeas: planned, weekly: weekly, firstSpark: firstSpark, aim: aim)
         }
         return nil
     }

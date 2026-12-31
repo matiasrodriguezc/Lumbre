@@ -13,16 +13,23 @@ const DOMAIN_COLUMNS = "slug,name_es,name_en,symbol_ios";
 export const CONCEPT_COLUMNS =
   `id,title,thesis,principle,status,distilled,confidence,source_type,source_url,source_title,excerpt,from_library,origin_spark_id,created_at,` +
   `category:categories(id,name,domain:domains(${DOMAIN_COLUMNS}))`;
+// Dos claves van de sparks a projects (paso 99): cada embed nombra la suya.
 export const SPARK_COLUMNS =
-  `id,title,body,mode,status,feedback,project_id,scheduled_for,created_at,project:projects(name),` +
+  `id,title,body,mode,status,feedback,project_id,scheduled_for,created_at,project:projects!sparks_project_same_user(name),` +
+  `aimed_project_id,aimed:projects!sparks_aimed_project_fkey(name),` +
   `concept_a:concepts!sparks_concept_lo_fkey(${CONCEPT_COLUMNS}),concept_b:concepts!sparks_concept_hi_fkey(${CONCEPT_COLUMNS})`;
 
 // deno-lint-ignore no-explicit-any
 type Row = Record<string, any>;
 
-export function toSpark(row: Row) {
-  const { project, ...rest } = row;
-  return { ...rest, project_name: project?.name ?? null };
+export function toSpark(row: Row): Row {
+  const { project, aimed, aimed_project_id, ...rest } = row;
+  return {
+    ...rest,
+    project_name: project?.name ?? null,
+    // Para qué proyecto se hizo (paso 99): la app lo muestra en Hoy y en el reveal y guarda ahí sin preguntar.
+    aimed_project: aimed_project_id ? { id: aimed_project_id, name: aimed?.name ?? "" } : null,
+  };
 }
 
 export async function loadSparks(client: SupabaseClient, filter: (q: Row) => Row) {

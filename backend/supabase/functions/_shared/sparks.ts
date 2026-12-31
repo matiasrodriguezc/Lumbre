@@ -4,6 +4,7 @@
 import type { Analytics } from "./analytics.ts";
 import { FIRST_SPARK_RETRIES, offeredRetries, retriesLeft } from "./first-retry.ts";
 import { writeSpark } from "./ai/tasks.ts";
+import { type AimedProject, aimedProject, markAimed, type PairStrategy, pairStrategy, pickProjectPair, projectBrief } from "./projects.ts";
 import { conceptBriefs } from "./data.ts";
 import { admin, rpc } from "./supabase.ts";
 import { asPromptData } from "./text.ts";
@@ -56,12 +57,13 @@ export async function createSparkFromPair(
   pair: PickedPair,
   mode: "daily" | "extra" | "pick",
   analytics: Analytics,
-  opts: { scheduledFor?: string | null; batch?: boolean } = {},
+  opts: { scheduledFor?: string | null; batch?: boolean; project?: AimedProject | null; strategy?: PairStrategy | null; stuck?: string | null } = {},
 ): Promise<CreatedSpark> {
   const briefs = await conceptBriefs(admin(), [pair.concept_lo, pair.concept_hi]);
   const a = briefs.get(pair.concept_lo)!;
   const b = briefs.get(pair.concept_hi)!;
-  const text = await writeSpark(a, b, await creativeProfiles(userId), userId, { localFallback: mode === "daily" });
+  const project = opts.project ? projectBrief(opts.project) : null;
+  const text = await writeSpark(a, b, await creativeProfiles(userId), userId, { localFallback: mode === "daily", project });
   const id = await rpc<string | null>(admin(), "create_spark", {
     p_user: userId,
     p_concept_a: pair.concept_lo,
@@ -75,6 +77,7 @@ export async function createSparkFromPair(
     p_scheduled_for: mode === "daily" ? opts.scheduledFor ?? null : null,
     p_status: "pending",
   });
+  if (id && opts.project) await markAimed(id, opts.project.id, opts.strategy ?? null);
   if (id) {
     analytics.track("spark_generated", userId, {
       mode,
@@ -82,6 +85,10 @@ export async function createSparkFromPair(
       distance_percentile: pair.distance_percentile,
       uses_library_concept: pair.uses_library,
       candidates_count: pair.candidates_count,
+      // Paso 99: para un proyecto en la mira, con qué par (experimento project_pair) y si vino de "Estoy trabado".
+      aimed: !!opts.project,
+      pair_strategy: opts.project ? opts.strategy ?? null : null,
+      stuck_reason: opts.stuck ?? null,
     });
   }
   return { id, pair };
@@ -96,13 +103,47 @@ export async function firstSparkRetriesLeft(userId: string, opts: { offered?: bo
   return opts.offered ? offeredRetries(statuses) : retriesLeft(statuses);
 }
 
-/** Par + texto + guardado. Null si el usuario no tiene material para un gancho. */
+/**
+ * El par para un proyecto (paso 99): con el experimento project_pair, la mitad recibe una ramita cercana al problema
+ * y una lejana, y la otra mitad dos ramitas de la banda. Si no hay par cercano-lejano, cae a la banda.
+ */
+export async function pickAimedPair(
+  userId: string,
+  project: AimedProject,
+  mode: "daily" | "extra",
+  opts: { farShift?: number; forceNearFar?: boolean } = {},
+): Promise<{ pair: PickedPair; strategy: PairStrategy } | null> {
+  const strategy = opts.forceNearFar ? "near_far" : pairStrategy(userId);
+  if (strategy === "near_far") {
+    try {
+      const pair = await pickProjectPair(userId, project, mode, opts.farShift ?? 0);
+      if (pair) return { pair, strategy };
+    } catch (error) {
+      // Sin vector del problema (la IA de embeddings falló) el gancho sale igual, con la banda.
+      console.warn(JSON.stringify({ fn: "sparks", level: "warn", aim: "near_far_failed", error: String(error).slice(0, 200) }));
+    }
+  }
+  const pair = await pickPair(userId, mode);
+  return pair ? { pair, strategy: "band" } : null;
+}
+
+/**
+ * Par + texto + guardado. Null si el usuario no tiene material para un gancho.
+ * Con `aimDate` (el día local), el diario va al proyecto en la mira salvo "Libre por hoy"; con `aimExtras`, también
+ * las extra (Pro).
+ */
 export async function generateSpark(
   userId: string,
   mode: "daily" | "extra",
   analytics: Analytics,
-  opts: { scheduledFor?: string | null } = {},
+  opts: { scheduledFor?: string | null; aimDate?: string | null; aimExtras?: boolean } = {},
 ): Promise<CreatedSpark | null> {
+  const project = mode === "daily" || opts.aimExtras ? await aimedProject(userId, opts.aimDate ?? opts.scheduledFor ?? null) : null;
+  if (project) {
+    const aimed = await pickAimedPair(userId, project, mode);
+    if (!aimed) return null;
+    return await createSparkFromPair(userId, aimed.pair, mode, analytics, { ...opts, project, strategy: aimed.strategy });
+  }
   const pair = await pickPair(userId, mode);
   if (!pair) return null;
   return await createSparkFromPair(userId, pair, mode, analytics, opts);

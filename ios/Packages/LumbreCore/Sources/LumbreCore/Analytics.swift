@@ -72,6 +72,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
     case plannerTrialEnded(sparkMessages: Int)
     /// "Cómo funciona" (paso 95g): `context` es `onboarding` o `profile`.
     case howItWorksClosed(context: String, cardsSeen: Int, skipped: Bool)
+    /// Proyectos en la mira (paso 99): crear o editar un proyecto, y cambiar cuál está en la mira (`context`:
+    /// `form`, `list` o `today`; `free_today` es "Libre por hoy").
+    case projectSaved(created: Bool, hasProblem: Bool, aimed: Bool)
+    case projectAimChanged(aimed: Bool, context: String)
     case markdownExported(object: String)
     // Pro
     case paywallShown(trigger: String, variant: String)
@@ -134,6 +138,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .plannerTrialNoticeShown: "planner_trial_notice_shown"
         case .plannerTrialEnded: "planner_trial_ended"
         case .howItWorksClosed: "how_it_works_closed"
+        case .projectSaved: "project_saved"
+        case .projectAimChanged: "project_aim_changed"
         case .markdownExported: "markdown_exported"
         case .paywallShown: "paywall_shown"
         case .paywallDismissed: "paywall_dismissed"
@@ -238,6 +244,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["messages": .int(sparkMessages)]
         case let .howItWorksClosed(context, cardsSeen, skipped):
             ["context": .string(context), "cards_seen": .int(cardsSeen), "skipped": .bool(skipped)]
+        case let .projectSaved(created, hasProblem, aimed):
+            ["created": .bool(created), "has_problem": .bool(hasProblem), "aimed": .bool(aimed)]
+        case let .projectAimChanged(aimed, context):
+            ["aimed": .bool(aimed), "context": .string(context)]
         case let .markdownExported(object):
             ["object": .string(object)]
         case let .paywallShown(trigger, variant):
@@ -451,6 +461,10 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Paso 95o: antes de hacer gancho, el cuervo llega a una rama viva y se inclina sobre la horquilla, cada vez que
     /// se entra a Hoy, con "Tenés un gancho para hacer".
     case forkArrival = "fork_arrival"
+    /// Paso 99: un proyecto es un problema; el que está en la mira orienta el gancho de cada mañana.
+    case projectAim = "project_aim"
+    /// Paso 99: "Estoy trabado" adentro del proyecto.
+    case stuckButton = "stuck_button"
 
     public var defaultValue: Bool { true }
 

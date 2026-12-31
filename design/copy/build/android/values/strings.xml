@@ -355,6 +355,14 @@
     <string name="reveal_panel_extra">Tu gancho extra</string>
     <!-- Lo que anuncia VoiceOver al revelar. Título, cuerpo, hallazgo A, categoría A, hallazgo B, categoría B. -->
     <string name="reveal_a11y_summary">Gancho: %1$s. %2$s Combina %3$s, de %4$s, con %5$s, de %6$s.</string>
+    <!-- Sobre el gancho pendiente, con un proyecto en la mira (paso 99). %@ es el proyecto. -->
+    <string name="reveal_for_project">Para %s</string>
+    <!-- Hint de accesibilidad. -->
+    <string name="reveal_aim_hint">Cambiar para qué proyecto es el gancho</string>
+    <!-- En el menú del proyecto: el gancho de hoy sin proyecto. -->
+    <string name="reveal_free_today">Libre por hoy</string>
+    <!-- Encabezado del reveal con un proyecto en la mira. -->
+    <string name="reveal_panel_project">Tu gancho para %s</string>
     <!-- Gancho (chispa en las claves): acciones, detalle, guardar y compartir -->
     <string name="chispa_share">Compartir</string>
     <string name="chispa_why_not">¿Por qué no te sirve?</string>
@@ -706,6 +714,52 @@
     <string name="circuitos_created">Proyecto creado</string>
     <!-- Pantallas más simples (paso 95h). -->
     <string name="circuitos_quiet_new">+ Nuevo proyecto</string>
+    <!-- Encabezado de la lista de Proyectos con proyectos en la mira (paso 99). -->
+    <string name="circuitos_aim_header">El cuervo talla el gancho de cada mañana para el proyecto que tiene en la mira.</string>
+    <!-- Subtítulo del proyecto en la mira. %@ es «N ganchos». -->
+    <string name="circuitos_aimed_count">En la mira · %s</string>
+    <string name="circuitos_aim_on">Poner en la mira</string>
+    <string name="circuitos_aim_off">Sacar de la mira</string>
+    <string name="circuitos_edit_title">Editar proyecto</string>
+    <!-- Ejemplo en el campo vacío. -->
+    <string name="circuitos_name_placeholder">La revista del barrio</string>
+    <string name="circuitos_problem">¿Qué querés resolver?</string>
+    <string name="circuitos_problem_placeholder">Que la lean más de diez personas</string>
+    <string name="circuitos_audience">Para quién es</string>
+    <string name="circuitos_constraints">Qué no se puede</string>
+    <string name="circuitos_optional">Opcional</string>
+    <string name="circuitos_constraints_placeholder">Opcional: plata, tiempo, tono</string>
+    <string name="circuitos_more_detail">+ Más detalle</string>
+    <string name="circuitos_aim_toggle">Que el gancho de cada mañana trabaje para este proyecto</string>
+    <string name="circuitos_aim_explain">El cuervo trae una ramita cerca del problema y otra de lejos.</string>
+    <string name="circuitos_aim_needs_problem">Para ponerlo en la mira, contá qué querés resolver.</string>
+    <!-- Etiqueta arriba del problema, junto a la cabeza del cuervo. -->
+    <string name="circuitos_in_sight">En la mira</string>
+    <string name="circuitos_add_problem">+ Contá qué querés resolver</string>
+    <!-- Hint de accesibilidad. -->
+    <string name="circuitos_edit_hint">Editar el proyecto</string>
+    <!-- Botón del proyecto: pide un gancho extra o una consigna. -->
+    <string name="circuitos_stuck">Estoy trabado</string>
+    <string name="circuitos_stuck_title">¿Qué te frena?</string>
+    <string name="circuitos_stuck_start">No sé por dónde empezar</string>
+    <string name="circuitos_stuck_none_fit">Tengo ideas, pero ninguna me cierra</string>
+    <string name="circuitos_stuck_same">Siempre se me ocurre lo mismo</string>
+    <string name="circuitos_stuck_other">Otra cosa…</string>
+    <string name="circuitos_stuck_note">Contalo en una línea</string>
+    <string name="circuitos_stuck_ask">Pedir un gancho</string>
+    <string name="circuitos_stuck_free">Con el plan gratis, una vez por semana.</string>
+    <string name="circuitos_stuck_used_free">Ya usaste el de esta semana.</string>
+    <string name="circuitos_stuck_used_pro">Por hoy ya está. Mañana el cuervo vuelve.</string>
+    <string name="circuitos_stuck_pro">Sin límite con Pro</string>
+    <string name="circuitos_stuck_few">Todavía hay pocos hallazgos para cruzar. Guardá algunos más y volvé.</string>
+    <!-- Encima de la consigna de "Estoy trabado". -->
+    <string name="circuitos_for_today">Para hoy</string>
+    <string name="circuitos_prompt_ten_bad">Escribí diez ideas malas a propósito. La séptima suele no ser tan mala.</string>
+    <string name="circuitos_prompt_smallest_test">¿Cuál es la prueba más chica que podés hacer hoy, en menos de una hora?</string>
+    <string name="circuitos_prompt_explain">Contale el problema a alguien en dos líneas. Si no entra, todavía es grande.</string>
+    <string name="circuitos_prompt_steal">Buscá a alguien que resolvió algo parecido en otro campo y copiale una sola cosa.</string>
+    <string name="circuitos_prompt_worst">Hacé la peor versión posible, rápido. Después mirá qué le cambiarías.</string>
+    <string name="circuitos_prompt_one_person">Pensá en una sola persona que lo necesita. ¿Qué le resolvería esta semana?</string>
     <!-- Perfil y ajustes -->
     <string name="perfil_subscription">Suscripción</string>
     <string name="perfil_pro_pitch">Hasta 10 ganchos por día, conceptualización automática y el planificador</string>

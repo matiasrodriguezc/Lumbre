@@ -8,11 +8,11 @@ import { type AIGateway, gateway } from "./gateway.ts";
 import { localSpark } from "./providers/local.ts";
 import { DISTILL_SCHEMA, DISTILL_SYSTEM, DISTILL_VERSION, DOMAIN_SLUGS, type DistillInput, distillUserText } from "./prompts/distill.v1.ts";
 import { BRIDGE_SCHEMA, BRIDGE_SYSTEM, BRIDGE_VERSION, type BridgeInput, bridgeUserText } from "./prompts/bridge.v1.ts";
-import { SPARK_SCHEMA, SPARK_SYSTEM, SPARK_VERSION, sparkUserText } from "./prompts/spark.v1.ts";
+import { SPARK_PROJECT_SYSTEM, SPARK_PROJECT_VERSION, SPARK_SCHEMA, SPARK_SYSTEM, SPARK_VERSION, sparkUserText } from "./prompts/spark.v1.ts";
 import { WEEKLY_SCHEMA, WEEKLY_SYSTEM, WEEKLY_VERSION, type WeeklyInput, weeklyUserText } from "./prompts/weekly.v1.ts";
 import { SUMMARY_SYSTEM, SUMMARY_VERSION } from "./prompts/planner.v1.ts";
 import { SUMMARY_DISNEY_SYSTEM, SUMMARY_DISNEY_VERSION } from "./prompts/planner.v2.ts";
-import { AIError, type BatchItem, type CompletionRequest, type ConceptBrief, type ContentPart } from "./types.ts";
+import { AIError, type BatchItem, type CompletionRequest, type ConceptBrief, type ContentPart, type ProjectBrief } from "./types.ts";
 
 // ---------------------------------------------------------------
 // Destilación
@@ -85,17 +85,24 @@ export interface SparkText {
   model: string;
 }
 
-export function sparkRequest(a: ConceptBrief, b: ConceptBrief, profiles: string[], userId: string | null): CompletionRequest {
+export function sparkRequest(
+  a: ConceptBrief,
+  b: ConceptBrief,
+  profiles: string[],
+  userId: string | null,
+  project: ProjectBrief | null = null,
+): CompletionRequest {
   return {
     feature: "spark",
     userId,
     tier: "fast",
-    promptVersion: SPARK_VERSION,
-    system: [{ text: SPARK_SYSTEM, cache: true }],
-    messages: [{ role: "user", content: sparkUserText(a, b, profiles) }],
+    promptVersion: project ? SPARK_PROJECT_VERSION : SPARK_VERSION,
+    // El prompt base se cachea igual; el bloque del proyecto va aparte.
+    system: project ? [{ text: SPARK_SYSTEM, cache: true }, { text: SPARK_PROJECT_SYSTEM }] : [{ text: SPARK_SYSTEM, cache: true }],
+    messages: [{ role: "user", content: sparkUserText(a, b, profiles, project) }],
     maxTokens: 600,
     jsonSchema: SPARK_SCHEMA as unknown as Record<string, unknown>,
-    local: { kind: "spark", a, b },
+    local: { kind: "spark", a, b, project },
   };
 }
 
@@ -120,15 +127,15 @@ export async function writeSpark(
   b: ConceptBrief,
   profiles: string[],
   userId: string | null,
-  opts: { localFallback?: boolean } = {},
+  opts: { localFallback?: boolean; project?: ProjectBrief | null } = {},
 ): Promise<SparkText> {
   try {
-    const result = await gateway().complete(sparkRequest(a, b, profiles, userId));
+    const result = await gateway().complete(sparkRequest(a, b, profiles, userId, opts.project ?? null));
     return { ...(await checkSparkJson(result.json, a, b)), model: result.model };
   } catch (error) {
     if (!opts.localFallback) throw error;
     console.warn(JSON.stringify({ fn: "spark", level: "warn", fallback: "local", error: String(error).slice(0, 200) }));
-    return { ...localSpark(a, b), model: "local" };
+    return { ...localSpark(a, b, opts.project ?? null), model: "local" };
   }
 }
 

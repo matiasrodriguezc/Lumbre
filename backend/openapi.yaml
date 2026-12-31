@@ -118,10 +118,20 @@ paths:
         Devuelve el gancho diario de hoy (en la zona del usuario). Si el batch nocturno no lo generó,
         lo genera en el momento. Si el usuario no tiene material, `spark` es null. Sin consentimiento para la IA
         (`profiles.ai_consent_at` null) no lo genera: devuelve el que ya hubiera o null.
+        Paso 99: con un proyecto en la mira, el diario va a ese proyecto. `aim` cambia la mira desde Hoy: `project_id`
+        lo pone en la mira y `skip_today` elige "Libre por hoy". Si el diario sigue sin abrir y era para otra mira,
+        se rehace.
       requestBody:
         content:
           application/json:
-            schema: { type: object }
+            schema:
+              type: object
+              properties:
+                aim:
+                  type: object
+                  properties:
+                    project_id: { type: string, format: uuid }
+                    skip_today: { type: boolean }
       responses:
         '200':
           description: Estado de Hoy
@@ -141,7 +151,10 @@ paths:
         Descuenta `spark_extra`. `pick` (Pro) combina los dos conceptos elegidos por el usuario.
         Los dos tienen que ser de mundos distintos y no puede ser una neurona nacida de un gancho con uno de sus
         padres (400 `invalid_request`).
-        Si la IA falla, devuelve el crédito.
+        Si la IA falla, devuelve el crédito. En Pro, la extra va al proyecto en la mira (paso 99).
+        `stuck` ("Estoy trabado", paso 99): cupo `stuck` (free 1 por semana, Pro 50 por día). Con `reason` start
+        devuelve una consigna (`prompt.id`, la app tiene el texto); con none_fit, same u other, un gancho para el
+        proyecto con la ramita lejana más lejos.
       requestBody:
         required: true
         content:
@@ -150,7 +163,10 @@ paths:
               type: object
               required: [mode]
               properties:
-                mode: { type: string, enum: [extra, pick, retry], description: "retry: segunda chance del primer gancho (paso 104), sin cupo" }
+                mode: { type: string, enum: [extra, pick, retry, stuck], description: "retry: segunda chance del primer gancho (paso 104), sin cupo" }
+                project_id: { type: string, format: uuid, description: "stuck: el proyecto (con problema)" }
+                reason: { type: string, enum: [start, none_fit, same, other], description: "stuck: qué lo frena" }
+                note: { type: string, maxLength: 140, description: "stuck con other: qué lo frena, en sus palabras" }
                 concept_ids:
                   type: array
                   minItems: 2
@@ -163,9 +179,14 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [spark]
+                description: "spark, o prompt si fue stuck con reason start"
                 properties:
                   spark: { $ref: '#/components/schemas/Spark' }
+                  prompt:
+                    type: object
+                    required: [id]
+                    properties:
+                      id: { type: string, enum: [ten_bad, smallest_test, explain_two_lines, steal_one, worst_version, one_person] }
         '400': { $ref: '#/components/responses/Error' }
         '402': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Error' }
@@ -526,6 +547,15 @@ components:
         feedback: { type: [string, 'null'], enum: [obvious, too_far, irrelevant, already_had, null], description: "too_far con el flag too_far_reason (paso 97)" }
         project_id: { type: [string, 'null'], format: uuid }
         project_name: { type: [string, 'null'] }
+        aimed_project:
+          description: "Paso 99: el proyecto para el que se hizo el gancho (en la mira o por Estoy trabado)"
+          oneOf:
+            - type: object
+              required: [id, name]
+              properties:
+                id: { type: string, format: uuid }
+                name: { type: string }
+            - type: 'null'
         scheduled_for: { type: [string, 'null'], format: date }
         created_at: { type: string, format: date-time }
         concept_a: { $ref: '#/components/schemas/Concept' }

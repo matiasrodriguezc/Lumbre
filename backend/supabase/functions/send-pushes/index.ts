@@ -42,6 +42,15 @@ interface Push {
   kind: Kind;
   locale: string;
   data: Record<string, string>;
+  /** El título con el nombre del proyecto en la mira (paso 99). El nombre lo escribió la persona: va solo en la alerta. */
+  title?: string;
+}
+
+/** Paso 99: con un proyecto en la mira, la push dice para qué proyecto es el gancho. */
+export function aimedTitle(locale: string, projectName: string | null): string | undefined {
+  const name = projectName?.trim().slice(0, 60);
+  if (!name) return undefined;
+  return locale === "en" ? `Your hook for ${name}` : `Tu gancho para ${name}`;
 }
 
 function base64url(bytes: Uint8Array | string): string {
@@ -88,7 +97,8 @@ function apnsConfig(): Apns | null {
 /** Devuelve "sent", "invalid" (token a borrar) o "failed". */
 async function sendApns(apns: Apns, token: string, sandbox: boolean, push: Push): Promise<"sent" | "invalid" | "failed"> {
   const host = sandbox ? "https://api.sandbox.push.apple.com" : "https://api.push.apple.com";
-  const copy = COPY[push.kind][push.locale] ?? COPY[push.kind].es;
+  const base = COPY[push.kind][push.locale] ?? COPY[push.kind].es;
+  const copy = push.title ? { ...base, title: push.title } : base;
   const response = await fetch(`${host}/3/device/${token}`, {
     method: "POST",
     headers: {
@@ -166,7 +176,9 @@ Deno.serve(handler("send-pushes", async (req) => {
 
   for (const item of due) {
     try {
-      const result = await deliver(apns, item.user_id, { kind: "daily_spark", locale: item.locale, data: { spark_id: item.spark_id } }, summary);
+      const { data: aimed } = await admin().from("sparks").select("aimed:projects!sparks_aimed_project_fkey(name)").eq("id", item.spark_id).maybeSingle();
+      const title = aimedTitle(item.locale, (aimed?.aimed as { name?: string } | null)?.name ?? null);
+      const result = await deliver(apns, item.user_id, { kind: "daily_spark", locale: item.locale, data: { spark_id: item.spark_id }, title }, summary);
       await admin().from("sparks").update({ notified_at: new Date().toISOString() }).eq("id", item.spark_id);
       if (result !== "none") {
         analytics.track("spark_notification_sent", item.user_id, { scheduled_hour: Number(item.spark_hour.slice(0, 2)) });

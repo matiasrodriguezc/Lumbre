@@ -445,9 +445,13 @@ public struct SupabaseLumbreAPI: LumbreAPI {
         }
     }
 
-    public func createProject(name: String) async throws -> Project {
+    public func createProject(_ draft: ProjectDraft, aim: Bool) async throws -> Project {
         try await perform {
-            let data = try await client.rpc("create_project", params: CreateProjectParams(p_name: name)).execute().data
+            let params = CreateProjectParams(
+                p_name: draft.name, p_problem: ProjectDraft.clean(draft.problem), p_audience: ProjectDraft.clean(draft.audience),
+                p_constraints: ProjectDraft.clean(draft.constraints), p_aim: aim
+            )
+            let data = try await client.rpc("create_project", params: params).execute().data
             // La RPC puede devolver la fila o solo el id.
             if let row = try? decode(ProjectDTO.self, data) { return row.model }
             if let rows = try? decode([ProjectDTO].self, data), let row = rows.first { return row.model }
@@ -460,6 +464,42 @@ public struct SupabaseLumbreAPI: LumbreAPI {
     public func renameProject(id: Project.ID, to name: String) async throws {
         try await perform {
             try await client.from("projects").update(["name": AnyJSON.string(name)]).eq("id", value: id).execute()
+        }
+    }
+
+    public func updateProject(id: Project.ID, _ draft: ProjectDraft) async throws {
+        try await perform {
+            let body = ProjectUpdateBody(
+                name: draft.name.trimmingCharacters(in: .whitespacesAndNewlines), problem: ProjectDraft.clean(draft.problem),
+                audience: ProjectDraft.clean(draft.audience), constraints: ProjectDraft.clean(draft.constraints)
+            )
+            try await client.from("projects").update(body).eq("id", value: id).execute()
+        }
+    }
+
+    public func setProjectAim(_ id: Project.ID?) async throws {
+        try await perform {
+            try await client.rpc("set_project_aim", params: ProjectAimParams(p_project: id)).execute()
+        }
+    }
+
+    public func changeAim(_ change: AimChange) async throws -> TodayState {
+        let aim: TodayAimBody.Aim = switch change {
+        case .project(let id): .init(projectId: id, skipToday: nil)
+        case .freeToday: .init(projectId: nil, skipToday: true)
+        }
+        return try await perform {
+            let today: TodayDTO = try await functions.call("today", body: TodayAimBody(aim: aim), timeout: 90)
+            return today.model
+        }
+    }
+
+    public func stuck(projectID: Project.ID, reason: StuckReason, note: String?) async throws -> StuckResult {
+        let body = StuckBody(projectId: projectID, reason: reason.rawValue, note: note)
+        return try await perform {
+            let response: StuckDTO = try await functions.call("spark", body: body, timeout: 90)
+            guard let result = response.model else { throw LumbreAPIError.unexpected }
+            return result
         }
     }
 
@@ -745,9 +785,11 @@ enum QueryColumns {
     static let category = "id,name,domain:domains(\(domain))"
     static let concept = "id,title,thesis,principle,status,distilled,confidence,source_type,source_url,source_title,excerpt,from_library,origin_spark_id,origin_lo,origin_hi,created_at,"
         + "category:categories!concepts_category_same_user(\(category))"
-    static let spark = "id,title,body,mode,status,feedback,project_id,scheduled_for,created_at,project:projects(name),"
+    // Dos claves van de sparks a projects (paso 99): cada embed nombra la suya.
+    static let spark = "id,title,body,mode,status,feedback,project_id,scheduled_for,created_at,project:projects!sparks_project_same_user(name),"
+        + "aimed_project_id,aimed:projects!sparks_aimed_project_fkey(name),"
         + "concept_a:concepts!sparks_concept_lo_fkey(\(concept)),concept_b:concepts!sparks_concept_hi_fkey(\(concept))"
-    static let project = "id,name,created_at,sparks(count)"
+    static let project = "id,name,created_at,problem,audience,constraints,aimed_at,sparks!sparks_project_same_user(count)"
     static let plannerMessage = "id,role,content,mode,created_at,thread:planner_threads!inner(spark_id)"
     static let profile = "creative_profiles,spark_hour,timezone,locale,plan,onboarded_at,creative_role,principles,principles_asked_at"
 }
@@ -762,6 +804,48 @@ private struct PushTokenParams: Encodable, Sendable {
 
 private struct CreateProjectParams: Encodable, Sendable {
     let p_name: String
+    let p_problem: String?
+    let p_audience: String?
+    let p_constraints: String?
+    let p_aim: Bool
+}
+
+private struct ProjectAimParams: Encodable, Sendable {
+    let p_project: UUID?
+}
+
+private struct ProjectUpdateBody: Encodable, Sendable {
+    let name: String
+    let problem: String?
+    let audience: String?
+    let constraints: String?
+
+    // nil tiene que llegar como null para poder borrar el problema.
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(name, forKey: .name)
+        try container.encode(problem, forKey: .problem)
+        try container.encode(audience, forKey: .audience)
+        try container.encode(constraints, forKey: .constraints)
+    }
+
+    enum CodingKeys: String, CodingKey { case name, problem, audience, constraints }
+}
+
+private struct TodayAimBody: Encodable, Sendable {
+    struct Aim: Encodable, Sendable {
+        let projectId: UUID?
+        let skipToday: Bool?
+    }
+
+    let aim: Aim
+}
+
+private struct StuckBody: Encodable, Sendable {
+    let mode = "stuck"
+    let projectId: UUID
+    let reason: String
+    let note: String?
 }
 
 private struct SaveSparkParams: Encodable, Sendable {

@@ -477,7 +477,13 @@ private final class FlakyAPI: LumbreAPI {
     func deleteCategory(id: LumbreCore.Category.ID) async throws {}
     func capture(_ request: CaptureRequest) async throws -> CaptureResult { try await check(); return try await mock.capture(request) }
     func projects() async throws -> [Project] { try await check(); return try await mock.projects() }
-    func createProject(name: String) async throws -> Project { try await mock.createProject(name: name) }
+    func createProject(_ draft: ProjectDraft, aim: Bool) async throws -> Project { try await mock.createProject(draft, aim: aim) }
+    func updateProject(id: Project.ID, _ draft: ProjectDraft) async throws {}
+    func setProjectAim(_ id: Project.ID?) async throws {}
+    func changeAim(_ change: AimChange) async throws -> TodayState { try await mock.changeAim(change) }
+    func stuck(projectID: Project.ID, reason: StuckReason, note: String?) async throws -> StuckResult {
+        try await mock.stuck(projectID: projectID, reason: reason, note: note)
+    }
     func renameProject(id: Project.ID, to name: String) async throws {}
     func deleteProject(id: Project.ID) async throws {}
     func sparks(inProject id: Project.ID) async throws -> [Spark] { [] }

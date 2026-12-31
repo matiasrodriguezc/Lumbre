@@ -27,6 +27,10 @@ struct ProjectsView: View {
     /// Pantallas más simples (paso 95h): sin el botón de carpeta del sistema, filas sin tarjeta y
     /// «+ Nuevo proyecto» al final de la lista.
     private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
+    /// Proyectos en la mira (paso 99).
+    private var aimOn: Bool { FeatureFlag.projectAim.isEnabled }
+    /// El de la mira primero.
+    private var sortedProjects: [Project] { aimOn ? projects.sorted { $0.isAimed && !$1.isAimed } : projects }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -104,17 +108,19 @@ struct ProjectsView: View {
                 .listRowBackground(Palette.surface)
             }
             Section {
-                ForEach(projects) { project in
+                ForEach(sortedProjects) { project in
                     Group {
                         if quiet {
                             // Sin la flecha del sistema: la fila entera lleva al proyecto.
-                            QuietRow(project.name, subtitle: project.sparkCount == 1
-                                ? String(localized: "1 gancho")
-                                : String(localized: "\(project.sparkCount) ganchos")) {
-                                SectionIcon(.circuit)
-                                    .foregroundStyle(Palette.ink)
-                                    .frame(width: 28)
-                                    .accessibilityHidden(true)
+                            QuietRow(project.name, subtitle: subtitle(project)) {
+                                if aimOn && project.isAimed {
+                                    AimMark()
+                                } else {
+                                    SectionIcon(.circuit)
+                                        .foregroundStyle(Palette.ink)
+                                        .frame(width: 28)
+                                        .accessibilityHidden(true)
+                                }
                             }
                             .background {
                                 NavigationLink(value: ProjectRoute.detail(project)) { EmptyView() }
@@ -131,13 +137,20 @@ struct ProjectsView: View {
                     .listRowInsets(quiet ? EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4) : nil)
                     .swipeActions(edge: .trailing) {
                         Button("Borrar", role: .destructive) { deleting = project }
-                        Button("Renombrar") { editor = .rename(project) }
+                        Button(aimOn ? "Editar" : "Renombrar") { editor = aimOn ? .edit(project) : .rename(project) }
                     }
                     .contextMenu {
+                        if aimOn {
+                            if project.isAimed {
+                                Button { setAim(nil) } label: { Label("Sacar de la mira", systemImage: "eye.slash") }
+                            } else if project.hasProblem {
+                                Button { setAim(project.id) } label: { Label("Poner en la mira", systemImage: "scope") }
+                            }
+                        }
                         Button {
-                            editor = .rename(project)
+                            editor = aimOn ? .edit(project) : .rename(project)
                         } label: {
-                            Label("Renombrar", systemImage: "pencil")
+                            Label(aimOn ? "Editar" : "Renombrar", systemImage: "pencil")
                         }
                         Button(role: .destructive) {
                             deleting = project
@@ -156,6 +169,14 @@ struct ProjectsView: View {
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4))
+                }
+            } header: {
+                if aimOn && quiet {
+                    Text("El cuervo talla el gancho de cada mañana para el proyecto que tiene en la mira.")
+                        .font(.footnote)
+                        .foregroundStyle(Palette.inkMuted)
+                        .textCase(nil)
+                        .padding(.bottom, Space.s2)
                 }
             } footer: {
                 if !quiet && !appModel.isPro && !projects.isEmpty {
@@ -184,6 +205,24 @@ struct ProjectsView: View {
                 .buttonStyle(.lumbre(.secondary))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func subtitle(_ project: Project) -> String {
+        let count = project.sparkCount == 1 ? String(localized: "1 gancho") : String(localized: "\(project.sparkCount) ganchos")
+        return aimOn && project.isAimed ? String(localized: "En la mira · \(count)") : count
+    }
+
+    private func setAim(_ id: Project.ID?) {
+        Task {
+            do {
+                try await api.setProjectAim(id)
+                Analytics.track(.projectAimChanged(aimed: id != nil, context: "list"))
+                appModel.dataChanged()
+                await load()
+            } catch {
+                actionError = error.localizedDescription
+            }
+        }
     }
 
     private func startCreating() {
@@ -262,11 +301,14 @@ private struct ProjectRow: View {
 enum ProjectEditor: Identifiable {
     case create
     case rename(Project)
+    /// Con `project_aim` (paso 99): la hoja con el nombre y el problema.
+    case edit(Project)
 
     var id: String {
         switch self {
         case .create: "create"
         case .rename(let project): project.id.uuidString
+        case .edit(let project): "edit-" + project.id.uuidString
         }
     }
 }
@@ -287,11 +329,17 @@ private struct ProjectEditorModifier: ViewModifier {
     @State private var name = ""
     @State private var errorMessage: String?
 
+    /// Con `project_aim`, crear y editar van en la hoja con el problema; sin el flag, la alerta de siempre.
+    private var usesSheet: Bool { FeatureFlag.projectAim.isEnabled }
+
     func body(content: Content) -> some View {
         content
+            .sheet(item: Binding(get: { usesSheet ? editor : nil }, set: { editor = $0 })) { current in
+                ProjectFormSheet(editing: current.project, onDone: onDone)
+            }
             .alert(
                 title,
-                isPresented: Binding(get: { editor != nil }, set: { if !$0 { editor = nil } }),
+                isPresented: Binding(get: { !usesSheet && editor != nil }, set: { if !$0 { editor = nil } }),
                 presenting: editor
             ) { current in
                 TextField("Nombre del proyecto", text: $name)
@@ -321,7 +369,7 @@ private struct ProjectEditorModifier: ViewModifier {
                 switch current {
                 case .create:
                     _ = try await api.createProject(name: clean)
-                case .rename(let project):
+                case .rename(let project), .edit(let project):
                     try await api.renameProject(id: project.id, to: clean)
                 }
                 appModel.dataChanged()
@@ -336,6 +384,13 @@ private struct ProjectEditorModifier: ViewModifier {
 }
 
 private extension ProjectEditor {
+    var project: Project? {
+        switch self {
+        case .create: nil
+        case .rename(let project), .edit(let project): project
+        }
+    }
+
     var isCreate: Bool {
         if case .create = self { return true }
         return false

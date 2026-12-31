@@ -31,13 +31,21 @@ export interface ConceptBrief {
   principle: string | null;
 }
 
+/** El proyecto en la mira (paso 99): el problema de la persona, ya pasado por asPromptData. */
+export interface ProjectBrief {
+  name: string;
+  problem: string;
+  audience: string | null;
+  constraints: string | null;
+}
+
 /**
  * Lo que el proveedor local necesita para simular una respuesta creíble sin modelo.
  * El proveedor real lo ignora: usa system y messages.
  */
 export type LocalTask =
   | { kind: "distill"; text: string; sourceTitle: string | null; hasAttachment: boolean }
-  | { kind: "spark"; a: ConceptBrief; b: ConceptBrief }
+  | { kind: "spark"; a: ConceptBrief; b: ConceptBrief; project?: ProjectBrief | null }
   | {
     kind: "planner";
     preset: PlannerPreset | null;

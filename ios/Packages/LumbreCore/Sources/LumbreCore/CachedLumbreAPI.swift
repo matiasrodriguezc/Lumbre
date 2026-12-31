@@ -148,7 +148,13 @@ public struct CachedLumbreAPI: LumbreAPI {
     public func renameCategory(id: Category.ID, to name: String) async throws { try await base.renameCategory(id: id, to: name) }
     public func deleteCategory(id: Category.ID) async throws { try await base.deleteCategory(id: id) }
     public func capture(_ request: CaptureRequest) async throws -> CaptureResult { try await base.capture(request) }
-    public func createProject(name: String) async throws -> Project { try await base.createProject(name: name) }
+    public func createProject(_ draft: ProjectDraft, aim: Bool) async throws -> Project { try await base.createProject(draft, aim: aim) }
+    public func updateProject(id: Project.ID, _ draft: ProjectDraft) async throws { try await base.updateProject(id: id, draft) }
+    public func setProjectAim(_ id: Project.ID?) async throws { try await base.setProjectAim(id) }
+    public func changeAim(_ change: AimChange) async throws -> TodayState { try await base.changeAim(change) }
+    public func stuck(projectID: Project.ID, reason: StuckReason, note: String?) async throws -> StuckResult {
+        try await base.stuck(projectID: projectID, reason: reason, note: note)
+    }
     public func renameProject(id: Project.ID, to name: String) async throws { try await base.renameProject(id: id, to: name) }
     public func deleteProject(id: Project.ID) async throws { try await base.deleteProject(id: id) }
     public func sparks(inProject id: Project.ID) async throws -> [Spark] { try await base.sparks(inProject: id) }

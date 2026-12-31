@@ -87,8 +87,17 @@ public protocol LumbreAPI: Sendable {
     // MARK: Proyectos y planificador
 
     func projects() async throws -> [Project]
-    func createProject(name: String) async throws -> Project
+    /// Crea un proyecto con su problema (paso 99). Con `aim`, queda en la mira (si tiene problema).
+    func createProject(_ draft: ProjectDraft, aim: Bool) async throws -> Project
     func renameProject(id: Project.ID, to name: String) async throws
+    /// Cambia el nombre y el problema. Si el problema queda vacío, sale de la mira.
+    func updateProject(id: Project.ID, _ draft: ProjectDraft) async throws
+    /// Pone un proyecto en la mira, o ninguno con nil. Solo uno con problema.
+    func setProjectAim(_ id: Project.ID?) async throws
+    /// Desde Hoy: cambia la mira o elige "Libre por hoy". Si el gancho de hoy sigue sin abrir, se rehace.
+    func changeAim(_ change: AimChange) async throws -> TodayState
+    /// "Estoy trabado" (cupo `stuck`): un gancho para el proyecto o una consigna. Sin cupo: `quotaExceeded`.
+    func stuck(projectID: Project.ID, reason: StuckReason, note: String?) async throws -> StuckResult
     /// Borra el proyecto; sus chispas quedan guardadas sin proyecto.
     func deleteProject(id: Project.ID) async throws
     func sparks(inProject id: Project.ID) async throws -> [Spark]
@@ -107,6 +116,11 @@ public protocol LumbreAPI: Sendable {
 }
 
 extension LumbreAPI {
+    /// Proyecto con solo el nombre, sin problema ni mira (como antes del paso 99).
+    public func createProject(name: String) async throws -> Project {
+        try await createProject(ProjectDraft(name: name), aim: false)
+    }
+
     /// Atajo para guardar texto (lo que usaba la sheet antes de los adjuntos).
     public func capture(thesis: String, category: String, source: CaptureSource) async throws -> CaptureResult {
         try await capture(CaptureRequest(thesis: thesis, category: category, source: source))

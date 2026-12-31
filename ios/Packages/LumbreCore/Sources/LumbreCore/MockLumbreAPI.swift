@@ -13,10 +13,10 @@ public final class MockLumbreAPI: LumbreAPI {
     /// `plannedIdeas` arranca con esa cantidad de ideas con plan, para ver el pedido de principios propios.
     /// `firstSpark`: solo el gancho de hoy, sin anteriores, para ver la segunda chance del primer gancho (paso 104).
     public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false,
-                plannedIdeas: Int = 0, weekly: Bool = false, firstSpark: Bool = false) {
+                plannedIdeas: Int = 0, weekly: Bool = false, firstSpark: Bool = false, aim: Bool = false) {
         self.latency = latency
         store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks, plannedIdeas: plannedIdeas,
-                          weekly: weekly, firstSpark: firstSpark)
+                          weekly: weekly, firstSpark: firstSpark, aim: aim)
     }
 
     // MARK: Sesión y perfil
@@ -230,9 +230,29 @@ public final class MockLumbreAPI: LumbreAPI {
         return await store.projectList()
     }
 
-    public func createProject(name: String) async throws -> Project {
+    public func createProject(_ draft: ProjectDraft, aim: Bool) async throws -> Project {
         try await wait()
-        return try await store.createProject(name: name)
+        return try await store.createProject(draft, aim: aim)
+    }
+
+    public func updateProject(id: Project.ID, _ draft: ProjectDraft) async throws {
+        try await wait()
+        await store.updateProject(id, draft)
+    }
+
+    public func setProjectAim(_ id: Project.ID?) async throws {
+        try await wait()
+        try await store.setAim(id)
+    }
+
+    public func changeAim(_ change: AimChange) async throws -> TodayState {
+        try await wait()
+        return try await store.changeAim(change)
+    }
+
+    public func stuck(projectID: Project.ID, reason: StuckReason, note: String?) async throws -> StuckResult {
+        try await Task.sleep(for: latency * 3)
+        return try await store.stuck(projectID: projectID, reason: reason)
     }
 
     public func renameProject(id: Project.ID, to name: String) async throws {
@@ -374,7 +394,7 @@ private actor MockStore {
     }
 
     init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false, plannedIdeas: Int = 0, weekly: Bool = false,
-         firstSpark: Bool = false) {
+         firstSpark: Bool = false, aim: Bool = false) {
         runwayOverride = runwayDays
         plannedIdeasBase = plannedIdeas
         weeklyEnabled = weekly
@@ -385,6 +405,104 @@ private actor MockStore {
         // El resumen necesita al menos 2 chispas guardadas en la semana.
         if onboarded && weekly { sparks.append(MockData.weeklySavedSpark) }
         if onboarded && firstSpark { sparks = sparks.filter { $0.id == MockData.todaySpark.id } }
+        // `-mockAim` (paso 99): el proyecto tiene problema y está en la mira, y el gancho de hoy es para él.
+        if onboarded && aim, !projects.isEmpty {
+            projects[0].problem = MockData.projectProblem
+            projects[0].isAimed = true
+            if let index = sparks.firstIndex(where: { $0.id == MockData.todaySpark.id }) {
+                sparks[index] = Self.retarget(sparks[index], to: projects[0])
+            }
+        }
+    }
+
+    // MARK: Proyectos en la mira (paso 99)
+
+    /// "Libre por hoy" (`profiles.aim_skip_date`).
+    var aimSkipToday = false
+    /// "Estoy trabado" usado esta semana (free: 1).
+    var stuckUsed = 0
+
+    var aimedProject: Project? { projects.first { $0.isAimed && $0.hasProblem } }
+
+    /// Como /today al cambiar la mira: el diario sin abrir se rehace para la mira nueva.
+    private func aimToday(_ project: Project?) {
+        guard let index = sparks.firstIndex(where: { $0.id == todaySpark?.id }), sparks[index].status == .pending else { return }
+        sparks[index] = Self.retarget(sparks[index], to: project)
+    }
+
+    private static func retarget(_ spark: Spark, to project: Project?) -> Spark {
+        let body = project.map { "Para «\($0.name)»: \(MockData.lowerFirst(MockData.todaySpark.body))" } ?? MockData.todaySpark.body
+        return Spark(id: spark.id, conceptA: spark.conceptA, conceptB: spark.conceptB, title: spark.title, body: body,
+                     mode: spark.mode, status: spark.status, aimedProject: project?.ref, scheduledFor: spark.scheduledFor,
+                     createdAt: spark.createdAt)
+    }
+
+    func createProject(_ draft: ProjectDraft, aim: Bool) throws -> Project {
+        let limit = profile.plan == .pro ? 1000 : 1
+        guard projects.count < limit else { throw LumbreAPIError.tooManyProjects }
+        let problem = ProjectDraft.clean(draft.problem)
+        let aimed = aim && problem != nil
+        if aimed { for i in projects.indices { projects[i].isAimed = false } }
+        let project = Project(name: draft.name.trimmingCharacters(in: .whitespacesAndNewlines), createdAt: .now, problem: problem,
+                              audience: ProjectDraft.clean(draft.audience), constraints: ProjectDraft.clean(draft.constraints), isAimed: aimed)
+        projects.append(project)
+        return project
+    }
+
+    func updateProject(_ id: Project.ID, _ draft: ProjectDraft) {
+        guard let index = projects.firstIndex(where: { $0.id == id }) else { return }
+        renameProject(id, to: draft.name.trimmingCharacters(in: .whitespacesAndNewlines))
+        projects[index].problem = ProjectDraft.clean(draft.problem)
+        projects[index].audience = ProjectDraft.clean(draft.audience)
+        projects[index].constraints = ProjectDraft.clean(draft.constraints)
+        if !projects[index].hasProblem { projects[index].isAimed = false }
+    }
+
+    func setAim(_ id: Project.ID?) throws {
+        if let id {
+            guard let project = projects.first(where: { $0.id == id }) else { throw LumbreAPIError.unexpected }
+            guard project.hasProblem else { throw LumbreAPIError.unexpected }
+        }
+        for i in projects.indices { projects[i].isAimed = projects[i].id == id }
+    }
+
+    func changeAim(_ change: AimChange) throws -> TodayState {
+        switch change {
+        case .project(let id):
+            try setAim(id)
+            aimSkipToday = false
+            aimToday(aimedProject)
+        case .freeToday:
+            aimSkipToday = true
+            aimToday(nil)
+        }
+        return today()
+    }
+
+    func stuck(projectID: Project.ID, reason: StuckReason) throws -> StuckResult {
+        guard !profile.isGuest else { throw LumbreAPIError.accountRequired }
+        guard let project = projects.first(where: { $0.id == projectID && $0.hasProblem }) else { throw LumbreAPIError.unexpected }
+        if profile.plan == .free {
+            guard stuckUsed < 1 else { throw LumbreAPIError.quotaExceeded }
+        }
+        stuckUsed += 1
+        if reason == .start {
+            let prompts = StuckPrompt.allCases
+            return .prompt(prompts[abs(project.id.hashValue) % prompts.count])
+        }
+        let used = Set(sparks.map { Set([$0.conceptA.id, $0.conceptB.id]) })
+        let candidates = concepts.flatMap { a in concepts.compactMap { b -> (Concept, Concept)? in
+            a.id.uuidString < b.id.uuidString && a.category != b.category && !a.isSparkRelative(of: b) && !used.contains([a.id, b.id]) ? (a, b) : nil
+        } }
+        guard let pair = candidates.randomElement() else { throw LumbreAPIError.notEnoughConcepts }
+        let spark = Spark(
+            conceptA: pair.0, conceptB: pair.1,
+            title: "\(pair.0.title) × \(pair.1.title)",
+            body: "Para «\(project.name)»: tratá “\(pair.1.title.lowercased())” como si fuera “\(pair.0.title.lowercased())”. Probalo esta semana con \(MockData.lowerFirst(project.problem ?? "")).",
+            mode: .extra, status: .pending, aimedProject: project.ref, createdAt: .now
+        )
+        sparks.insert(spark, at: 0)
+        return .spark(spark)
     }
 
     func reset(onboarded: Bool) {
@@ -665,16 +783,9 @@ private actor MockStore {
 
     func projectList() -> [Project] {
         projects.map { project in
-            Project(id: project.id, name: project.name, sparkCount: sparks.filter { $0.projectID == project.id }.count, createdAt: project.createdAt)
+            Project(id: project.id, name: project.name, sparkCount: sparks.filter { $0.projectID == project.id }.count, createdAt: project.createdAt,
+                    problem: project.problem, audience: project.audience, constraints: project.constraints, isAimed: project.isAimed)
         }
-    }
-
-    func createProject(name: String) throws -> Project {
-        let limit = profile.plan == .pro ? 1000 : 1
-        guard projects.count < limit else { throw LumbreAPIError.tooManyProjects }
-        let project = Project(name: name, createdAt: .now)
-        projects.append(project)
-        return project
     }
 
     func renameProject(_ id: Project.ID, to name: String) {
@@ -793,6 +904,13 @@ public enum MockData {
     )
 
     public static let project = Project(name: t("Canal de YouTube", "YouTube channel"), createdAt: daysAgo(4))
+    /// El problema del proyecto con `-mockAim` (paso 99).
+    public static let projectProblem = t("Que los videos se vean hasta el final", "Get people to watch the videos to the end")
+
+    static func lowerFirst(_ text: String) -> String {
+        guard let first = text.first else { return text }
+        return first.lowercased() + text.dropFirst()
+    }
 
     public static let recentSparks: [Spark] = [
         Spark(

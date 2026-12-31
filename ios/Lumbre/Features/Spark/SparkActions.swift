@@ -170,13 +170,7 @@ struct SparkActions: View {
     }
 
     private var saveButton: some View {
-        Button {
-            if FeatureFlag.projects.isEnabled {
-                isChoosingProject = true
-            } else {
-                saveWithoutProject()
-            }
-        } label: {
+        Button(action: startSaving) {
             Label { Text("Guardar idea") } icon: { BrandIcon(.hook, system: "bookmark") }
         }
         .buttonStyle(.lumbre(.primary, fullWidth: true))
@@ -219,13 +213,7 @@ struct SparkActions: View {
                 planControl { EditorialMainLabel(text: "Planificar", icon: .feather, system: "text.bubble") }
                     .buttonStyle(EditorialMainStyle())
             } else if spark.status != .saved {
-                Button {
-                    if FeatureFlag.projects.isEnabled {
-                        isChoosingProject = true
-                    } else {
-                        saveWithoutProject()
-                    }
-                } label: {
+                Button(action: startSaving) {
                     EditorialMainLabel(text: "Guardar idea", icon: .hook, system: "bookmark")
                 }
                 .buttonStyle(EditorialMainStyle())
@@ -353,11 +341,7 @@ struct SparkActions: View {
         requestChoseOption = false
         switch action {
         case .save:
-            if FeatureFlag.projects.isEnabled {
-                isChoosingProject = true
-            } else {
-                saveWithoutProject()
-            }
+            startSaving()
         case .dismiss:
             isAskingFeedback = true
         case .share:
@@ -395,6 +379,40 @@ struct SparkActions: View {
         let wait = (closingSheet ? 450 : 150) + (activeRequest != nil ? 250 : 0)
         // Un poco más largo que el de Capturar: el cuervo baja, se posa y se queda a la vista.
         appModel.showToast(message, art: art, after: .milliseconds(wait), for: .milliseconds(2400))
+    }
+
+    /// Guardar: con un proyecto en la mira (paso 99), el gancho va directo a ese proyecto, sin elegir.
+    private func startSaving() {
+        if FeatureFlag.projects.isEnabled, FeatureFlag.projectAim.isEnabled, let aimed = spark.aimedProject {
+            save(into: aimed)
+        } else if FeatureFlag.projects.isEnabled {
+            isChoosingProject = true
+        } else {
+            saveWithoutProject()
+        }
+    }
+
+    private func save(into project: ProjectRef) {
+        isSaving = true
+        Task {
+            defer { isSaving = false }
+            do {
+                try await api.saveSpark(id: spark.id, projectID: project.id)
+                var updated = spark
+                updated.status = .saved
+                updated.projectID = project.id
+                updated.projectName = project.name
+                confirm(.savedInProject, closingSheet: false)
+                onChange(updated)
+                appModel.dataChanged()
+                finishRequest(true)
+            } catch LumbreAPIError.tooManyProjects {
+                isChoosingProject = true
+            } catch {
+                notice = .failed(error.localizedDescription)
+                finishRequest(false)
+            }
+        }
     }
 
     private func saveWithoutProject() {

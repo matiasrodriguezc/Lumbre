@@ -16,6 +16,7 @@ import {
   type CompletionRequest,
   type ConceptBrief,
   estimateTokens,
+  type ProjectBrief,
   type StreamChunk,
   type Usage,
 } from "../types.ts";
@@ -87,11 +88,13 @@ const SPARKS = [
     `De «${a.title}» sacá que ${lowerFirst(core(a))}; de «${b.title}», que ${lowerFirst(core(b))}. El gancho está en hacer las dos cosas en el mismo lugar.`,
 ];
 
-export function localSpark(a: ConceptBrief, b: ConceptBrief) {
+export function localSpark(a: ConceptBrief, b: ConceptBrief, project: ProjectBrief | null = null) {
   // El orden del par no cambia la plantilla, pero sí cuál concepto va primero según el hash.
   const hash = fnv1a([a.id, b.id].sort().join(":"));
   const [first, second] = hash & 1 ? [b, a] : [a, b];
-  const body = SPARKS[hash % SPARKS.length](first, second);
+  const base = SPARKS[hash % SPARKS.length](first, second);
+  // Con un proyecto en la mira (paso 99), la plantilla lo aterriza en el problema.
+  const body = project ? `Para «${project.name}»: ${lowerFirst(base)} Probalo esta semana con ${lowerFirst(stripEnd(project.problem))}.` : base;
   return { title: `${shortTitle(first.title)} × ${shortTitle(second.title)}`, body: clip(body, 420) };
 }
 
@@ -439,7 +442,7 @@ function respond(req: CompletionRequest): string {
     case "distill":
       return JSON.stringify(localDistill(task));
     case "spark":
-      return JSON.stringify(localSpark(task.a, task.b));
+      return JSON.stringify(localSpark(task.a, task.b, task.project ?? null));
     case "planner":
       return localPlanner(task);
     case "summary":

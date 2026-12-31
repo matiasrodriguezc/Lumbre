@@ -103,6 +103,19 @@ async function maybeSummarize(threadId: string, userId: string, method: "free" |
   }).eq("id", threadId);
 }
 
+/** El proyecto para el contexto del planificador: el nombre y, si tiene, qué quiere resolver (paso 99). */
+async function projectContext(id: string | null, name: string | null): Promise<string | null> {
+  if (!id || !name) return name ? asPromptData(name) : null;
+  const { data } = await admin().from("projects").select("problem,audience,constraints").eq("id", id).maybeSingle();
+  const parts = [
+    asPromptData(name),
+    data?.problem ? `qué quiere resolver: ${asPromptData(data.problem)}` : "",
+    data?.audience ? `para quién: ${asPromptData(data.audience)}` : "",
+    data?.constraints ? `qué no se puede: ${asPromptData(data.constraints)}` : "",
+  ].filter(Boolean);
+  return parts.join(" · ");
+}
+
 Deno.serve(handler("planner", async (req) => {
   const user = await requireUser(req);
   await requireDeviceIntegrity(req, "planner", user.id);
@@ -199,7 +212,8 @@ Deno.serve(handler("planner", async (req) => {
     spark: { title: asPromptData(spark.title ?? ""), body: asPromptData(spark.body ?? "") },
     a,
     b,
-    project: spark.project_name ? asPromptData(spark.project_name) : null,
+    // Paso 99: el proyecto va con su problema, no solo con el nombre.
+    project: await projectContext(spark.project_id ?? spark.aimed_project?.id ?? null, spark.project_name ?? spark.aimed_project?.name ?? null),
     principles,
   };
   const system: CompletionRequest["system"] = disney

@@ -96,7 +96,7 @@ struct TodayView: View {
                 usedState(hero, quota: today.quota)
             } else {
                 SparkHero(spark: hero, entry: revealEntries[hero.id] ?? "app", onPlan: { id in path.append(.planner(id, entry: "spark_detail")) },
-                          onChange: { updated in replace(updated) })
+                          onChange: { updated in replace(updated) }, onAimChanged: { state in self.today = state })
                     .id(hero.id)
             }
             if !hero.isPending {
@@ -525,6 +525,8 @@ struct TodayView: View {
                 ActionNotice(text: "\(extraError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
             }
         }
+        // Aire bajo el título de Hoy: pegado se leía encimado.
+        .padding(.top, Space.s6)
         .onAppear { trackEmpty("first_retry") }
     }
 

@@ -116,6 +116,9 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `signed_in` | A | `method` | Vuelve a entrar en un dispositivo |
 | `ai_consent_responded` | A | `granted` | Acepta o no que sus datos pasen por una IA de terceros (requisito de App Store) |
 | `how_it_works_closed` | A | `context` (`onboarding` o `profile`), `cards_seen`, `skipped` | Se cierran las tarjetas de Cómo funciona (paso 95g) |
+| `project_saved` | A | `created`, `has_problem`, `aimed` | Se crea o edita un proyecto con la hoja nueva (paso 99) |
+| `project_aim_changed` | A | `aimed`, `context` (`list`, `project`, `today` o `free_today`) | Cambia el proyecto en la mira o se pide "Libre por hoy" (paso 99) |
+| `stuck_used` | S | `reason` (`start`, `none_fit`, `same`, `other`), `result` (`prompt` o `spark`), `plan` | "Estoy trabado" en un proyecto (paso 99) |
 | `onboarding_completed` | A | `duration_s`, `profiles_count`, `seeds_count` | Termina el último paso |
 
 ### Captura
@@ -140,7 +143,7 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 
 | Evento | Fuente | Propiedades | Cuándo |
 |---|---|---|---|
-| `spark_generated` | S | `mode`: `daily`, `extra`, `pick`, `problem`; `batch`, `distance_percentile` (0–100 respecto del propio usuario), `uses_library_concept`, `candidates_count` | Se genera un gancho |
+| `spark_generated` | S | `mode`: `daily`, `extra`, `pick`, `problem`; `batch`, `distance_percentile` (0–100 respecto del propio usuario), `uses_library_concept`, `candidates_count`, `aimed`, `pair_strategy` (`near_far` o `band`, paso 99), `stuck_reason` | Se genera un gancho |
 | `spark_notification_sent` | S | `scheduled_hour` | Sale la push del gancho diario |
 | `notification_opened` | A | `type`: `daily_spark`, `weekly_summary`; `minutes_after_sent` | Abre la app desde una push |
 | `spark_revealed` | A | `mode`, `is_first`, `entry`: `push`, `widget`, `app`; `minutes_since_available`, `reduce_motion` | Termina el reveal |

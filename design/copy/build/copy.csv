@@ -279,6 +279,10 @@ reveal.ignite_hint,Reveal del gancho,Revela el gancho,Reveals the hook,,,ambas,a
 reveal.panel_daily,Reveal del gancho,Tu gancho de hoy,Your hook for today,,,ambas,app,"En el widget va debajo de ""Gancho de hoy"": no tiene que repetirlo."
 reveal.panel_extra,Reveal del gancho,Tu gancho extra,Your extra hook,,,ambas,app,
 reveal.a11y_summary,Reveal del gancho,"Gancho: %@. %@ Combina %@, de %@, con %@, de %@.","Hook: %1$@. %2$@ It combines %3$@, from %4$@, with %5$@, from %6$@.",,,ambas,app,"Lo que anuncia VoiceOver al revelar. Título, cuerpo, hallazgo A, categoría A, hallazgo B, categoría B."
+reveal.for_project,Reveal del gancho,Para %@,For %@,,,ambas,app,"Sobre el gancho pendiente, con un proyecto en la mira (paso 99). %@ es el proyecto."
+reveal.aim_hint,Reveal del gancho,Cambiar para qué proyecto es el gancho,Change which project the hook is for,,,ambas,app,Hint de accesibilidad.
+reveal.free_today,Reveal del gancho,Libre por hoy,Free for today,,,ambas,app,En el menú del proyecto: el gancho de hoy sin proyecto.
+reveal.panel_project,Reveal del gancho,Tu gancho para %@,Your hook for %@,,,ambas,app,Encabezado del reveal con un proyecto en la mira.
 chispa.share,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Compartir,Share,,,ambas,app,
 chispa.why_not,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",¿Por qué no te sirve?,Why isn't it useful?,,,ambas,app,
 chispa.why_not_body,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Con esto elegimos mejor los próximos ganchos.,This helps us pick better hooks next time.,,,ambas,app,
@@ -570,6 +574,45 @@ circuitos.detail.go_today,Proyectos,Ir a Hoy,Go to Today,,,ambas,app,
 circuitos.export_empty,Proyectos,Todavía no hay ideas en este proyecto.,There are no ideas in this project yet.,,,ambas,app,Va dentro del Markdown exportado.
 circuitos.created,Proyectos,Proyecto creado,Project created,,,ambas,app,
 circuitos.quiet.new,Proyectos,+ Nuevo proyecto,+ New project,,,ambas,app,Pantallas más simples (paso 95h).
+circuitos.aim_header,Proyectos,El cuervo talla el gancho de cada mañana para el proyecto que tiene en la mira.,The crow carves each morning's hook for the project it has in its sights.,,,ambas,app,Encabezado de la lista de Proyectos con proyectos en la mira (paso 99).
+circuitos.aimed_count,Proyectos,En la mira · %@,In its sights · %@,,,ambas,app,Subtítulo del proyecto en la mira. %@ es «N ganchos».
+circuitos.aim_on,Proyectos,Poner en la mira,Put in its sights,,,ambas,app,
+circuitos.aim_off,Proyectos,Sacar de la mira,Take out of its sights,,,ambas,app,
+circuitos.edit_title,Proyectos,Editar proyecto,Edit project,,,ambas,app,
+circuitos.name_placeholder,Proyectos,La revista del barrio,The neighborhood zine,,,ambas,app,Ejemplo en el campo vacío.
+circuitos.problem,Proyectos,¿Qué querés resolver?,What do you want to solve?,,,ambas,app,
+circuitos.problem_placeholder,Proyectos,Que la lean más de diez personas,Getting more than ten people to read it,,,ambas,app,
+circuitos.audience,Proyectos,Para quién es,Who it's for,,,ambas,app,
+circuitos.constraints,Proyectos,Qué no se puede,What's off the table,,,ambas,app,
+circuitos.optional,Proyectos,Opcional,Optional,,,ambas,app,
+circuitos.constraints_placeholder,Proyectos,"Opcional: plata, tiempo, tono","Optional: money, time, tone",,,ambas,app,
+circuitos.more_detail,Proyectos,+ Más detalle,+ More detail,,,ambas,app,
+circuitos.aim_toggle,Proyectos,Que el gancho de cada mañana trabaje para este proyecto,Let each morning's hook work for this project,,,ambas,app,
+circuitos.aim_explain,Proyectos,El cuervo trae una ramita cerca del problema y otra de lejos.,The crow brings one twig close to the problem and one from far away.,,,ambas,app,
+circuitos.aim_needs_problem,Proyectos,"Para ponerlo en la mira, contá qué querés resolver.","To put it in its sights, say what you want to solve.",,,ambas,app,
+circuitos.in_sight,Proyectos,En la mira,In its sights,,,ambas,app,"Etiqueta arriba del problema, junto a la cabeza del cuervo."
+circuitos.add_problem,Proyectos,+ Contá qué querés resolver,+ Say what you want to solve,,,ambas,app,
+circuitos.edit_hint,Proyectos,Editar el proyecto,Edit the project,,,ambas,app,Hint de accesibilidad.
+circuitos.stuck,Proyectos,Estoy trabado,I'm stuck,,,ambas,app,Botón del proyecto: pide un gancho extra o una consigna.
+circuitos.stuck_title,Proyectos,¿Qué te frena?,What's holding you back?,,,ambas,app,
+circuitos.stuck_start,Proyectos,No sé por dónde empezar,I don't know where to start,,,ambas,app,
+circuitos.stuck_none_fit,Proyectos,"Tengo ideas, pero ninguna me cierra","I have ideas, but none of them click",,,ambas,app,
+circuitos.stuck_same,Proyectos,Siempre se me ocurre lo mismo,I keep coming up with the same thing,,,ambas,app,
+circuitos.stuck_other,Proyectos,Otra cosa…,Something else…,,,ambas,app,
+circuitos.stuck_note,Proyectos,Contalo en una línea,Say it in one line,,,ambas,app,
+circuitos.stuck_ask,Proyectos,Pedir un gancho,Ask for a hook,,,ambas,app,
+circuitos.stuck_free,Proyectos,"Con el plan gratis, una vez por semana.",Once a week on the free plan.,,,ambas,app,
+circuitos.stuck_used_free,Proyectos,Ya usaste el de esta semana.,You've used this week's.,,,ambas,app,
+circuitos.stuck_used_pro,Proyectos,Por hoy ya está. Mañana el cuervo vuelve.,That's it for today. The crow comes back tomorrow.,,,ambas,app,
+circuitos.stuck_pro,Proyectos,Sin límite con Pro,No limit with Pro,,,ambas,app,
+circuitos.stuck_few,Proyectos,Todavía hay pocos hallazgos para cruzar. Guardá algunos más y volvé.,There aren't enough discoveries to cross yet. Save a few more and come back.,,,ambas,app,
+circuitos.for_today,Proyectos,Para hoy,For today,,,ambas,app,"Encima de la consigna de ""Estoy trabado""."
+circuitos.prompt_ten_bad,Proyectos,Escribí diez ideas malas a propósito. La séptima suele no ser tan mala.,Write ten bad ideas on purpose. The seventh usually isn't that bad.,,,ambas,app,
+circuitos.prompt_smallest_test,Proyectos,"¿Cuál es la prueba más chica que podés hacer hoy, en menos de una hora?","What's the smallest test you can run today, in under an hour?",,,ambas,app,
+circuitos.prompt_explain,Proyectos,"Contale el problema a alguien en dos líneas. Si no entra, todavía es grande.","Explain the problem to someone in two lines. If it doesn't fit, it's still too big.",,,ambas,app,
+circuitos.prompt_steal,Proyectos,Buscá a alguien que resolvió algo parecido en otro campo y copiale una sola cosa.,Find someone who solved something similar in another field and borrow just one thing.,,,ambas,app,
+circuitos.prompt_worst,Proyectos,"Hacé la peor versión posible, rápido. Después mirá qué le cambiarías.","Make the worst possible version, fast. Then see what you'd change.",,,ambas,app,
+circuitos.prompt_one_person,Proyectos,Pensá en una sola persona que lo necesita. ¿Qué le resolvería esta semana?,Think of one person who needs it. What would solve their week?,,,ambas,app,
 perfil.subscription,Perfil y ajustes,Suscripción,Subscription,,,ambas,app,
 perfil.pro_pitch,Perfil y ajustes,"Hasta 10 ganchos por día, conceptualización automática y el planificador","Up to 10 hooks a day, automatic conceptualization and the planner",,,ambas,app,
 perfil.your_spark,Perfil y ajustes,Tu gancho,Your hook,,,ambas,app,
