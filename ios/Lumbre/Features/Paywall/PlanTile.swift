@@ -78,7 +78,7 @@ struct PlanTile: View {
     private var isLargeText: Bool { dynamicTypeSize.isAccessibilitySize }
 
     private var check: some View {
-        Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+        SelectionMark(isSelected: isSelected)
             .font(.title2)
             .foregroundStyle(isSelected ? Palette.pro : Palette.borderStrong)
             .accessibilityHidden(true)

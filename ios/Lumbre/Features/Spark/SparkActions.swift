@@ -144,7 +144,7 @@ struct SparkActions: View {
             Label {
                 spark.statusLine
             } icon: {
-                Image(systemName: "bookmark.fill")
+                BrandIcon(.hook, system: "bookmark.fill")
             }
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Palette.ink)
@@ -168,7 +168,7 @@ struct SparkActions: View {
                 saveWithoutProject()
             }
         } label: {
-            Label("Guardar idea", systemImage: "bookmark")
+            Label { Text("Guardar idea") } icon: { BrandIcon(.hook, system: "bookmark") }
         }
         .buttonStyle(.lumbre(.primary, fullWidth: true))
         .labelStyle(ActionLabelStyle())
@@ -181,12 +181,12 @@ struct SparkActions: View {
         let canOpen = appModel.isPro || (!appModel.isGuest && FeatureFlag.freePlannerTrial.isEnabled)
         if canOpen, let onPlan {
             Button(action: onPlan) {
-                Label("Planificar", systemImage: "text.bubble")
+                Label { Text("Planificar") } icon: { BrandIcon(.feather, system: "text.bubble") }
             }
             .buttonStyle(.lumbre(role, fullWidth: true))
         } else if canOpen {
             NavigationLink(value: SparkRoute.planner(spark.id, entry: "spark_detail")) {
-                Label("Planificar", systemImage: "text.bubble")
+                Label { Text("Planificar") } icon: { BrandIcon(.feather, system: "text.bubble") }
             }
             .buttonStyle(.lumbre(role, fullWidth: true))
         } else {
@@ -194,7 +194,7 @@ struct SparkActions: View {
                 Analytics.track(.plannerOpened(entry: "spark_detail"))
                 appModel.presentPaywall(trigger: "planner")
             } label: {
-                Label("Planificar", systemImage: "text.bubble")
+                Label { Text("Planificar") } icon: { BrandIcon(.feather, system: "text.bubble") }
             }
             .buttonStyle(.lumbre(role, fullWidth: true))
         }

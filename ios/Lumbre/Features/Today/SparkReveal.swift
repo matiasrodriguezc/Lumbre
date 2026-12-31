@@ -883,7 +883,7 @@ private struct SynapseRevealModal: View {
     private var swipeHints: some View {
         HStack {
             if dragX > 0, allows(.save) {
-                swipeHint(Label("Guardar idea", systemImage: "bookmark"))
+                swipeHint(Label { Text("Guardar idea") } icon: { BrandIcon(.hook, system: "bookmark") })
             }
             Spacer(minLength: 0)
             if dragX < 0, allows(.dismiss) {

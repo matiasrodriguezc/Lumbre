@@ -108,7 +108,7 @@ struct SaveSparkSheet: View {
         } label: {
             HStack(spacing: Space.s3) {
                 Group {
-                    if let systemImage { Image(systemName: systemImage) } else { SectionIcon(.circuit) }
+                    if let systemImage { BrandIcon(.hook, system: systemImage) } else { SectionIcon(.circuit) }
                 }
                 .foregroundStyle(Palette.inkMuted)
                 .frame(width: 24)

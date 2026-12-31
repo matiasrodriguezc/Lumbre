@@ -589,7 +589,7 @@ struct PlannerView: View {
 
     private var lockedState: some View {
         ContentUnavailableView {
-            Label("El planificador es parte de Lumbre Pro", systemImage: "text.bubble")
+            Label { Text("El planificador es parte de Lumbre Pro") } icon: { BrandIcon(.feather, system: "text.bubble") }
         } description: {
             Text(usesDisney
                  ? "Bajá cada idea a un plan con el método de los tres cuartos de Walt Disney: soñarla en grande, hacerla real y buscarle los agujeros."

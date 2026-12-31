@@ -458,7 +458,7 @@ struct TodayView: View {
 
     private func needsMoreNotice(showsCapture: Bool) -> some View {
         HStack(alignment: .top, spacing: Space.s3) {
-            Image(systemName: "tray.and.arrow.down")
+            BrandIcon(.twig, system: "tray.and.arrow.down")
                 .foregroundStyle(Palette.infoText)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Space.s2) {

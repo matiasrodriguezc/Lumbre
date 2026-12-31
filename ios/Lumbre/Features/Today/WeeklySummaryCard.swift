@@ -16,7 +16,7 @@ struct WeeklySummaryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
-                Image(systemName: "calendar")
+                BrandIcon(.leaf, system: "calendar")
                     .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)
                 Text("Tu semana")
@@ -199,7 +199,7 @@ struct FollowupCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
-                Image(systemName: "checkmark.circle")
+                BrandIcon(.hook, system: "checkmark.circle")
                     .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)
                 Text("Una pregunta rápida")

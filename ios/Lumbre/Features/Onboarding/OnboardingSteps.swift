@@ -116,7 +116,7 @@ private struct SeedCard: View {
                     .foregroundStyle(Palette.ink)
                 Spacer()
                 if seed.isSaved {
-                    Label("Guardada", systemImage: "checkmark.circle.fill")
+                    Label { Text("Guardada") } icon: { BrandIcon(.hook, system: "checkmark.circle.fill") }
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(Palette.success)
                 }

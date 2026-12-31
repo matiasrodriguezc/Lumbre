@@ -153,6 +153,7 @@ struct SparkConceptCard: View {
             Link(destination: url) {
                 Label(concept.sourceTitle ?? url.host() ?? url.absoluteString, systemImage: "link")
                     .font(.footnote.weight(.medium))
+                    .labelStyle(.quietIcon)
                     .foregroundStyle(Palette.infoText)
                     .multilineTextAlignment(.leading)
             }

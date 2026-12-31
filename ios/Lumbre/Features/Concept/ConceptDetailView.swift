@@ -177,10 +177,10 @@ struct ConceptDetailView: View {
         VStack(alignment: .leading, spacing: Space.s1) {
             Text("Guardado el \(concept.createdAt.formatted(date: .long, time: .omitted))")
             if concept.distilled {
-                Label("Conceptualizado por Lumbre", systemImage: "wand.and.sparkles")
+                Label { Text("Conceptualizado por Lumbre") } icon: { BrandIcon(.crow, system: "wand.and.sparkles") }
             }
             if concept.fromLibrary {
-                Label("De la biblioteca de Lumbre", systemImage: "books.vertical")
+                Label { Text("De la biblioteca de Lumbre") } icon: { BrandIcon(.twig, system: "books.vertical") }
             }
         }
         .font(.footnote)
@@ -227,6 +227,7 @@ struct ConceptDetailView: View {
             VStack(alignment: .leading, spacing: Space.s3) {
                 Label(concept.sourceType.label, systemImage: concept.sourceType.symbol)
                     .font(.callout.weight(.medium))
+                    .labelStyle(.quietIcon)
                 if let title = concept.sourceTitle, !title.isEmpty {
                     Text(title)
                         .font(.body)
@@ -241,6 +242,7 @@ struct ConceptDetailView: View {
                     } label: {
                         Label(url.host() ?? url.absoluteString, systemImage: "safari")
                             .font(.callout.weight(.medium))
+                            .labelStyle(.quietIcon)
                             .foregroundStyle(Palette.infoText)
                             .lineLimit(1)
                             .frame(minHeight: 44)
@@ -271,7 +273,7 @@ struct ConceptDetailView: View {
             Analytics.track(.sparkOriginOpened)
             appModel.open(.spark(sparkID))
         } label: {
-            Label("Ver el gancho original", systemImage: "arrow.up.forward.circle")
+            Label { Text("Ver el gancho original") } icon: { BrandIcon(.hook, system: "arrow.up.forward.circle") }
                 .font(.callout.weight(.medium))
                 .foregroundStyle(Palette.infoText)
                 .frame(minHeight: 44)
@@ -341,7 +343,7 @@ struct ConceptDetailView: View {
                     appModel.presentPaywall(trigger: "extra_sparks")
                 }
             } label: {
-                Label("Combinar con…", systemImage: "plus.circle")
+                Label { Text("Combinar con…") } icon: { BrandIcon(.twig, system: "plus.circle") }
             }
             .buttonStyle(.lumbre(.pro, fullWidth: true))
             Text(appModel.isPro

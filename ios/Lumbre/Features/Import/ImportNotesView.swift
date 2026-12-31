@@ -377,7 +377,7 @@ struct ImportNotesView: View {
             self.batch?.toggle(note.id)
         } label: {
             HStack(alignment: .top, spacing: Space.s3) {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                SelectionMark(isSelected: isSelected)
                     .font(.title3)
                     .foregroundStyle(isSelected ? Palette.ink : Palette.inkMuted)
                     .accessibilityHidden(true)

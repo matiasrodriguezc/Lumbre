@@ -16,7 +16,7 @@ struct BridgeTopicsCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
-                Image(systemName: "point.3.connected.trianglepath.dotted")
+                BrandIcon(.twig, system: "point.3.connected.trianglepath.dotted")
                     .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)
                 Text("Temas puente")
