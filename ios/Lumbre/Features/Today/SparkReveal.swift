@@ -630,7 +630,9 @@ private struct SynapseRevealModal: View {
             }
                 .frame(maxWidth: 320)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, Space.s2)
+                // Con el cuervo, un poco más abajo, hacia el medio de la tarjeta (paso 95q).
+                .padding(.top, T.lead > 0 ? Space.s8 : Space.s2)
+                .padding(.bottom, T.lead > 0 ? Space.s4 : Space.s2)
             VStack(alignment: .leading, spacing: Space.s3) {
                 Text(spark.title)
                     .lumbreDisplay(.sparkHero)
@@ -1076,7 +1078,8 @@ private struct RevealRoundButton: View {
                 }
                 .overlay {
                     if !isFilled {
-                        Circle().strokeBorder(brandButtons ? Palette.ink : Palette.border, lineWidth: brandButtons ? 1 : 1.5)
+                        // Un filete suave: el de tinta sobre la sombra se veía duro (paso 95q).
+                        Circle().strokeBorder(Palette.border, lineWidth: brandButtons ? 1 : 1.5)
                     }
                 }
                 .opacity(isEnabled ? 1 : 0.4)
@@ -1089,7 +1092,8 @@ private struct RevealRoundButton: View {
     private var icon: some View {
         if brandButtons {
             BrandIcon(brand, system: symbol, scale: size * 0.36 / 18)
-                .foregroundStyle(isFilled ? Palette.onAccent : Palette.ink)
+                // En el botón negro, el gancho en rosa: el rosa siempre sobre negro.
+                .foregroundStyle(isFilled ? Palette.spark : Palette.ink)
         } else {
             Image(systemName: symbol)
                 .font(.system(size: size * 0.36, weight: .semibold))
