@@ -107,7 +107,7 @@ struct ExtensionsBridge: ViewModifier {
 
     /// `-checkImportIntent <n>`: corre `ImportNotesIntent` con n notas de prueba, como si llegaran del atajo.
     private func runDebugImportIntent(count: Int) async {
-        var intent = ImportNotesIntent()
+        let intent = ImportNotesIntent()
         intent.notes = (1...max(1, count)).map { index in
             "Nota de Apple Notes \(index)\nEl cuerpo de la nota número \(index), con una idea que vale la pena guardar."
         }

@@ -596,7 +596,9 @@ public struct SupabaseLumbreAPI: LumbreAPI {
 
     // MARK: - Soporte
 
-    /// Asegura la sesión, corre el pedido y traduce los errores a `LumbreAPIError`.
+    /// Asegura la sesión, corre el pedido y traduce los errores a `LumbreAPIError`. Muchas escrituras no usan el
+    /// resultado del pedido.
+    @discardableResult
     private func perform<T>(_ operation: () async throws -> T) async throws -> T {
         do {
             try await session.ensure(client)

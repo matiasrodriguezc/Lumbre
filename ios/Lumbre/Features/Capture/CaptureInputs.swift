@@ -152,8 +152,10 @@ struct PhotoInput: View {
 
     @ViewBuilder
     private var buttons: some View {
+        // Se lee afuera: el label de PhotosPicker es `Sendable` y no puede leer el formulario (main actor).
+        let hasPhoto = form.attachment != nil
         PhotosPicker(selection: $photoItem, matching: .images, photoLibrary: .shared()) {
-            Label(form.attachment == nil ? LocalizedStringKey("Elegir foto") : LocalizedStringKey("Otra foto"), systemImage: "photo.on.rectangle")
+            Label(hasPhoto ? LocalizedStringKey("Otra foto") : LocalizedStringKey("Elegir foto"), systemImage: "photo.on.rectangle")
         }
         .buttonStyle(.lumbre(.secondary))
         if DocumentScanner.isAvailable {
