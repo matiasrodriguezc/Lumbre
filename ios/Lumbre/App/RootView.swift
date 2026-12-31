@@ -506,17 +506,15 @@ private struct BrandTabContainer<Content: View>: View {
     }
 }
 
-/// Vidrio del sistema donde existe (iOS 26 en adelante); antes, el material fino.
+/// La superficie de la barra y del círculo de Capturar: sin el vidrio del sistema, que dibuja un borde claro alrededor.
+/// Un tono apenas más claro que el fondo y la misma sombra suave que los avisos, sin filete.
 private struct BrandGlass<S: Shape>: ViewModifier {
     let shape: S
 
     func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
-            content.glassEffect(.regular.interactive(), in: shape)
-        } else {
-            content
-                .background(.ultraThinMaterial, in: shape)
-        }
+        content
+            .background(Palette.surface, in: shape)
+            .shadow(color: .black.opacity(0.08), radius: 12, y: 4)
     }
 }
 
