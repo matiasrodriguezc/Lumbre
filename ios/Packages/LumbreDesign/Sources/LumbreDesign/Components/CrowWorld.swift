@@ -421,3 +421,17 @@ struct PeckLoader: View {
     }
     .background(Palette.bg)
 }
+
+/// El gancho chico, del color del texto que lo rodea: el ícono de "Hacé gancho". Sin rosa, así el único rosa de Hoy
+/// es el ojo del cuervo del contador.
+public struct HookGlyph: View {
+    public init() {}
+
+    public var body: some View {
+        let art = NeuralArt.forkTool
+        NeuralShape(rings: art.layers[0].rings, canvas: art.size)
+            .fill(.foreground)
+            .aspectRatio(art.size, contentMode: .fit)
+            .accessibilityHidden(true)
+    }
+}

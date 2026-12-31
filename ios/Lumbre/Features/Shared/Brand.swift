@@ -5,6 +5,8 @@ import SwiftUI
 /// Wordmark: "Lumbre" en Fraunces seguido de un punto `spark`. El punto es parte de la marca.
 struct Wordmark: View {
     var style: DisplayStyle = .sparkHero
+    /// Sin el rosa, para las pantallas donde el rosa ya está en otro lado (la bienvenida: el nudo del ejemplo).
+    var showsSpark = true
 
     var body: some View {
         HStack(alignment: .lastTextBaseline, spacing: 2) {
@@ -12,7 +14,7 @@ struct Wordmark: View {
                 .lumbreDisplay(style)
                 .foregroundStyle(Palette.ink)
             Circle()
-                .fill(Palette.spark)
+                .fill(showsSpark ? Palette.spark : Palette.ink)
                 .frame(width: dotSize, height: dotSize)
         }
         .accessibilityElement(children: .ignore)

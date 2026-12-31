@@ -21,7 +21,7 @@ struct WelcomeStepView: View {
         GeometryReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s8) {
-                Wordmark(style: .title2)
+                Wordmark(style: .title2, showsSpark: false)
                     .padding(.top, Space.s4)
 
                 // La demo y la propuesta van centradas en lo que queda (en pantallas altas sobraba abajo).

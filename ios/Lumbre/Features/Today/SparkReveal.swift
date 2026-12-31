@@ -15,6 +15,7 @@ struct SparkHero: View {
     @Environment(\.api) private var api
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowWorld) private var crowWorld
     @AppStorage("hasSeenSpark") private var hasSeenSpark = false
     @State private var phase: Phase
     @State private var collisions = 0
@@ -103,7 +104,12 @@ struct SparkHero: View {
                 Label {
                     Text("Hacé gancho")
                 } icon: {
-                    Circle().fill(Palette.spark).frame(width: 10, height: 10)
+                    // Con el cuervo, el ganchito del color del texto: el rosa de Hoy es el ojo del contador.
+                    if crowWorld {
+                        HookGlyph().frame(width: 34).rotationEffect(.degrees(-30))
+                    } else {
+                        Circle().fill(Palette.spark).frame(width: 10, height: 10)
+                    }
                 }
             }
             .buttonStyle(.lumbre(.primary, fullWidth: true))
