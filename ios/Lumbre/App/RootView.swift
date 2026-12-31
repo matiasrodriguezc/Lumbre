@@ -334,20 +334,27 @@ extension MainTabsView {
     /// con gancho y Perfil una persona. Si no, la identidad neuronal o los símbolos del sistema de antes.
     @ViewBuilder
     func tabLabel(_ tab: AppTab) -> some View {
+        // Pantallas más simples (paso 95h): Hoy es el gancho, Perfil la cabeza del cuervo y Capturar la pluma,
+        // en vez de los símbolos del sistema.
+        let quiet = crowWorld && FeatureFlag.quietScreens.isEnabled
         switch tab {
-        case .today: Label { Text("Hoy") } icon: { SectionIcon(.today) }
+        case .today:
+            if quiet {
+                Label { Text("Hoy") } icon: { Image("tab-gancho") }
+            } else {
+                Label { Text("Hoy") } icon: { SectionIcon(.today) }
+            }
         case .vault: Label { Text("Colección") } icon: { SectionIcon(.network) }
         case .projects: Label { Text("Proyectos") } icon: { SectionIcon(.circuit) }
         case .profile:
-            // Pantallas más simples (paso 95h): la pluma y la ramita con «+» en vez de los símbolos del sistema.
-            if crowWorld && FeatureFlag.quietScreens.isEnabled {
-                Label { Text("Perfil") } icon: { Image("tab-pluma") }
+            if quiet {
+                Label { Text("Perfil") } icon: { Image("tab-cuervo") }
             } else {
                 Label("Perfil", systemImage: neuralIdentity && !crowWorld ? "brain.head.profile" : "person.crop.circle")
             }
         case .capture:
-            if crowWorld && FeatureFlag.quietScreens.isEnabled {
-                Label { Text("Capturar") } icon: { Image("tab-capturar") }
+            if quiet {
+                Label { Text("Capturar") } icon: { Image("tab-pluma") }
             } else {
                 Label("Capturar", systemImage: "plus")
             }
