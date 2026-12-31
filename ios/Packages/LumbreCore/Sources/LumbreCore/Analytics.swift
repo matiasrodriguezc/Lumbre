@@ -70,6 +70,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
     case ideaFollowupShown(attempt: Int)
     case plannerTrialNoticeShown
     case plannerTrialEnded(sparkMessages: Int)
+    /// "Cómo funciona" (paso 95g): `context` es `onboarding` o `profile`.
+    case howItWorksClosed(context: String, cardsSeen: Int, skipped: Bool)
     case markdownExported(object: String)
     // Pro
     case paywallShown(trigger: String, variant: String)
@@ -131,6 +133,7 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .ideaFollowupShown: "idea_followup_shown"
         case .plannerTrialNoticeShown: "planner_trial_notice_shown"
         case .plannerTrialEnded: "planner_trial_ended"
+        case .howItWorksClosed: "how_it_works_closed"
         case .markdownExported: "markdown_exported"
         case .paywallShown: "paywall_shown"
         case .paywallDismissed: "paywall_dismissed"
@@ -233,6 +236,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["attempt": .int(attempt)]
         case let .plannerTrialEnded(sparkMessages):
             ["messages": .int(sparkMessages)]
+        case let .howItWorksClosed(context, cardsSeen, skipped):
+            ["context": .string(context), "cards_seen": .int(cardsSeen), "skipped": .bool(skipped)]
         case let .markdownExported(object):
             ["object": .string(object)]
         case let .paywallShown(trigger, variant):
@@ -419,6 +424,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// El movimiento del cuervo (paso 95e): el logo Pro con el ala, el splash en vuelo, la pluma, ¡Picó! y el resto del
     /// catálogo de design/exploraciones/movimiento/. Necesita `crow_world`.
     case crowMotion = "crow_motion"
+    /// "Cómo funciona" (paso 95g): las 4 tarjetas que explican el cuervo, las ramitas y el gancho, en el onboarding y
+    /// en Perfil.
+    case howItWorks = "how_it_works"
 
     public var defaultValue: Bool { true }
 

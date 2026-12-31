@@ -76,7 +76,7 @@ nav.network,Navegación y arranque,Colección,Collection,,,ambas,app,Pestaña y 
 nav.circuits,Navegación y arranque,Proyectos,Projects,,,ambas,app,Pestaña y título: los proyectos (antes Circuitos).
 nav.profile,Navegación y arranque,Perfil,Profile,,,ambas,app,
 nav.loading,Navegación y arranque,"Lumbre, cargando","Lumbre, loading",,,ambas,app,Accesibilidad del splash.
-nav.tagline,Navegación y arranque,Donde se encienden las ideas,Where ideas catch fire,,,ambas,app,Tagline de la marca. Bienvenida y tarjeta para compartir.
+nav.tagline,Navegación y arranque,Donde tus ideas hacen gancho,Where your ideas find their hook,,,ambas,app,"Tagline de la marca. Bienvenida y tarjeta para compartir. Cambió el 2026-12-31 (paso 95g): antes ""Donde se encienden las ideas""."
 onboarding.welcome.start,Onboarding,Empezar,Get started,,,ambas,app,
 onboarding.welcome.body,Onboarding,"Guardá lo que te inspira. Cada mañana, dos de tus hallazgos de mundos distintos hacen gancho.","Save what inspires you. Every morning, two of your discoveries from different worlds make a hook.",,,ambas,app,
 onboarding.welcome.example_a11y,Onboarding,Ejemplo: onda verde de semáforos por code review,Example: green-wave traffic lights meet code review,,,ambas,app,
@@ -92,6 +92,17 @@ onboarding.consent.read_policy,Onboarding,Leer la política de privacidad,Read t
 onboarding.consent.accept,Onboarding,Acepto,I agree,,,ambas,app,
 onboarding.consent.decline,Onboarding,No acepto,I don't agree,,,ambas,app,
 onboarding.progress,Onboarding,Paso %lld de %lld,Step %lld of %lld,,,ambas,app,Accesibilidad de la barra de progreso.
+onboarding.story.skip,Onboarding,Saltar,Skip,,,ambas,app,
+onboarding.story.next,Onboarding,Siguiente,Next,,,ambas,app,
+onboarding.story.card_a11y,Onboarding,Tarjeta %lld de %lld,Card %lld of %lld,,,ambas,app,Accesibilidad de los puntos de las tarjetas de Cómo funciona.
+onboarding.story.crow_title,Onboarding,Conocé al cuervo,Meet the crow,,,ambas,app,Cómo funciona (paso 95g). Lo que se dice del cuervo sale de design/exploraciones/universo-cuervo/investigacion.md.
+onboarding.story.crow_body,Onboarding,"En una isla del Pacífico, Nueva Caledonia, vive un cuervo que fabrica sus propias herramientas. Junta ramitas y les talla un gancho para sacar comida de los troncos.","On a Pacific island, New Caledonia, lives a crow that makes its own tools. It gathers twigs and carves a hook into them to pull food out of tree trunks.",,,ambas,app,
+onboarding.story.twigs_title,Onboarding,Tus hallazgos son ramitas,Your discoveries are twigs,,,ambas,app,
+onboarding.story.twigs_body,Onboarding,"Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu Colección están todas juntas.","Everything you save in Lumbre is a discovery: a sentence, a link, a photo, something you saw. Each discovery is a twig, and your Collection keeps them all together.",,,ambas,app,
+onboarding.story.fork_title,Onboarding,"Dos ramitas, un gancho","Two twigs, one hook",,,ambas,app,
+onboarding.story.fork_body,Onboarding,El cuervo no talla el gancho de cualquier lado: lo saca del nudo donde se juntan dos ramitas. Lumbre hace lo mismo. Cada mañana junta dos hallazgos de mundos distintos y te muestra la idea que sale del cruce: tu gancho del día.,The crow doesn't carve its hook just anywhere: it takes it from the knot where two twigs meet. Lumbre does the same. Every morning it brings together two discoveries from different worlds and shows you the idea that comes out of the cross: your hook of the day.,,,ambas,app,Hunt y Gray 2004.
+onboarding.story.keep_title,Onboarding,"Tu gancho, tu herramienta","Your hook, your tool",,,ambas,app,
+onboarding.story.keep_body,Onboarding,"Si un gancho te sirve, guardalo, como el cuervo que pisa su herramienta para no perderla. Después lo podés llevar a un Proyecto o planificar qué hacer con él.","If a hook works for you, save it, like the crow that keeps its tool under its foot so it won't lose it. Then you can take it to a Project or plan what to do with it.",,,ambas,app,Klump et al. 2015.
 onboarding.profile.title,Onboarding,¿Qué querés crear?,What do you want to create?,,,ambas,app,
 onboarding.profile.subtitle,Onboarding,Elegí hasta dos. Lo podés cambiar cuando quieras.,Pick up to two. You can change this anytime.,,,ambas,app,
 onboarding.seeds.title,Onboarding,Tus primeros hallazgos,Your first discoveries,,,ambas,app,
@@ -541,6 +552,7 @@ circuitos.created,Proyectos,Proyecto creado,Project created,,,ambas,app,
 perfil.subscription,Perfil y ajustes,Suscripción,Subscription,,,ambas,app,
 perfil.pro_pitch,Perfil y ajustes,"Hasta 10 ganchos por día, conceptualización automática y el planificador","Up to 10 hooks a day, automatic conceptualization and the planner",,,ambas,app,
 perfil.your_spark,Perfil y ajustes,Tu gancho,Your hook,,,ambas,app,
+perfil.how_it_works,Perfil y ajustes,Cómo funciona,How it works,,,ambas,app,Abre las tarjetas de Cómo funciona (paso 95g).
 perfil.your_spark_body,Perfil y ajustes,El gancho del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.,Your daily hook waits for you at this time. Your creative profile is the lens used to pick the ideas.,,,ambas,app,
 perfil.notifications,Perfil y ajustes,Avisos,Notifications,,,ambas,app,
 perfil.notifications_on,Perfil y ajustes,Activados,On,,,ambas,app,

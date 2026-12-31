@@ -140,7 +140,7 @@
         '<div class="welcome__card"><span>Urbanismo</span><b>Onda verde de semáforos</b></div>' +
         '<div class="welcome__syn" data-art="sinapsis"></div>' +
         '<div class="welcome__card"><span>Software</span><b>Code review</b></div></div>' +
-      '<h1>Donde se encienden las ideas</h1>' +
+      '<h1>Donde tus ideas hacen gancho</h1>' +
       '<p>Guardá lo que te inspira. Cada mañana, dos de tus hallazgos de mundos distintos hacen gancho.</p></div>' +
       '<div class="footer-bar">' + primary('Empezar', 'start') + secondary('Crear cuenta o entrar', 'entry-account') + '</div>';
   }

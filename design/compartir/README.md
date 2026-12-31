@@ -41,7 +41,7 @@ PNG: abrir sin `zoom`, y en las DevTools del navegador, sobre `#card`, "Capture 
 | La horquilla | `Synapse(.lit, full: true)` (con `crow_world` dibuja `ForkHook`: dos ramitas que se juntan en un nudo, y del nudo se talla el gancho; un hallazgo es el mango, el otro se vuelve el gancho), 880 de ancho (≈ 293 de alto: el lienzo es 240 × 80), centrado. 96 abajo. El nudo en `spark`, sobre el negro de las ramitas, es el único rosa del gancho |
 | Título | Fraunces 104, `spark-hero` (SOFT 100, WONK 1), `neuron`, `lineSpacing(6)`, hasta 4 líneas, `minimumScaleFactor(0.6)` (no baja de 62,4). 48 abajo |
 | Cuerpo | Sistema 46 regular, `neuron` al 85%, `lineSpacing(12)`, hasta 7 líneas, `minimumScaleFactor(0.7)` (no baja de 32,2) |
-| Firma | `LumbreMark()` (el cuervo, con el ojo calado) de 96 de ancho · 24 · "Lumbre" Fraunces 72 (`title-1`) + punto `spark` de 18 (6 de separación, alineado a la línea de base) · `Spacer` · frase "Donde se encienden las ideas" 32 medium, `neuron` al 65%, alineada a la derecha |
+| Firma | `LumbreMark()` (el cuervo, con el ojo calado) de 96 de ancho · 24 · "Lumbre" Fraunces 72 (`title-1`) + punto `spark` de 18 (6 de separación, alineado a la línea de base) · `Spacer` · frase "Donde tus ideas hacen gancho" 32 medium, `neuron` al 65%, alineada a la derecha |
 | Accesibilidad | La vista previa en la hoja lleva `accessibilityLabel(spark.accessibilitySummary)`. El PNG no tiene texto alternativo |
 | Analytics | `share_card_created` (`mode`) al renderizar; `spark_shared` (`activity_type`) cuando el destino pide la imagen |
 
@@ -55,7 +55,7 @@ Rosa en la tarjeta: el nudo de la horquilla y el punto del wordmark. El punto es
 | Título largo (83 caracteres) | Título baja a ≈ 98 para entrar en 4 líneas. Como el bloque no entra en el alto, el cuerpo baja a ≈ 33 (×0,72) |
 | Cuerpo largo (≈ 420 caracteres) | Cuerpo baja a ≈ 34 (×0,74) para entrar en 7 líneas |
 | Nombres largos | Los títulos de los hallazgos se cortan en 3 líneas con "…"; las categorías largas ("Arquitectura y urbanismo") ocupan una línea entera |
-| Inglés | Igual que el corto; frase "Where ideas catch fire" (provisoria) |
+| Inglés | Igual que el corto; frase "Where your ideas find their hook" (provisoria) |
 
 En SwiftUI qué texto achica primero cuando el bloque no entra depende de la prioridad de layout. El mockup achica primero el cuerpo y después el título. **Propuesta:** dejarlo explícito con `.layoutPriority(1)` en el título.
 
@@ -75,7 +75,7 @@ Con la tarjeta actual, el título y el cuerpo quedan dentro de todas. La firma (
 
 1. **Margen de abajo de 340 en vez de 200**, para que la firma quede fuera de la barra de responder de Instagram. El bloque del gancho se recentra solo. Se ve en `tarjeta.html?propuesta=1&guias=ig`.
 2. **Categoría en una línea** (`.lineLimit(1)`): con categorías largas el título del hallazgo baja y desalinea las dos columnas.
-3. **Frase de la marca en dos líneas parejas** (`.frame(maxWidth: 300)`): hoy queda "Donde se encienden las / ideas", con una palabra sola abajo.
+3. **Frase de la marca en dos líneas parejas** (`.frame(maxWidth: 300)`): hoy queda "Donde tus ideas hacen / gancho", con una palabra sola abajo.
 4. **`layoutPriority(1)` en el título** (ver arriba).
 5. **Formato feed 1080 × 1350** como segunda opción en la hoja de compartir (no por defecto): márgenes 120 arriba, 112 abajo y 96 a los costados; fondo de 700; horquilla de 760; título 88 hasta 4 líneas; cuerpo 40 hasta 5 líneas. Sumar `format` (`story`, `feed`) a `share_card_created`.
 6. **Texto que acompaña la imagen** (provisorio): en los destinos que aceptan texto (WhatsApp, Mensajes, X, mail) sumar "Mi gancho de hoy en Lumbre: {title}" y un link a la landing con `utm_source=share_card`. Instagram y TikTok lo ignoran. Espera al dominio definitivo (H3); mientras tanto, solo la imagen. Cuando haya dominio, puede ir también en la firma, en 28 medium al 65%.
@@ -365,7 +365,7 @@ Los marcados "ya existe" se reusan tal cual del código actual. La hora sale con
 | `widget.a11y.revealed` | Gancho: {title}. {body} Combina {a}, de {catA}, con {b}, de {catB}. | Hook: {title}. {body} Combines {a}, from {catA}, with {b}, from {catB}. | VoiceOver y TalkBack · ya existe |
 | `widget.a11y.capture` | Capturar una idea | Capture an idea | Botón de captura · ya existe |
 | `control.capture.title` | Capturar idea | Capture idea | Control de iOS 18 (propuesta) |
-| `share.tagline` | Donde se encienden las ideas | Where ideas catch fire | Firma de la tarjeta · ya existe |
+| `share.tagline` | Donde tus ideas hacen gancho | Where your ideas find their hook | Firma de la tarjeta · ya existe |
 | `share.text` | Mi gancho de hoy en Lumbre: {title} | Today's hook from Lumbre: {title} | Texto que acompaña la imagen (provisorio) |
 | `share.button` | Compartir imagen | Share image | Hoja de la tarjeta · ya existe |
 | `share.sheet.title` | Tarjeta para compartir | Share card | Hoja de la tarjeta · ya existe |

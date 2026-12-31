@@ -32,7 +32,7 @@ struct WelcomeStepView: View {
                 }
 
                 VStack(alignment: .leading, spacing: Space.s3) {
-                    Text("Donde se encienden las ideas")
+                    Text("Donde tus ideas hacen gancho")
                         .lumbreDisplay(.title1)
                         .foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)

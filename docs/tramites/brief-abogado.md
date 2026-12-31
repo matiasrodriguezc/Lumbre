@@ -11,7 +11,7 @@ Para mandar junto con el primer contacto (H3, MAT-213 y MAT-295). Escrito para a
 - Titular: [persona humana o sociedad, según lo que defina el contador].
 - Mercado inicial: Argentina y LATAM hispanohablante; después Estados Unidos y España (inglés y español).
 - Lanzamiento estimado: iOS en [mes]; Android unos meses después.
-- Tagline: "Lumbre. Donde se encienden las ideas."
+- Tagline: "Lumbre. Donde tus ideas hacen gancho."
 
 ## 2. Búsqueda de marca
 

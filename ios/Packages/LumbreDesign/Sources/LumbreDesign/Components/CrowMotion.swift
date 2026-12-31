@@ -598,3 +598,68 @@ public struct SnappedTwig: View {
         .accessibilityHidden(true)
     }
 }
+
+// MARK: Cómo funciona (paso 95g)
+
+/// Los dibujos de las tarjetas de "Cómo funciona", para quien no sabe nada del cuervo. Cada uno se anima una vez al
+/// aparecer; con Reducir movimiento arranca en el cuadro final. Un solo rosa por dibujo: el ojo o el nudo.
+public struct HowItWorksArt: View {
+    public enum Scene: Sendable {
+        /// El cuervo llega volando y se posa en la rama de araucaria.
+        case crow
+        /// Los hallazgos son ramitas: se apilan de a una.
+        case twigs
+        /// Dos ramitas se juntan en el nudo y de ahí sale el gancho (Hunt y Gray 2004).
+        case fork
+        /// El cuervo guarda el gancho bajo la pata (Klump et al. 2015).
+        case keep
+    }
+
+    let scene: Scene
+
+    public init(_ scene: Scene) {
+        self.scene = scene
+    }
+
+    public var body: some View {
+        switch scene {
+        case .crow:
+            MotionClock(duration: CrowFlight.flightDuration, delay: 0.15) { t in
+                VStack(spacing: -16) {
+                    CrowFlight(t: t)
+                        .frame(width: 130)
+                    AraucariaBranch()
+                        .frame(width: 210)
+                }
+            }
+        case .twigs:
+            // Una pila prolija de ramitas acostadas, que caen de a una (la ramita "parada" va a 38° de su dibujo).
+            MotionClock(duration: 1.1, delay: 0.15) { t in
+                ZStack(alignment: .bottom) {
+                    ForEach(0..<5, id: \.self) { i in
+                        let drop = min(max((t - Double(i) * 0.2) / 0.25, 0), 1)
+                        let spread: [CGFloat] = [-34, 28, -14, 36, -26]
+                        let tilt: [Double] = [6, -8, 3, -5, 9]
+                        Twig()
+                            .frame(width: 96)
+                            .rotationEffect(.degrees(38 + tilt[i]))
+                            .offset(x: spread[i], y: -CGFloat(i) * 30 - (1 - drop) * 40)
+                            .opacity(drop)
+                    }
+                }
+                .frame(width: 220, height: 180, alignment: .bottom)
+            }
+        case .fork:
+            MotionClock(duration: 1.3, delay: 0.15) { t in
+                let approach = min(t / 0.6, 1)
+                ForkHook(approach: 1 - pow(1 - approach, 3),
+                         carve: t < 0.9 ? 0.6 : 1,
+                         knotOpacity: min(max((t - 0.7) / 0.4, 0), 1))
+                    .frame(width: 280)
+            }
+        case .keep:
+            CrowKeepsHook()
+                .frame(width: 190)
+        }
+    }
+}

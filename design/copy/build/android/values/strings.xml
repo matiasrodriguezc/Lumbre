@@ -102,8 +102,8 @@
     <string name="nav_profile">Perfil</string>
     <!-- Accesibilidad del splash. -->
     <string name="nav_loading">Lumbre, cargando</string>
-    <!-- Tagline de la marca. Bienvenida y tarjeta para compartir. -->
-    <string name="nav_tagline">Donde se encienden las ideas</string>
+    <!-- Tagline de la marca. Bienvenida y tarjeta para compartir. Cambió el 2026-12-31 (paso 95g): antes "Donde se encienden las ideas". -->
+    <string name="nav_tagline">Donde tus ideas hacen gancho</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_start">Empezar</string>
     <string name="onboarding_welcome_body">Guardá lo que te inspira. Cada mañana, dos de tus hallazgos de mundos distintos hacen gancho.</string>
@@ -121,6 +121,21 @@
     <string name="onboarding_consent_decline">No acepto</string>
     <!-- Accesibilidad de la barra de progreso. -->
     <string name="onboarding_progress">Paso %1$d de %2$d</string>
+    <string name="onboarding_story_skip">Saltar</string>
+    <string name="onboarding_story_next">Siguiente</string>
+    <!-- Accesibilidad de los puntos de las tarjetas de Cómo funciona. -->
+    <string name="onboarding_story_card_a11y">Tarjeta %1$d de %2$d</string>
+    <!-- Cómo funciona (paso 95g). Lo que se dice del cuervo sale de design/exploraciones/universo-cuervo/investigacion.md. -->
+    <string name="onboarding_story_crow_title">Conocé al cuervo</string>
+    <string name="onboarding_story_crow_body">En una isla del Pacífico, Nueva Caledonia, vive un cuervo que fabrica sus propias herramientas. Junta ramitas y les talla un gancho para sacar comida de los troncos.</string>
+    <string name="onboarding_story_twigs_title">Tus hallazgos son ramitas</string>
+    <string name="onboarding_story_twigs_body">Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu Colección están todas juntas.</string>
+    <string name="onboarding_story_fork_title">Dos ramitas, un gancho</string>
+    <!-- Hunt y Gray 2004. -->
+    <string name="onboarding_story_fork_body">El cuervo no talla el gancho de cualquier lado: lo saca del nudo donde se juntan dos ramitas. Lumbre hace lo mismo. Cada mañana junta dos hallazgos de mundos distintos y te muestra la idea que sale del cruce: tu gancho del día.</string>
+    <string name="onboarding_story_keep_title">Tu gancho, tu herramienta</string>
+    <!-- Klump et al. 2015. -->
+    <string name="onboarding_story_keep_body">Si un gancho te sirve, guardalo, como el cuervo que pisa su herramienta para no perderla. Después lo podés llevar a un Proyecto o planificar qué hacer con él.</string>
     <string name="onboarding_profile_title">¿Qué querés crear?</string>
     <string name="onboarding_profile_subtitle">Elegí hasta dos. Lo podés cambiar cuando quieras.</string>
     <string name="onboarding_seeds_title">Tus primeros hallazgos</string>
@@ -656,6 +671,8 @@
     <string name="perfil_subscription">Suscripción</string>
     <string name="perfil_pro_pitch">Hasta 10 ganchos por día, conceptualización automática y el planificador</string>
     <string name="perfil_your_spark">Tu gancho</string>
+    <!-- Abre las tarjetas de Cómo funciona (paso 95g). -->
+    <string name="perfil_how_it_works">Cómo funciona</string>
     <string name="perfil_your_spark_body">El gancho del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.</string>
     <string name="perfil_notifications">Avisos</string>
     <string name="perfil_notifications_on">Activados</string>

@@ -83,7 +83,7 @@
     <string name="nav_circuits">Projects</string>
     <string name="nav_profile">Profile</string>
     <string name="nav_loading">Lumbre, loading</string>
-    <string name="nav_tagline">Where ideas catch fire</string>
+    <string name="nav_tagline">Where your ideas find their hook</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_start">Get started</string>
     <string name="onboarding_welcome_body">Save what inspires you. Every morning, two of your discoveries from different worlds make a hook.</string>
@@ -100,6 +100,17 @@
     <string name="onboarding_consent_accept">I agree</string>
     <string name="onboarding_consent_decline">I don\'t agree</string>
     <string name="onboarding_progress">Step %1$d of %2$d</string>
+    <string name="onboarding_story_skip">Skip</string>
+    <string name="onboarding_story_next">Next</string>
+    <string name="onboarding_story_card_a11y">Card %1$d of %2$d</string>
+    <string name="onboarding_story_crow_title">Meet the crow</string>
+    <string name="onboarding_story_crow_body">On a Pacific island, New Caledonia, lives a crow that makes its own tools. It gathers twigs and carves a hook into them to pull food out of tree trunks.</string>
+    <string name="onboarding_story_twigs_title">Your discoveries are twigs</string>
+    <string name="onboarding_story_twigs_body">Everything you save in Lumbre is a discovery: a sentence, a link, a photo, something you saw. Each discovery is a twig, and your Collection keeps them all together.</string>
+    <string name="onboarding_story_fork_title">Two twigs, one hook</string>
+    <string name="onboarding_story_fork_body">The crow doesn\'t carve its hook just anywhere: it takes it from the knot where two twigs meet. Lumbre does the same. Every morning it brings together two discoveries from different worlds and shows you the idea that comes out of the cross: your hook of the day.</string>
+    <string name="onboarding_story_keep_title">Your hook, your tool</string>
+    <string name="onboarding_story_keep_body">If a hook works for you, save it, like the crow that keeps its tool under its foot so it won\'t lose it. Then you can take it to a Project or plan what to do with it.</string>
     <string name="onboarding_profile_title">What do you want to create?</string>
     <string name="onboarding_profile_subtitle">Pick up to two. You can change this anytime.</string>
     <string name="onboarding_seeds_title">Your first discoveries</string>
@@ -565,6 +576,7 @@
     <string name="perfil_subscription">Subscription</string>
     <string name="perfil_pro_pitch">Up to 10 hooks a day, automatic conceptualization and the planner</string>
     <string name="perfil_your_spark">Your hook</string>
+    <string name="perfil_how_it_works">How it works</string>
     <string name="perfil_your_spark_body">Your daily hook waits for you at this time. Your creative profile is the lens used to pick the ideas.</string>
     <string name="perfil_notifications">Notifications</string>
     <string name="perfil_notifications_on">On</string>

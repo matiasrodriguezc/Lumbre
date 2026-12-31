@@ -116,7 +116,7 @@ struct ShareCardView: View {
                         .frame(width: 18, height: 18)
                 }
                 Spacer(minLength: 0)
-                Text("Donde se encienden las ideas")
+                Text("Donde tus ideas hacen gancho")
                     .font(.system(size: 32, weight: .medium))
                     .foregroundStyle(Palette.neuron.opacity(0.65))
                     .multilineTextAlignment(.trailing)

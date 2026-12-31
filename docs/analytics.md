@@ -104,7 +104,7 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | Evento | Fuente | Propiedades | Cuándo |
 |---|---|---|---|
 | `onboarding_started` | A | — | Se muestra la bienvenida |
-| `onboarding_step_completed` | A | `step`: `welcome`, `profile`, `seeds`, `push`, `spark_hour` (este último solo si quiso el aviso; desde el 2026-10-18); `step_index` | Se avanza de paso |
+| `onboarding_step_completed` | A | `step`: `welcome`, `story` (solo con el flag `how_it_works`, desde el 2026-12-31), `profile`, `seeds`, `push`, `spark_hour` (este último solo si quiso el aviso; desde el 2026-10-18); `step_index` (con `story`, los pasos siguientes suben uno) | Se avanza de paso |
 | `seed_idea_added` | A | `index` (1–3), `input`: `text`, `voice` | Se carga una idea semilla |
 | `spark_hour_set` | A | `hour`, `is_default`, `context`: `onboarding`, `settings` | Se elige o cambia la hora |
 | `push_permission_prompted` | A | `context`: `onboarding`, `settings`, `today` | Se muestra el pedido previo con contexto |
@@ -115,6 +115,7 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `account_linked` | S | `method`: `apple`, `google`, `email`; `guest_age_days` | Un invitado crea su cuenta y conserva sus datos |
 | `signed_in` | A | `method` | Vuelve a entrar en un dispositivo |
 | `ai_consent_responded` | A | `granted` | Acepta o no que sus datos pasen por una IA de terceros (requisito de App Store) |
+| `how_it_works_closed` | A | `context` (`onboarding` o `profile`), `cards_seen`, `skipped` | Se cierran las tarjetas de Cómo funciona (paso 95g) |
 | `onboarding_completed` | A | `duration_s`, `profiles_count`, `seeds_count` | Termina el último paso |
 
 ### Captura
@@ -227,7 +228,7 @@ En la web el `distinct_id` es el id de la fila de la waitlist, nunca el email.
 
 ## 6. Nombres de pantalla
 
-`onboarding_welcome`, `onboarding_profile`, `onboarding_seeds`, `onboarding_spark_hour`, `onboarding_push`, `today`, `spark_detail`, `earn_extra`, `share_card`, `capture`, `capture_distilling`, `capture_review`, `vault`, `concept_detail`, `projects`, `project_detail`, `planner`, `paywall`, `profile`, `settings`, `subscription`, `privacy`.
+`onboarding_welcome`, `onboarding_story`, `how_it_works`, `onboarding_profile`, `onboarding_seeds`, `onboarding_spark_hour`, `onboarding_push`, `today`, `spark_detail`, `earn_extra`, `share_card`, `capture`, `capture_distilling`, `capture_review`, `vault`, `concept_detail`, `projects`, `project_detail`, `planner`, `paywall`, `profile`, `settings`, `subscription`, `privacy`.
 
 ## 7. Embudos y tableros
 

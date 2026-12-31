@@ -19,6 +19,7 @@ struct ProfileView: View {
     @State private var sparkTimeSave: Task<Void, Never>?
     @State private var pushStatus: UNAuthorizationStatus?
     @State private var isShowingAccount = false
+    @State private var isShowingHowItWorks = false
     @State private var isConfirmingSignOut = false
     @State private var isManagingSubscription = false
     @State private var isWorking = false
@@ -71,6 +72,9 @@ struct ProfileView: View {
             .onChange(of: theme) { _, _ in Analytics.track(.settingsChanged(setting: "theme")) }
             .sheet(isPresented: $isShowingAccount) {
                 CreateAccountSheet()
+            }
+            .sheet(isPresented: $isShowingHowItWorks) {
+                HowItWorksSheet()
             }
             .manageSubscriptionsSheet(isPresented: $isManagingSubscription)
             .confirmationDialog("¿Cerrar sesión?", isPresented: $isConfirmingSignOut, titleVisibility: .visible) {
@@ -169,6 +173,10 @@ struct ProfileView: View {
                                    value: profile.principles.isEmpty ? String(localized: "Sin escribir") : profile.principles.joined(separator: " · "))
                         .lineLimit(1)
                 }
+            }
+            if FeatureFlag.howItWorks.isEnabled {
+                Button("Cómo funciona") { isShowingHowItWorks = true }
+                    .foregroundStyle(Palette.ink)
             }
             DatePicker("Hora del gancho", selection: $sparkTime, displayedComponents: .hourAndMinute)
                 .onChange(of: sparkTime) { _, newValue in scheduleSparkTimeSave(newValue) }

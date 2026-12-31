@@ -18,6 +18,7 @@ struct OnboardingView: View {
                 .navigationDestination(for: OnboardingStep.self) { step in
                     switch step {
                     case .welcome: WelcomeStepView()
+                    case .story: StoryStepView()
                     case .profile: ProfileStepView()
                     case .seeds: SeedsStepView()
                     case .sparkHour: SparkHourStepView()
@@ -30,7 +31,9 @@ struct OnboardingView: View {
         .task {
             // `-mockGuest -open seeds`: arranca en ese paso, con los anteriores en la pila.
             if let raw = UserDefaults.standard.string(forKey: "open"), let step = OnboardingStep(rawValue: raw) {
-                model.path = OnboardingStep.allCases.filter { $0 != .welcome && $0.index <= step.index }
+                model.path = OnboardingStep.allCases.filter {
+                    $0 != .welcome && $0.index <= step.index && ($0 != .story || FeatureFlag.howItWorks.isEnabled)
+                }
             }
         }
         #endif
@@ -96,7 +99,7 @@ struct OnboardingProgress: View {
         }
         .padding(.top, Space.s2)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Paso \(step.index - 1) de \(steps.count)"))
+        .accessibilityLabel(Text("Paso \((steps.firstIndex(of: step) ?? 0) + 1) de \(steps.count)"))
     }
 }
 

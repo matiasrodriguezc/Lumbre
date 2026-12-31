@@ -1651,6 +1651,17 @@
         }
       }
     },
+    "Conocé al cuervo" : {
+      "comment" : "Cómo funciona (paso 95g). Lo que se dice del cuervo sale de design/exploraciones/universo-cuervo/investigacion.md. [onboarding.story.crow_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet the crow"
+          }
+        }
+      }
+    },
     "Contenido y escritura" : {
       "comment" : "[perfiles.content]",
       "localizations" : {
@@ -1915,6 +1926,17 @@
         }
       }
     },
+    "Cómo funciona" : {
+      "comment" : "Abre las tarjetas de Cómo funciona (paso 95g). [perfil.how_it_works]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How it works"
+          }
+        }
+      }
+    },
     "Cómo se ve si funciona por completo, sin presupuesto ni reglas. Y después, más grande." : {
       "comment" : "[planificador.room.dreamer_desc]",
       "localizations" : {
@@ -2047,13 +2069,13 @@
         }
       }
     },
-    "Donde se encienden las ideas" : {
-      "comment" : "Tagline de la marca. Bienvenida y tarjeta para compartir. [nav.tagline]",
+    "Donde tus ideas hacen gancho" : {
+      "comment" : "Tagline de la marca. Bienvenida y tarjeta para compartir. Cambió el 2026-12-31 (paso 95g): antes \"Donde se encienden las ideas\". [nav.tagline]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Where ideas catch fire"
+            "value" : "Where your ideas find their hook"
           }
         }
       }
@@ -2087,6 +2109,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Two or three sentences you use to decide whether an idea is worth it. The planner uses them to ask you questions, never to decide for you."
+          }
+        }
+      }
+    },
+    "Dos ramitas, un gancho" : {
+      "comment" : "[onboarding.story.fork_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two twigs, one hook"
           }
         }
       }
@@ -2344,6 +2377,17 @@
         }
       }
     },
+    "El cuervo no talla el gancho de cualquier lado: lo saca del nudo donde se juntan dos ramitas. Lumbre hace lo mismo. Cada mañana junta dos hallazgos de mundos distintos y te muestra la idea que sale del cruce: tu gancho del día." : {
+      "comment" : "Hunt y Gray 2004. [onboarding.story.fork_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The crow doesn't carve its hook just anywhere: it takes it from the knot where two twigs meet. Lumbre does the same. Every morning it brings together two discoveries from different worlds and shows you the idea that comes out of the cross: your hook of the day."
+          }
+        }
+      }
+    },
     "El dictado no está disponible" : {
       "comment" : "[capturar.dictate.unavailable]",
       "localizations" : {
@@ -2593,6 +2637,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Get started"
+          }
+        }
+      }
+    },
+    "En una isla del Pacífico, Nueva Caledonia, vive un cuervo que fabrica sus propias herramientas. Junta ramitas y les talla un gancho para sacar comida de los troncos." : {
+      "comment" : "[onboarding.story.crow_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On a Pacific island, New Caledonia, lives a crow that makes its own tools. It gathers twigs and carves a hook into them to pull food out of tree trunks."
           }
         }
       }
@@ -6348,6 +6403,17 @@
         }
       }
     },
+    "Saltar" : {
+      "comment" : "[onboarding.story.skip]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        }
+      }
+    },
     "Saltear por ahora" : {
       "comment" : "[onboarding.seeds.skip]",
       "localizations" : {
@@ -6537,6 +6603,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "When a PR gets approved fast, the same author’s next ones ride a “green wave”."
+          }
+        }
+      }
+    },
+    "Si un gancho te sirve, guardalo, como el cuervo que pisa su herramienta para no perderla. Después lo podés llevar a un Proyecto o planificar qué hacer con él." : {
+      "comment" : "Klump et al. 2015. [onboarding.story.keep_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If a hook works for you, save it, like the crow that keeps its tool under its foot so it won't lose it. Then you can take it to a Project or plan what to do with it."
+          }
+        }
+      }
+    },
+    "Siguiente" : {
+      "comment" : "[onboarding.story.next]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
           }
         }
       }
@@ -6768,6 +6856,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Also today"
+          }
+        }
+      }
+    },
+    "Tarjeta %lld de %lld" : {
+      "comment" : "Accesibilidad de los puntos de las tarjetas de Cómo funciona. [onboarding.story.card_a11y]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card %lld of %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tarjeta %1$lld de %2$lld"
           }
         }
       }
@@ -7318,6 +7423,17 @@
         }
       }
     },
+    "Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu Colección están todas juntas." : {
+      "comment" : "[onboarding.story.twigs_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything you save in Lumbre is a discovery: a sentence, a link, a photo, something you saw. Each discovery is a twig, and your Collection keeps them all together."
+          }
+        }
+      }
+    },
     "Todos" : {
       "comment" : "Chip de filtro: todas las categorías. [red.all]",
       "localizations" : {
@@ -7483,6 +7599,17 @@
         }
       }
     },
+    "Tu gancho, tu herramienta" : {
+      "comment" : "[onboarding.story.keep_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hook, your tool"
+          }
+        }
+      }
+    },
     "Tu opinión" : {
       "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.room.instinct]",
       "localizations" : {
@@ -7534,6 +7661,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your limits"
+          }
+        }
+      }
+    },
+    "Tus hallazgos son ramitas" : {
+      "comment" : "[onboarding.story.twigs_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your discoveries are twigs"
           }
         }
       }

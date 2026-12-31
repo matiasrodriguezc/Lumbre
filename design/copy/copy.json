@@ -109,7 +109,7 @@
         {"id": "nav.circuits", "es": "Proyectos", "en": "Projects", "note": "Pestaña y título: los proyectos (antes Circuitos)."},
         {"id": "nav.profile", "es": "Perfil", "en": "Profile"},
         {"id": "nav.loading", "es": "Lumbre, cargando", "en": "Lumbre, loading", "note": "Accesibilidad del splash."},
-        {"id": "nav.tagline", "es": "Donde se encienden las ideas", "en": "Where ideas catch fire", "note": "Tagline de la marca. Bienvenida y tarjeta para compartir."}
+        {"id": "nav.tagline", "es": "Donde tus ideas hacen gancho", "en": "Where your ideas find their hook", "note": "Tagline de la marca. Bienvenida y tarjeta para compartir. Cambió el 2026-12-31 (paso 95g): antes \"Donde se encienden las ideas\"."}
       ]
     },
     {
@@ -132,6 +132,17 @@
         {"id": "onboarding.consent.accept", "es": "Acepto", "en": "I agree"},
         {"id": "onboarding.consent.decline", "es": "No acepto", "en": "I don't agree"},
         {"id": "onboarding.progress", "es": "Paso %lld de %lld", "en": "Step %lld of %lld", "note": "Accesibilidad de la barra de progreso."},
+        {"id": "onboarding.story.skip", "es": "Saltar", "en": "Skip"},
+        {"id": "onboarding.story.next", "es": "Siguiente", "en": "Next"},
+        {"id": "onboarding.story.card_a11y", "es": "Tarjeta %lld de %lld", "en": "Card %lld of %lld", "note": "Accesibilidad de los puntos de las tarjetas de Cómo funciona."},
+        {"id": "onboarding.story.crow_title", "es": "Conocé al cuervo", "en": "Meet the crow", "note": "Cómo funciona (paso 95g). Lo que se dice del cuervo sale de design/exploraciones/universo-cuervo/investigacion.md."},
+        {"id": "onboarding.story.crow_body", "es": "En una isla del Pacífico, Nueva Caledonia, vive un cuervo que fabrica sus propias herramientas. Junta ramitas y les talla un gancho para sacar comida de los troncos.", "en": "On a Pacific island, New Caledonia, lives a crow that makes its own tools. It gathers twigs and carves a hook into them to pull food out of tree trunks."},
+        {"id": "onboarding.story.twigs_title", "es": "Tus hallazgos son ramitas", "en": "Your discoveries are twigs"},
+        {"id": "onboarding.story.twigs_body", "es": "Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu Colección están todas juntas.", "en": "Everything you save in Lumbre is a discovery: a sentence, a link, a photo, something you saw. Each discovery is a twig, and your Collection keeps them all together."},
+        {"id": "onboarding.story.fork_title", "es": "Dos ramitas, un gancho", "en": "Two twigs, one hook"},
+        {"id": "onboarding.story.fork_body", "es": "El cuervo no talla el gancho de cualquier lado: lo saca del nudo donde se juntan dos ramitas. Lumbre hace lo mismo. Cada mañana junta dos hallazgos de mundos distintos y te muestra la idea que sale del cruce: tu gancho del día.", "en": "The crow doesn't carve its hook just anywhere: it takes it from the knot where two twigs meet. Lumbre does the same. Every morning it brings together two discoveries from different worlds and shows you the idea that comes out of the cross: your hook of the day.", "note": "Hunt y Gray 2004."},
+        {"id": "onboarding.story.keep_title", "es": "Tu gancho, tu herramienta", "en": "Your hook, your tool"},
+        {"id": "onboarding.story.keep_body", "es": "Si un gancho te sirve, guardalo, como el cuervo que pisa su herramienta para no perderla. Después lo podés llevar a un Proyecto o planificar qué hacer con él.", "en": "If a hook works for you, save it, like the crow that keeps its tool under its foot so it won't lose it. Then you can take it to a Project or plan what to do with it.", "note": "Klump et al. 2015."},
         {"id": "onboarding.profile.title", "es": "¿Qué querés crear?", "en": "What do you want to create?"},
         {"id": "onboarding.profile.subtitle", "es": "Elegí hasta dos. Lo podés cambiar cuando quieras.", "en": "Pick up to two. You can change this anytime."},
         {"id": "onboarding.seeds.title", "es": "Tus primeros hallazgos", "en": "Your first discoveries"},
@@ -658,6 +669,7 @@
         {"id": "perfil.subscription", "es": "Suscripción", "en": "Subscription"},
         {"id": "perfil.pro_pitch", "es": "Hasta 10 ganchos por día, conceptualización automática y el planificador", "en": "Up to 10 hooks a day, automatic conceptualization and the planner"},
         {"id": "perfil.your_spark", "es": "Tu gancho", "en": "Your hook"},
+        {"id": "perfil.how_it_works", "es": "Cómo funciona", "en": "How it works", "note": "Abre las tarjetas de Cómo funciona (paso 95g)."},
         {"id": "perfil.your_spark_body", "es": "El gancho del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.", "en": "Your daily hook waits for you at this time. Your creative profile is the lens used to pick the ideas."},
         {"id": "perfil.notifications", "es": "Avisos", "en": "Notifications"},
         {"id": "perfil.notifications_on", "es": "Activados", "en": "On"},

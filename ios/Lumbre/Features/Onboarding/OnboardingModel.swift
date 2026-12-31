@@ -4,12 +4,13 @@ import Observation
 
 /// Pasos del onboarding, en orden. El `rawValue` es el `step` de `onboarding_step_completed`.
 /// Primero se pregunta si quiere el aviso y, solo si dice que sí, a qué hora (decidido el 2026-10-18).
+/// `story` es "Cómo funciona" (paso 95g): solo con el flag `how_it_works`.
 enum OnboardingStep: String, CaseIterable, Hashable {
-    case welcome, profile, seeds
+    case welcome, story, profile, seeds
     case push
     case sparkHour = "spark_hour"
 
-    /// 1 a 5.
+    /// 1 a 6.
     var index: Int { (Self.allCases.firstIndex(of: self) ?? 0) + 1 }
     /// Nombre de pantalla de `docs/analytics.md` §6.
     var screenName: String { "onboarding_\(rawValue)" }
@@ -71,7 +72,7 @@ final class OnboardingModel {
     /// Registra el paso terminado y pasa al siguiente.
     func complete(_ step: OnboardingStep) {
         Analytics.track(.onboardingStepCompleted(step: step.rawValue, index: step.index))
-        let all = OnboardingStep.allCases
+        let all = OnboardingStep.allCases.filter { $0 != .story || FeatureFlag.howItWorks.isEnabled }
         guard let position = all.firstIndex(of: step), position + 1 < all.count else { return }
         path.append(all[position + 1])
     }
