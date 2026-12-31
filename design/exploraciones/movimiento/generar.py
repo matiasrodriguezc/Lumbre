@@ -227,7 +227,7 @@ GROUPS = [
         ("hour", "Elegir la hora", "El contador dormido se despierta a la hora que elegiste.", "400 ms", "Ninguno", None),
         ("error", "Error de carga", "Las ramitas partidas y el cuervo que las mira.", "600 ms", "Ninguno", None),
         ("back-online", "Volvió la conexión", "Las dos mitades de la ramita se juntan.", "350 ms", "Ninguno", None),
-        ("tabs", "Pestañas", "Al tocar una pestaña: Hoy parpadea, Colección acomoda las ramitas, Proyectos sube un escalón.", "250 ms", "Selección (ya está)", None),
+        ("tabs", "Pestañas", "Sin gesto (decidido el 2026-12-31): la barra de pestañas es del sistema y no se toca. Quedan los íconos del cuervo, quietos.", "—", "Selección (ya está)", None),
     ]),
 ]
 
