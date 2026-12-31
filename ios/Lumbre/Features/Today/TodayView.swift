@@ -4,8 +4,8 @@ import SwiftUI
 
 /// Hoy: el contador, la chispa del día con su reveal, las extras y las anteriores.
 struct TodayView: View {
-    @Environment(\.api) private var api
-    @Environment(AppModel.self) private var appModel
+    @Environment(\.api) var api
+    @Environment(AppModel.self) var appModel
     @Environment(\.dataVersion) private var dataVersion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Sin un "Acepto" no se pide `/today`: generaría la chispa con IA.
@@ -14,27 +14,27 @@ struct TodayView: View {
     /// Anteriores va en el camino como un valor más: si fuera un link con vista, al abrir un gancho desde ahí el
     /// camino se rearmaba sin esa pantalla y el gancho no se abría.
     private enum TodayScreen: Hashable { case previous }
-    @State private var today: TodayState?
-    @State private var recent: [Spark] = []
+    @State var today: TodayState?
+    @State var recent: [Spark] = []
     @State private var loadError: Error?
     /// Chispa protagonista: la diaria, o la extra recién pedida.
-    @State private var heroID: Spark.ID?
+    @State var heroID: Spark.ID?
     /// De dónde se llegó a cada chispa por encender (push o widget), para `spark_revealed.entry`.
     @State private var revealEntries: [Spark.ID: String] = [:]
-    @State private var isRequestingExtra = false
-    @State private var extraError: String?
+    @State var isRequestingExtra = false
+    @State var extraError: String?
     /// Ganchos pedidos con la segunda chance (paso 104) en esta sesión.
-    @State private var trackedEmptyReason: String?
+    @State var trackedEmptyReason: String?
     /// Temas puente (Pro, flag `bridge_topics`): solo cuando quedan pocos pares buenos.
-    @State private var bridge: BridgeTopics?
-    @State private var trackedBridge: BridgeTopics.ID?
+    @State var bridge: BridgeTopics?
+    @State var trackedBridge: BridgeTopics.ID?
     /// Resumen semanal y seguimiento de ideas con plan (flag `weekly_summary`).
-    @State private var weekly: WeeklySummary?
-    @State private var followup: IdeaFollowup?
+    @State var weekly: WeeklySummary?
+    @State var followup: IdeaFollowup?
     /// Volver sin culpa: las chispas del repaso quedan fijas desde que aparece, para que al dejar pasar una no entre
     /// otra más vieja y el repaso termine. Las que no entraron siguen en Anteriores.
     @State private var catchUpIDs: [Spark.ID]?
-    @State private var visits = 0
+    @State var visits = 0
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -285,185 +285,6 @@ struct TodayView: View {
         }
     }
 
-    // MARK: Avisos y vacíos
-
-    @ViewBuilder
-    private var bridgeCard: some View {
-        if let bridge {
-            BridgeTopicsCard(bridge: bridge, screen: "today")
-                .onAppear { BridgeTopicsCard.trackShown(bridge, screen: "today", alreadyTracked: &trackedBridge) }
-        }
-    }
-
-    /// Pocos pares buenos: la diaria no salió con material suficiente o quedan menos de 7 días de pares.
-    private static func fewGoodPairs(_ today: TodayState) -> Bool {
-        today.needsMoreConcepts || (today.spark == nil && today.conceptCount >= 4)
-    }
-
-    /// Los temas puente solo se piden cuando hacen falta; el servidor llama a la IA una vez por semana como mucho.
-    private func loadBridge(_ today: TodayState) async {
-        guard FeatureFlag.bridgeTopics.isEnabled, appModel.isPro, Self.fewGoodPairs(today) else {
-            bridge = nil
-            return
-        }
-        do {
-            bridge = try await api.bridgeTopics()
-        } catch is CancellationError {
-            return
-        } catch {
-            bridge = nil
-        }
-    }
-
-    /// El resumen de la semana y la pregunta de seguimiento vencida. Si fallan, Hoy sigue sin ellos.
-    private func loadWeekly() async {
-        guard FeatureFlag.weeklySummary.isEnabled else {
-            weekly = nil
-            followup = nil
-            return
-        }
-        async let summary = try? api.weeklySummary()
-        async let pending = try? api.pendingFollowup()
-        let (loadedSummary, loadedFollowup) = await (summary, pending)
-        weekly = loadedSummary ?? nil
-        followup = loadedFollowup ?? nil
-    }
-
-    private func needsMoreNotice(showsCapture: Bool) -> some View {
-        HStack(alignment: .top, spacing: Space.s3) {
-            BrandIcon(.twig)
-                .foregroundStyle(Palette.infoText)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Space.s2) {
-                Text("Te quedan pocas combinaciones nuevas")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Palette.ink)
-                Text("Guardá algunos hallazgos más para que los ganchos sigan sorprendiendo.")
-                    .font(.footnote)
-                    .foregroundStyle(Palette.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-                if showsCapture {
-                    Button("Capturar hallazgos") { appModel.presentCapture(entry: "earn_extra") }
-                        .buttonStyle(.lumbre(.secondary))
-                }
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(Space.s4)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-    }
-
-    /// Segunda chance (paso 104): el primer gancho no sirvió y quedan reintentos sin cupo.
-    private func retryState(retries: Int) -> some View {
-        VStack(spacing: Space.s3) {
-            // El cuervo no se va: el gancho que no sirvió queda tirado al pie y vuelve a otra horquilla.
-            CrowTriesAgain()
-                .frame(maxWidth: 360)
-                .frame(maxWidth: .infinity)
-                .padding(.bottom, Space.s4)
-                .id(visits)
-            Text("Probemos con otro")
-                .font(.headline)
-                .foregroundStyle(Palette.ink)
-            Group {
-                if retries >= 2 {
-                    Text("Tu primer gancho no te sirvió. Te hacemos otro, sin gastar el del día.")
-                } else {
-                    Text("Este tampoco. Va uno más, también sin gastar el del día.")
-                }
-            }
-            .font(.callout)
-            .foregroundStyle(Palette.inkMuted)
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
-            Button(action: requestRetry) {
-                HStack(spacing: Space.s2) {
-                    if isRequestingExtra {
-                        CrowLoader(width: 30, ink: Palette.onAccent)
-                    } else {
-                        HookGlyph().frame(width: 30).rotationEffect(.degrees(-30))
-                    }
-                    Text(isRequestingExtra ? "Haciendo gancho…" : "Hacé otro gancho")
-                }
-            }
-            .buttonStyle(.lumbre(.primary, fullWidth: true))
-            .disabled(isRequestingExtra)
-            .padding(.top, Space.s4)
-            if let extraError {
-                ActionNotice(text: "\(extraError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
-            }
-        }
-        // Aire bajo el título de Hoy: pegado se leía encimado.
-        .padding(.top, Space.s6)
-        .onAppear { trackEmpty("first_retry") }
-    }
-
-    private func requestRetry() {
-        guard !isRequestingExtra else { return }
-        guard AIConsent.isGranted else {
-            appModel.presentAIConsent()
-            return
-        }
-        isRequestingExtra = true
-        extraError = nil
-        Analytics.track(.sparkExtraRequested(mode: .extra, source: "first_retry"))
-        Task {
-            defer { isRequestingExtra = false }
-            do {
-                let spark = try await api.requestFirstSparkRetry()
-                if let today {
-                    self.today = TodayState(spark: today.spark, quota: today.quota, extras: [spark] + today.extras, runwayDays: today.runwayDays,
-                                            conceptCount: today.conceptCount, firstRetries: max(0, today.firstRetries - 1))
-                }
-                heroID = spark.id
-                appModel.dataChanged()
-            } catch {
-                extraError = error.localizedDescription
-            }
-        }
-    }
-
-    private func usedState(_ spark: Spark, quota: SparkQuota) -> some View {
-        VStack(alignment: .leading, spacing: Space.s3) {
-            Text("Ya usaste el gancho de hoy")
-                .lumbreSectionTitle()
-                .foregroundStyle(Palette.ink)
-            NavigationLink(value: SparkRoute.detail(spark.id)) {
-                SparkRow(spark: spark)
-            }
-            .buttonStyle(.plain)
-        }
-        .onAppear { trackEmpty("used_today") }
-    }
-
-    @ViewBuilder
-    private func emptyState(_ today: TodayState) -> some View {
-        let fewConcepts = today.hasTooFewConcepts
-        ContentUnavailableView {
-            EmptyStateLabel(fewConcepts ? "Todavía no hay material para conectar" : "Hoy no encontramos un buen par", systemImage: "sparkles",
-                            illustration: fewConcepts ? .emptyVault : .beforeSpark)
-        } description: {
-            if fewConcepts && recent.isEmpty {
-                Text("Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre hace tu primer gancho.")
-            } else if fewConcepts {
-                // Ya tuvo chispas: no es la primera.
-                Text("Guardá algunos hallazgos más, de temas distintos, para que Lumbre haga el próximo gancho.")
-            } else {
-                Text("Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan los mejores ganchos.")
-            }
-        } actions: {
-            Button("Capturar hallazgos") { appModel.presentCapture(entry: "earn_extra") }
-                .buttonStyle(.lumbre(.secondary))
-        }
-        .onAppear { trackEmpty(fewConcepts ? "few_concepts" : "no_candidates") }
-    }
-
-    private func trackEmpty(_ reason: String) {
-        guard trackedEmptyReason != reason else { return }
-        trackedEmptyReason = reason
-        Analytics.track(.sparkEmptyStateShown(reason: reason))
-    }
-
     // MARK: Listas
 
     /// `leaf`: para Anteriores, la hoja de pandano con un negativo por cada gancho ya hecho (paso 95d).
@@ -587,50 +408,6 @@ struct TodayView: View {
     }
 }
 
-/// Fila de una chispa en las listas (Hoy, proyectos).
-struct SparkRow: View {
-    let spark: Spark
-    /// Dentro de un proyecto no repite dónde está guardada: muestra la fecha.
-    var showsProject = true
-
-    /// Un nodo de la rama: el gancho por hacer es el contador del cuervo; los hechos, plumas (grises si no sirvieron).
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(spark.isPending ? String(localized: "Gancho por hacer") : spark.title)
-                .font(.headline)
-                .foregroundStyle(spark.status == .discarded ? Palette.inkMuted : Palette.ink)
-                .multilineTextAlignment(.leading)
-            subtitle
-                .font(.footnote)
-                .foregroundStyle(Palette.inkMuted)
-        }
-        .padding(.vertical, Space.s2)
-        .axonRow(spacing: 0) {
-            if spark.isPending {
-                MiniNeuron(isLit: true)
-            } else {
-                // Paso 95i: cada gancho de la lista es una pluma; la que no sirvió queda gris.
-                Feather(color: spark.status == .discarded ? Palette.borderStrong : Palette.ink)
-                    .frame(width: 30)
-                    .rotationEffect(.degrees(-62))
-                    .background(Circle().fill(Palette.bg).frame(width: 14, height: 14))
-            }
-        }
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-    }
-
-    private var subtitle: some View {
-        Group {
-            if showsProject || spark.status != .saved {
-                spark.statusLine
-            } else {
-                Text(spark.scheduledFor ?? spark.createdAt, format: .relative(presentation: .named))
-            }
-        }
-    }
-}
-
 #if DEBUG
 #Preview {
     TodayView()
@@ -641,7 +418,7 @@ struct SparkRow: View {
 
 /// "Probemos con otro" (paso 104): la misma escena de Hoy, el cuervo que llega a una horquilla. Así el segundo
 /// intento sigue en el mismo lugar del cuento.
-private struct CrowTriesAgain: View {
+struct CrowTriesAgain: View {
     var body: some View {
         CrowArrivesAtFork()
             .accessibilityElement()
