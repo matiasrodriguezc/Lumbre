@@ -24,6 +24,8 @@ struct SparkActions: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.crowMotion) private var crowMotion
+    @Environment(\.crowWorld) private var crowWorld
+    @Environment(\.quietScreens) private var quietScreens
     @Environment(\.crowCraft) private var crowCraft
     @State private var isChoosingProject = false
     @State private var isAskingFeedback = false
@@ -41,7 +43,13 @@ struct SparkActions: View {
 
     var body: some View {
         VStack(spacing: Space.s2) {
-            if showsButtons { buttons }
+            if showsButtons {
+                if crowWorld && quietScreens && FeatureFlag.editorialActions.isEnabled {
+                    editorialButtons
+                } else {
+                    buttons
+                }
+            }
             if let notice {
                 noticeView(notice)
             }
@@ -170,33 +178,109 @@ struct SparkActions: View {
         .disabled(isSaving)
     }
 
-    @ViewBuilder
     private func planButton(_ role: LumbreButtonStyle.Variant) -> some View {
+        planControl {
+            Label { Text("Planificar") } icon: { BrandIcon(.feather, system: "text.bubble") }
+        }
+        .buttonStyle(.lumbre(role, fullWidth: true))
+    }
+
+    /// Abrir el planificador, con la etiqueta que lleve cada estilo de botón.
+    @ViewBuilder
+    private func planControl(@ViewBuilder label: () -> some View) -> some View {
         // Pro, o free con la prueba del planificador (paso 103): el planificador decide si la prueba alcanza esta chispa.
         let canOpen = appModel.isPro || (!appModel.isGuest && FeatureFlag.freePlannerTrial.isEnabled)
         if canOpen, let onPlan {
-            Button(action: onPlan) {
-                Label { Text("Planificar") } icon: { BrandIcon(.feather, system: "text.bubble") }
-            }
-            .buttonStyle(.lumbre(role, fullWidth: true))
+            Button(action: onPlan, label: label)
         } else if canOpen {
-            NavigationLink(value: SparkRoute.planner(spark.id, entry: "spark_detail")) {
-                Label { Text("Planificar") } icon: { BrandIcon(.feather, system: "text.bubble") }
-            }
-            .buttonStyle(.lumbre(role, fullWidth: true))
+            NavigationLink(value: SparkRoute.planner(spark.id, entry: "spark_detail"), label: label)
         } else {
-            Button {
+            Button(action: {
                 Analytics.track(.plannerOpened(entry: "spark_detail"))
                 appModel.presentPaywall(trigger: "planner")
-            } label: {
-                Label { Text("Planificar") } icon: { BrandIcon(.feather, system: "text.bubble") }
+            }, label: label)
+        }
+    }
+
+    // MARK: Editorial (paso 95k)
+
+    /// La misma jerarquía que `buttons`, en clave editorial: la acción principal como un titular en serif entre dos
+    /// filetes, sin caja, y lo demás en versalitas chicas separadas por puntos, como el pie de una revista.
+    private var editorialButtons: some View {
+        VStack(alignment: .leading, spacing: Space.s4) {
+            if spark.status == .saved { savedLine }
+            if spark.status == .saved && FeatureFlag.planner.isEnabled {
+                planControl { EditorialMainLabel(text: "Planificar", icon: .feather, system: "text.bubble") }
+                    .buttonStyle(EditorialMainStyle())
+            } else if spark.status != .saved {
+                Button {
+                    if FeatureFlag.projects.isEnabled {
+                        isChoosingProject = true
+                    } else {
+                        saveWithoutProject()
+                    }
+                } label: {
+                    EditorialMainLabel(text: "Guardar idea", icon: .hook, system: "bookmark")
+                }
+                .buttonStyle(EditorialMainStyle())
+                .disabled(isSaving)
             }
-            .buttonStyle(.lumbre(role, fullWidth: true))
+            editorialLinks
+        }
+    }
+
+    private var editorialLinks: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.s3))
+            : AnyLayout(HStackLayout(spacing: Space.s3))
+        return layout {
+            if spark.status != .saved && FeatureFlag.planner.isEnabled {
+                planControl { EditorialLinkLabel(text: "Planificar", icon: .feather, system: "text.bubble") }
+                    .buttonStyle(.plain)
+                editorialDot
+            }
+            if FeatureFlag.shareCard.isEnabled {
+                Button {
+                    isSharing = true
+                } label: {
+                    EditorialLinkLabel(text: "Compartir", icon: .pass, system: "square.and.arrow.up")
+                }
+                .buttonStyle(.plain)
+                editorialDot
+            }
+            Menu {
+                moreItems
+            } label: {
+                EditorialLinkLabel(text: "Más", icon: .sprig, system: "ellipsis")
+            }
+            .accessibilityLabel("Más acciones")
+            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+        }
+        .foregroundStyle(Palette.ink)
+    }
+
+    @ViewBuilder
+    private var editorialDot: some View {
+        if !dynamicTypeSize.isAccessibilitySize {
+            Text("·").foregroundStyle(Palette.inkMuted).accessibilityHidden(true)
         }
     }
 
     private var moreMenu: some View {
         Menu {
+            moreItems
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Palette.ink)
+                .frame(width: 48, height: 48)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel("Más acciones")
+    }
+
+    @ViewBuilder
+    private var moreItems: some View {
             if showsExport {
                 ShareLink(item: MarkdownDocument.spark(spark), preview: SharePreview(spark.title)) {
                     Label("Exportar a Markdown", systemImage: "doc.text")
@@ -214,14 +298,6 @@ struct SparkActions: View {
             } label: {
                 Label("Reportar", systemImage: "flag")
             }
-        } label: {
-            Image(systemName: "ellipsis")
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Palette.ink)
-                .frame(width: 48, height: 48)
-                .contentShape(Rectangle())
-        }
-        .accessibilityLabel("Más acciones")
     }
 
     @ViewBuilder
@@ -298,7 +374,8 @@ struct SparkActions: View {
         case .failed: self.notice = notice; return
         }
         let wait = (closingSheet ? 450 : 150) + (activeRequest != nil ? 250 : 0)
-        appModel.showToast(message, art: art, after: .milliseconds(wait))
+        // Un poco más largo que el de Capturar: el cuervo baja, se posa y se queda a la vista.
+        appModel.showToast(message, art: art, after: .milliseconds(wait), for: .milliseconds(2400))
     }
 
     private func saveWithoutProject() {
@@ -486,5 +563,63 @@ private struct SadCrow: View {
                     withAnimation(.easeInOut(duration: 0.7)) { droop = 1 }
                 }
             }
+    }
+}
+
+/// La acción principal editorial: el ícono, el texto en serif y la flecha, entre dos filetes en tinta.
+private struct EditorialMainLabel: View {
+    let text: LocalizedStringKey
+    let icon: BrandIcon.Kind
+    let system: String
+
+    var body: some View {
+        HStack(spacing: Space.s3) {
+            BrandIcon(icon, system: system)
+            // Excepción a "Fraunces nunca en botones", elegida en el paso 95k: el titular es la acción.
+            Text(text)
+                .lumbreDisplay(.title2)
+            Spacer(minLength: Space.s3)
+            Text("→")
+                .lumbreDisplay(.title2)
+                .accessibilityHidden(true)
+        }
+        .foregroundStyle(Palette.ink)
+        .padding(.vertical, Space.s4)
+        .frame(maxWidth: .infinity)
+        .overlay(alignment: .top) { Rectangle().fill(Palette.ink).frame(height: 1) }
+        .overlay(alignment: .bottom) { Rectangle().fill(Palette.ink).frame(height: 1) }
+        .contentShape(Rectangle())
+    }
+}
+
+/// Lo demás: versalitas chicas con su pieza del cuervo.
+private struct EditorialLinkLabel: View {
+    let text: LocalizedStringKey
+    let icon: BrandIcon.Kind
+    let system: String
+
+    var body: some View {
+        HStack(spacing: Space.s2) {
+            BrandIcon(icon, system: system)
+                .scaleEffect(0.8)
+            Text(text)
+                .font(.caption.weight(.semibold))
+                .tracking(1.2)
+                .textCase(.uppercase)
+        }
+        .foregroundStyle(Palette.ink)
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+    }
+}
+
+/// Sin caja: al apretar, el titular baja un poco la opacidad.
+private struct EditorialMainStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.55 : (isEnabled ? 1 : 0.4))
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }

@@ -315,7 +315,13 @@ private struct MainTabsView: View {
                 Tab(value: .vault) { VaultView() } label: { tabLabel(.vault) }
                 Tab(value: .projects) { ProjectsView() } label: { tabLabel(.projects) }
                 Tab(value: .profile) { ProfileView() } label: { tabLabel(.profile) }
-                Tab(value: .capture, role: .search) { Color.clear } label: { tabLabel(.capture) }
+                // Capturar se distingue de las otras: la pluma calada en un círculo lleno, para que se note que es la de
+                // escribir (paso 95k). El rol `.search` la deja última, donde el sistema pone la acción principal.
+                if crowWorld && FeatureFlag.quietScreens.isEnabled {
+                    Tab("Capturar", image: "tab-pluma-circulo", value: .capture, role: .search) { Color.clear }
+                } else {
+                    Tab(value: .capture, role: .search) { Color.clear } label: { tabLabel(.capture) }
+                }
             }
             .modifier(MinimizeTabBarOnScroll())
         } else {
@@ -355,7 +361,7 @@ extension MainTabsView {
             }
         case .capture:
             if quiet {
-                Label { Text("Capturar") } icon: { Image("tab-pluma") }
+                Label { Text("Capturar") } icon: { Image("tab-pluma-circulo") }
             } else {
                 Label("Capturar", systemImage: "plus")
             }

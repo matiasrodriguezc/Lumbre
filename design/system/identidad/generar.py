@@ -542,9 +542,14 @@ def tab_icons():
     escalonada = place(stepped_tool(), -45, 0, 0)
     # Paso 95h (pantallas más simples): la pluma para Capturar; Hoy pasa a ser el gancho y Perfil la cabeza del cuervo.
     pluma = place(organic([feather()], 0.3, 0.05), -45, 0, 0)
+    # Capturar en su propio círculo: un disco lleno con la pluma calada, para que se note que es el de escribir.
+    minx, miny, maxx, maxy = pluma.bounds
+    k = 60 / max(maxx - minx, maxy - miny)
+    pluma_chica = affine_transform(pluma, [k, 0, 0, k, 50 - k * (minx + maxx) / 2, 50 - k * (miny + maxy) / 2])
+    pluma_circulo = Point(50, 50).buffer(50, 64).difference(pluma_chica.buffer(1.5, 8))
     return {"tab-hoy": hoy, "tab-red": red, "tab-circuitos": circuito,
             "tab-cuervo": cabeza, "tab-ramitas": ramitas, "tab-gancho": gancho, "tab-escalonada": escalonada,
-            "tab-pluma": pluma}
+            "tab-pluma": pluma, "tab-pluma-circulo": pluma_circulo}
 
 
 def export_tab_icons():

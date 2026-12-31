@@ -20,6 +20,10 @@ public struct BrandIcon: View {
         case crow
         /// La hoja de pandano: la semana, lo que ya hiciste.
         case leaf
+        /// Pasar la ramita: compartir (paso 95k).
+        case pass
+        /// Una ramita con brotes: más acciones, en vez de los tres puntos (paso 95k).
+        case sprig
     }
 
     let kind: Kind
@@ -35,7 +39,12 @@ public struct BrandIcon: View {
     }
 
     public var body: some View {
-        if crowWorld && quietScreens {
+        if crowWorld && quietScreens, kind == .pass || kind == .sprig {
+            Self.strokes(kind)
+                .stroke(.foreground, style: StrokeStyle(lineWidth: size * 0.1, lineCap: .round, lineJoin: .round))
+                .frame(width: size, height: size)
+                .accessibilityHidden(true)
+        } else if crowWorld && quietScreens {
             let art = Self.art(kind)
             // Las piezas largas (gancho, pluma, hoja) van en diagonal, como en las pestañas, para llenar el cuadrado.
             let diagonal = kind == .hook || kind == .feather || kind == .leaf
@@ -54,10 +63,36 @@ public struct BrandIcon: View {
     private static func art(_ kind: Kind) -> NeuralArt {
         switch kind {
         case .hook: NeuralArt.forkTool
-        case .twig: NeuralArt.twig
+        case .twig, .pass, .sprig: NeuralArt.twig
         case .feather: NeuralArt.feather
         case .crow: NeuralArt.crowHead
         case .leaf: NeuralArt.pandanusLeaf
+        }
+    }
+
+    /// Las dos piezas de línea, en un lienzo de 24: la ramita que se pasa (con la flecha hacia adelante) y la ramita
+    /// con dos brotes.
+    private static func strokes(_ kind: Kind) -> some Shape {
+        UnitStrokes(segments: kind == .pass
+            ? [[(3, 18), (17, 11)], [(8, 15.5), (9.2, 12.4)], [(14.5, 6.5), (20.5, 9.6), (17.4, 15.2)]]
+            : [[(2, 14), (22, 11)], [(8, 13.1), (10, 8.4)], [(15, 12.05), (17.6, 16.6)], [(19.2, 11.4), (21, 8.2)]])
+    }
+}
+
+/// Trazos en un lienzo de 24 × 24 que se escalan al tamaño del ícono.
+private struct UnitStrokes: Shape {
+    let segments: [[(Double, Double)]]
+
+    func path(in rect: CGRect) -> Path {
+        let k = min(rect.width, rect.height) / 24
+        return Path { path in
+            for segment in segments {
+                guard let first = segment.first else { continue }
+                path.move(to: CGPoint(x: rect.minX + first.0 * k, y: rect.minY + first.1 * k))
+                for point in segment.dropFirst() {
+                    path.addLine(to: CGPoint(x: rect.minX + point.0 * k, y: rect.minY + point.1 * k))
+                }
+            }
         }
     }
 }
@@ -69,6 +104,8 @@ public struct BrandIcon: View {
         BrandIcon(.feather, system: "text.bubble")
         BrandIcon(.crow, system: "wand.and.sparkles")
         BrandIcon(.leaf, system: "calendar")
+        BrandIcon(.pass, system: "square.and.arrow.up")
+        BrandIcon(.sprig, system: "ellipsis")
     }
     .environment(\.quietScreens, true)
     .padding()

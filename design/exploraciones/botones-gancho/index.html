@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Botones del gancho · opciones</title>
+<style>
+:root{--bg:#E3E3DF;--surface:#ECECE9;--alt:#D5D5D0;--ink:#0E0E10;--muted:#5A5A5E;--border:#C6C6C0;--spark:#FF3EA5;--bone:#F2F2EF}
+*{box-sizing:border-box}body{margin:0;background:#D9D9D4;color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif;padding:36px}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600}h1{margin:0 0 6px}.intro{max-width:900px;color:var(--muted);margin:0 0 26px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.col{width:360px}.col h2{font-size:20px;margin:0 0 4px}.col p.note{font-size:13px;color:var(--muted);margin:0 0 12px;min-height:56px}
+.phone{background:var(--bg);border-radius:34px;padding:26px 22px 30px;border:1px solid var(--border);position:relative;overflow:hidden}
+.pair{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.pair b{display:block;color:var(--ink);font-size:17px;font-weight:600;line-height:1.2;margin-top:2px}
+.pair div:last-child{text-align:right}
+.hook{display:block;margin:18px auto 14px}
+.title{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:30px;line-height:1.08;margin:0 0 10px}
+.body{font-size:15px;margin:0 0 22px}
+.ic{width:20px;height:20px;flex:none}
+/* A · editorial */
+.a-main{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600}
+.a-main span{display:flex;align-items:center;gap:12px}
+.a-links{display:flex;justify-content:space-between;margin-top:14px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.a-links span{display:flex;align-items:center;gap:7px}.a-links i{font-style:normal;color:var(--muted)}
+/* B · fichas */
+.b-row{display:flex;justify-content:center;align-items:flex-start;gap:30px;margin-top:4px}
+.b-item{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.b-c{width:58px;height:58px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center}
+.b-c.main{width:72px;height:72px;background:var(--ink);border:none}.b-item.main{color:var(--ink);font-weight:600}
+.b-more{text-align:center;margin-top:16px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+/* C · libreta */
+.c-r{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid var(--border)}
+.c-r:first-child{border-top:1px solid var(--border)}
+.c-r b{font-weight:600;font-size:16px;display:block}.c-r small{color:var(--muted);font-size:12.5px}
+.c-r .arrow{margin-left:auto;color:var(--muted);font-size:18px}
+.c-r.main b{font-family:Fraunces,Georgia,serif;font-size:19px}
+.decision{max-width:900px;margin-top:30px;font-size:14px;color:var(--muted)}
+</style></head><body>
+<h1>Botones del gancho</h1>
+<p class="intro">Hoy: botón negro de ancho completo, dos píldoras con borde y los tres puntos del sistema. Se ven como cualquier app. Tres opciones con el mismo contenido. En ninguna los botones usan rosa: el rosa queda en el nudo.</p>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="hook" viewBox="0 0 24 24"><path d="M4 21 L16.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M16.5 6.5 Q19.5 3 17.5 2.5 Q15.6 2.2 15.2 4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="feather" viewBox="0 0 24 24"><path d="M4 21 C8 15 12 10 20 3 C21 9 16 15 9 16 Z" fill="currentColor"/><path d="M4 21 L12 12" stroke="var(--bg)" stroke-width="1" /></symbol>
+  <symbol id="pass" viewBox="0 0 24 24"><path d="M3 15 L17 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 13.3 L8.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15 5 L20.5 8.2 L17 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M3 12 L21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 12 L12 7.5 M15 12 L17.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <g id="crafted">
+   <path d="M14 63 Q104 56 200 40" stroke="#0E0E10" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+   <path d="M60 58.5 L67 50 M120 51 L126 42.5" stroke="#0E0E10" stroke-width="3.2" stroke-linecap="round"/>
+   <path d="M170 45.2 Q185 42.6 200 40" stroke="#F2F2EF" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+   <path d="M200 40 L175.8 28.1 Q171.8 26.6 167.8 33.1" stroke="#0E0E10" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+   <path d="M200 40 L175.8 28.1 Q171.8 26.6 167.8 33.1" stroke="#F2F2EF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+   <circle cx="200" cy="40" r="5.5" fill="#0E0E10"/><circle cx="200" cy="40" r="2.8" fill="#FF3EA5"/>
+  </g>
+ </defs>
+</svg>
+
+<div class="row">
+<!-- A -->
+<div class="col"><h2>A · Editorial</h2><p class="note">La acción principal como un titular entre dos filetes, sin caja. Lo demás, en versalitas chicas, como el pie de una revista.</p>
+<div class="phone">
+ <div class="pair"><div>Urbanismo<b>Onda verde<br>de semáforos</b></div><div>Software<b>Code review</b></div></div>
+ <svg class="hook" viewBox="0 0 240 80" width="300"><use href="#crafted"/></svg>
+ <p class="title">Semáforos × code review</p>
+ <p class="body">Si un PR se aprueba rápido, los siguientes del mismo autor entran en una “onda verde” con revisión prioritaria.</p>
+ <div class="a-main"><span><svg class="ic"><use href="#hook"/></svg>Guardar idea</span><span>→</span></div>
+ <div class="a-links"><span><svg class="ic" style="width:15px;height:15px"><use href="#feather"/></svg>Planificar</span><i>·</i><span><svg class="ic" style="width:15px;height:15px"><use href="#pass"/></svg>Compartir</span><i>·</i><span>Más</span></div>
+</div></div>
+
+<!-- B -->
+<div class="col"><h2>B · Fichas, como el reveal</h2><p class="note">Las mismas fichas redondas del reveal (cruz, compartir, tilde), ahora para lo que sigue. La del medio, negra, guarda. Cada una con su nombre abajo.</p>
+<div class="phone">
+ <div class="pair"><div>Urbanismo<b>Onda verde<br>de semáforos</b></div><div>Software<b>Code review</b></div></div>
+ <svg class="hook" viewBox="0 0 240 80" width="300"><use href="#crafted"/></svg>
+ <p class="title">Semáforos × code review</p>
+ <p class="body">Si un PR se aprueba rápido, los siguientes del mismo autor entran en una “onda verde” con revisión prioritaria.</p>
+ <div class="b-row">
+  <div class="b-item"><div class="b-c"><svg class="ic" style="width:24px;height:24px"><use href="#feather"/></svg></div>Planificar</div>
+  <div class="b-item main"><div class="b-c main" style="color:#F2F2EF"><svg class="ic" style="width:30px;height:30px"><use href="#hook"/></svg></div>Guardar</div>
+  <div class="b-item"><div class="b-c"><svg class="ic" style="width:24px;height:24px"><use href="#pass"/></svg></div>Compartir</div>
+ </div>
+ <div class="b-more">Más opciones</div>
+</div></div>
+
+<!-- C -->
+<div class="col"><h2>C · Libreta</h2><p class="note">Una lista con filetes finos, como una hoja de notas. Cada acción dice qué hace. Sin cajas ni rellenos; la principal va en serif.</p>
+<div class="phone">
+ <div class="pair"><div>Urbanismo<b>Onda verde<br>de semáforos</b></div><div>Software<b>Code review</b></div></div>
+ <svg class="hook" viewBox="0 0 240 80" width="300"><use href="#crafted"/></svg>
+ <p class="title">Semáforos × code review</p>
+ <p class="body">Si un PR se aprueba rápido, los siguientes del mismo autor entran en una “onda verde” con revisión prioritaria.</p>
+ <div class="c-r main"><svg class="ic"><use href="#hook"/></svg><div><b>Guardar idea</b><small>Queda en tus ideas o en un proyecto</small></div><span class="arrow">›</span></div>
+ <div class="c-r"><svg class="ic"><use href="#feather"/></svg><div><b>Planificar</b><small>Pensala paso a paso</small></div><span class="arrow">›</span></div>
+ <div class="c-r"><svg class="ic"><use href="#pass"/></svg><div><b>Compartir</b><small>Tarjeta con el gancho</small></div><span class="arrow">›</span></div>
+ <div class="c-r"><svg class="ic"><use href="#more"/></svg><div><b>Más</b><small>No me sirve, reportar, exportar</small></div><span class="arrow">›</span></div>
+</div></div>
+</div>
+
+<p class="decision"><b>Íconos:</b> el gancho para guardar y la pluma para planificar ya están en la app. Para compartir propongo "pasar la ramita" (una ramita con una flecha) y para "Más", una ramita con brotes, en vez de los tres puntos. Son bocetos: al pasarlos a la app salen del mismo generador que el resto.</p>
+</body></html>

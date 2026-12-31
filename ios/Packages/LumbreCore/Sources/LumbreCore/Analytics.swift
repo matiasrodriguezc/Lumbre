@@ -437,6 +437,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case crowCraft = "crow_craft"
     /// Paso 95j: los avisos ("Hallazgo guardado") salen después de que se cierra la hoja, no adentro.
     case toastAfterClose = "toast_after_close"
+    /// Paso 95k: los botones del gancho en clave editorial (la acción principal como un titular entre dos filetes y lo
+    /// demás en versalitas chicas), con la ramita que se pasa y la ramita con brotes en vez de los símbolos del sistema.
+    case editorialActions = "editorial_actions"
 
     public var defaultValue: Bool { true }
 
