@@ -10,7 +10,7 @@ struct TodayView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Sin un "Acepto" no se pide `/today`: generaría la chispa con IA.
     @AppStorage(AIConsent.storageKey) private var aiConsent: Bool?
-    @State private var path = NavigationPath()
+    @State var path = NavigationPath()
     /// Anteriores va en el camino como un valor más: si fuera un link con vista, al abrir un gancho desde ahí el
     /// camino se rearmaba sin esa pantalla y el gancho no se abría.
     private enum TodayScreen: Hashable { case previous }
@@ -37,6 +37,17 @@ struct TodayView: View {
     /// otra más vieja y el repaso termine. Las que no entraron siguen en Anteriores.
     @State private var catchUpIDs: [Spark.ID]?
     @State var visits = 0
+    /// Una sola tarjeta secundaria por visita (flag `one_secondary_card`): la que se mostró en esta visita.
+    @State var secondaryShown: TodaySecondaryKind?
+    /// Recién después de cargar todo se elige cuál va: si no, una de menos prioridad le ganaría a la pregunta.
+    @State var secondaryReady = false
+    @State var weeklyChosenThisVisit = false
+    /// Invitación al widget (G6): una sola vez, y solo si todavía no tiene un widget de Lumbre.
+    @AppStorage("widgetInvite.done") var widgetInviteDone = false
+    @State var hasWidget: Bool?
+    /// Tu gusto (P11): el mes en que se mostró por última vez.
+    @AppStorage("tasteEcho.month") var tasteEchoMonth = ""
+    @State var taste: [TasteTerm] = []
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -77,6 +88,10 @@ struct TodayView: View {
             .scrollBounceBehavior(.always)
             .onAppear { Analytics.screen("today") }
             .onChange(of: appModel.selectedTab) { _, tab in if tab == .today { visits += 1 } }
+            .onChange(of: visits) {
+                secondaryShown = nil
+                weeklyChosenThisVisit = false
+            }
             .environment(\.todayVisits, visits)
             .onChange(of: appModel.pendingRoute, initial: true) { consumeRoute() }
         }
@@ -94,6 +109,7 @@ struct TodayView: View {
             quietMeter(today)
         }
 
+        let oneSecondary = FeatureFlag.oneSecondaryCard.isEnabled
         if let hero = hero(in: today) {
             if offersRetry {
                 retryState(retries: today.firstRetries)
@@ -108,7 +124,7 @@ struct TodayView: View {
                 if today.needsMoreConcepts {
                     // Si el contador ya ofrece Capturar, el aviso no repite el botón.
                     needsMoreNotice(showsCapture: !earnsExtras(today.quota))
-                    bridgeCard
+                    if !oneSecondary { bridgeCard }
                 }
                 // En "Probemos con otro" el botón ya pide otro gancho: la fila de extras repetiría lo mismo.
                 if !offersRetry {
@@ -122,25 +138,15 @@ struct TodayView: View {
             }
         }
 
-        if let followup {
-            FollowupCard(followup: followup) { answer in
-                try await api.answerFollowup(id: followup.id, answer: answer)
-                Task {
-                    // "Anotado" queda un momento y la tarjeta se va.
-                    try? await Task.sleep(for: .seconds(3))
-                    withAnimation { self.followup = nil }
-                }
-            }
-            .id(followup.id)
-        }
-        if let weekly {
-            WeeklySummaryCard(summary: weekly) { id in path.append(SparkRoute.detail(id)) }
-                .id(weekly.id)
-        }
-
         let missed = missedSparks(excluding: today)
-        if !missed.isEmpty {
-            CatchUpCard(sparks: missed, total: catchUpIDs?.count ?? missed.count) { updated in replaceRecent(updated) }
+        if oneSecondary {
+            secondaryCard(today, missed: missed)
+        } else {
+            if let followup { followupCard(followup) }
+            if let weekly { weeklyCard(weekly) }
+            if !missed.isEmpty {
+                CatchUpCard(sparks: missed, total: catchUpTotal ?? missed.count) { updated in replaceRecent(updated) }
+            }
         }
 
         let others = otherSparksToday(in: today)
@@ -314,7 +320,7 @@ struct TodayView: View {
         }
     }
 
-    private func hero(in today: TodayState) -> Spark? {
+    func hero(in today: TodayState) -> Spark? {
         if let heroID, let extra = today.extras.first(where: { $0.id == heroID }) {
             return extra
         }
@@ -335,7 +341,9 @@ struct TodayView: View {
         return catchUpIDs.compactMap { id in previous.first { $0.id == id && $0.isPending } }
     }
 
-    private func replaceRecent(_ spark: Spark) {
+    var catchUpTotal: Int? { catchUpIDs?.count }
+
+    func replaceRecent(_ spark: Spark) {
         recent = recent.map { $0.id == spark.id ? spark : $0 }
     }
 
@@ -365,6 +373,9 @@ struct TodayView: View {
             }
             await loadBridge(loaded)
             await loadWeekly()
+            await loadTaste()
+            await loadHasWidget()
+            secondaryReady = true
         } catch {
             loadError = error
         }

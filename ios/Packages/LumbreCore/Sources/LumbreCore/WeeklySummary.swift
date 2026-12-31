@@ -10,6 +10,8 @@ public struct WeeklySummary: Hashable, Sendable, Identifiable {
     /// De 2 a 7, de la más reciente a la más vieja. Solo las que siguen guardadas.
     public let sparks: [Item]
     public let recommendation: Recommendation
+    /// El gancho que la persona eligió antes de ver la recomendación ("¿Con cuál seguirías vos?", auditoría P7).
+    public var chosenSparkID: Spark.ID?
     public let createdAt: Date
 
     public struct Item: Hashable, Sendable, Identifiable {
@@ -46,16 +48,20 @@ public struct WeeklySummary: Hashable, Sendable, Identifiable {
         }
     }
 
-    public init(id: UUID = UUID(), weekOf: String, sparks: [Item], recommendation: Recommendation, createdAt: Date = .now) {
+    public init(id: UUID = UUID(), weekOf: String, sparks: [Item], recommendation: Recommendation, chosenSparkID: Spark.ID? = nil,
+                createdAt: Date = .now) {
         self.id = id
         self.weekOf = weekOf
         self.sparks = sparks
         self.recommendation = recommendation
+        self.chosenSparkID = chosenSparkID
         self.createdAt = createdAt
     }
 
     /// La chispa recomendada.
     public var recommended: Item? { sparks.first { $0.sparkID == recommendation.sparkID } }
+    /// La que eligió la persona, si eligió.
+    public var chosen: Item? { chosenSparkID.flatMap { id in sparks.first { $0.sparkID == id } } }
 }
 
 /// Seguimiento de una idea con plan (paso 102): "¿hiciste algo con esto?" a los 7 y a los 21 días.
@@ -84,6 +90,54 @@ public enum FollowupAnswer: String, Sendable, CaseIterable {
     public var closesIdea: Bool { self != .notYet }
 }
 
+/// Por qué deja la idea (auditoría P8): después de "La dejo", "¿Por qué?".
+public enum FollowupReason: String, Sendable, CaseIterable, Identifiable {
+    case noTime = "no_time"
+    case lostInterest = "lost_interest"
+    case tooBig = "too_big"
+    case foundBetter = "found_better"
+    case other
+
+    public var id: String { rawValue }
+}
+
+/// Lo que la persona anotó en un seguimiento ("¿Qué pasó?" o "¿Por qué?"), para sus principios.
+public struct FollowupNote: Hashable, Sendable, Identifiable {
+    public var id: String { "\(sparkTitle)|\(answer.rawValue)|\(note ?? "")|\(reason?.rawValue ?? "")" }
+    public let sparkTitle: String
+    public let answer: FollowupAnswer
+    public let note: String?
+    public let reason: FollowupReason?
+
+    public init(sparkTitle: String, answer: FollowupAnswer, note: String?, reason: FollowupReason?) {
+        self.sparkTitle = sparkTitle
+        self.answer = answer
+        self.note = note
+        self.reason = reason
+    }
+
+    /// Hasta 280 caracteres, sin espacios de más. Vacío es nil.
+    public static let noteLimit = 280
+
+    public static func clean(_ text: String) -> String? {
+        let collapsed = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return collapsed.isEmpty ? nil : String(collapsed.prefix(noteLimit))
+    }
+}
+
+/// Una palabra que se repite en lo que te gustó al guardar (auditoría P11, `rpc/taste_echo`).
+public struct TasteTerm: Hashable, Sendable, Identifiable {
+    public var id: String { term }
+    public let term: String
+    /// En cuántos hallazgos aparece.
+    public let mentions: Int
+
+    public init(term: String, mentions: Int) {
+        self.term = term
+        self.mentions = mentions
+    }
+}
+
 // MARK: - DTO
 
 /// Respuesta de `POST /weekly-summary`.
@@ -110,6 +164,7 @@ struct WeeklySummaryDTO: Decodable, Sendable {
     let weekOf: String
     let sparks: [Item]
     let recommendation: Recommendation
+    let chosenSparkId: UUID?
     let createdAt: Date
 
     /// nil si no trae lo que la app puede mostrar: al menos 2 chispas, la recomendada entre ellas y 2 razones.
@@ -120,6 +175,7 @@ struct WeeklySummaryDTO: Decodable, Sendable {
         guard items.count >= 2, items.contains(where: { $0.sparkID == recommendation.sparkId }), recommendation.reasons.count >= 2 else { return nil }
         return WeeklySummary(id: id, weekOf: weekOf, sparks: items,
                              recommendation: .init(sparkID: recommendation.sparkId, reasons: Array(recommendation.reasons.prefix(3))),
+                             chosenSparkID: items.contains { $0.sparkID == chosenSparkId } ? chosenSparkId : nil,
                              createdAt: createdAt)
     }
 }
@@ -137,6 +193,36 @@ struct IdeaFollowupDTO: Decodable, Sendable {
 struct AnswerFollowupParams: Encodable, Sendable {
     let p_id: UUID
     let p_answer: String
+}
+
+struct AnnotateFollowupParams: Encodable, Sendable {
+    let p_id: UUID
+    let p_note: String?
+    let p_reason: String?
+}
+
+struct ChooseWeeklySparkParams: Encodable, Sendable {
+    let p_summary: UUID
+    let p_spark: UUID
+}
+
+/// Fila de `rpc/followup_notes`.
+struct FollowupNoteDTO: Decodable, Sendable {
+    let sparkTitle: String
+    let answer: String
+    let note: String?
+    let reason: String?
+
+    var model: FollowupNote? {
+        guard let answer = FollowupAnswer(rawValue: answer) else { return nil }
+        return FollowupNote(sparkTitle: sparkTitle, answer: answer, note: note, reason: reason.flatMap(FollowupReason.init(rawValue:)))
+    }
+}
+
+/// Fila de `rpc/taste_echo`.
+struct TasteTermDTO: Decodable, Sendable {
+    let term: String
+    let mentions: Int
 }
 
 // MARK: - Mock

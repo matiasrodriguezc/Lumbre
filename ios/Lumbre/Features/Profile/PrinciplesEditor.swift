@@ -6,11 +6,15 @@ import UIKit
 // MARK: - Principios propios (paso 101, flag own_principles)
 
 /// Escribe o edita hasta 3 principios de criterio. El planificador los usa para preguntar, nunca para decidir.
-/// `source`: `prompt` (el pedido después de 3 ideas con plan) o `profile`.
+/// `source`: `prompt` (el pedido después de 3 ideas con plan), `weekly` (después de 3 semanas elegidas en Tu semana),
+/// `taste` (desde la tarjeta de tu gusto) o `profile`.
+/// Con `followup_notes` (auditoría P8), lo que la persona anotó en los seguimientos aparece como material.
 struct PrinciplesEditor: View {
     let source: String
     /// En la hoja del pedido: muestra "Cancelar". En el perfil se vuelve con la flecha.
     var onCancel: (() -> Void)?
+    /// Un principio candidato (lo que contestó en "Tu gusto"): entra en el primer lugar libre.
+    var candidate: String?
 
     @Environment(AppModel.self) private var appModel
     @Environment(\.api) private var api
@@ -18,6 +22,7 @@ struct PrinciplesEditor: View {
     @State private var drafts = ["", "", ""]
     @State private var isSaving = false
     @State private var errorMessage: String?
+    @State private var notes: [FollowupNote] = []
     @FocusState private var focused: Int?
 
     static let maxLength = 140
@@ -37,6 +42,7 @@ struct PrinciplesEditor: View {
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
+                if !notes.isEmpty { material }
             }
             .padding(Space.s4)
         }
@@ -67,7 +73,16 @@ struct PrinciplesEditor: View {
             Analytics.screen("principles")
             let current = appModel.profile?.principles ?? []
             drafts = (current + ["", "", ""]).prefix(3).map { $0 }
-            if current.isEmpty { focused = 0 }
+            if let candidate, !candidate.isEmpty, let free = drafts.firstIndex(where: \.isEmpty) {
+                drafts[free] = String(candidate.prefix(Self.maxLength))
+                focused = free
+            } else if current.isEmpty {
+                focused = 0
+            }
+        }
+        .task {
+            guard FeatureFlag.followupNotes.isEnabled else { return }
+            notes = (try? await api.followupNotes()) ?? []
         }
         .alert("No se pudo guardar", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("Entendido", role: .cancel) {}
@@ -97,11 +112,61 @@ struct PrinciplesEditor: View {
             .accessibilityHint(Text("Hasta \(Self.maxLength) caracteres."))
     }
 
+    /// Lo que anotó en los seguimientos: tocar uno lo lleva al primer lugar libre para reescribirlo como principio.
+    private var material: some View {
+        VStack(alignment: .leading, spacing: Space.s2) {
+            Text("De lo que anotaste")
+                .lumbreSectionTitle()
+                .foregroundStyle(Palette.ink)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.top, Space.s2)
+            ForEach(notes.prefix(6)) { note in
+                Button {
+                    use(note)
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(note.sparkTitle)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Palette.inkMuted)
+                        Text(Self.text(of: note))
+                            .font(.footnote)
+                            .foregroundStyle(Palette.ink)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(Space.s3)
+                    .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(Text("Lo copia en un principio para que lo reescribas"))
+            }
+        }
+    }
+
+    /// "Picó: …" o "La dejé (era muy grande): …".
+    static func text(of note: FollowupNote) -> String {
+        let head = switch (note.answer, note.reason) {
+        case (.done, _): String(localized: "Picó")
+        case (_, .some(let reason)): String(localized: "La dejé: \(reason.label.lowercased())")
+        default: String(localized: "La dejé")
+        }
+        guard let body = note.note else { return head }
+        return "\(head). \(body)"
+    }
+
+    private func use(_ note: FollowupNote) {
+        let text = String((note.note ?? Self.text(of: note)).prefix(Self.maxLength))
+        guard let free = drafts.firstIndex(where: { $0.trimmingCharacters(in: .whitespaces).isEmpty }) else { return }
+        drafts[free] = text
+        focused = free
+    }
+
     private var cleaned: [String] { ProfileUpdate.cleanPrinciples(drafts) }
 
     private var hasChanges: Bool {
         // Desde el pedido, guardar marca que ya se pidieron aunque no cambie nada; desde el perfil, solo si cambió.
-        cleaned != (appModel.profile?.principles ?? []) || (source == "prompt" && !cleaned.isEmpty)
+        cleaned != (appModel.profile?.principles ?? []) || (source != "profile" && !cleaned.isEmpty)
     }
 
     /// Soltar solo el FocusState no alcanza: al cerrar la hoja, UIKit deja el teclado abierto sobre el planificador.

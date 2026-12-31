@@ -33,8 +33,44 @@ actor MockStore {
     var followupAnswered = false
 
     func weeklySummary() -> WeeklySummary? {
-        guard weeklyEnabled, aiConsent != false, !profile.isGuest else { return nil }
-        return MockData.weeklySummary(saved: sparks.filter { $0.status == .saved }, principles: profile.principles)
+        guard weeklyEnabled, aiConsent != false, !profile.isGuest,
+              var summary = MockData.weeklySummary(saved: sparks.filter { $0.status == .saved }, principles: profile.principles) else { return nil }
+        summary.chosenSparkID = weeklyChoices[summary.id]
+        return summary
+    }
+
+    /// Elecciones de "¿Con cuál seguirías vos?" por resumen, más las de semanas anteriores (`-mockChoices`).
+    var weeklyChoices: [WeeklySummary.ID: Spark.ID] = [:]
+    let weeklyChoicesBase: Int
+
+    func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) throws -> Int {
+        guard let summary = weeklySummary(), summary.id == summaryID, summary.sparks.contains(where: { $0.sparkID == sparkID }) else {
+            throw LumbreAPIError.unexpected
+        }
+        weeklyChoices[summaryID] = sparkID
+        return weeklyChoicesBase + weeklyChoices.count
+    }
+
+    /// Lo que se anotó en los seguimientos (lo más nuevo primero).
+    var followupAnswer: FollowupAnswer?
+    var notes: [FollowupNote] = []
+
+    func annotateFollowup(note: String?, reason: FollowupReason?) {
+        guard let answer = followupAnswer, answer.closesIdea, let spark = sparks.first(where: { $0.status == .saved }) else { return }
+        let reason = answer == .dropped ? reason : nil
+        let note = note.flatMap(FollowupNote.clean)
+        guard note != nil || reason != nil else { return }
+        notes.insert(FollowupNote(sparkTitle: spark.title, answer: answer, note: note, reason: reason), at: 0)
+    }
+
+    /// `-mockTaste`: las palabras que más se repiten en lo que te gustó al guardar.
+    let tasteEnabled: Bool
+
+    func tasteEcho() -> [TasteTerm] {
+        guard tasteEnabled else { return [] }
+        let english = Locale.current.language.languageCode?.identifier == "en"
+        return english ? [TasteTerm(term: "rhythm", mentions: 4), TasteTerm(term: "silence", mentions: 3)]
+            : [TasteTerm(term: "ritmo", mentions: 4), TasteTerm(term: "silencio", mentions: 3)]
     }
 
     func pendingFollowup() -> IdeaFollowup? {
@@ -42,7 +78,10 @@ actor MockStore {
         return IdeaFollowup(id: UUID(uuidString: "D0000000-0000-4000-8000-000000000001")!, sparkID: spark.id, sparkTitle: spark.title, attempt: 1)
     }
 
-    func answerFollowup(id: IdeaFollowup.ID) { followupAnswered = true }
+    func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) {
+        followupAnswered = true
+        followupAnswer = answer
+    }
 
     /// Prueba del planificador en free (paso 103): 10 mensajes atados a la primera chispa.
     static let trialTotal = 10
@@ -64,8 +103,10 @@ actor MockStore {
     }
 
     init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false, plannedIdeas: Int = 0, weekly: Bool = false,
-         firstSpark: Bool = false, aim: Bool = false) {
+         firstSpark: Bool = false, aim: Bool = false, taste: Bool = false, weeklyChoices: Int = 0) {
         runwayOverride = runwayDays
+        tasteEnabled = taste
+        weeklyChoicesBase = weeklyChoices
         plannedIdeasBase = plannedIdeas
         weeklyEnabled = weekly
         let state = Self.initialState(onboarded: onboarded)

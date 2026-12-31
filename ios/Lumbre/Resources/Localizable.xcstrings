@@ -831,6 +831,17 @@
         }
       }
     },
+    "Anotar" : {
+      "comment" : "Guarda lo que pasó o por qué. [hoy.followup.note_save]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note it"
+          }
+        }
+      }
+    },
     "Ante la sequía, el tardígrado pierde casi toda su agua, frena el metabolismo y puede revivir años después al rehidratarse." : {
       "comment" : "[biblioteca.nature.2.thesis]",
       "localizations" : {
@@ -860,6 +871,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yearly"
+          }
+        }
+      }
+    },
+    "Apareció otra mejor" : {
+      "comment" : "Motivo de \"La dejo\". [hoy.followup.reason_better]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A better one came along"
           }
         }
       }
@@ -2360,6 +2382,17 @@
         }
       }
     },
+    "De lo que anotaste" : {
+      "comment" : "Auditoría P8: lo anotado en los seguimientos, como material. [perfil.principles.material]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From what you noted"
+          }
+        }
+      }
+    },
     "De un link" : {
       "comment" : "[red.source.link]",
       "localizations" : {
@@ -3218,6 +3251,17 @@
         }
       }
     },
+    "Elegí antes de ver lo que piensa Lumbre." : {
+      "comment" : "Auditoría P7. [hoy.weekly.choose_first]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose before you see what Lumbre thinks."
+          }
+        }
+      }
+    },
     "Elegí en Lumbre cuáles de las %lld notas importás." : {
       "comment" : "[importar.intent.many]",
       "localizations" : {
@@ -3335,6 +3379,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You choose which discoveries cross"
+          }
+        }
+      }
+    },
+    "Elige este gancho para seguir" : {
+      "comment" : "Pista de VoiceOver de cada gancho de la lista. [hoy.weekly.choose_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Picks this hook to follow"
           }
         }
       }
@@ -3504,6 +3559,17 @@
         }
       }
     },
+    "En una o dos líneas, si querés" : {
+      "comment" : "Campo opcional. [hoy.followup.what_placeholder]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In a line or two, if you like"
+          }
+        }
+      }
+    },
     "Entendido" : {
       "comment" : "[comun.ok]",
       "localizations" : {
@@ -3566,6 +3632,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Send"
+          }
+        }
+      }
+    },
+    "Era muy grande" : {
+      "comment" : "Motivo de \"La dejo\". [hoy.followup.reason_big]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It was too big"
           }
         }
       }
@@ -4368,6 +4445,17 @@
         }
       }
     },
+    "Guardaste %lld ganchos esta semana. ¿Con cuál seguirías vos?" : {
+      "comment" : "Auditoría P7, flag weekly_choice_first: primero el instinto. Siempre son 2 o más. [hoy.weekly.choose]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You saved %lld hooks this week. Which one would you follow?"
+          }
+        }
+      }
+    },
     "Guardaste %lld ganchos. El que conviene seguir esta semana:" : {
       "comment" : "Siempre son 2 o más. [hoy.weekly.intro]",
       "localizations" : {
@@ -4576,6 +4664,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do things that don't scale"
+          }
+        }
+      }
+    },
+    "Hacerlo principio" : {
+      "comment" : "Abre los principios con la respuesta en el primer lugar libre. [hoy.taste.make]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make it a principle"
           }
         }
       }
@@ -5263,6 +5362,28 @@
         }
       }
     },
+    "La dejé" : {
+      "comment" : "Sin motivo. [perfil.principles.dropped]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I let it go"
+          }
+        }
+      }
+    },
+    "La dejé: %@" : {
+      "comment" : "%@ es el motivo en minúscula. [perfil.principles.dropped_reason]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I let it go: %@"
+          }
+        }
+      }
+    },
     "La fundamental ausente" : {
       "comment" : "[biblioteca.art.3.title]",
       "localizations" : {
@@ -5725,6 +5846,17 @@
         }
       }
     },
+    "Lo copia en un principio para que lo reescribas" : {
+      "comment" : "Pista de VoiceOver. [perfil.principles.material_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copies it into a principle for you to rewrite"
+          }
+        }
+      }
+    },
     "Lo gratis no cambia: tu gancho de cada día y tu colección sin límite." : {
       "comment" : "[paywall.free_stays]",
       "localizations" : {
@@ -5798,6 +5930,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "We review it and adjust what Lumbre generates."
+          }
+        }
+      }
+    },
+    "Lo vas a ver cuando escribas tus principios." : {
+      "comment" : "Debajo del campo. [hoy.followup.note_where]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You'll see it when you write your principles."
           }
         }
       }
@@ -5940,6 +6083,17 @@
         }
       }
     },
+    "Lumbre hubiera elegido «%@»:" : {
+      "comment" : "Después de elegir, si no coincide. %@ es el título recomendado. [hoy.weekly.other]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumbre would have picked “%@”:"
+          }
+        }
+      }
+    },
     "Lumbre la conceptualiza" : {
       "comment" : "[importar.preview.distilled_badge]",
       "localizations" : {
@@ -6017,6 +6171,17 @@
         }
       }
     },
+    "Lumbre también eligió este:" : {
+      "comment" : "Después de elegir, si coincide con la recomendación. [hoy.weekly.same]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumbre picked this one too:"
+          }
+        }
+      }
+    },
     "Lumbre usa el idioma del teléfono. Lo cambiás en Ajustes > Lumbre > Idioma." : {
       "comment" : "[perfil.language_note]",
       "localizations" : {
@@ -6068,6 +6233,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Send me the code"
+          }
+        }
+      }
+    },
+    "Mantené apretada la pantalla de inicio, tocá Editar y después Agregar widget. Buscá Lumbre: el gancho del día te espera ahí." : {
+      "comment" : "Auditoría G6. [hoy.widget.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch and hold your Home Screen, tap Edit, then Add Widget. Search for Lumbre: today's hook will be waiting there."
           }
         }
       }
@@ -6820,6 +6996,17 @@
         }
       }
     },
+    "No tuve tiempo" : {
+      "comment" : "Motivo de \"La dejo\". [hoy.followup.reason_no_time]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I didn't have time"
+          }
+        }
+      }
+    },
     "Nombre" : {
       "comment" : "[red.cat.name]",
       "localizations" : {
@@ -6985,6 +7172,28 @@
         }
       }
     },
+    "Opcional. Hasta 280 caracteres." : {
+      "comment" : "Pista de VoiceOver. [hoy.followup.note_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Up to 280 characters."
+          }
+        }
+      }
+    },
+    "Opcional. Lo podés guardar como principio." : {
+      "comment" : "Pista de VoiceOver. [hoy.taste.hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. You can save it as a principle."
+          }
+        }
+      }
+    },
     "Opcional. Si no, entran en “Notas importadas” y la cambiás en la vista previa." : {
       "comment" : "[importar.intent.category_description]",
       "localizations" : {
@@ -7047,6 +7256,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "An orchestra without a conductor"
+          }
+        }
+      }
+    },
+    "Otra cosa" : {
+      "comment" : "Motivo de \"La dejo\". [hoy.followup.reason_other]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something else"
           }
         }
       }
@@ -7460,6 +7680,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Custom"
+          }
+        }
+      }
+    },
+    "Picó" : {
+      "comment" : "Antes de lo que anotó después de \"Sí, hice algo\". [perfil.principles.picked]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Got a bite"
           }
         }
       }
@@ -8410,6 +8641,17 @@
         }
       }
     },
+    "Se me pasaron las ganas" : {
+      "comment" : "Motivo de \"La dejo\". [hoy.followup.reason_lost]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I lost interest"
+          }
+        }
+      }
+    },
     "Se recarga el %@ a las %@" : {
       "comment" : "%1 es el día de la semana (\"martes\"), %2 la hora. [hoy.refill.weekday]",
       "localizations" : {
@@ -8489,6 +8731,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep going with the planner until you have your next steps."
+          }
+        }
+      }
+    },
+    "Seguís con" : {
+      "comment" : "Sobre el título del gancho elegido. [hoy.weekly.chosen]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're going with"
+          }
+        }
+      }
+    },
+    "Seguís con %@" : {
+      "comment" : "Anuncio de VoiceOver al elegir. %@ es el título. [hoy.weekly.chosen_announce]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're going with %@"
           }
         }
       }
@@ -8581,6 +8845,17 @@
         }
       }
     },
+    "Si querés, contalo con tus palabras" : {
+      "comment" : "Campo opcional. [hoy.followup.why_placeholder]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you like, say it in your own words"
+          }
+        }
+      }
+    },
     "Si un PR se aprueba rápido, los siguientes del mismo autor entran en una “onda verde”." : {
       "comment" : "[onboarding.welcome.example_body]",
       "localizations" : {
@@ -8610,6 +8885,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I keep coming up with the same thing"
+          }
+        }
+      }
+    },
+    "Sigo con este" : {
+      "comment" : "Pone en la mira el proyecto del gancho o abre su planificador. [hoy.weekly.follow]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I'll go with this one"
           }
         }
       }
@@ -8896,6 +9182,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Also today"
+          }
+        }
+      }
+    },
+    "También «%@», %lld veces." : {
+      "comment" : "La segunda palabra. [hoy.taste.also]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also “%@”, %lld times."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "También «%1$@», %2$lld veces."
           }
         }
       }
@@ -9716,6 +10019,17 @@
         }
       }
     },
+    "Tu gancho, en la pantalla de inicio" : {
+      "comment" : "Auditoría G6, flag widget_invite: después del tercer gancho guardado, una vez. [hoy.widget.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hook, on your Home Screen"
+          }
+        }
+      }
+    },
     "Tu gancho, tu herramienta" : {
       "comment" : "[onboarding.story.keep_title]",
       "localizations" : {
@@ -9723,6 +10037,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your hook, your tool"
+          }
+        }
+      }
+    },
+    "Tu gusto" : {
+      "comment" : "Auditoría P11, flag taste_echo: una vez por mes. [hoy.taste.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your taste"
           }
         }
       }
@@ -10244,6 +10569,17 @@
         }
       }
     },
+    "Ya elegiste tres semanas" : {
+      "comment" : "Auditoría P9: pide los principios propios en free. [hoy.weekly.principles_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've chosen three weeks"
+          }
+        }
+      }
+    },
     "Ya está listo" : {
       "comment" : "Lo mismo, widget rectangular. [widget.ready_short]",
       "localizations" : {
@@ -10445,6 +10781,34 @@
         }
       }
     },
+    "«%@» apareció %lld veces en lo que te gustó al guardar." : {
+      "comment" : "%@ es la palabra; %lld, en cuántos hallazgos aparece (3 o más). Sin IA: es un conteo. [hoy.taste.lead]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” showed up %lld times in what you liked when saving."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "«%1$@» apareció %2$lld veces en lo que te gustó al guardar."
+          }
+        }
+      }
+    },
+    "«%@» queda en la mira. Los próximos ganchos apuntan ahí." : {
+      "comment" : "Aviso después de \"Sigo con este\". %@ es el proyecto. [hoy.weekly.aimed]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is now in your sights. The next hooks will aim there."
+          }
+        }
+      }
+    },
     "·" : {
       "shouldTranslate" : false
     },
@@ -10624,6 +10988,17 @@
         }
       }
     },
+    "¿Por qué?" : {
+      "comment" : "Auditoría P8: después de \"La dejo\". [hoy.followup.why]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why?"
+          }
+        }
+      }
+    },
     "¿Qué harías vos con esto?" : {
       "comment" : "[compartir.question]",
       "localizations" : {
@@ -10668,6 +11043,17 @@
         }
       }
     },
+    "¿Qué pasó?" : {
+      "comment" : "Auditoría P8, flag followup_notes: después de \"Sí, hice algo\". [hoy.followup.what_happened]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What happened?"
+          }
+        }
+      }
+    },
     "¿Qué querés crear?" : {
       "comment" : "[onboarding.profile.title]",
       "localizations" : {
@@ -10708,6 +11094,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What did you like?"
+          }
+        }
+      }
+    },
+    "¿Qué te llama de eso?" : {
+      "comment" : "Campo opcional. [hoy.taste.question]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What draws you to it?"
+          }
+        }
+      }
+    },
+    "¿Qué tienen en común los que elegís? Escribilo en dos o tres principios y el planificador los va a usar para preguntarte." : {
+      "comment" : "Auditoría P9. [hoy.weekly.principles_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What do the ones you choose have in common? Put it in two or three principles and the planner will use them to ask you questions."
           }
         }
       }

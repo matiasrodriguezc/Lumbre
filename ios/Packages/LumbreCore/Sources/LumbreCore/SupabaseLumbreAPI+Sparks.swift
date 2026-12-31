@@ -48,6 +48,35 @@ extension SupabaseLumbreAPI {
         }
     }
 
+    public func annotateFollowup(id: IdeaFollowup.ID, note: String?, reason: FollowupReason?) async throws {
+        try await perform {
+            let params = AnnotateFollowupParams(p_id: id, p_note: note.flatMap(FollowupNote.clean), p_reason: reason?.rawValue)
+            _ = try await client.rpc("annotate_followup", params: params).execute()
+        }
+    }
+
+    public func followupNotes() async throws -> [FollowupNote] {
+        try await perform {
+            let data = try await client.rpc("followup_notes").execute().data
+            return try decode([FollowupNoteDTO].self, data).compactMap(\.model)
+        }
+    }
+
+    public func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int {
+        try await perform {
+            let data = try await client.rpc("choose_weekly_spark", params: ChooseWeeklySparkParams(p_summary: summaryID, p_spark: sparkID))
+                .execute().data
+            return try decode(Int.self, data)
+        }
+    }
+
+    public func tasteEcho() async throws -> [TasteTerm] {
+        try await perform {
+            let data = try await client.rpc("taste_echo").execute().data
+            return try decode([TasteTermDTO].self, data).map { TasteTerm(term: $0.term, mentions: $0.mentions) }
+        }
+    }
+
     public func revealSpark(id: Spark.ID) async throws {
         try await perform {
             // Solo una pendiente pasa a vista: si ya se guardó o descartó, no se toca.

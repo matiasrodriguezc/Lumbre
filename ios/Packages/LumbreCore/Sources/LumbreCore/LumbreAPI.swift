@@ -61,6 +61,15 @@ public protocol LumbreAPI: Sendable {
     /// Prueba del planificador en free (paso 103). Nil para Pro o si no hay prueba.
     func plannerTrial() async throws -> PlannerTrial?
     func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws
+    /// "¿Qué pasó?" después de "Sí, hice algo", o "¿Por qué?" después de "La dejo" (auditoría P8). El motivo solo vale
+    /// para "La dejo".
+    func annotateFollowup(id: IdeaFollowup.ID, note: String?, reason: FollowupReason?) async throws
+    /// Lo que anotó en los seguimientos, lo más nuevo primero: material para escribir sus principios.
+    func followupNotes() async throws -> [FollowupNote]
+    /// "¿Con cuál seguirías vos?" en Tu semana (auditoría P7). Devuelve cuántas semanas eligió en total.
+    func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int
+    /// Las palabras que más se repiten en "¿Qué te gustó?" (auditoría P11), sin IA. Vacío si no hay ninguna 3 veces.
+    func tasteEcho() async throws -> [TasteTerm]
     /// Chispas anteriores, de la más nueva a la más vieja.
     func recentSparks() async throws -> [Spark]
     func spark(id: Spark.ID) async throws -> Spark
@@ -202,6 +211,10 @@ extension LumbreAPI {
     public func pendingFollowup() async throws -> IdeaFollowup? { nil }
     public func plannerTrial() async throws -> PlannerTrial? { nil }
     public func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws {}
+    public func annotateFollowup(id: IdeaFollowup.ID, note: String?, reason: FollowupReason?) async throws {}
+    public func followupNotes() async throws -> [FollowupNote] { [] }
+    public func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int { 1 }
+    public func tasteEcho() async throws -> [TasteTerm] { [] }
 
     /// Por defecto, ninguna idea con plan (dobles de los tests).
     public func plannedIdeasCount() async throws -> Int { 0 }

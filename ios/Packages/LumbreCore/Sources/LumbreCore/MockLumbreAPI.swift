@@ -15,10 +15,11 @@ public final class MockLumbreAPI: LumbreAPI {
     /// `plannedIdeas` arranca con esa cantidad de ideas con plan, para ver el pedido de principios propios.
     /// `firstSpark`: solo el gancho de hoy, sin anteriores, para ver la segunda chance del primer gancho (paso 104).
     public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false,
-                plannedIdeas: Int = 0, weekly: Bool = false, firstSpark: Bool = false, aim: Bool = false) {
+                plannedIdeas: Int = 0, weekly: Bool = false, firstSpark: Bool = false, aim: Bool = false, taste: Bool = false,
+                weeklyChoices: Int = 0) {
         self.latency = latency
         store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks, plannedIdeas: plannedIdeas,
-                          weekly: weekly, firstSpark: firstSpark, aim: aim)
+                          weekly: weekly, firstSpark: firstSpark, aim: aim, taste: taste, weeklyChoices: weeklyChoices)
     }
 
     // MARK: Sesión y perfil
@@ -140,7 +141,27 @@ public final class MockLumbreAPI: LumbreAPI {
 
     public func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws {
         try await wait()
-        await store.answerFollowup(id: id)
+        await store.answerFollowup(id: id, answer: answer)
+    }
+
+    public func annotateFollowup(id: IdeaFollowup.ID, note: String?, reason: FollowupReason?) async throws {
+        try await wait()
+        await store.annotateFollowup(note: note, reason: reason)
+    }
+
+    public func followupNotes() async throws -> [FollowupNote] {
+        try await wait()
+        return await store.notes
+    }
+
+    public func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int {
+        try await wait()
+        return try await store.chooseWeeklySpark(summaryID: summaryID, sparkID: sparkID)
+    }
+
+    public func tasteEcho() async throws -> [TasteTerm] {
+        try await wait()
+        return await store.tasteEcho()
     }
 
     public func bridgeTopics() async throws -> BridgeTopics? {

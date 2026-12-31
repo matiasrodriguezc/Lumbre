@@ -72,6 +72,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
     case weeklySummaryOpened(sparks: Int)
     case weeklySummarySparkOpened(recommended: Bool)
     case ideaFollowupShown(attempt: Int)
+    /// Hoy con una sola tarjeta secundaria (flag `one_secondary_card`): `kind` es catch_up, followup, weekly, bridge,
+    /// widget o taste. `action` en las que se pueden cerrar: dismissed, opened o saved.
+    case secondaryCardShown(kind: String)
+    case secondaryCardAction(kind: String, action: String)
     case plannerTrialNoticeShown
     case plannerTrialEnded(sparkMessages: Int)
     /// "Cómo funciona" (paso 95g): `context` es `onboarding` o `profile`.
@@ -141,6 +145,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .weeklySummaryOpened: "weekly_summary_opened"
         case .weeklySummarySparkOpened: "weekly_summary_spark_opened"
         case .ideaFollowupShown: "idea_followup_shown"
+        case .secondaryCardShown: "secondary_card_shown"
+        case .secondaryCardAction: "secondary_card_action"
         case .plannerTrialNoticeShown: "planner_trial_notice_shown"
         case .plannerTrialEnded: "planner_trial_ended"
         case .howItWorksClosed: "how_it_works_closed"
@@ -250,6 +256,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["recommended": .bool(recommended)]
         case let .ideaFollowupShown(attempt):
             ["attempt": .int(attempt)]
+        case let .secondaryCardShown(kind):
+            ["kind": .string(kind)]
+        case let .secondaryCardAction(kind, action):
+            ["kind": .string(kind), "action": .string(action)]
         case let .plannerTrialEnded(sparkMessages):
             ["messages": .int(sparkMessages)]
         case let .howItWorksClosed(context, cardsSeen, skipped):
@@ -437,6 +447,19 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case localSparkReminder = "local_spark_reminder"
     /// Auditoría P5: el principio del hallazgo se corrige en el detalle y recalcula el embedding (`POST /concept`).
     case editablePrinciple = "editable_principle"
+    /// Auditoría P4: Hoy muestra una sola tarjeta secundaria por visita debajo del gancho (repaso, pregunta, Tu semana,
+    /// temas puente, widget o tu gusto), con botones secundarios.
+    case oneSecondaryCard = "one_secondary_card"
+    /// Auditoría G6: después del tercer gancho guardado, una tarjeta invita a sumar el widget. Una sola vez.
+    case widgetInvite = "widget_invite"
+    /// Auditoría P7 y P9: "Tu semana" pregunta primero con cuál seguirías vos y después muestra la comparación;
+    /// "Sigo con este" pone el proyecto en la mira o abre el planificador. A las 3 elecciones pide los principios.
+    case weeklyChoiceFirst = "weekly_choice_first"
+    /// Auditoría P8: después de "Sí, hice algo", "¿Qué pasó?"; después de "La dejo", "¿Por qué?". Se guardan y se
+    /// ofrecen al escribir los principios.
+    case followupNotes = "followup_notes"
+    /// Auditoría P11: una vez por mes, la palabra que más se repite en lo que te gustó al guardar (`taste_echo`).
+    case tasteEcho = "taste_echo"
 
     public var defaultValue: Bool { true }
 

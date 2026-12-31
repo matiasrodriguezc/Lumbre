@@ -134,6 +134,14 @@ public struct CachedLumbreAPI: LumbreAPI {
     public func pendingFollowup() async throws -> IdeaFollowup? { try await base.pendingFollowup() }
     public func plannerTrial() async throws -> PlannerTrial? { try await base.plannerTrial() }
     public func answerFollowup(id: IdeaFollowup.ID, answer: FollowupAnswer) async throws { try await base.answerFollowup(id: id, answer: answer) }
+    public func annotateFollowup(id: IdeaFollowup.ID, note: String?, reason: FollowupReason?) async throws {
+        try await base.annotateFollowup(id: id, note: note, reason: reason)
+    }
+    public func followupNotes() async throws -> [FollowupNote] { try await base.followupNotes() }
+    public func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int {
+        try await base.chooseWeeklySpark(summaryID: summaryID, sparkID: sparkID)
+    }
+    public func tasteEcho() async throws -> [TasteTerm] { try await base.tasteEcho() }
     public func saveSpark(id: Spark.ID, projectID: Project.ID?) async throws { try await base.saveSpark(id: id, projectID: projectID) }
     public func sendFeedback(sparkID: Spark.ID, feedback: SparkFeedback) async throws { try await base.sendFeedback(sparkID: sparkID, feedback: feedback) }
     public func requestSpark(pick: (Concept.ID, Concept.ID)?) async throws -> Spark { try await base.requestSpark(pick: pick) }

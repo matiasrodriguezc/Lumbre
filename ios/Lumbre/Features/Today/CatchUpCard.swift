@@ -66,7 +66,8 @@ struct CatchUpCard: View {
                     } label: {
                         label("Guardar", busy: busyAction == .save)
                     }
-                    .buttonStyle(.lumbre(.primary, fullWidth: true))
+                    // Con una sola tarjeta secundaria, el único negro de Hoy es el gancho.
+                    .buttonStyle(.lumbre(FeatureFlag.oneSecondaryCard.isEnabled ? .secondary : .primary, fullWidth: true))
                 }
                 .disabled(busyAction != nil)
 
