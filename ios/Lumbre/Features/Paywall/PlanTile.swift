@@ -85,10 +85,15 @@ struct PlanTile: View {
 /// Placeholder mientras carga el precio de la tienda.
 struct PlanTilePlaceholder: View {
     var body: some View {
-        // Sin esqueleto gris: el cuervo picotea en la tarjeta hasta que llega el precio.
-        CrowLoader(width: 44)
-            .frame(maxWidth: .infinity, minHeight: 176)
-            .padding(Space.s4)
+        // Solo carga el precio: esqueleto del texto. El cuervo queda para las pantallas enteras.
+        VStack(alignment: .leading, spacing: Space.s2) {
+            Text(verbatim: "Anual").font(.headline)
+            Text(verbatim: "US$ 00,00").lumbreDisplay(.title1)
+            Text(verbatim: "US$ 0,00 por mes").font(.footnote)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Space.s4)
+        .redacted(reason: .placeholder)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
         .accessibilityHidden(true)
     }

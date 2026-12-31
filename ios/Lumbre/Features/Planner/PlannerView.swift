@@ -191,8 +191,8 @@ struct PlannerView: View {
         .padding(Space.s3)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
-        // Mientras carga no hay esqueleto: el cuervo picotea más abajo y el encabezado aparece con el gancho.
-        .opacity(spark == nil ? 0 : 1)
+        // Solo carga el texto del encabezado: esqueleto. El cuervo queda para las pantallas enteras.
+        .redacted(reason: spark == nil ? .placeholder : [])
         .accessibilityElement(children: .combine)
         .padding(.bottom, Space.s2)
     }

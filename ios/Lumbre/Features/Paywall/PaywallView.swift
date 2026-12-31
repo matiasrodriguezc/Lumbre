@@ -144,7 +144,7 @@ struct PaywallView: View {
     private var plans: some View {
         if isLoading {
             VStack(spacing: Space.s3) {
-                // Un solo cuervo mientras cargan los dos planes.
+                PlanTilePlaceholder()
                 PlanTilePlaceholder()
             }
             .accessibilityElement(children: .ignore)

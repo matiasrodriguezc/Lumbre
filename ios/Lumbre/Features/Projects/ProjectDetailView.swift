@@ -36,7 +36,16 @@ struct ProjectDetailView: View {
                 if let loadError {
                     LoadErrorView(error: loadError) { Task { await load() } }
                 } else if isLoading && sparks.isEmpty {
-                    CrowLoadingScreen()
+                    if aimOn {
+                        // El problema ya está arriba: lo que carga es solo la lista, en esqueleto.
+                        ForEach(MockData.recentSparks.prefix(3)) { spark in
+                            SparkRow(spark: spark, showsProject: false)
+                        }
+                        .redacted(reason: .placeholder)
+                        .accessibilityHidden(true)
+                    } else {
+                        CrowLoadingScreen()
+                    }
                 } else if !isLoading && sparks.isEmpty {
                     EmptyStateView("Todavía no hay ideas en este proyecto",
                                    message: "Cuando guardes un gancho, elegí este proyecto para sumarlo.",

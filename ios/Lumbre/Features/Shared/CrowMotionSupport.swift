@@ -62,7 +62,8 @@ struct CrowLoader: View {
     }
 }
 
-/// Una pantalla que carga: el cuervo picoteando en el medio, en lugar de un esqueleto gris de la pantalla.
+/// Una pantalla entera que carga: el cuervo picoteando en el medio. Cuando carga solo un pedazo de texto dentro de
+/// una pantalla que ya se ve (un encabezado, una lista debajo, un precio), va el esqueleto gris de ese texto.
 struct CrowLoadingScreen: View {
     var body: some View {
         CrowLoader(width: 72)
