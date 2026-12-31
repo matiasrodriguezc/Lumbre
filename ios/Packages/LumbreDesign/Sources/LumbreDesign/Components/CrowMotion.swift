@@ -166,6 +166,23 @@ public struct CrowProMark: View {
     }
 }
 
+/// El logo Pro que llega volando (panel de Lumbre Pro): entra desde fuera de la pantalla por la derecha, aletea, frena
+/// con el ala y se posa dejándola abierta, como el logo Pro. Con Reducir movimiento, ya posado.
+public struct CrowProArrival: View {
+    public init() {}
+
+    public var body: some View {
+        // Espera a que suba el panel para empezar el vuelo.
+        MotionClock(duration: CrowFlight.flightDuration + 0.1, delay: 0.35) { t in
+            // El vuelo del splash recorre poco más de un ancho del cuervo; este tramo extra lo trae desde el borde.
+            let lead = pow(1 - min(t / 0.75, 1), 2)
+            CrowFlight(t: t, pro: true)
+                .offset(x: 300 * lead)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
 // MARK: El vuelo del splash
 
 /// El cuervo llega volando desde la derecha, aletea, abre el ala para frenar y la pliega al posarse.

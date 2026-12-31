@@ -96,7 +96,8 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: Space.s2) {
             // El logo Pro arriba de todo: el cuervo con el ala abierta (paso 95e).
             if crowMotion {
-                CrowProMark()
+                // Llega volando de derecha a izquierda y se posa con el ala abierta (el logo Pro).
+                CrowProArrival()
                     .frame(width: 96)
                     .padding(.bottom, Space.s2)
             }
