@@ -835,27 +835,11 @@ struct SparkRow: View {
         .preferredColorScheme(.light)
 }
 
-/// "Probemos con otro" (paso 104): la misma escena de Hoy, el cuervo que llega a una horquilla, con el gancho que no
-/// sirvió tirado al pie de la rama, en gris. Así el segundo intento sigue en el mismo lugar del cuento.
+/// "Probemos con otro" (paso 104): la misma escena de Hoy, el cuervo que llega a una horquilla. Así el segundo
+/// intento sigue en el mismo lugar del cuento.
 private struct CrowTriesAgain: View {
     var body: some View {
         CrowArrivesAtFork()
-            .padding(.bottom, Space.s8)
-            .overlay(alignment: .bottom) {
-                GeometryReader { proxy in
-                    let ground = proxy.size.height - Space.s2
-                    Capsule()
-                        .fill(Palette.border.opacity(0.6))
-                        .frame(width: proxy.size.width * 0.34, height: 2)
-                        .position(x: proxy.size.width * 0.27, y: ground)
-                    // Acostado sobre el suelo, debajo de la rama, con el gancho hacia el cuervo.
-                    HookGlyph()
-                        .foregroundStyle(Palette.inkMuted.opacity(0.55))
-                        .frame(width: proxy.size.width * 0.2)
-                        .rotationEffect(.degrees(172))
-                        .position(x: proxy.size.width * 0.26, y: ground - 6)
-                }
-            }
             .accessibilityElement()
             .accessibilityLabel(Text("El cuervo vuelve a la rama por otra horquilla"))
     }
