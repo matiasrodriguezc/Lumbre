@@ -225,7 +225,6 @@ struct PlannerView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.s3)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
         // Solo carga el texto del encabezado: esqueleto. El cuervo queda para las pantallas enteras.
         .redacted(reason: spark == nil ? .placeholder : [])
         .accessibilityElement(children: .combine)

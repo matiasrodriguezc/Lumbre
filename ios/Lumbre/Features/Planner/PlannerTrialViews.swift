@@ -42,7 +42,6 @@ struct PlannerTrialNotice: View {
         .padding(Space.s4)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.lg))
-        .overlay(RoundedRectangle(cornerRadius: Radius.lg).stroke(Palette.border))
         .accessibilityElement(children: .combine)
         .onAppear { Analytics.track(.plannerTrialNoticeShown) }
     }
@@ -69,7 +68,6 @@ struct PlannerTrialEnd: View {
         }
         .padding(Space.s4)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.lg))
-        .overlay(RoundedRectangle(cornerRadius: Radius.lg).stroke(Palette.border))
     }
 }
 

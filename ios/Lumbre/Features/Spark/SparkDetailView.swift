@@ -103,7 +103,6 @@ struct SparkConceptCard: View {
                 .fill(Palette.surface)
                 .lumbreShadow(.elevCard)
         }
-        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
     }
 
     private var summary: some View {

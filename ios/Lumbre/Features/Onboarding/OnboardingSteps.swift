@@ -141,7 +141,7 @@ private struct SeedCard: View {
                     .focused($isFocused)
                     .padding(Space.s3)
                     .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(isFocused ? Palette.focusRing : Palette.borderStrong, lineWidth: isFocused ? 2 : 1))
+                    .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(isFocused ? Palette.focusRing : Color.clear, lineWidth: isFocused ? 2 : 1))
                     .accessibilityLabel(Text("Hallazgo \(index + 1)"))
 
                 VStack(alignment: .leading, spacing: Space.s2) {
@@ -156,7 +156,6 @@ private struct SeedCard: View {
                     .textInputAutocapitalization(.sentences)
                     .padding(Space.s3)
                     .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(Palette.borderStrong, lineWidth: 1))
                     .accessibilityLabel(Text("Categoría del hallazgo \(index + 1)"))
 
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -181,7 +180,6 @@ private struct SeedCard: View {
         }
         .padding(Space.s4)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
     }
 }
 
@@ -341,7 +339,6 @@ struct PushStepView: View {
         }
         .padding(Space.s4)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 

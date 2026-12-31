@@ -67,7 +67,6 @@ public struct ConceptCard: View {
                 .fill(Palette.surface)
                 .lumbreShadow(.elevCard)
         }
-        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 }

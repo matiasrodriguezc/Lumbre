@@ -94,7 +94,6 @@ public struct SparkCard<Actions: View>: View {
                 .fill(Palette.surface)
                 .lumbreShadow(.glowSpark)
         }
-        .overlay(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
     }
 
     private func side(_ side: SparkSide) -> some View {

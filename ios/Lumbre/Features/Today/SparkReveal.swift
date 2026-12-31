@@ -179,7 +179,6 @@ struct SparkHero: View {
         .padding(Space.s5)
         .frame(maxWidth: .infinity)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
     }
 
     /// Las dos tarjetas separadas; al encender se acercan, chocan y aparece la estrella.
@@ -228,7 +227,6 @@ struct SparkHero: View {
         .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
         .padding(Space.s3)
         .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
     }
 
     // MARK: Coreografía
@@ -414,7 +412,6 @@ private struct SparkRevealModal: View {
                 .fill(Palette.surface)
                 .lumbreShadow(.glowSpark)
         }
-        .overlay(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
     }
@@ -690,7 +687,6 @@ private struct SynapseRevealModal: View {
                     .fill(Palette.surface)
             }
         }
-        .overlay(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
         .accessibilityAction(.escape) { if isRevealed { close(then: onClose) } }

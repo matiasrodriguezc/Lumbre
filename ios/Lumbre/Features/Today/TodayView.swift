@@ -496,7 +496,6 @@ struct TodayView: View {
         }
         .padding(Space.s4)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
     }
 
     /// Segunda chance (paso 104): el primer gancho no sirvió y quedan reintentos sin cupo.
@@ -826,7 +825,6 @@ struct SparkRow: View {
         }
         .padding(Space.s4)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
         .contentShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
         .accessibilityElement(children: .combine)
     }

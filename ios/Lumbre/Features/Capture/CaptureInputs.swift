@@ -56,7 +56,6 @@ struct VoiceInput: View {
                     .frame(maxWidth: .infinity, minHeight: 120, alignment: .topLeading)
                     .padding(Space.s3)
                     .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(Palette.borderStrong, lineWidth: 1))
                     .accessibilityLabel(Text("Transcripción"))
                     .accessibilityValue(Text(form.thesis))
                     .accessibilityAddTraits(.updatesFrequently)
@@ -193,7 +192,6 @@ struct PhotoInput: View {
             .frame(width: 72, height: 96)
             .background(Palette.surfaceAlt)
             .clipShape(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: Space.s1) {

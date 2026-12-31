@@ -94,7 +94,6 @@ struct PrinciplesEditor: View {
             }
             .padding(Space.s3)
             .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md))
-            .overlay(RoundedRectangle(cornerRadius: Radius.md).stroke(Palette.border))
             .accessibilityHint(Text("Hasta \(Self.maxLength) caracteres."))
     }
 
@@ -150,7 +149,6 @@ struct PrinciplesPromptCard: View {
         }
         .padding(Space.s4)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.lg))
-        .overlay(RoundedRectangle(cornerRadius: Radius.lg).stroke(Palette.border))
         .padding(.top, Space.s2)
         .onAppear { Analytics.track(.principlesPromptShown(plannedIdeas: plannedIdeas)) }
     }

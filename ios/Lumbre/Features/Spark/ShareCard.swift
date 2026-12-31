@@ -196,7 +196,6 @@ struct ShareCardSheet: View {
                         .scaleEffect(scale)
                         .frame(width: size.width * scale, height: size.height * scale)
                         .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
                         .accessibilityHidden(true)
                         // VoiceOver la lee como una imagen. El elemento va encima y no en la tarjeta achicada: con
                         // `scaleEffect`, el recuadro del foco quedaba del tamaño real y corrido hacia arriba.

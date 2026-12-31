@@ -109,7 +109,6 @@ private struct DraftCard: View {
         .foregroundStyle(Palette.ink)
         .padding(Space.s4)
         .background(Palette.bg, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
         .disabled(isWorking)
         .confirmationDialog("¿Descartar este borrador?", isPresented: $confirmDiscard, titleVisibility: .visible) {
             Button("Descartar", role: .destructive) { discard() }

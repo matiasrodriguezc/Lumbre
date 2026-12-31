@@ -238,7 +238,7 @@ struct DeleteAccountSheet: View {
                             .padding(Space.s3)
                             .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
                             .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous)
-                                .strokeBorder(isFocused ? Palette.focusRing : Palette.borderStrong, lineWidth: isFocused ? 2 : 1))
+                                .strokeBorder(isFocused ? Palette.focusRing : Color.clear, lineWidth: isFocused ? 2 : 1))
                             .accessibilityLabel(Text("Palabra de confirmación"))
                     }
                 }

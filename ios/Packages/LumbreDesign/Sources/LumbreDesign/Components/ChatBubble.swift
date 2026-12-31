@@ -91,11 +91,6 @@ public struct ChatBubble: View {
             .padding(.horizontal, Space.s4)
             .padding(.vertical, Space.s3)
             .background(background)
-            .overlay {
-                if role == .planner {
-                    shape.strokeBorder(Palette.border, lineWidth: 1)
-                }
-            }
             if role == .planner { Spacer(minLength: Space.s10) }
         }
         .accessibilityElement(children: .combine)

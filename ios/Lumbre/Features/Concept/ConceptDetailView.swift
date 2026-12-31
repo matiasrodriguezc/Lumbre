@@ -213,7 +213,6 @@ struct ConceptDetailView: View {
         }
         .padding(Space.s4)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
     }
 
     @ViewBuilder
@@ -337,7 +336,6 @@ struct ConceptDetailView: View {
             .padding(Space.s3)
             .frame(minHeight: 44)
             .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("Abre el gancho"))

@@ -147,7 +147,7 @@ struct CreativeRoleEditor: View {
                 .padding(Space.s3)
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous)
-                    .strokeBorder(isFocused ? Palette.focusRing : Palette.borderStrong, lineWidth: isFocused ? 2 : 1))
+                    .strokeBorder(isFocused ? Palette.focusRing : Color.clear, lineWidth: isFocused ? 2 : 1))
                 Text("\(draft.count) de \(Self.maxLength)")
                     .font(.footnote.monospacedDigit())
                     .foregroundStyle(Palette.inkMuted)

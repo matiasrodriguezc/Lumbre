@@ -79,7 +79,6 @@ struct LumbreTextField: View {
             .padding(Space.s3)
             .frame(minHeight: 44)
             .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Palette.borderStrong, lineWidth: 1))
     }
 }
 
