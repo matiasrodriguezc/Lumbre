@@ -2,7 +2,7 @@
 
 Paso 13 de `plan-ejecucion.md` · MAT-228 (tarjeta) y MAT-229 (widget). Especificación para quien implemente en SwiftUI/WidgetKit y Compose/Glance.
 
-- `index.html` y `tarjeta.html` todavía dibujan las piezas de la identidad neuronal anterior (la sinapsis y la red de fondo); las vigentes están en `design/exploraciones/universo-cuervo/` (la horquilla y el gancho, en `universo-cuervo-2/`) y en la app con el flag `crow_world`. Esta especificación ya describe las del cuervo.
+- `index.html` y `tarjeta.html`: desde el 2026-12-31 las piezas que toman de `design/shared/arte.js` (el gancho, la rama de fondo, el cuervo) son las del cuervo; lo que dibujan por su cuenta puede seguir siendo de la identidad neuronal anterior. Lo vigente está en `design/system/identidad.html` y en `design/exploraciones/universo-cuervo/` (la horquilla y el gancho, en `universo-cuervo-2/`).
 - `index.html`: todos los mockups a tamaño real (tarjeta, widgets de iOS, accesorios, StandBy, modos de render, Glance), con selector de tema, idioma (es/en), iPhone (393 / 430 pt) y zonas táctiles.
 - `tarjeta.html`: la tarjeta sola a 1080 × 1920 px, para revisar al 100% o sacar el PNG.
 - Para verlos con el arte: `python3 -m http.server 8765 --bind 127.0.0.1 --directory design` y abrir `http://127.0.0.1:8765/compartir/`.

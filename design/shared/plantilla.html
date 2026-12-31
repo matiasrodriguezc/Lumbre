@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- Plantilla de los mockups de design/. Copiala a tu carpeta (design/<paso>/index.html) y ajustá las rutas si cambia la profundidad.
      Base: ../system/tokens.css + ../system/components/bundle.css + ../shared/maqueta.css; arte con data-art="..." (ver arte.py);
-     nodos de las listas con data-mini="lit|dim|" (maqueta.js). El arte de shared/ todavía es el de la identidad neuronal anterior:
-     mientras sea así, dejá el aviso de abajo. Para verla con los SVG y el JS: python3 -m http.server -d design. -->
+     nodos de las listas con data-mini="lit|dim|" (maqueta.js). El arte de shared/ es el del cuervo desde el 2026-12-31
+     (las claves viejas, como "red-horizontal", dibujan las piezas nuevas). Para verla con los SVG y el JS: python3 -m http.server -d design. -->
 <html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lumbre · Título</title>
 <link rel="stylesheet" href="../system/tokens.css"><link rel="stylesheet" href="../system/components/bundle.css"><link rel="stylesheet" href="../shared/maqueta.css">
@@ -13,7 +13,7 @@
   <p class="doc-head__crumb"><a href="../README.md">Lumbre · Diseño</a> · Paso N</p>
   <h1>Título</h1>
   <p>Bajada en una o dos líneas.</p>
-  <div class="aviso-cuervo" role="note" style="margin:16px 0;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);font:500 15px/1.45 var(--font-text,system-ui,sans-serif)"><b>Aviso.</b> Las piezas visuales de esta maqueta son del mundo neuronal anterior; las vigentes están en <code>design/exploraciones/universo-cuervo/</code> (la horquilla y el gancho, en <code>universo-cuervo-2/</code>) y en la app con el flag <code>crow_world</code>.</div>
+  <div class="aviso-cuervo" role="note" style="margin:16px 0;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);font:500 15px/1.45 var(--font-text,system-ui,sans-serif)"><b>Aviso.</b> Desde el 2026-12-31 las piezas que salen de <code>design/shared/arte.js</code> son las del cuervo. Lo que esta maqueta dibuja por su cuenta, y parte de su texto, puede seguir siendo de la identidad neuronal anterior; lo vigente está en <code>design/system/identidad.html</code>, <code>design/exploraciones/universo-cuervo/</code> y la app.</div>
   <div class="toolbar">
     <div class="seg" role="group" aria-label="Tema"><button data-set-theme="light">Gris</button><button data-set-theme="dark">Grafito</button></div>
     <div class="seg" role="group" aria-label="Plataforma"><button data-set-platform="ios">iOS</button><button data-set-platform="android">Android</button></div>

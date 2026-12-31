@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Junta los SVG de la identidad neuronal en un solo archivo JS para los mockups de design/.
+"""Junta los SVG del mundo del cuervo en un solo archivo JS para los mockups de design/.
 
 Los mockups son HTML sueltos que se abren con file://, donde no se puede hacer fetch de los SVG.
-Este script los lee de su fuente (design/system/identidad, design/system/logo, identidad.html y los
-íconos de pestaña de iOS), les saca el <style> embebido y el tamaño fijo, y los escribe en arte.js.
+Este script los lee de su fuente (design/system/logo, identidad.html y los íconos de pestaña de iOS),
+les saca el <style> embebido y el tamaño fijo, y los escribe en arte.js. Las claves viejas ("sinapsis",
+"red-*", "estado-sin-chispa", "tab-hoy"…) se mantienen para no romper los mockups, pero desde el
+2026-12-31 dibujan las piezas del cuervo; las nuevas tienen nombres del cuervo.
 En el HTML: <span data-art="sinapsis-completa"></span>. Los colores salen de las clases de rol
 (n-dormant, n-link, n-active, n-impulse, n-spark) que define components/bundle.css, así que
 siguen al tema gris o grafito.
@@ -40,6 +42,15 @@ def clean(svg: str, role_fill: dict | None = None) -> str:
     return svg.strip()
 
 
+def svg_before(html: str, marker: str, skip: int = 0) -> str:
+    """El SVG justo antes de un texto: en identidad.html la figura de cada tarjeta va antes de su título.
+    Con `skip`, saltea esa cantidad de SVG hacia atrás (para tarjetas con más de una figura)."""
+    i = html.index(marker)
+    for _ in range(skip + 1):
+        i = html.rindex("<svg", 0, i)
+    return html[i:html.index("</svg>", i) + len("</svg>")]
+
+
 def first_svg_after(html: str, marker: str) -> str:
     i = html.index(marker)
     start = html.index("<svg", i)
@@ -53,6 +64,19 @@ def main() -> None:
     tabs = ROOT / "ios" / "Lumbre" / "Resources" / "Assets.xcassets"
     ink = {"#0E0E10": "n-active", "#FF3EA5": "n-spark", "#000": "n-active"}
 
+    def tab(name: str) -> str:
+        return clean((tabs / f"{name}.imageset" / f"{name}.svg").read_text()).replace('fill="#000"', 'fill="currentColor"')
+
+    gancho = clean(svg_before(ident, "<h3>Hecho</h3>"))
+    ramitas = clean(first_svg_after(ident, 'class="today__head"'))
+    rama = clean(first_svg_after(ident, 'class="splash"'))
+    escenas = {
+        "coleccion": clean(svg_before(ident, "<h3>Colección vacía</h3>")),
+        "antes": clean(svg_before(ident, "<h3>Antes del gancho</h3>")),
+        "proyectos": clean(svg_before(ident, "<h3>Sin proyectos</h3>")),
+        "sin-conexion": clean(svg_before(ident, "<h3>Sin conexión</h3>")),
+    }
+
     art = {
         # Símbolo y marca
         "marca": clean((SYSTEM / "logo" / "lumbre-mark.svg").read_text(), {"#0E0E10": "n-active"}),
@@ -60,26 +84,40 @@ def main() -> None:
         "marca-compacta": clean((SYSTEM / "logo" / "lumbre-mark-compacto.svg").read_text(), {"#0E0E10": "n-active"}),
         "icono-app": clean((SYSTEM / "logo" / "lumbre-app-icon.svg").read_text()),
         "wordmark": clean((SYSTEM / "logo" / "lumbre-wordmark.svg").read_text(), ink),
-        # Sinapsis: terminales (conector chico) y neuronas enteras (gancho, reveal, compartir)
-        "sinapsis": clean((SYSTEM / "identidad" / "sinapsis.svg").read_text()),
+        # El cuervo y sus piezas
+        "cuervo": clean(svg_before(ident, "<h3>El cuervo</h3>")),
+        "cuervo-cabeza": clean(svg_before(ident, "<h3>El contador</h3>", skip=1)),  # ojo rosa: hay gancho
+        "cuervo-cabeza-dormida": clean(svg_before(ident, "<h3>El contador</h3>")),
+        "ramita": clean(svg_before(ident, "<h3>La ramita</h3>")),
+        "hoja-pandano": clean(svg_before(ident, "<h3>La hoja de pandano</h3>")),
+        "horquilla": clean(first_svg_after(ident, 'class="reveal__syn"')),
+        "horquilla-espera": clean(svg_before(ident, "<h3>En espera</h3>")),
+        "gancho": gancho,
+        "rama": rama,
+        "ramitas-caidas": ramitas,
+        **{f"escena-{k}": v for k, v in escenas.items()},
+        # Claves de antes, con las piezas del cuervo (los mockups las siguen usando)
+        "sinapsis": gancho,
         "sinapsis-completa": clean(first_svg_after(spark_card, 'class="ch-pair"')),
-        # Red de fondo
-        "red-horizontal": clean((SYSTEM / "identidad" / "red-horizontal.svg").read_text()),
-        "red-vertical": clean((SYSTEM / "identidad" / "red-vertical.svg").read_text()),
-        "red-encabezado": clean(first_svg_after(ident, 'class="today__head"')),
+        "red-horizontal": ramitas,
+        "red-vertical": rama,
+        "red-encabezado": ramitas,
         "red-historia": clean(first_svg_after(ident, 'class="share"')),
-        "red-splash": clean(first_svg_after(ident, 'class="splash"')),
-        # Pulso (axón) para conceptualizar y hacer gancho
+        "red-splash": rama,
         "axon": clean(first_svg_after(ident, 'class="loader"')),
-        # Estados vacíos
-        "estado-red-vacia": clean((SYSTEM / "identidad" / "estado-boveda-vacia.svg").read_text()),
-        "estado-sin-chispa": clean((SYSTEM / "identidad" / "estado-sin-chispa.svg").read_text()),
-        "estado-sin-circuitos": clean((SYSTEM / "identidad" / "estado-sin-circuitos.svg").read_text()),
-        "estado-sin-conexion": clean((SYSTEM / "identidad" / "estado-sin-conexion.svg").read_text()),
-        # Pestañas (plantillas de iOS: se pintan con currentColor)
-        "tab-hoy": clean((tabs / "tab-hoy.imageset" / "tab-hoy.svg").read_text()).replace('fill="#000"', 'fill="currentColor"'),
-        "tab-red": clean((tabs / "tab-red.imageset" / "tab-red.svg").read_text()).replace('fill="#000"', 'fill="currentColor"'),
-        "tab-circuitos": clean((tabs / "tab-circuitos.imageset" / "tab-circuitos.svg").read_text()).replace('fill="#000"', 'fill="currentColor"'),
+        "estado-red-vacia": escenas["coleccion"],
+        "estado-sin-chispa": escenas["antes"],
+        "estado-sin-circuitos": escenas["proyectos"],
+        "estado-sin-conexion": escenas["sin-conexion"],
+        # Pestañas (plantillas de iOS: se pintan con currentColor). Las claves viejas dibujan las de hoy.
+        "tab-gancho": tab("tab-gancho"),
+        "tab-ramitas": tab("tab-ramitas"),
+        "tab-escalonada": tab("tab-escalonada"),
+        "tab-cuervo": tab("tab-cuervo"),
+        "tab-pluma": tab("tab-pluma"),
+        "tab-hoy": tab("tab-gancho"),
+        "tab-red": tab("tab-ramitas"),
+        "tab-circuitos": tab("tab-escalonada"),
     }
 
     js = [
