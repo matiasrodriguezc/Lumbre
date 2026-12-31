@@ -314,7 +314,7 @@ private struct MainTabsView: View {
                 Tab(value: .vault) { VaultView() } label: { tabLabel(.vault) }
                 Tab(value: .projects) { ProjectsView() } label: { tabLabel(.projects) }
                 Tab(value: .profile) { ProfileView() } label: { tabLabel(.profile) }
-                Tab("Capturar", systemImage: "plus", value: .capture, role: .search) { Color.clear }
+                Tab(value: .capture, role: .search) { Color.clear } label: { tabLabel(.capture) }
             }
             .modifier(MinimizeTabBarOnScroll())
         } else {
@@ -323,7 +323,7 @@ private struct MainTabsView: View {
                 VaultView().tabItem { tabLabel(.vault) }.tag(AppTab.vault)
                 ProjectsView().tabItem { tabLabel(.projects) }.tag(AppTab.projects)
                 ProfileView().tabItem { tabLabel(.profile) }.tag(AppTab.profile)
-                Color.clear.tabItem { Label("Capturar", systemImage: "plus") }.tag(AppTab.capture)
+                Color.clear.tabItem { tabLabel(.capture) }.tag(AppTab.capture)
             }
         }
     }
@@ -338,8 +338,19 @@ extension MainTabsView {
         case .today: Label { Text("Hoy") } icon: { SectionIcon(.today) }
         case .vault: Label { Text("Colección") } icon: { SectionIcon(.network) }
         case .projects: Label { Text("Proyectos") } icon: { SectionIcon(.circuit) }
-        case .profile: Label("Perfil", systemImage: neuralIdentity && !crowWorld ? "brain.head.profile" : "person.crop.circle")
-        case .capture: Label("Capturar", systemImage: "plus")
+        case .profile:
+            // Pantallas más simples (paso 95h): la pluma y la ramita con «+» en vez de los símbolos del sistema.
+            if crowWorld && FeatureFlag.quietScreens.isEnabled {
+                Label { Text("Perfil") } icon: { Image("tab-pluma") }
+            } else {
+                Label("Perfil", systemImage: neuralIdentity && !crowWorld ? "brain.head.profile" : "person.crop.circle")
+            }
+        case .capture:
+            if crowWorld && FeatureFlag.quietScreens.isEnabled {
+                Label { Text("Capturar") } icon: { Image("tab-capturar") }
+            } else {
+                Label("Capturar", systemImage: "plus")
+            }
         }
     }
 }

@@ -323,6 +323,14 @@
     <!-- Después de "Todavía no" en la primera pregunta. -->
     <string name="hoy_followup_noted_again">Anotado. Te volvemos a preguntar en dos semanas.</string>
     <string name="hoy_followup_picked">¡Picó!</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="hoy_quiet_n_hooks">%d ganchos</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="hoy_quiet_one_hook">1 gancho</string>
+    <!-- Pantallas más simples (paso 95h): fila "Otro gancho". -->
+    <string name="hoy_quiet_extra_one">1 extra</string>
+    <!-- Pantallas más simples (paso 95h): fila "Otro gancho". -->
+    <string name="hoy_quiet_extra_many">%d extra</string>
     <!-- Reveal del gancho -->
     <!-- También el aviso push si una extra se genera en segundo plano. -->
     <string name="reveal_ready_extra">Tu gancho extra está listo</string>
@@ -582,6 +590,12 @@
     <string name="capturar_draft_saved_many_body">Salieron de lo que capturaste. Ya están en tu colección.</string>
     <string name="capturar_draft_saved_raw">Lo guardamos sin conceptualizar</string>
     <string name="capturar_draft_saved_raw_body">Usaste las pruebas de conceptualización de este mes. Con Lumbre Pro conceptualizás links, fotos y PDFs sin límite.</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="capturar_quiet_pick_category">Elegí una categoría</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="capturar_quiet_new_category">Nueva categoría</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="capturar_quiet_category_example">Categoría, por ejemplo: Marketing</string>
     <!-- Colección -->
     <string name="red_search">Buscar ideas, no palabras</string>
     <string name="red_categories">Categorías</string>
@@ -629,6 +643,14 @@
     <string name="red_cat_many_neurons">%d hallazgos</string>
     <string name="red_cat_options">Opciones de %s</string>
     <string name="red_reconnected">Volvió la conexión: ya se guardó lo que esperaba.</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="red_quiet_filtered">%s · Ver todos</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="red_quiet_drafts_title">Borradores</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="red_quiet_one_draft">1 borrador por confirmar</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="red_quiet_n_drafts">%d borradores por confirmar</string>
     <!-- Detalle de hallazgo -->
     <string name="neurona_delete_q">¿Borrar este hallazgo?</string>
     <string name="neurona_delete">Borrar hallazgo</string>
@@ -667,6 +689,8 @@
     <!-- Va dentro del Markdown exportado. -->
     <string name="circuitos_export_empty">Todavía no hay ideas en este proyecto.</string>
     <string name="circuitos_created">Proyecto creado</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="circuitos_quiet_new">+ Nuevo proyecto</string>
     <!-- Perfil y ajustes -->
     <string name="perfil_subscription">Suscripción</string>
     <string name="perfil_pro_pitch">Hasta 10 ganchos por día, conceptualización automática y el planificador</string>
@@ -732,6 +756,14 @@
     <string name="perfil_principles_limit">Hasta %d caracteres.</string>
     <!-- Paso 103: prueba del planificador en free. -->
     <string name="perfil_quota_planner_trial">Prueba del planificador</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="perfil_quiet_free">Plan gratis</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="perfil_quiet_discover">Conocer</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="perfil_quiet_account">Cuenta y privacidad</string>
+    <!-- Pantallas más simples (paso 95h). -->
+    <string name="perfil_quiet_lumbre">Lumbre</string>
     <!-- Paywall -->
     <string name="paywall_subtitle">Más ganchos por día y un plan para cada idea.</string>
     <string name="paywall_benefit_sparks">Hasta 10 ganchos por día, y elegís qué hallazgos se conectan</string>

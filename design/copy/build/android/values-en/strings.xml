@@ -275,6 +275,10 @@
     <string name="hoy_followup_noted">Noted.</string>
     <string name="hoy_followup_noted_again">Noted. We\'ll ask again in two weeks.</string>
     <string name="hoy_followup_picked">Got a bite!</string>
+    <string name="hoy_quiet_n_hooks">%d hooks</string>
+    <string name="hoy_quiet_one_hook">1 hook</string>
+    <string name="hoy_quiet_extra_one">1 extra</string>
+    <string name="hoy_quiet_extra_many">%d extra</string>
     <!-- Reveal del gancho -->
     <string name="reveal_ready_extra">Your extra hook is ready</string>
     <string name="reveal_about_to_connect">Two of your discoveries from different worlds are about to connect.</string>
@@ -491,6 +495,9 @@
     <string name="capturar_draft_saved_many_body">They came from what you captured. They\'re already in your collection.</string>
     <string name="capturar_draft_saved_raw">We saved it without conceptualizing</string>
     <string name="capturar_draft_saved_raw_body">You\'ve used this month\'s conceptualization trials. With Lumbre Pro you conceptualize links, photos and PDFs with no limit.</string>
+    <string name="capturar_quiet_pick_category">Choose a category</string>
+    <string name="capturar_quiet_new_category">New category</string>
+    <string name="capturar_quiet_category_example">Category, for example: Marketing</string>
     <!-- Colección -->
     <string name="red_search">Search ideas, not words</string>
     <string name="red_categories">Categories</string>
@@ -535,6 +542,10 @@
     <string name="red_cat_many_neurons">%d discoveries</string>
     <string name="red_cat_options">Options for %s</string>
     <string name="red_reconnected">You\'re back online: what was waiting is saved.</string>
+    <string name="red_quiet_filtered">%s · See all</string>
+    <string name="red_quiet_drafts_title">Drafts</string>
+    <string name="red_quiet_one_draft">1 draft to confirm</string>
+    <string name="red_quiet_n_drafts">%d drafts to confirm</string>
     <!-- Detalle de hallazgo -->
     <string name="neurona_delete_q">Delete this discovery?</string>
     <string name="neurona_delete">Delete discovery</string>
@@ -572,6 +583,7 @@
     <string name="circuitos_detail_go_today">Go to Today</string>
     <string name="circuitos_export_empty">There are no ideas in this project yet.</string>
     <string name="circuitos_created">Project created</string>
+    <string name="circuitos_quiet_new">+ New project</string>
     <!-- Perfil y ajustes -->
     <string name="perfil_subscription">Subscription</string>
     <string name="perfil_pro_pitch">Up to 10 hooks a day, automatic conceptualization and the planner</string>
@@ -625,6 +637,10 @@
     <string name="perfil_principles_example">For example: \"Nothing I can\'t explain in one sentence\" or \"First, what I can test this week.\"</string>
     <string name="perfil_principles_limit">Up to %d characters.</string>
     <string name="perfil_quota_planner_trial">Planner trial</string>
+    <string name="perfil_quiet_free">Free plan</string>
+    <string name="perfil_quiet_discover">Learn more</string>
+    <string name="perfil_quiet_account">Account and privacy</string>
+    <string name="perfil_quiet_lumbre">Lumbre</string>
     <!-- Paywall -->
     <string name="paywall_subtitle">More hooks a day and a plan for every idea.</string>
     <string name="paywall_benefit_sparks">Up to 10 hooks a day, and you choose which discoveries connect</string>

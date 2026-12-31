@@ -33,6 +33,10 @@ struct VaultView: View {
     /// Temas puente de la semana (Pro, flag `bridge_topics`).
     @State private var bridge: BridgeTopics?
     @State private var trackedBridge: BridgeTopics.ID?
+    @Environment(\.crowWorld) private var crowWorld
+    /// Pantallas más simples (paso 95h): filas de dos líneas sin íconos, los borradores en una fila y el filtro de
+    /// categorías dentro del menú.
+    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -43,6 +47,14 @@ struct VaultView: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Menu {
+                            if quiet && !categories.isEmpty {
+                                Picker("Categoría", selection: $selectedCategoryID) {
+                                    Text("Todas").tag(LumbreCore.Category.ID?.none)
+                                    ForEach(categories) { category in
+                                        Text(category.name).tag(Optional(category.id))
+                                    }
+                                }
+                            }
                             Button {
                                 showCategories = true
                             } label: {
@@ -94,7 +106,7 @@ struct VaultView: View {
 
     private var content: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: Space.s3) {
+            LazyVStack(alignment: .leading, spacing: quiet ? 0 : Space.s3) {
                 if pendingCaptures > 0 {
                     PendingCapturesBanner(count: pendingCaptures, isWaitingForQuota: capturesWaitForQuota)
                 } else if showsReconnected {
@@ -109,7 +121,9 @@ struct VaultView: View {
                 if let loadError {
                     LoadErrorView(error: loadError) { Task { await load() } }
                 }
-                if !categories.isEmpty {
+                if quiet {
+                    quietHeader
+                } else if !categories.isEmpty {
                     filters
                 }
                 if isSearchActive {
@@ -145,7 +159,11 @@ struct VaultView: View {
             let filtered = filter(concepts)
             let drafts = filtered.filter(\.isDraft)
             let ready = filtered.filter { !$0.isDraft }
-            if !drafts.isEmpty {
+            if quiet {
+                if !drafts.isEmpty {
+                    draftsLink(drafts)
+                }
+            } else if !drafts.isEmpty {
                 sectionHeader("Borradores para confirmar",
                               detail: "Lumbre no estaba del todo seguro de estas ideas. Abrilas y confirmalas o corregilas.")
                 ForEach(drafts) { concept in
@@ -202,11 +220,59 @@ struct VaultView: View {
 
     private func conceptLink(_ concept: Concept, entry: String) -> some View {
         NavigationLink(value: VaultRoute.concept(concept.id, preview: concept, entry: entry)) {
-            ConceptCard(concept)
+            if quiet {
+                QuietRow(concept.title, subtitle: concept.thesis, trailing: concept.category?.name)
+            } else {
+                ConceptCard(concept)
+            }
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("Abre el hallazgo"))
         .crowRowTransition(crowMotion)
+    }
+
+    /// Cuántos hallazgos hay y, si hay filtro, cuál.
+    private var quietHeader: some View {
+        Group {
+            if let selectedCategoryID, let category = categories.first(where: { $0.id == selectedCategoryID }) {
+                Button {
+                    withAnimation(reduceMotion ? nil : .snappy) { self.selectedCategoryID = nil }
+                } label: {
+                    Text("\(category.name) · Ver todos")
+                }
+                .foregroundStyle(Palette.ink)
+            } else {
+                Text(concepts.count == 1 ? "1 hallazgo" : "\(concepts.count) hallazgos")
+                    .foregroundStyle(Palette.inkMuted)
+            }
+        }
+        .font(.footnote)
+        .padding(.bottom, Space.s2)
+        .opacity(isLoading ? 0 : 1)
+    }
+
+    /// Los borradores, en una sola fila que lleva a su lista.
+    private func draftsLink(_ drafts: [Concept]) -> some View {
+        NavigationLink {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    Text("Lumbre no estaba del todo seguro de estas ideas. Abrilas y confirmalas o corregilas.")
+                        .font(.footnote)
+                        .foregroundStyle(Palette.inkMuted)
+                        .padding(.bottom, Space.s2)
+                    ForEach(drafts) { concept in
+                        conceptLink(concept, entry: "vault")
+                    }
+                }
+                .padding(.horizontal, Space.s4)
+            }
+            .neuralBackground()
+            .navigationTitle("Borradores")
+            .navigationBarTitleDisplayMode(.inline)
+        } label: {
+            QuietLinkLabel(drafts.count == 1 ? "1 borrador por confirmar" : "\(drafts.count) borradores por confirmar")
+        }
+        .buttonStyle(.plain)
     }
 
     private func sectionHeader(_ title: LocalizedStringKey, detail: LocalizedStringKey?) -> some View {

@@ -41,6 +41,10 @@ struct CaptureSheet: View {
     @State private var loggedFreeQuotaFallback = false
     @FocusState private var focus: Field?
 
+    /// Pantallas más simples (paso 95h): el tipo como cuatro palabras debajo del campo, la pluma en el campo de texto y
+    /// la categoría en un solo chip.
+    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
+
     private var access: DistillAccess {
         DistillAccess.resolve(isPro: appModel.isPro, isGuest: appModel.isGuest, credits: credits, aiConsent: aiConsent)
     }
@@ -76,12 +80,14 @@ struct CaptureSheet: View {
     private var editor: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s5) {
-                Picker("Tipo", selection: $form.kind) {
-                    ForEach(CaptureForm.Kind.available) { kind in
-                        Text(kind.label).tag(kind)
+                if !quiet {
+                    Picker("Tipo", selection: $form.kind) {
+                        ForEach(CaptureForm.Kind.available) { kind in
+                            Text(kind.label).tag(kind)
+                        }
                     }
+                    .pickerStyle(.segmented)
                 }
-                .pickerStyle(.segmented)
 
                 if form.needsThesis {
                     notice(
@@ -92,11 +98,19 @@ struct CaptureSheet: View {
 
                 input
 
+                if quiet {
+                    kindPicker
+                }
+
                 if form.acceptsDistill && access != .off {
                     DistillToggle(title: distillTitle, isOn: $form.distill, access: access) { openPaywall() }
                 }
 
-                CategoryPicker(categories: categories, name: $form.categoryName, focus: $focus, focusValue: .category)
+                if quiet {
+                    QuietCategoryPicker(categories: categories, name: $form.categoryName, focus: $focus, focusValue: .category)
+                } else {
+                    CategoryPicker(categories: categories, name: $form.categoryName, focus: $focus, focusValue: .category)
+                }
             }
             .padding(Space.s4)
         }
@@ -127,11 +141,32 @@ struct CaptureSheet: View {
         .onChange(of: form.attachment?.pageCount) { logFreeQuotaFallbackIfNeeded() }
     }
 
+    /// Texto, voz, link o foto, como palabras: la elegida en negro.
+    private var kindPicker: some View {
+        HStack(spacing: Space.s5) {
+            ForEach(CaptureForm.Kind.available) { kind in
+                Button {
+                    form.kind = kind
+                } label: {
+                    Text(kind.label)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(form.kind == kind ? Palette.ink : Palette.inkMuted)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(form.kind == kind ? .isSelected : [])
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text("Tipo"))
+    }
+
     @ViewBuilder
     private var input: some View {
         switch form.kind {
         case .text:
             VStack(alignment: .leading, spacing: Space.s3) {
+                if quiet { QuillMark() }
                 LumbreTextField("¿Qué idea te quedó dando vueltas?", text: $form.thesis, axis: .vertical, lines: 4...10)
                     .focused($focus, equals: .thesis)
                     .accessibilityLabel(Text("Idea"))

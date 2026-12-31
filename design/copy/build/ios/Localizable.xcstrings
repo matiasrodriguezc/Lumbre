@@ -67,6 +67,17 @@
         }
       }
     },
+    "%@ · Ver todos" : {
+      "comment" : "Pantallas más simples (paso 95h). [red.quiet.filtered]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · See all"
+          }
+        }
+      }
+    },
     "%lld archivos vacíos o muy grandes no se importan." : {
       "comment" : "[importar.preview.skipped]",
       "localizations" : {
@@ -74,6 +85,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld empty or very large files won't be imported."
+          }
+        }
+      }
+    },
+    "%lld borradores por confirmar" : {
+      "comment" : "Pantallas más simples (paso 95h). [red.quiet.n_drafts]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld drafts to confirm"
           }
         }
       }
@@ -129,6 +151,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld of 600 characters"
+          }
+        }
+      }
+    },
+    "%lld extra" : {
+      "comment" : "Pantallas más simples (paso 95h): fila \"Otro gancho\". [hoy.quiet.extra_many]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld extra"
+          }
+        }
+      }
+    },
+    "%lld ganchos" : {
+      "comment" : "Pantallas más simples (paso 95h). [hoy.quiet.n_hooks]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hooks"
           }
         }
       }
@@ -251,6 +295,17 @@
         }
       }
     },
+    "+ Nuevo proyecto" : {
+      "comment" : "Pantallas más simples (paso 95h). [circuitos.quiet.new]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+ New project"
+          }
+        }
+      }
+    },
     "1 archivo vacío o muy grande no se importa." : {
       "comment" : "[importar.preview.skipped_one]",
       "localizations" : {
@@ -258,6 +313,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 empty or very large file won't be imported."
+          }
+        }
+      }
+    },
+    "1 borrador por confirmar" : {
+      "comment" : "Pantallas más simples (paso 95h). [red.quiet.one_draft]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 draft to confirm"
           }
         }
       }
@@ -280,6 +346,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 capture goes in tomorrow: you've hit today's limit"
+          }
+        }
+      }
+    },
+    "1 extra" : {
+      "comment" : "Pantallas más simples (paso 95h): fila \"Otro gancho\". [hoy.quiet.extra_one]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 extra"
+          }
+        }
+      }
+    },
+    "1 gancho" : {
+      "comment" : "Pantallas más simples (paso 95h). [hoy.quiet.one_hook]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 hook"
           }
         }
       }
@@ -966,6 +1054,17 @@
         }
       }
     },
+    "Borradores" : {
+      "comment" : "Pantallas más simples (paso 95h). [red.quiet.drafts_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drafts"
+          }
+        }
+      }
+    },
     "Borradores para confirmar" : {
       "comment" : "[red.drafts.title]",
       "localizations" : {
@@ -1303,6 +1402,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Category for discovery %lld"
+          }
+        }
+      }
+    },
+    "Categoría, por ejemplo: Marketing" : {
+      "comment" : "Pantallas más simples (paso 95h). [capturar.quiet.category_example]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Category, for example: Marketing"
           }
         }
       }
@@ -1670,6 +1780,17 @@
         }
       }
     },
+    "Conocer" : {
+      "comment" : "Pantallas más simples (paso 95h). [perfil.quiet.discover]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn more"
+          }
+        }
+      }
+    },
     "Conocé Lumbre Pro" : {
       "comment" : "[comun.meet_pro]",
       "localizations" : {
@@ -1974,6 +2095,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Account"
+          }
+        }
+      }
+    },
+    "Cuenta y privacidad" : {
+      "comment" : "Pantallas más simples (paso 95h). [perfil.quiet.account]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account and privacy"
           }
         }
       }
@@ -2733,6 +2865,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pick another discovery and Lumbre makes a hook with both."
+          }
+        }
+      }
+    },
+    "Elegí una categoría" : {
+      "comment" : "Pantallas más simples (paso 95h). [capturar.quiet.pick_category]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a category"
           }
         }
       }
@@ -4868,6 +5011,17 @@
         }
       }
     },
+    "Lumbre" : {
+      "comment" : "Pantallas más simples (paso 95h). [perfil.quiet.lumbre]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumbre"
+          }
+        }
+      }
+    },
     "Lumbre %@ (%@)" : {
       "comment" : "Versión y build. [perfil.version]",
       "localizations" : {
@@ -5880,6 +6034,17 @@
         }
       }
     },
+    "Nueva categoría" : {
+      "comment" : "Pantallas más simples (paso 95h). [capturar.quiet.new_category]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New category"
+          }
+        }
+      }
+    },
     "Nuevo hallazgo" : {
       "comment" : "[capturar.title]",
       "localizations" : {
@@ -6283,6 +6448,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plan"
+          }
+        }
+      }
+    },
+    "Plan gratis" : {
+      "comment" : "Pantallas más simples (paso 95h). [perfil.quiet.free]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free plan"
           }
         }
       }

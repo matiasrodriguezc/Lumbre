@@ -94,10 +94,13 @@ struct SparkHero: View {
                 Text(spark.mode == .daily ? "Tu gancho de hoy está listo" : "Tu gancho extra está listo")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
-                Text("Dos hallazgos tuyos de mundos distintos están por conectarse.")
-                    .font(.callout)
-                    .foregroundStyle(Palette.inkMuted)
-                    .multilineTextAlignment(.center)
+                // Pantallas más simples (paso 95h): el par de hallazgos ya lo dice.
+                if !(crowWorld && FeatureFlag.quietScreens.isEnabled) {
+                    Text("Dos hallazgos tuyos de mundos distintos están por conectarse.")
+                        .font(.callout)
+                        .foregroundStyle(Palette.inkMuted)
+                        .multilineTextAlignment(.center)
+                }
             }
             .opacity(phase >= .collided ? 0 : 1)
             Button(action: ignite) {

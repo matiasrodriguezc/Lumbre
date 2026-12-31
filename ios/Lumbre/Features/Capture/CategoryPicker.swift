@@ -141,3 +141,50 @@ struct CategoryChangeSheet: View {
         }
     }
 }
+
+/// Pantallas más simples (paso 95h): la categoría en un solo chip que se toca para cambiar. Sin íconos; "Nueva
+/// categoría" abre el campo para escribirla.
+struct QuietCategoryPicker<Focus: Hashable>: View {
+    let categories: [LumbreCore.Category]
+    @Binding var name: String
+    var focus: FocusState<Focus?>.Binding
+    let focusValue: Focus
+    @State private var isWriting = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s2) {
+            if categories.isEmpty || isWriting {
+                LumbreTextField(categories.isEmpty ? "Categoría, por ejemplo: Marketing" : "Nueva categoría", text: $name)
+                    .focused(focus, equals: focusValue)
+                    .submitLabel(.done)
+                    .textInputAutocapitalization(.sentences)
+                    .accessibilityLabel("Categoría")
+            } else {
+                Menu {
+                    ForEach(categories) { category in
+                        Button(category.name) { name = category.name }
+                    }
+                    Divider()
+                    Button("Nueva categoría") {
+                        name = ""
+                        isWriting = true
+                        focus.wrappedValue = focusValue
+                    }
+                } label: {
+                    HStack(spacing: Space.s1) {
+                        Text(name.isEmpty ? String(localized: "Elegí una categoría") : name)
+                        Text(verbatim: "▾").foregroundStyle(Palette.inkMuted)
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Palette.ink)
+                    .padding(.horizontal, Space.s3)
+                    .frame(minHeight: 36)
+                    .overlay(Capsule().stroke(Palette.border, lineWidth: 1))
+                    .contentShape(Capsule())
+                }
+                .accessibilityLabel(Text("Categoría"))
+                .accessibilityValue(Text(name))
+            }
+        }
+    }
+}

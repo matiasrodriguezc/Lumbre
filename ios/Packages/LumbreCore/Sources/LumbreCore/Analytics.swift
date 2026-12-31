@@ -427,6 +427,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// "Cómo funciona" (paso 95g): las 4 tarjetas que explican el cuervo, las ramitas y el gancho, en el onboarding y
     /// en Perfil.
     case howItWorks = "how_it_works"
+    /// Pantallas más simples (paso 95h): Hoy, Colección, Proyectos, Perfil y Capturar con la misma estructura y sin íconos
+    /// del sistema, y la pluma y la ramita en las pestañas Perfil y Capturar.
+    case quietScreens = "quiet_screens"
 
     public var defaultValue: Bool { true }
 

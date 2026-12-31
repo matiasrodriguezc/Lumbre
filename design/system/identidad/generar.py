@@ -539,8 +539,16 @@ def tab_icons():
                             taper([(100, 0), (110, -1), (114, -10), (108, -19)], 7, 5)], 1.5, 0.4), -45, 0, 0)
     # Paso 95d: "gancho" nombra a la idea del día, así que Proyectos pasa a la herramienta escalonada de pandano.
     escalonada = place(stepped_tool(), -45, 0, 0)
+    # Paso 95h (pantallas más simples): la pluma para Perfil y la ramita con «+» para Capturar, en vez de los
+    # símbolos del sistema.
+    pluma = place(organic([feather()], 0.3, 0.05), -45, 0, 0)
+    ramita_mas = unary_union([
+        place(taper([(0, 0), (40, -1), (80, 0)], 11, 7), -45, 0, 30),
+        taper([(62, 8), (62, 38)], 8, 8), taper([(47, 23), (77, 23)], 8, 8),
+    ])
     return {"tab-hoy": hoy, "tab-red": red, "tab-circuitos": circuito,
-            "tab-cuervo": cabeza, "tab-ramitas": ramitas, "tab-gancho": gancho, "tab-escalonada": escalonada}
+            "tab-cuervo": cabeza, "tab-ramitas": ramitas, "tab-gancho": gancho, "tab-escalonada": escalonada,
+            "tab-pluma": pluma, "tab-capturar": ramita_mas}
 
 
 def export_tab_icons():

@@ -24,29 +24,20 @@ struct ProfileView: View {
     @State private var isManagingSubscription = false
     @State private var isWorking = false
     @State private var errorMessage: String?
+    @Environment(\.crowWorld) private var crowWorld
+    /// Pantallas más simples (paso 95h): arriba el cuervo, Pro en una fila, los ajustes del gancho y lo demás
+    /// (cuenta, cupos, apariencia, privacidad y sesión) en la subpantalla "Cuenta y privacidad".
+    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
+    private var rowBackground: Color { quiet ? .clear : Palette.surface }
 
     var body: some View {
         NavigationStack {
-            List {
-                if let profile = appModel.profile {
-                    if profile.isGuest {
-                        guestAccountSection
-                    } else if let email = profile.email {
-                        Section("Cuenta") {
-                            LabeledContent("Email", value: email)
-                        }
-                        .listRowBackground(Palette.surface)
-                    }
-                    subscriptionSection(profile)
-                    creativeSection(profile)
-                    creditsSection
-                    appearanceSection
-                    privacySection
-                    sessionSection(profile)
-                    #if DEBUG
-                    DevelopmentSection(onPlanChanged: { await loadCredits() })
-                    #endif
-                    versionFooter
+            Group {
+                if quiet {
+                    List { quietContent }
+                        .listStyle(.plain)
+                } else {
+                    List { classicContent }
                 }
             }
             .scrollContentBackground(.hidden)
@@ -57,6 +48,7 @@ struct ProfileView: View {
                 case .creativeProfiles: CreativeProfilesEditor()
                 case .principles: PrinciplesEditor(source: "profile")
                 case .privacy: PrivacyView()
+                case .account: accountScreen
                 }
             }
             .task(id: "\(appModel.profile?.plan.rawValue ?? "-")-\(appModel.dataVersion)") { await loadCredits() }
@@ -92,6 +84,126 @@ struct ProfileView: View {
                 Text(errorMessage ?? "")
             }
         }
+    }
+
+    // MARK: Pantallas más simples (paso 95h)
+
+    @ViewBuilder
+    private var quietContent: some View {
+        if let profile = appModel.profile {
+            quietHeader(profile)
+            if !profile.isPro && FeatureFlag.paywall.isEnabled {
+                Section {
+                    Button {
+                        appModel.presentPaywall(trigger: "settings")
+                    } label: {
+                        QuietLinkLabel("Lumbre Pro", value: Text("Conocer"))
+                    }
+                    .buttonStyle(.plain)
+                }
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+            }
+            creativeSection(profile)
+            Section {
+                NavigationLink(value: ProfileDestination.account) {
+                    Text("Cuenta y privacidad").foregroundStyle(Palette.ink)
+                }
+                if FeatureFlag.howItWorks.isEnabled {
+                    Button("Cómo funciona") { isShowingHowItWorks = true }
+                        .foregroundStyle(Palette.ink)
+                }
+            } header: {
+                quietSectionTitle("Lumbre")
+            }
+            .listRowBackground(Color.clear)
+            #if DEBUG
+            DevelopmentSection(onPlanChanged: { await loadCredits() })
+            #endif
+        }
+    }
+
+    @ViewBuilder
+    private var classicContent: some View {
+        if let profile = appModel.profile {
+            if profile.isGuest {
+                guestAccountSection
+            } else if let email = profile.email {
+                Section("Cuenta") {
+                    LabeledContent("Email", value: email)
+                }
+                .listRowBackground(Palette.surface)
+            }
+            subscriptionSection(profile)
+            creativeSection(profile)
+            creditsSection
+            appearanceSection
+            privacySection
+            sessionSection(profile)
+            #if DEBUG
+            DevelopmentSection(onPlanChanged: { await loadCredits() })
+            #endif
+            versionFooter
+        }
+    }
+
+    /// Arriba: el cuervo (con el ala abierta si sos Pro), el plan y el email.
+    private func quietHeader(_ profile: Profile) -> some View {
+        Section {
+            HStack(spacing: Space.s4) {
+                Group {
+                    if profile.isPro { CrowProMark() } else { Crow() }
+                }
+                .frame(width: 64)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(profile.isPro ? "Lumbre Pro" : "Plan gratis")
+                        .lumbreDisplay(.title2)
+                        .foregroundStyle(Palette.ink)
+                    Text(profile.isGuest ? String(localized: "Invitado") : profile.email ?? "")
+                        .font(.footnote)
+                        .foregroundStyle(Palette.inkMuted)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .padding(.vertical, Space.s2)
+        }
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+    }
+
+    private func quietSectionTitle(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.caption.weight(.medium))
+            .tracking(0.8)
+            .textCase(.uppercase)
+            .foregroundStyle(Palette.inkMuted)
+    }
+
+    /// "Cuenta y privacidad": lo que antes estaba todo junto en Perfil.
+    @ViewBuilder
+    private var accountScreen: some View {
+        List {
+            if let profile = appModel.profile {
+                if profile.isGuest {
+                    guestAccountSection
+                } else if let email = profile.email {
+                    Section("Cuenta") {
+                        LabeledContent("Email", value: email)
+                    }
+                    .listRowBackground(Palette.surface)
+                }
+                subscriptionSection(profile)
+                creditsSection
+                appearanceSection
+                privacySection
+                sessionSection(profile)
+                versionFooter
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .neuralBackground()
+        .navigationTitle("Cuenta y privacidad")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: Cuenta
@@ -186,7 +298,7 @@ struct ProfileView: View {
                         .lineLimit(1)
                 }
             }
-            if FeatureFlag.howItWorks.isEnabled {
+            if FeatureFlag.howItWorks.isEnabled && !quiet {
                 Button("Cómo funciona") { isShowingHowItWorks = true }
                     .foregroundStyle(Palette.ink)
             }
@@ -194,11 +306,13 @@ struct ProfileView: View {
                 .onChange(of: sparkTime) { _, newValue in scheduleSparkTimeSave(newValue) }
             pushRow
         } header: {
-            Text("Tu gancho")
+            if quiet { quietSectionTitle("Tu gancho") } else { Text("Tu gancho") }
         } footer: {
-            Text("El gancho del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.")
+            if !quiet {
+                Text("El gancho del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.")
+            }
         }
-        .listRowBackground(Palette.surface)
+        .listRowBackground(rowBackground)
     }
 
     @ViewBuilder
@@ -429,6 +543,8 @@ enum ProfileDestination: Hashable {
     case creativeProfiles
     case principles
     case privacy
+    /// Pantallas más simples (paso 95h): cuenta, cupos, apariencia, privacidad y sesión juntos.
+    case account
 }
 
 /// Plan actual. El violeta significa Pro y nada más.

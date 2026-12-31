@@ -34,6 +34,9 @@ struct TodayView: View {
     /// Volver sin culpa: las chispas del repaso quedan fijas desde que aparece, para que al dejar pasar una no entre
     /// otra más vieja y el repaso termine. Las que no entraron siguen en Anteriores.
     @State private var catchUpIDs: [Spark.ID]?
+    /// Pantallas más simples (paso 95h): el cuervo en vez del contador mientras espera el gancho y Anteriores en su
+    /// propia pantalla.
+    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -71,7 +74,11 @@ struct TodayView: View {
         // Sin chispa del día (cuenta nueva o sin un buen par) no hubo nada que usar: el contador diría
         // "Usaste los ganchos de hoy". El estado vacío ya dice qué hacer.
         if today.spark != nil || !today.extras.isEmpty {
-            meter(today)
+            if quiet {
+                quietMeter(today)
+            } else {
+                meter(today)
+            }
         }
 
         if let hero = hero(in: today) {
@@ -89,7 +96,11 @@ struct TodayView: View {
                     bridgeCard
                 }
                 if FeatureFlag.extraSparks.isEnabled {
-                    extraSection(today.quota)
+                    if quiet {
+                        quietExtra(today.quota)
+                    } else {
+                        extraSection(today.quota)
+                    }
                 }
             }
         } else {
@@ -127,8 +138,98 @@ struct TodayView: View {
         let missedIDs = Set(missed.map(\.id))
         let previous = previousSparks(excluding: today).filter { !missedIDs.contains($0.id) }
         if !previous.isEmpty {
-            sparkList(title: "Anteriores", sparks: previous, leaf: true)
+            if quiet {
+                previousLink(previous)
+            } else {
+                sparkList(title: "Anteriores", sparks: previous, leaf: true)
+            }
         }
+    }
+
+    // MARK: Pantallas más simples (paso 95h)
+
+    /// Mientras espera el gancho, el cuervo entero con el ojo rosa (el único rosa de la pantalla). Después, una
+    /// sola línea con cuántos quedan o cuándo se recarga.
+    @ViewBuilder
+    private func quietMeter(_ today: TodayState) -> some View {
+        let available = today.sparksToIgnite
+        if hero(in: today)?.isPending == true {
+            Crow(.blink)
+                .frame(width: 92)
+                .frame(maxWidth: .infinity)
+                .padding(.top, Space.s4)
+        } else {
+            Group {
+                if available > 1 {
+                    Text("\(available) ganchos por hacer")
+                } else if available == 1 {
+                    Text("1 gancho por hacer")
+                } else if earnsExtras(today.quota) {
+                    earnText(today.quota.conceptsUntilExtra)
+                } else {
+                    refillText(today.quota.refillsAt)
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(Palette.inkMuted)
+        }
+    }
+
+    /// Un gancho extra ganado o de Pro: una sola fila. Cómo se gana lo dice la línea de arriba.
+    @ViewBuilder
+    private func quietExtra(_ quota: SparkQuota) -> some View {
+        if quota.extraRemaining > 0 {
+            Button(action: requestExtra) {
+                HStack {
+                    Text(isRequestingExtra ? "Haciendo gancho…" : "Otro gancho")
+                        .foregroundStyle(Palette.ink)
+                    Spacer()
+                    if isRequestingExtra {
+                        ProgressView()
+                    } else {
+                        Text(quota.extraRemaining == 1 ? "1 extra" : "\(quota.extraRemaining) extra")
+                            .foregroundStyle(Palette.inkMuted)
+                        QuietChevron()
+                    }
+                }
+                .font(.body)
+                .padding(.vertical, Space.s3)
+                .overlay(alignment: .bottom) { Rectangle().fill(Palette.border).frame(height: 1) }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(isRequestingExtra)
+        }
+        if let extraError {
+            ActionNotice(text: "\(extraError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
+        }
+    }
+
+    /// Anteriores pasa a su propia pantalla, con la hoja de pandano.
+    private func previousLink(_ previous: [Spark]) -> some View {
+        NavigationLink {
+            ScrollView {
+                sparkList(title: "Anteriores", sparks: previous, leaf: true)
+                    .padding(.horizontal, Space.s4)
+                    .padding(.bottom, Space.s8)
+            }
+            .neuralBackground()
+            .navigationTitle("Anteriores")
+            .navigationBarTitleDisplayMode(.inline)
+        } label: {
+            HStack {
+                Text("Anteriores")
+                    .foregroundStyle(Palette.ink)
+                Spacer()
+                Text(previous.count == 1 ? "1 gancho" : "\(previous.count) ganchos")
+                    .foregroundStyle(Palette.inkMuted)
+                QuietChevron()
+            }
+            .font(.body)
+            .padding(.vertical, Space.s3)
+            .overlay(alignment: .bottom) { Rectangle().fill(Palette.border).frame(height: 1) }
+        }
+        .buttonStyle(.plain)
     }
 
     /// Sin permiso para IA: el aviso para revisarlo y las chispas que ya tenía.
@@ -385,10 +486,12 @@ struct TodayView: View {
             Text("Ya usaste el gancho de hoy")
                 .font(.headline)
                 .foregroundStyle(Palette.ink)
-            Text("Marcaste que este no te sirve. Con eso elegimos mejor el de mañana.")
-                .font(.callout)
-                .foregroundStyle(Palette.inkMuted)
-                .fixedSize(horizontal: false, vertical: true)
+            if !quiet {
+                Text("Marcaste que este no te sirve. Con eso elegimos mejor el de mañana.")
+                    .font(.callout)
+                    .foregroundStyle(Palette.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             NavigationLink(value: SparkRoute.detail(spark.id)) {
                 SparkRow(spark: spark)
             }

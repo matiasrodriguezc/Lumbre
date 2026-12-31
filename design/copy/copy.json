@@ -322,7 +322,11 @@
         {"id": "hoy.followup.dropped", "es": "La dejo", "en": "I'm letting it go", "note": "Cierra la idea: no se vuelve a preguntar."},
         {"id": "hoy.followup.noted", "es": "Anotado.", "en": "Noted."},
         {"id": "hoy.followup.noted_again", "es": "Anotado. Te volvemos a preguntar en dos semanas.", "en": "Noted. We'll ask again in two weeks.", "note": "Después de \"Todavía no\" en la primera pregunta."},
-        {"id": "hoy.followup_picked", "es": "¡Picó!", "en": "Got a bite!"}
+        {"id": "hoy.followup_picked", "es": "¡Picó!", "en": "Got a bite!"},
+        {"id": "hoy.quiet.n_hooks", "es": "%lld ganchos", "en": "%lld hooks", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "hoy.quiet.one_hook", "es": "1 gancho", "en": "1 hook", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "hoy.quiet.extra_one", "es": "1 extra", "en": "1 extra", "note": "Pantallas más simples (paso 95h): fila \"Otro gancho\"."},
+        {"id": "hoy.quiet.extra_many", "es": "%lld extra", "en": "%lld extra", "note": "Pantallas más simples (paso 95h): fila \"Otro gancho\"."}
       ]
     },
     {
@@ -559,7 +563,10 @@
         {"id": "capturar.draft.saved_many", "es": "Guardamos %lld hallazgos", "en": "We saved %lld discoveries"},
         {"id": "capturar.draft.saved_many_body", "es": "Salieron de lo que capturaste. Ya están en tu colección.", "en": "They came from what you captured. They're already in your collection."},
         {"id": "capturar.draft.saved_raw", "es": "Lo guardamos sin conceptualizar", "en": "We saved it without conceptualizing"},
-        {"id": "capturar.draft.saved_raw_body", "es": "Usaste las pruebas de conceptualización de este mes. Con Lumbre Pro conceptualizás links, fotos y PDFs sin límite.", "en": "You've used this month's conceptualization trials. With Lumbre Pro you conceptualize links, photos and PDFs with no limit.", "propuesta": {"es": "Usaste las pruebas de conceptualización de este mes. Con Lumbre Pro, los links, fotos y PDFs se conceptualizan solos.", "en": "You've used this month's conceptualization trials. With Lumbre Pro, links, photos and PDFs conceptualize on their own.", "origen": "design/estados (error.quota_distill)"}}
+        {"id": "capturar.draft.saved_raw_body", "es": "Usaste las pruebas de conceptualización de este mes. Con Lumbre Pro conceptualizás links, fotos y PDFs sin límite.", "en": "You've used this month's conceptualization trials. With Lumbre Pro you conceptualize links, photos and PDFs with no limit.", "propuesta": {"es": "Usaste las pruebas de conceptualización de este mes. Con Lumbre Pro, los links, fotos y PDFs se conceptualizan solos.", "en": "You've used this month's conceptualization trials. With Lumbre Pro, links, photos and PDFs conceptualize on their own.", "origen": "design/estados (error.quota_distill)"}},
+        {"id": "capturar.quiet.pick_category", "es": "Elegí una categoría", "en": "Choose a category", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "capturar.quiet.new_category", "es": "Nueva categoría", "en": "New category", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "capturar.quiet.category_example", "es": "Categoría, por ejemplo: Marketing", "en": "Category, for example: Marketing", "note": "Pantallas más simples (paso 95h)."}
       ]
     },
     {
@@ -609,7 +616,11 @@
         {"id": "red.cat.one_neuron", "es": "1 hallazgo", "en": "1 discovery"},
         {"id": "red.cat.many_neurons", "es": "%lld hallazgos", "en": "%lld discoveries"},
         {"id": "red.cat.options", "es": "Opciones de %@", "en": "Options for %@"},
-        {"id": "red.reconnected", "es": "Volvió la conexión: ya se guardó lo que esperaba.", "en": "You're back online: what was waiting is saved."}
+        {"id": "red.reconnected", "es": "Volvió la conexión: ya se guardó lo que esperaba.", "en": "You're back online: what was waiting is saved."},
+        {"id": "red.quiet.filtered", "es": "%@ · Ver todos", "en": "%@ · See all", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "red.quiet.drafts_title", "es": "Borradores", "en": "Drafts", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "red.quiet.one_draft", "es": "1 borrador por confirmar", "en": "1 draft to confirm", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "red.quiet.n_drafts", "es": "%lld borradores por confirmar", "en": "%lld drafts to confirm", "note": "Pantallas más simples (paso 95h)."}
       ]
     },
     {
@@ -658,7 +669,8 @@
         {"id": "circuitos.detail.empty_body", "es": "Cuando guardes un gancho, elegí este proyecto para sumarlo.", "en": "When you save a hook, pick this project to add it."},
         {"id": "circuitos.detail.go_today", "es": "Ir a Hoy", "en": "Go to Today"},
         {"id": "circuitos.export_empty", "es": "Todavía no hay ideas en este proyecto.", "en": "There are no ideas in this project yet.", "note": "Va dentro del Markdown exportado."},
-        {"id": "circuitos.created", "es": "Proyecto creado", "en": "Project created"}
+        {"id": "circuitos.created", "es": "Proyecto creado", "en": "Project created"},
+        {"id": "circuitos.quiet.new", "es": "+ Nuevo proyecto", "en": "+ New project", "note": "Pantallas más simples (paso 95h)."}
       ]
     },
     {
@@ -717,7 +729,11 @@
         {"id": "perfil.principles.field", "es": "Principio %lld", "en": "Principle %lld", "note": "Principios propios (paso 101), flag own_principles."},
         {"id": "perfil.principles.example", "es": "Por ejemplo: «Nada que no pueda explicar en una frase» o «Primero lo que se puede probar esta semana».", "en": "For example: \"Nothing I can't explain in one sentence\" or \"First, what I can test this week.\"", "note": "Principios propios (paso 101), flag own_principles."},
         {"id": "perfil.principles.limit", "es": "Hasta %lld caracteres.", "en": "Up to %lld characters.", "note": "Principios propios (paso 101), flag own_principles."},
-        {"id": "perfil.quota.planner_trial", "es": "Prueba del planificador", "en": "Planner trial", "note": "Paso 103: prueba del planificador en free."}
+        {"id": "perfil.quota.planner_trial", "es": "Prueba del planificador", "en": "Planner trial", "note": "Paso 103: prueba del planificador en free."},
+        {"id": "perfil.quiet.free", "es": "Plan gratis", "en": "Free plan", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "perfil.quiet.discover", "es": "Conocer", "en": "Learn more", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "perfil.quiet.account", "es": "Cuenta y privacidad", "en": "Account and privacy", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "perfil.quiet.lumbre", "es": "Lumbre", "en": "Lumbre", "note": "Pantallas más simples (paso 95h)."}
       ]
     },
     {

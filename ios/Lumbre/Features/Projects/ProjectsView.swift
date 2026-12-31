@@ -23,6 +23,10 @@ struct ProjectsView: View {
     @State private var editor: ProjectEditor?
     @State private var deleting: Project?
     @State private var actionError: String?
+    @Environment(\.crowWorld) private var crowWorld
+    /// Pantallas más simples (paso 95h): sin el botón de carpeta del sistema, filas sin tarjeta y
+    /// «+ Nuevo proyecto» al final de la lista.
+    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -38,9 +42,11 @@ struct ProjectsView: View {
             .neuralBackground()
             .navigationTitle("Proyectos")
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button(action: startCreating) {
-                        Label("Nuevo proyecto", systemImage: "folder.badge.plus")
+                if !quiet {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button(action: startCreating) {
+                            Label("Nuevo proyecto", systemImage: "folder.badge.plus")
+                        }
                     }
                 }
             }
@@ -70,7 +76,16 @@ struct ProjectsView: View {
         }
     }
 
+    @ViewBuilder
     private var list: some View {
+        if quiet {
+            listContent.listStyle(.plain)
+        } else {
+            listContent
+        }
+    }
+
+    private var listContent: some View {
         List {
             if justCreated {
                 Section {
@@ -90,10 +105,30 @@ struct ProjectsView: View {
             }
             Section {
                 ForEach(projects) { project in
-                    NavigationLink(value: ProjectRoute.detail(project)) {
-                        ProjectRow(project: project)
+                    Group {
+                        if quiet {
+                            // Sin la flecha del sistema: la fila entera lleva al proyecto.
+                            QuietRow(project.name, subtitle: project.sparkCount == 1
+                                ? String(localized: "1 gancho")
+                                : String(localized: "\(project.sparkCount) ganchos")) {
+                                SectionIcon(.circuit)
+                                    .foregroundStyle(Palette.ink)
+                                    .frame(width: 28)
+                                    .accessibilityHidden(true)
+                            }
+                            .background {
+                                NavigationLink(value: ProjectRoute.detail(project)) { EmptyView() }
+                                    .opacity(0)
+                            }
+                        } else {
+                            NavigationLink(value: ProjectRoute.detail(project)) {
+                                ProjectRow(project: project)
+                            }
+                        }
                     }
-                    .listRowBackground(Palette.surface)
+                    .listRowBackground(quiet ? Color.clear : Palette.surface)
+                    .listRowSeparator(quiet ? .hidden : .automatic)
+                    .listRowInsets(quiet ? EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4) : nil)
                     .swipeActions(edge: .trailing) {
                         Button("Borrar", role: .destructive) { deleting = project }
                         Button("Renombrar") { editor = .rename(project) }
@@ -111,8 +146,19 @@ struct ProjectsView: View {
                         }
                     }
                 }
+                if quiet {
+                    Button(action: startCreating) {
+                        Text("+ Nuevo proyecto")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Palette.ink)
+                            .padding(.vertical, Space.s2)
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4))
+                }
             } footer: {
-                if !appModel.isPro && !projects.isEmpty {
+                if !quiet && !appModel.isPro && !projects.isEmpty {
                     Text("Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.")
                 }
             }

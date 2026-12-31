@@ -262,6 +262,10 @@ hoy.followup.dropped,Hoy,La dejo,I'm letting it go,,,ambas,app,Cierra la idea: n
 hoy.followup.noted,Hoy,Anotado.,Noted.,,,ambas,app,
 hoy.followup.noted_again,Hoy,Anotado. Te volvemos a preguntar en dos semanas.,Noted. We'll ask again in two weeks.,,,ambas,app,"Después de ""Todavía no"" en la primera pregunta."
 hoy.followup_picked,Hoy,¡Picó!,Got a bite!,,,ambas,app,
+hoy.quiet.n_hooks,Hoy,%lld ganchos,%lld hooks,,,ambas,app,Pantallas más simples (paso 95h).
+hoy.quiet.one_hook,Hoy,1 gancho,1 hook,,,ambas,app,Pantallas más simples (paso 95h).
+hoy.quiet.extra_one,Hoy,1 extra,1 extra,,,ambas,app,"Pantallas más simples (paso 95h): fila ""Otro gancho""."
+hoy.quiet.extra_many,Hoy,%lld extra,%lld extra,,,ambas,app,"Pantallas más simples (paso 95h): fila ""Otro gancho""."
 reveal.ready_extra,Reveal del gancho,Tu gancho extra está listo,Your extra hook is ready,,,ambas,app,También el aviso push si una extra se genera en segundo plano.
 reveal.about_to_connect,Reveal del gancho,Dos hallazgos tuyos de mundos distintos están por conectarse.,Two of your discoveries from different worlds are about to connect.,,,ambas,app,
 reveal.ignite,Reveal del gancho,Hacé gancho,Make the hook,,,ambas,app,Botón principal negro con el punto rosa.
@@ -471,6 +475,9 @@ capturar.draft.saved_many,Capturar,Guardamos %lld hallazgos,We saved %lld discov
 capturar.draft.saved_many_body,Capturar,Salieron de lo que capturaste. Ya están en tu colección.,They came from what you captured. They're already in your collection.,,,ambas,app,
 capturar.draft.saved_raw,Capturar,Lo guardamos sin conceptualizar,We saved it without conceptualizing,,,ambas,app,
 capturar.draft.saved_raw_body,Capturar,"Usaste las pruebas de conceptualización de este mes. Con Lumbre Pro conceptualizás links, fotos y PDFs sin límite.","You've used this month's conceptualization trials. With Lumbre Pro you conceptualize links, photos and PDFs with no limit.",,,ambas,app,
+capturar.quiet.pick_category,Capturar,Elegí una categoría,Choose a category,,,ambas,app,Pantallas más simples (paso 95h).
+capturar.quiet.new_category,Capturar,Nueva categoría,New category,,,ambas,app,Pantallas más simples (paso 95h).
+capturar.quiet.category_example,Capturar,"Categoría, por ejemplo: Marketing","Category, for example: Marketing",,,ambas,app,Pantallas más simples (paso 95h).
 red.search,Colección,"Buscar ideas, no palabras","Search ideas, not words",,,ambas,app,
 red.categories,Colección,Categorías,Categories,,,ambas,app,
 red.drafts.title,Colección,Borradores para confirmar,Drafts to confirm,,,ambas,app,
@@ -514,6 +521,10 @@ red.cat.one_neuron,Colección,1 hallazgo,1 discovery,,,ambas,app,
 red.cat.many_neurons,Colección,%lld hallazgos,%lld discoveries,,,ambas,app,
 red.cat.options,Colección,Opciones de %@,Options for %@,,,ambas,app,
 red.reconnected,Colección,Volvió la conexión: ya se guardó lo que esperaba.,You're back online: what was waiting is saved.,,,ambas,app,
+red.quiet.filtered,Colección,%@ · Ver todos,%@ · See all,,,ambas,app,Pantallas más simples (paso 95h).
+red.quiet.drafts_title,Colección,Borradores,Drafts,,,ambas,app,Pantallas más simples (paso 95h).
+red.quiet.one_draft,Colección,1 borrador por confirmar,1 draft to confirm,,,ambas,app,Pantallas más simples (paso 95h).
+red.quiet.n_drafts,Colección,%lld borradores por confirmar,%lld drafts to confirm,,,ambas,app,Pantallas más simples (paso 95h).
 neurona.delete_q,Detalle de hallazgo,¿Borrar este hallazgo?,Delete this discovery?,,,ambas,app,
 neurona.delete,Detalle de hallazgo,Borrar hallazgo,Delete discovery,,,ambas,app,
 neurona.delete_body,Detalle de hallazgo,Sale de tu colección y de los próximos ganchos. No se puede deshacer.,It leaves your collection and future hooks. This can't be undone.,,,ambas,app,
@@ -549,6 +560,7 @@ circuitos.detail.empty_body,Proyectos,"Cuando guardes un gancho, elegí este pro
 circuitos.detail.go_today,Proyectos,Ir a Hoy,Go to Today,,,ambas,app,
 circuitos.export_empty,Proyectos,Todavía no hay ideas en este proyecto.,There are no ideas in this project yet.,,,ambas,app,Va dentro del Markdown exportado.
 circuitos.created,Proyectos,Proyecto creado,Project created,,,ambas,app,
+circuitos.quiet.new,Proyectos,+ Nuevo proyecto,+ New project,,,ambas,app,Pantallas más simples (paso 95h).
 perfil.subscription,Perfil y ajustes,Suscripción,Subscription,,,ambas,app,
 perfil.pro_pitch,Perfil y ajustes,"Hasta 10 ganchos por día, conceptualización automática y el planificador","Up to 10 hooks a day, automatic conceptualization and the planner",,,ambas,app,
 perfil.your_spark,Perfil y ajustes,Tu gancho,Your hook,,,ambas,app,
@@ -601,6 +613,10 @@ perfil.principles.field,Perfil y ajustes,Principio %lld,Principle %lld,,,ambas,a
 perfil.principles.example,Perfil y ajustes,Por ejemplo: «Nada que no pueda explicar en una frase» o «Primero lo que se puede probar esta semana».,"For example: ""Nothing I can't explain in one sentence"" or ""First, what I can test this week.""",,,ambas,app,"Principios propios (paso 101), flag own_principles."
 perfil.principles.limit,Perfil y ajustes,Hasta %lld caracteres.,Up to %lld characters.,,,ambas,app,"Principios propios (paso 101), flag own_principles."
 perfil.quota.planner_trial,Perfil y ajustes,Prueba del planificador,Planner trial,,,ambas,app,Paso 103: prueba del planificador en free.
+perfil.quiet.free,Perfil y ajustes,Plan gratis,Free plan,,,ambas,app,Pantallas más simples (paso 95h).
+perfil.quiet.discover,Perfil y ajustes,Conocer,Learn more,,,ambas,app,Pantallas más simples (paso 95h).
+perfil.quiet.account,Perfil y ajustes,Cuenta y privacidad,Account and privacy,,,ambas,app,Pantallas más simples (paso 95h).
+perfil.quiet.lumbre,Perfil y ajustes,Lumbre,Lumbre,,,ambas,app,Pantallas más simples (paso 95h).
 paywall.subtitle,Paywall,Más ganchos por día y un plan para cada idea.,More hooks a day and a plan for every idea.,,,ambas,app,
 paywall.benefit.sparks,Paywall,"Hasta 10 ganchos por día, y elegís qué hallazgos se conectan","Up to 10 hooks a day, and you choose which discoveries connect",,,ambas,app,
 paywall.benefit.distill,Paywall,"Conceptualización automática de links, fotos y PDFs","Automatic conceptualization of links, photos and PDFs",,,ambas,app,
