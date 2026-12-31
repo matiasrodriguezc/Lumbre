@@ -56,7 +56,7 @@
     <string name="comun_idea_saved">Idea saved</string>
     <string name="comun_not_useful">Not useful</string>
     <string name="comun_report">Report</string>
-    <string name="comun_report_thanks">Thanks for letting us know. We\'ll review it.</string>
+    <string name="comun_report_thanks">Report sent</string>
     <string name="comun_report_detail">We review it and adjust what Lumbre generates.</string>
     <plurals name="comun_ideas_count">
         <item quantity="one">%d idea</item>
@@ -301,7 +301,7 @@
     <string name="chispa_feedback_too_far">They have nothing to do with each other</string>
     <string name="chispa_feedback_irrelevant">It\'s not what I\'m looking for</string>
     <string name="chispa_feedback_already_had">I\'d already thought of it</string>
-    <string name="chispa_feedback_thanks">Thanks. This helps us pick better ones.</string>
+    <string name="chispa_feedback_thanks">Noted</string>
     <string name="chispa_report_title">Report this hook</string>
     <string name="chispa_report_offensive">It\'s offensive</string>
     <string name="chispa_report_dangerous">It\'s dangerous</string>

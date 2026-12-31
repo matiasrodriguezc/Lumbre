@@ -753,19 +753,25 @@ public struct CrowPose: View {
     }
 }
 
-/// "Hacé gancho" con el cuervo: llega a la horquilla, las dos ramitas se juntan y talla el gancho en el nudo con
-/// tres picotazos, como el cuervo real que talla la madera de la unión con el pico (Hunt y Gray 2004). Al terminar,
-/// el rosa pasa de su ojo al nudo (un solo rosa) y se va volando. `t` son los segundos desde el toque; `nil` es el
-/// final quieto, sin cuervo (también con Reducir movimiento). Mismo lienzo de 3:1 que la horquilla.
+/// "Hacé gancho" con el cuervo (paso 95p): trae una ramita desde la izquierda y la deja, vuelve con otra desde la
+/// derecha, las junta en la horquilla y talla el gancho en el nudo con tres picotazos, como el cuervo real que talla la
+/// madera de la unión con el pico (Hunt y Gray 2004). Es lo que hace Lumbre: traer algo de un extremo y algo del otro, y
+/// construir. Al terminar, el rosa pasa de su ojo al nudo (un solo rosa) y se va volando. `t` son los segundos desde el
+/// toque; `nil` es el final quieto, sin cuervo (también con Reducir movimiento). Mismo lienzo de 3:1 que la horquilla.
 public struct CrowCarving: View {
     let t: Double?
 
     /// Cuándo queda tallado y se prende el nudo, en segundos desde el toque.
-    public static let ignition = 1.25
+    public static let ignition = 2.55
     /// Cuándo ya se fue el cuervo y la escena queda quieta.
-    public static let settled = 1.7
+    public static let settled = 3.0
     /// Cuándo levanta vuelo: el rosa deja su ojo y el gancho termina de aparecer mientras se va.
-    static let takeoff = 1.02
+    static let takeoff = 2.32
+    /// Los dos viajes: trae la vara desde la izquierda y la otra ramita desde la derecha.
+    static let carryA = (start: 0.25, end: 0.8)
+    static let carryB = (start: 0.95, end: 1.5)
+    /// Cuándo se para sobre la vara para tallar.
+    static let land = (start: 1.5, end: 1.75)
 
     public init(t: Double?) {
         self.t = t
@@ -775,38 +781,69 @@ public struct CrowCarving: View {
         let canvas = CGSize(width: 240, height: 80)
         let time = t ?? .infinity
         let ignition = Self.ignition
-        let enter = t == nil ? 1 : Self.ease(Self.lin(time, 0, 0.25))
-        let approach = t == nil ? 1 : Self.ease(Self.lin(time, 0.15, 0.45))
-        let pecks = [0.55, 0.71, 0.87]
+        let shaftIn = t == nil ? 1 : Self.ease(Self.lin(time, Self.carryA.start, Self.carryA.end - Self.carryA.start))
+        let branchIn = t == nil ? 1 : Self.ease(Self.lin(time, Self.carryB.start, Self.carryB.end - Self.carryB.start))
+        let approach = t == nil ? 1 : Self.ease(Self.lin(time, 1.5, 0.3))
+        let pecks = [1.85, 2.01, 2.17]
         // El primer picotazo corta la ramita larga; cada uno talla un poco más el ganchito y pela la punta.
-        let broken = t == nil ? 1 : Self.ease(Self.lin(time, 0.6, 0.35))
+        let broken = t == nil ? 1 : Self.ease(Self.lin(time, 1.9, 0.35))
         let crafted = t == nil ? 1 : pecks.reduce(0) { $0 + Self.ease(Self.lin(time, $1 + 0.05, 0.1)) / 3 }
         let lit = Self.lin(time, ignition, 0.07)
         let carve = time < ignition ? 0.1 : 1 + 0.14 * sin(min(time - ignition, 0.4) / 0.4 * .pi) * (1 - Self.lin(time, ignition, 0.4))
         ZStack {
-            CraftedHook(approach: approach, enter: enter, broken: broken, crafted: crafted, carve: carve, knotOpacity: lit)
+            CraftedHook(approach: approach, broken: broken, crafted: crafted, carve: carve, knotOpacity: lit,
+                        shaftIn: shaftIn, branchIn: branchIn)
             if let t, t < Self.settled {
                 GeometryReader { proxy in
                     let frame = NeuralFrame(canvas: canvas, in: CGRect(origin: .zero, size: proxy.size))
-                    // Parado sobre la vara, con la pata encima (así la sostiene mientras talla), mirando a la unión.
                     let scale = 0.62
                     let size = CGSize(width: 120 * scale * frame.scale, height: 112 * scale * frame.scale)
-                    let arrive = Self.ease(Self.lin(t, 0.05, 0.35))
-                    let leave = Self.ease(Self.lin(t, Self.takeoff, 0.3))
-                    let peck = pecks.map { Self.bump(Self.lin(t, $0, 0.16)) }.max() ?? 0
-                    let dx = 40 * (1 - arrive) + 110 * leave, dy = -30 * (1 - arrive) - 60 * leave
-                    let feet = frame.point(Self.feet.x + dx, Self.feet.y + dy)
-                    CrowPose(headAngle: -38 * peck, eyeLit: t < Self.takeoff, open: arrive < 1 || leave > 0)
-                        .scaleEffect(x: -1, y: 1)
-                        .frame(width: size.width, height: size.height)
-                        .rotationEffect(.degrees(30 * peck), anchor: UnitPoint(x: 0.58, y: 0.96))
-                        .position(x: feet.x - 0.08 * size.width, y: feet.y - 0.46 * size.height)
-                        .opacity(min(arrive * 1.6, 1) * (1 - leave))
+                    if t < Self.carryA.end + 0.25 {
+                        // Primer viaje: vuela de izquierda a derecha con la vara en el pico y la suelta.
+                        carrying(t: t, trip: Self.carryA, fromLeft: true, size: size, frame: frame)
+                    } else if t < Self.land.start {
+                        // Segundo viaje: entra por la derecha con la otra ramita.
+                        carrying(t: t, trip: Self.carryB, fromLeft: false, size: size, frame: frame)
+                    } else {
+                        // Parado sobre la vara, con la pata encima (así la sostiene mientras talla), mirando a la unión.
+                        let arrive = Self.ease(Self.lin(t, Self.land.start, Self.land.end - Self.land.start))
+                        let leave = Self.ease(Self.lin(t, Self.takeoff, 0.3))
+                        let peck = pecks.map { Self.bump(Self.lin(t, $0, 0.16)) }.max() ?? 0
+                        let dx = 34 * (1 - arrive) + 110 * leave, dy = -34 * (1 - arrive) - 60 * leave
+                        let feet = frame.point(Self.feet.x + dx, Self.feet.y + dy)
+                        CrowPose(headAngle: -38 * peck, eyeLit: t < Self.takeoff, open: arrive < 1 || leave > 0)
+                            .scaleEffect(x: -1, y: 1)
+                            .frame(width: size.width, height: size.height)
+                            .rotationEffect(.degrees(30 * peck), anchor: UnitPoint(x: 0.58, y: 0.96))
+                            .position(x: feet.x - 0.08 * size.width, y: feet.y - 0.46 * size.height)
+                            .opacity(1 - leave)
+                    }
                 }
             }
         }
         .aspectRatio(canvas, contentMode: .fit)
         .accessibilityHidden(true)
+    }
+
+    /// El cuervo en vuelo, con el ala abierta y aleteando, llevando una ramita en el pico. Mira hacia donde vuela: a
+    /// la derecha en el primer viaje (espejado) y a la izquierda en el segundo. Al soltarla, sigue de largo hacia arriba.
+    private func carrying(t: Double, trip: (start: Double, end: Double), fromLeft: Bool, size: CGSize, frame: NeuralFrame)
+        -> some View {
+        let travel = Self.ease(Self.lin(t, trip.start, trip.end - trip.start))
+        let away = Self.lin(t, trip.end, 0.25)
+        let flap = 0.6 + 0.4 * cos(t * 2 * .pi * 5)
+        // Dónde queda el pico al soltar: sobre la vara (primer viaje) o sobre la otra ramita (segundo).
+        let drop = fromLeft ? CGPoint(x: 150, y: 50) : CGPoint(x: 160, y: 22)
+        let dx = (fromLeft ? -250.0 : 230.0) * (1 - travel) + (fromLeft ? 60 : -40) * away
+        let dy = (fromLeft ? -24.0 : -20.0) * (1 - travel) - 70 * away
+        let beak = frame.point(drop.x + dx, drop.y + dy)
+        // La punta del pico en la vista del cuervo, con el espejo si mira a la derecha.
+        let tip = CGPoint(x: (fromLeft ? 120 - 11 : 11) / 120 * size.width, y: 41 / 112 * size.height)
+        return WingedCrow(wing: 1, flap: flap)
+            .scaleEffect(x: fromLeft ? -1 : 1, y: 1)
+            .frame(width: size.width, height: size.height)
+            .position(x: beak.x - tip.x + size.width / 2, y: beak.y - tip.y + size.height / 2)
+            .opacity(t < trip.start ? 0 : 1 - away)
     }
 
     /// Dónde apoya las patas, sobre la vara, en el lienzo de 240 × 80.

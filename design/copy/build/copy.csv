@@ -53,7 +53,7 @@ comun.save_idea,Comunes,Guardar idea,Save idea,,,ambas,app,Guarda un gancho (la 
 comun.idea_saved,Comunes,Idea guardada,Idea saved,,,ambas,app,
 comun.not_useful,Comunes,No me sirve,Not useful,,,ambas,app,
 comun.report,Comunes,Reportar,Report,,,ambas,app,
-comun.report_thanks,Comunes,Gracias por avisar. Lo vamos a revisar.,Thanks for letting us know. We'll review it.,,,ambas,app,
+comun.report_thanks,Comunes,Reporte enviado,Report sent,,,ambas,app,
 comun.report_detail,Comunes,Lo revisamos y ajustamos lo que genera Lumbre.,We review it and adjust what Lumbre generates.,,,ambas,app,
 comun.ideas_count,Comunes,%lld ideas,%lld ideas,,,ambas,app,Ideas (ganchos guardados) en un proyecto.
 comun.no_neurons_title,Comunes,Todavía no hay hallazgos,No discoveries yet,,,ambas,app,
@@ -286,7 +286,7 @@ chispa.feedback.obvious,"Gancho (chispa en las claves): acciones, detalle, guard
 chispa.feedback.too_far,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",No tienen nada que ver entre sí,They have nothing to do with each other,,,ambas,app,"Motivo de ""No me sirve"" (paso 97, flag too_far_reason): los dos hallazgos están demasiado lejos; acerca la banda de distancia. Texto más claro desde el paso 95j."
 chispa.feedback.irrelevant,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",No es lo que busco,It's not what I'm looking for,,,ambas,app,
 chispa.feedback.already_had,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Ya se me había ocurrido,I'd already thought of it,,,ambas,app,
-chispa.feedback.thanks,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Gracias. Con esto elegimos mejor los próximos.,Thanks. This helps us pick better ones.,,,ambas,app,
+chispa.feedback.thanks,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Anotado,Noted,,,ambas,app,
 chispa.report_title,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Reportar este gancho,Report this hook,,,ambas,app,
 chispa.report.offensive,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Es ofensivo,It's offensive,,,ambas,app,
 chispa.report.dangerous,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Es peligroso,It's dangerous,,,ambas,app,

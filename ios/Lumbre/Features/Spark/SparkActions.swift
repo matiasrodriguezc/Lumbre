@@ -339,11 +339,11 @@ struct SparkActions: View {
         case .feedback:
             if crowMotion {
                 // La ramita cae y se desvanece, sin reproche (paso 95e).
-                MotionNotice(text: "Gracias. Con esto elegimos mejor los próximos.") { TwigDrop().frame(width: 22, height: 22) }
+                MotionNotice(text: "Anotado") { TwigDrop().frame(width: 22, height: 22) }
             } else {
-                ActionNotice(text: "Gracias. Con esto elegimos mejor los próximos.")
+                ActionNotice(text: "Anotado")
             }
-        case .reported: ActionNotice(text: "Gracias por avisar. Lo vamos a revisar.")
+        case .reported: ActionNotice(text: "Reporte enviado")
         case .failed(let message): ActionNotice(text: "\(message)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
         }
     }
@@ -388,8 +388,8 @@ struct SparkActions: View {
         switch notice {
         case .saved: (message, art) = (String(localized: "Idea guardada"), .hookKept)
         case .savedInProject: (message, art) = (String(localized: "Idea guardada"), .hookStashed)
-        case .feedback: (message, art) = (String(localized: "Gracias. Con esto elegimos mejor los próximos."), .twigDrop)
-        case .reported: (message, art) = (String(localized: "Gracias por avisar. Lo vamos a revisar."), .twig)
+        case .feedback: (message, art) = (String(localized: "Anotado"), .twigDrop)
+        case .reported: (message, art) = (String(localized: "Reporte enviado"), .twig)
         case .failed: self.notice = notice; return
         }
         let wait = (closingSheet ? 450 : 150) + (activeRequest != nil ? 250 : 0)

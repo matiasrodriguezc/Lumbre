@@ -837,6 +837,17 @@
         }
       }
     },
+    "Anotado" : {
+      "comment" : "[chispa.feedback.thanks]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noted"
+          }
+        }
+      }
+    },
     "Anotado." : {
       "comment" : "[hoy.followup.noted]",
       "localizations" : {
@@ -3296,17 +3307,6 @@
         }
       }
     },
-    "Gracias por avisar. Lo vamos a revisar." : {
-      "comment" : "[comun.report_thanks]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thanks for letting us know. We'll review it."
-          }
-        }
-      }
-    },
     "Gracias por bancar Lumbre." : {
       "comment" : "[paywall.welcome_body]",
       "localizations" : {
@@ -3325,17 +3325,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thanks for backing Lumbre. Your subscription is managed from your Apple account."
-          }
-        }
-      }
-    },
-    "Gracias. Con esto elegimos mejor los próximos." : {
-      "comment" : "[chispa.feedback.thanks]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thanks. This helps us pick better ones."
           }
         }
       }
@@ -6531,6 +6520,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Report this hook"
+          }
+        }
+      }
+    },
+    "Reporte enviado" : {
+      "comment" : "[comun.report_thanks]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report sent"
           }
         }
       }

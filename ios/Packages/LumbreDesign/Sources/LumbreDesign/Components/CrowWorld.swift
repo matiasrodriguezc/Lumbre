@@ -321,6 +321,9 @@ public struct CraftedHook: View {
     let crafted: Double
     let carve: Double
     let knotOpacity: Double
+    /// Cuánto entró cada ramita desde su lado (paso 95p): la vara desde la izquierda y la otra desde la derecha.
+    let shaftIn: Double
+    let branchIn: Double
 
     /// La unión de la horquilla, donde nace el gancho.
     public static let joint = CGPoint(x: 200, y: 40)
@@ -328,7 +331,9 @@ public struct CraftedHook: View {
     static let branchDirection = CGVector(dx: -110, dy: -54)
 
     public init(approach: Double, enter: Double = 1, broken: Double = 1, crafted: Double = 1, carve: Double = 1,
-                knotOpacity: Double = 1) {
+                knotOpacity: Double = 1, shaftIn: Double = 1, branchIn: Double = 1) {
+        self.shaftIn = shaftIn
+        self.branchIn = branchIn
         self.approach = approach
         self.enter = enter
         self.broken = broken
@@ -348,8 +353,9 @@ public struct CraftedHook: View {
             let joint = Self.joint, dir = Self.branchDirection
             // Antes de juntarse, cada ramita queda en su lado, entera a la vista: la vara abajo a la izquierda y la
             // otra arriba, más acostada; al acercarse, la otra gira hasta formar la horquilla.
-            let shaftShift = CGSize(width: -12 * away * s, height: 8 * away * s)
-            let branchShift = CGSize(width: 20 * away * s, height: -6 * away * s)
+            let outA = 1 - min(max(shaftIn, 0), 1), outB = 1 - min(max(branchIn, 0), 1)
+            let shaftShift = CGSize(width: (-12 * away - 250 * outA) * s, height: (8 * away - 24 * outA) * s)
+            let branchShift = CGSize(width: (20 * away + 230 * outB) * s, height: (-6 * away - 20 * outB) * s)
             let jointUnit = UnitPoint(x: frame.point(joint.x, joint.y).x / max(proxy.size.width, 1),
                                       y: frame.point(joint.x, joint.y).y / max(proxy.size.height, 1))
             let stub = CGPoint(x: joint.x + dir.dx * 0.22, y: joint.y + dir.dy * 0.22)

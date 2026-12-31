@@ -138,7 +138,7 @@ struct PlannerView: View {
                         ActionNotice(text: "\(inlineError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
                     }
                     if didReport {
-                        ActionNotice(text: "Gracias por avisar. Lo vamos a revisar.")
+                        ActionNotice(text: "Reporte enviado")
                     }
                     if isLargeText {
                         VStack(alignment: .leading, spacing: Space.s2) {
