@@ -190,8 +190,10 @@ struct AxonRow<Node: View>: ViewModifier {
     let node: Node
 
     func body(content: Content) -> some View {
-        HStack(alignment: .top, spacing: Space.s3) {
+        // El nodo se centra en la primera línea del texto, aunque la fila tenga padding arriba.
+        HStack(alignment: .firstTextBaseline, spacing: Space.s3) {
             node.frame(width: 28, height: 28)
+                .alignmentGuide(.firstTextBaseline) { d in d[VerticalAlignment.center] + 6 }
             content.frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(alignment: .topLeading) {
