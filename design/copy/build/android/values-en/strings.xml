@@ -76,6 +76,7 @@
     <string name="comun_see_pro">See Lumbre Pro</string>
     <string name="comun_meet_pro">Meet Lumbre Pro</string>
     <string name="comun_spark_hour">Hook time</string>
+    <string name="comun_refreshing">Refreshing</string>
     <!-- Navegación y arranque -->
     <string name="nav_today">Today</string>
     <string name="nav_network">Collection</string>
@@ -262,6 +263,7 @@
     <string name="hoy_followup_dropped">I\'m letting it go</string>
     <string name="hoy_followup_noted">Noted.</string>
     <string name="hoy_followup_noted_again">Noted. We\'ll ask again in two weeks.</string>
+    <string name="hoy_followup_picked">Got a bite!</string>
     <!-- Reveal del gancho -->
     <string name="reveal_ready_extra">Your extra hook is ready</string>
     <string name="reveal_about_to_connect">Two of your discoveries from different worlds are about to connect.</string>
@@ -557,6 +559,7 @@
     <string name="circuitos_detail_empty_body">When you save a hook, pick this project to add it.</string>
     <string name="circuitos_detail_go_today">Go to Today</string>
     <string name="circuitos_export_empty">There are no ideas in this project yet.</string>
+    <string name="circuitos_created">Project created</string>
     <!-- Perfil y ajustes -->
     <string name="perfil_subscription">Subscription</string>
     <string name="perfil_pro_pitch">Up to 10 hooks a day, automatic conceptualization and the planner</string>
@@ -645,6 +648,9 @@
     <string name="paywall_not_found">We didn\'t find a Lumbre Pro subscription on this Google account.</string>
     <string name="paywall_load_failed">We couldn\'t load the plans. Check your connection and try again.</string>
     <string name="paywall_verify_failed">The store couldn\'t verify the purchase. Try again or tap Restore purchases.</string>
+    <string name="paywall_welcome_title">You\'re Pro now</string>
+    <string name="paywall_welcome_body">Thanks for backing Lumbre.</string>
+    <string name="paywall_welcome_continue">Continue</string>
     <!-- Errores y carga -->
     <string name="errores_offline">You\'re offline</string>
     <string name="errores_offline_body">Check your connection and try again.</string>

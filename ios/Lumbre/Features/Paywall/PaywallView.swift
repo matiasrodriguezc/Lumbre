@@ -16,6 +16,7 @@ struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.crowMotion) private var crowMotion
 
     @State private var offers: [PlanOffer] = []
     @State private var loadError: Error?
@@ -27,38 +28,15 @@ struct PaywallView: View {
     @State private var shownAt = Date.now
     @State private var didPurchase = false
     @State private var isManagingSubscription = false
+    /// Con `crow_motion`, después de comprar queda "Ya sos Pro" con el cuervo abriendo el ala, en vez de cerrar.
+    @State private var welcomed = false
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Space.s6) {
-                    header
-                    benefits
-                    if appModel.isPro {
-                        alreadyPro
-                    } else {
-                        plans
-                        if isLargeText, loadError == nil {
-                            purchaseButton
-                        }
-                        finePrint
-                    }
-                    footerLinks
-                }
-                .padding(.horizontal, Space.s4)
-                .padding(.bottom, Space.s6)
-            }
-            .safeAreaInset(edge: .bottom) {
-                if !appModel.isPro, loadError == nil, !isLargeText {
-                    purchaseBar
-                }
-            }
-            .neuralBackground()
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar", systemImage: "xmark") { dismiss() }
-                        .labelStyle(.iconOnly)
-                }
+            if welcomed {
+                ProWelcome { dismiss() }
+            } else {
+                offer
             }
         }
         .interactiveDismissDisabled(isPurchasing)
@@ -79,6 +57,39 @@ struct PaywallView: View {
     }
 
     // MARK: Contenido
+
+    private var offer: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.s6) {
+                header
+                benefits
+                if appModel.isPro {
+                    alreadyPro
+                } else {
+                    plans
+                    if isLargeText, loadError == nil {
+                        purchaseButton
+                    }
+                    finePrint
+                }
+                footerLinks
+            }
+            .padding(.horizontal, Space.s4)
+            .padding(.bottom, Space.s6)
+        }
+        .safeAreaInset(edge: .bottom) {
+            if !appModel.isPro, loadError == nil, !isLargeText {
+                purchaseBar
+            }
+        }
+        .neuralBackground()
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cerrar", systemImage: "xmark") { dismiss() }
+                    .labelStyle(.iconOnly)
+            }
+        }
+    }
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
@@ -189,8 +200,12 @@ struct PaywallView: View {
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
             } icon: {
-                Image(systemName: "checkmark.seal.fill")
-                    .foregroundStyle(Palette.proText)
+                if crowMotion {
+                    CrowProMark().frame(width: 30)
+                } else {
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(Palette.proText)
+                }
             }
             Text("Gracias por bancar Lumbre. Tu suscripción se administra desde tu cuenta de Apple.")
                 .font(.callout)
@@ -323,7 +338,7 @@ struct PaywallView: View {
             case .purchased:
                 await activatePro()
                 didPurchase = true
-                dismiss()
+                finishPurchase()
             case .pending:
                 alert = .pending
             case .cancelled:
@@ -344,13 +359,22 @@ struct PaywallView: View {
             if found {
                 await activatePro()
                 didPurchase = true
-                dismiss()
+                finishPurchase()
             } else {
                 alert = .nothingToRestore
             }
         } catch {
             Analytics.track(.purchaseRestored(found: false))
             alert = .storeError(error.localizedDescription)
+        }
+    }
+
+    /// Con `crow_motion` queda "Ya sos Pro" con el cuervo abriendo el ala; sin el flag, se cierra como antes.
+    private func finishPurchase() {
+        if crowMotion {
+            withAnimation(.easeInOut(duration: 0.25)) { welcomed = true }
+        } else {
+            dismiss()
         }
     }
 
@@ -410,4 +434,33 @@ private enum PaywallAlert: Identifiable {
         .environment(\.purchases, PreviewPurchaseService(failsLoading: true))
         .environment(AppModel())
         .preferredColorScheme(.light)
+}
+
+/// "Ya sos Pro" (paso 95e): el cuervo estira el ala una vez, con el háptico de éxito, se le suelta una pluma y queda
+/// así: es el logo Pro. El botón es secundario para que el ojo siga siendo el único rosa.
+private struct ProWelcome: View {
+    let onDone: () -> Void
+
+    var body: some View {
+        VStack(spacing: Space.s4) {
+            Spacer()
+            CrowProMark(animated: true)
+                .frame(width: 180)
+                .padding(.bottom, Space.s2)
+            Text("Ya sos Pro")
+                .lumbreDisplay(.title1)
+                .foregroundStyle(Palette.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text("Gracias por bancar Lumbre.")
+                .font(.body)
+                .foregroundStyle(Palette.inkMuted)
+            Spacer()
+            Button("Seguir", action: onDone)
+                .buttonStyle(.lumbre(.secondary))
+        }
+        .multilineTextAlignment(.center)
+        .padding(Space.s6)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.bg)
+    }
 }

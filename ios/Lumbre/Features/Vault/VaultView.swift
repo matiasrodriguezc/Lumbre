@@ -14,6 +14,7 @@ struct VaultView: View {
     @Environment(\.dataVersion) private var dataVersion
     @Environment(AppModel.self) private var appModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.crowMotion) private var crowMotion
     @State private var path: [VaultRoute] = []
     @State private var concepts: [Concept] = []
     @State private var categories: [LumbreCore.Category] = []
@@ -101,8 +102,9 @@ struct VaultView: View {
             }
             .padding(.horizontal, Space.s4)
             .padding(.bottom, Space.s8)
+            .animation(crowMotion ? .spring(duration: 0.3) : nil, value: concepts.map(\.id))
         }
-        .refreshable { await load() }
+        .crowRefreshable { await load() }
         // Con "tirar para actualizar" el rebote hace falta aunque el contenido entre.
         .scrollBounceBehavior(.always)
     }
@@ -170,7 +172,7 @@ struct VaultView: View {
             }
         } else if isSearching {
             HStack(spacing: Space.s2) {
-                ProgressView()
+                if crowMotion { ImpulseLoader().frame(width: 60) } else { ProgressView() }
                 Text("Buscando ideas parecidas…")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
@@ -186,6 +188,7 @@ struct VaultView: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("Abre el hallazgo"))
+        .crowRowTransition(crowMotion)
     }
 
     private func sectionHeader(_ title: LocalizedStringKey, detail: LocalizedStringKey?) -> some View {

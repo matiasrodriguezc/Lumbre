@@ -23,6 +23,7 @@ struct SparkActions: View {
     @Environment(AppModel.self) private var appModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.crowMotion) private var crowMotion
     @State private var isChoosingProject = false
     @State private var isAskingFeedback = false
     @State private var isAskingReport = false
@@ -34,7 +35,7 @@ struct SparkActions: View {
     @State private var requestChoseOption = false
 
     private enum Notice: Equatable {
-        case saved, feedback, reported, failed(String)
+        case saved, savedInProject, feedback, reported, failed(String)
     }
 
     var body: some View {
@@ -82,7 +83,7 @@ struct SparkActions: View {
                 updated.status = .saved
                 updated.projectID = projectID
                 updated.projectName = projectName
-                notice = .saved
+                notice = projectID == nil ? .saved : .savedInProject
                 onChange(updated)
             }
         }
@@ -231,8 +232,27 @@ struct SparkActions: View {
     @ViewBuilder
     private func noticeView(_ notice: Notice) -> some View {
         switch notice {
-        case .saved: ActionNotice(text: "Idea guardada")
-        case .feedback: ActionNotice(text: "Gracias. Con esto elegimos mejor los próximos.")
+        case .saved:
+            if crowMotion {
+                // El cuervo baja y queda parado sobre el gancho (paso 95e).
+                MotionNotice(text: "Idea guardada") { CrowKeepsHook().frame(width: 40) }
+            } else {
+                ActionNotice(text: "Idea guardada")
+            }
+        case .savedInProject:
+            if crowMotion {
+                // El gancho entra en un hueco del tronco (paso 95e).
+                MotionNotice(text: "Idea guardada") { HookStash().frame(width: 84) }
+            } else {
+                ActionNotice(text: "Idea guardada")
+            }
+        case .feedback:
+            if crowMotion {
+                // La ramita cae y se desvanece, sin reproche (paso 95e).
+                MotionNotice(text: "Gracias. Con esto elegimos mejor los próximos.") { TwigDrop().frame(width: 22, height: 22) }
+            } else {
+                ActionNotice(text: "Gracias. Con esto elegimos mejor los próximos.")
+            }
         case .reported: ActionNotice(text: "Gracias por avisar. Lo vamos a revisar.")
         case .failed(let message): ActionNotice(text: "\(message)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
         }

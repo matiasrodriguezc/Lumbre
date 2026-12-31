@@ -216,7 +216,7 @@ struct ShareCardSheet: View {
                 } else if renderFailed {
                     ActionNotice(text: "No pudimos armar la imagen. Probá de nuevo.", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
                 } else {
-                    ProgressView()
+                    CrowLoader(width: 48)
                         .frame(minHeight: 48)
                 }
             }

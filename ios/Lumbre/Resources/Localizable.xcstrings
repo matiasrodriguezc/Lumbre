@@ -617,6 +617,17 @@
         }
       }
     },
+    "Actualizando" : {
+      "comment" : "[comun.refreshing]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refreshing"
+          }
+        }
+      }
+    },
     "Adjuntar un PDF" : {
       "comment" : "[capturar.pdf.attach]",
       "localizations" : {
@@ -3061,6 +3072,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thanks for letting us know. We'll review it."
+          }
+        }
+      }
+    },
+    "Gracias por bancar Lumbre." : {
+      "comment" : "[paywall.welcome_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks for backing Lumbre."
           }
         }
       }
@@ -5985,6 +6007,17 @@
         }
       }
     },
+    "Proyecto creado" : {
+      "comment" : "[circuitos.created]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project created"
+          }
+        }
+      }
+    },
     "Proyecto: %@" : {
       "comment" : "[planificador.circuit]",
       "localizations" : {
@@ -6405,6 +6438,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "It's transcribed on your phone. The audio isn't saved."
+          }
+        }
+      }
+    },
+    "Seguir" : {
+      "comment" : "[paywall.welcome_continue]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
           }
         }
       }
@@ -7934,6 +7978,17 @@
         }
       }
     },
+    "Ya sos Pro" : {
+      "comment" : "[paywall.welcome_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're Pro now"
+          }
+        }
+      }
+    },
     "Ya tengo cuenta" : {
       "comment" : "[comun.have_account]",
       "localizations" : {
@@ -8032,6 +8087,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "a month"
+          }
+        }
+      }
+    },
+    "¡Picó!" : {
+      "comment" : "[hoy.followup_picked]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Got a bite!"
           }
         }
       }

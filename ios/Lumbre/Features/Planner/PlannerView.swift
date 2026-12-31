@@ -7,6 +7,7 @@ import SwiftUI
 /// Con el flag `planner_disney`, guía con el método de los tres cuartos de Walt Disney: Soñador, Realista, Crítico y síntesis.
 /// Con el flag `planner_lenses`, suma tres lentes: la chispa como modelo de negocio, trama o post (planner_lens.v1).
 struct PlannerView: View {
+    @Environment(\.crowMotion) private var crowMotion
     let sparkID: Spark.ID
     /// `planner_opened.entry`: `spark_detail` o `project`.
     let entry: String
@@ -45,7 +46,7 @@ struct PlannerView: View {
             if !appModel.isPro && !offersTrial {
                 lockedState
             } else if offersTrial && !trialLoaded {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                CrowLoader().frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if offersTrial && !inTrial {
                 if let trial {
                     ScrollView { PlannerTrialUsedState(trial: trial) { appModel.presentPaywall(trigger: "planner_trial") } }
@@ -104,7 +105,7 @@ struct PlannerView: View {
                             .padding(.bottom, Space.s2)
                     }
                     if isLoading {
-                        ProgressView().frame(maxWidth: .infinity).padding(.top, Space.s8)
+                        CrowLoader().frame(maxWidth: .infinity).padding(.top, Space.s8)
                     } else if messages.isEmpty && pending == nil {
                         if inTrial, let trial, trial.isUnused { PlannerTrialNotice(total: trial.total) }
                         if usesDisney { disneyIntro } else { emptyHint }
@@ -116,8 +117,15 @@ struct PlannerView: View {
                     if let pending {
                         ChatBubble(role: .user, text: pending.question)
                         let visible = PlannerRoom.split(pending.answer).text
-                        ChatBubble(role: .planner, text: visible.isEmpty ? "…" : visible, isStreaming: true)
-                            .accessibilityLabel(visible.isEmpty ? Text("El planificador está escribiendo") : Text(visible))
+                        if visible.isEmpty && crowMotion {
+                            // Mientras piensa, el cuervo picotea (paso 95e).
+                            CrowLoader(width: 44)
+                                .padding(.vertical, Space.s2)
+                                .accessibilityLabel(Text("El planificador está escribiendo"))
+                        } else {
+                            ChatBubble(role: .planner, text: visible.isEmpty ? "…" : visible, isStreaming: true)
+                                .accessibilityLabel(visible.isEmpty ? Text("El planificador está escribiendo") : Text(visible))
+                        }
                     }
                     if showsPrinciplesPrompt {
                         PrinciplesPromptCard(plannedIdeas: plannedIdeas) {
@@ -246,6 +254,10 @@ struct PlannerView: View {
                 modePicker
             }
 
+            if currentRoom == .instinct {
+                // "Tu opinión" va con tus palabras: la pluma traza su línea (paso 95e).
+                QuillMark().frame(maxWidth: .infinity, alignment: .leading)
+            }
             HStack(alignment: .bottom, spacing: Space.s2) {
                 TextField(placeholder, text: $draft, axis: .vertical)
                     .lineLimit(1...5)
@@ -773,6 +785,8 @@ extension PlannerPreset {
 private struct RoomStepper: View {
     let current: PlannerRoom?
     let rooms: [PlannerRoom]
+    @Environment(\.crowMotion) private var crowMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let index = current.flatMap { rooms.firstIndex(of: $0) }
@@ -782,13 +796,19 @@ private struct RoomStepper: View {
                     ZStack {
                         if i == index {
                             MiniNeuron(isLit: true).frame(width: 30, height: 30)
+                        } else if crowMotion && (index ?? -1) > i {
+                            // Con `crow_motion`, los pasos hechos suben como escalones de la herramienta.
+                            RoundedRectangle(cornerRadius: 2)
+                                .fill(Palette.ink)
+                                .frame(width: 16, height: 6 + CGFloat(i) * 5)
+                                .transition(.scale(scale: 0.2, anchor: .bottom).combined(with: .opacity))
                         } else {
                             Circle()
                                 .fill((index ?? -1) > i ? Palette.ink : Palette.border)
                                 .frame(width: 12, height: 12)
                         }
                     }
-                    .frame(height: 30)
+                    .frame(height: 30, alignment: crowMotion ? .bottom : .center)
                     Text(room.title)
                         .font(.caption.weight(i == index ? .semibold : .regular))
                         .foregroundStyle(i == index ? Palette.ink : Palette.inkMuted)
@@ -801,8 +821,10 @@ private struct RoomStepper: View {
                 .fill(Palette.border)
                 .frame(height: 2)
                 .padding(.horizontal, Space.s10)
-                .padding(.top, 14)
+                // Con escalones, la línea es el piso donde se apoyan.
+                .padding(.top, crowMotion ? 27 : 14)
         }
+        .animation(crowMotion && !reduceMotion ? .spring(duration: 0.45, bounce: 0.3) : nil, value: index)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(current.map { Text("Cuarto actual: \($0.title)") } ?? Text("El método todavía no arrancó"))
     }

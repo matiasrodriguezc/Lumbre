@@ -91,6 +91,7 @@
     <string name="comun_meet_pro">Conocé Lumbre Pro</string>
     <!-- Onboarding y Perfil. -->
     <string name="comun_spark_hour">Hora del gancho</string>
+    <string name="comun_refreshing">Actualizando</string>
     <!-- Navegación y arranque -->
     <!-- Pestaña y título de pantalla. -->
     <string name="nav_today">Hoy</string>
@@ -306,6 +307,7 @@
     <string name="hoy_followup_noted">Anotado.</string>
     <!-- Después de "Todavía no" en la primera pregunta. -->
     <string name="hoy_followup_noted_again">Anotado. Te volvemos a preguntar en dos semanas.</string>
+    <string name="hoy_followup_picked">¡Picó!</string>
     <!-- Reveal del gancho -->
     <!-- También el aviso push si una extra se genera en segundo plano. -->
     <string name="reveal_ready_extra">Tu gancho extra está listo</string>
@@ -648,6 +650,7 @@
     <string name="circuitos_detail_go_today">Ir a Hoy</string>
     <!-- Va dentro del Markdown exportado. -->
     <string name="circuitos_export_empty">Todavía no hay ideas en este proyecto.</string>
+    <string name="circuitos_created">Proyecto creado</string>
     <!-- Perfil y ajustes -->
     <string name="perfil_subscription">Suscripción</string>
     <string name="perfil_pro_pitch">Hasta 10 ganchos por día, conceptualización automática y el planificador</string>
@@ -748,6 +751,9 @@
     <string name="paywall_not_found">No encontramos una suscripción a Lumbre Pro en esta cuenta de Google.</string>
     <string name="paywall_load_failed">No pudimos cargar los planes. Revisá tu conexión y probá de nuevo.</string>
     <string name="paywall_verify_failed">La tienda no pudo verificar la compra. Probá de nuevo o tocá Restaurar compras.</string>
+    <string name="paywall_welcome_title">Ya sos Pro</string>
+    <string name="paywall_welcome_body">Gracias por bancar Lumbre.</string>
+    <string name="paywall_welcome_continue">Seguir</string>
     <!-- Errores y carga -->
     <string name="errores_offline">Sin conexión</string>
     <string name="errores_offline_body">Revisá tu conexión y probá de nuevo.</string>

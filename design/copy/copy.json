@@ -95,7 +95,8 @@
         {"id": "comun.spark_ready_body", "es": "Dos hallazgos de tu colección se conectaron. Entrá a ver qué gancho salió.", "en": "Two discoveries in your collection just connected. Come see what hook came out."},
         {"id": "comun.see_pro", "es": "Ver Lumbre Pro", "en": "See Lumbre Pro"},
         {"id": "comun.meet_pro", "es": "Conocé Lumbre Pro", "en": "Meet Lumbre Pro"},
-        {"id": "comun.spark_hour", "es": "Hora del gancho", "en": "Hook time", "note": "Onboarding y Perfil."}
+        {"id": "comun.spark_hour", "es": "Hora del gancho", "en": "Hook time", "note": "Onboarding y Perfil."},
+        {"id": "comun.refreshing", "es": "Actualizando", "en": "Refreshing"}
       ]
     },
     {
@@ -309,7 +310,8 @@
         {"id": "hoy.followup.not_yet", "es": "Todavía no", "en": "Not yet"},
         {"id": "hoy.followup.dropped", "es": "La dejo", "en": "I'm letting it go", "note": "Cierra la idea: no se vuelve a preguntar."},
         {"id": "hoy.followup.noted", "es": "Anotado.", "en": "Noted."},
-        {"id": "hoy.followup.noted_again", "es": "Anotado. Te volvemos a preguntar en dos semanas.", "en": "Noted. We'll ask again in two weeks.", "note": "Después de \"Todavía no\" en la primera pregunta."}
+        {"id": "hoy.followup.noted_again", "es": "Anotado. Te volvemos a preguntar en dos semanas.", "en": "Noted. We'll ask again in two weeks.", "note": "Después de \"Todavía no\" en la primera pregunta."},
+        {"id": "hoy.followup_picked", "es": "¡Picó!", "en": "Got a bite!"}
       ]
     },
     {
@@ -643,7 +645,8 @@
         {"id": "circuitos.detail.empty_title", "es": "Todavía no hay ideas en este proyecto", "en": "No ideas in this project yet"},
         {"id": "circuitos.detail.empty_body", "es": "Cuando guardes un gancho, elegí este proyecto para sumarlo.", "en": "When you save a hook, pick this project to add it."},
         {"id": "circuitos.detail.go_today", "es": "Ir a Hoy", "en": "Go to Today"},
-        {"id": "circuitos.export_empty", "es": "Todavía no hay ideas en este proyecto.", "en": "There are no ideas in this project yet.", "note": "Va dentro del Markdown exportado."}
+        {"id": "circuitos.export_empty", "es": "Todavía no hay ideas en este proyecto.", "en": "There are no ideas in this project yet.", "note": "Va dentro del Markdown exportado."},
+        {"id": "circuitos.created", "es": "Proyecto creado", "en": "Project created"}
       ]
     },
     {
@@ -743,7 +746,10 @@
         {"id": "paywall.pending_body", "es": "La compra espera una aprobación. Cuando se apruebe, Pro se activa solo.", "en": "The purchase is waiting for approval. Once it's approved, Pro turns on by itself."},
         {"id": "paywall.not_found", "es": "No encontramos una suscripción a Lumbre Pro en esta cuenta de Apple.", "en": "We didn't find a Lumbre Pro subscription on this Apple account.", "android": {"es": "No encontramos una suscripción a Lumbre Pro en esta cuenta de Google.", "en": "We didn't find a Lumbre Pro subscription on this Google account."}, "propuesta": {"es": "No encontramos una suscripción a Lumbre Pro en esta cuenta de Apple. (Android: “en esta cuenta de Google”.)", "en": "—", "origen": "design/estados (error.store_nothing_to_restore)"}},
         {"id": "paywall.load_failed", "es": "No pudimos cargar los planes. Revisá tu conexión y probá de nuevo.", "en": "We couldn't load the plans. Check your connection and try again."},
-        {"id": "paywall.verify_failed", "es": "La tienda no pudo verificar la compra. Probá de nuevo o tocá Restaurar compras.", "en": "The store couldn't verify the purchase. Try again or tap Restore purchases."}
+        {"id": "paywall.verify_failed", "es": "La tienda no pudo verificar la compra. Probá de nuevo o tocá Restaurar compras.", "en": "The store couldn't verify the purchase. Try again or tap Restore purchases."},
+        {"id": "paywall.welcome_title", "es": "Ya sos Pro", "en": "You're Pro now"},
+        {"id": "paywall.welcome_body", "es": "Gracias por bancar Lumbre.", "en": "Thanks for backing Lumbre."},
+        {"id": "paywall.welcome_continue", "es": "Seguir", "en": "Continue"}
       ]
     },
     {

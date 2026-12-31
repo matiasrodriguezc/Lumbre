@@ -9,6 +9,10 @@ struct LumbreApp: App {
 
     init() {
         LumbreAppearance.configure()
+        if FeatureFlag.crowWorld.isEnabled && FeatureFlag.crowMotion.isEnabled {
+            // Tirar para actualizar muestra la pluma (`crowRefreshable`): el indicador del sistema queda transparente.
+            UIRefreshControl.appearance().tintColor = .clear
+        }
     }
 
     var body: some Scene {
@@ -22,6 +26,7 @@ struct LumbreApp: App {
                 .environment(\.growthCones, FeatureFlag.growthCones.isEnabled)
                 .environment(\.crowWorld, FeatureFlag.crowWorld.isEnabled)
                 .environment(\.forkHook, FeatureFlag.forkHook.isEnabled)
+                .environment(\.crowMotion, FeatureFlag.crowMotion.isEnabled)
                 .preferredColorScheme(theme.colorScheme)
                 .tint(Palette.ink)
                 // Sin rebote cuando el contenido entra en la pantalla: no hay nada que scrollear.

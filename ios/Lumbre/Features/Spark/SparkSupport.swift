@@ -128,6 +128,23 @@ struct MarkdownDocument: Transferable {
 // MARK: - Avisos
 
 /// Confirmación breve debajo de una acción ("Idea guardada"). Siempre con ícono y palabra.
+/// Aviso con una animación del mundo del cuervo en lugar del ícono (paso 95e, flag `crow_motion`).
+struct MotionNotice<Art: View>: View {
+    let text: LocalizedStringKey
+    @ViewBuilder let art: () -> Art
+
+    var body: some View {
+        HStack(spacing: Space.s2) {
+            art()
+            Text(text)
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(Palette.ink)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .transition(.opacity)
+    }
+}
+
 struct ActionNotice: View {
     let text: LocalizedStringKey
     var symbol = "checkmark.circle.fill"

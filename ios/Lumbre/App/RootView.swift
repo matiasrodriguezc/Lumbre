@@ -122,14 +122,23 @@ private struct SplashView: View {
     var onFinished: () -> Void = {}
 
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowWorld) private var crowWorld
+    @Environment(\.crowMotion) private var crowMotion
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var start = Date.now
     @State private var textFrame: CGRect = .zero
+    @State private var crowFrame: CGRect = .zero
     @ScaledMetric(relativeTo: .largeTitle) private var dotSize: CGFloat = 8
 
     private static let markWidth: CGFloat = 104
     /// Recorrido: quieto, baja (0,30 → 0,62 s), corre escribiendo (0,62 → 1,25 s) y llega.
     private static let hold = 0.30, dropEnd = 0.62, writeEnd = 1.25, duration = 1.4
+    /// Con `crow_motion` (paso 95e): el cuervo llega volando desde la derecha y se posa en una rama de araucaria;
+    /// después el punto sale del ojo como antes.
+    private static let flightHold = CrowFlight.flightDuration + 0.05
+    private static let flightDuration = flightHold + (duration - hold)
+    private var flies: Bool { crowWorld && crowMotion }
+    private var total: Double { flies ? Self.flightDuration : Self.duration }
 
     /// Solo Debug: `-splashAt 800` congela el splash en ese instante (ms) y no sigue, para revisar cada cuadro.
     private static var frozenAt: Double? {
@@ -143,11 +152,12 @@ private struct SplashView: View {
     var body: some View {
         if neuralIdentity && FeatureFlag.splashDot.isEnabled {
             TimelineView(.animation(paused: reduceMotion)) { context in
-                animated(t: Self.frozenAt ?? (reduceMotion ? Self.duration : context.date.timeIntervalSince(start)))
+                let t = Self.frozenAt ?? (reduceMotion ? total : context.date.timeIntervalSince(start))
+                if flies { flight(t: t) } else { animated(t: t) }
             }
             .task {
                 guard Self.frozenAt == nil else { return }
-                try? await Task.sleep(for: .seconds(reduceMotion ? 0.3 : Self.duration))
+                try? await Task.sleep(for: .seconds(reduceMotion ? 0.3 : total))
                 onFinished()
             }
         } else {
@@ -187,12 +197,45 @@ private struct SplashView: View {
         .splashBackground(neuralIdentity: true)
     }
 
+    /// El vuelo: el cuervo llega, se posa en la rama y recién ahí el punto sale del ojo hacia el nombre.
+    private func flight(t: Double) -> some View {
+        let drop = ease(progress(t, from: Self.flightHold, to: Self.flightHold + Self.dropEnd - Self.hold))
+        let write = ease(progress(t, from: Self.flightHold + Self.dropEnd - Self.hold,
+                                  to: Self.flightHold + Self.writeEnd - Self.hold))
+        let eye = CrowFlight.eye(width: Self.markWidth)
+        let nucleus = CGPoint(x: crowFrame.minX + eye.center.x, y: crowFrame.minY + eye.center.y)
+        return VStack(spacing: Space.s4) {
+            VStack(spacing: -16) {
+                CrowFlight(t: min(t, CrowFlight.flightDuration), showsEye: drop <= 0)
+                    .frame(width: Self.markWidth)
+                    .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named("splash")) }) { crowFrame = $0 }
+                AraucariaBranch().frame(width: 230)
+            }
+            Text(verbatim: "Lumbre")
+                .lumbreDisplay(.sparkHero)
+                .foregroundStyle(Palette.ink)
+                .mask(alignment: .leading) {
+                    Rectangle().frame(width: max(textFrame.width * write, 0))
+                }
+                .padding(.trailing, dotSize + 2)
+                .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named("splash")) }) { textFrame = $0 }
+        }
+        .overlay {
+            GeometryReader { _ in
+                dot(drop: drop, write: write, nucleus: nucleus, startRadius: eye.radius)
+                    .opacity(drop > 0 && crowFrame != .zero ? 1 : 0)
+            }
+        }
+        .coordinateSpace(.named("splash"))
+        .splashBackground(neuralIdentity: true)
+    }
+
     /// El punto: del ojo del cuervo al final del nombre, achicándose al tamaño del punto del wordmark.
-    private func dot(drop: Double, write: Double) -> some View {
+    private func dot(drop: Double, write: Double, nucleus fixedNucleus: CGPoint? = nil, startRadius: CGFloat? = nil) -> some View {
         let mark = LumbreMark.eye(width: Self.markWidth)
         let markTop: CGFloat = textFrame.minY - Space.s4 - mark.height
         let markLeft: CGFloat = textFrame.midX - Self.markWidth / 2
-        let nucleus = CGPoint(x: markLeft + mark.center.x, y: markTop + mark.center.y)
+        let nucleus = fixedNucleus ?? CGPoint(x: markLeft + mark.center.x, y: markTop + mark.center.y)
         let textWidth: CGFloat = textFrame.width - dotSize - 2
         // La línea de base aproximada del nombre: el punto se apoya ahí, como en el wordmark.
         let lineY: CGFloat = textFrame.maxY - dotSize / 2 - textFrame.height * 0.2
@@ -208,7 +251,7 @@ private struct SplashView: View {
             // Al bajar hace un arco corto hacia arriba, como si saltara.
             y = nucleus.y + (lineY - nucleus.y) * drop - 18 * sin(.pi * drop)
         }
-        let startSize: CGFloat = mark.radius * 2
+        let startSize: CGFloat = (startRadius ?? mark.radius) * 2
         let size: CGFloat = startSize + (dotSize - startSize) * drop
         return Circle()
             .fill(Palette.spark)

@@ -12,7 +12,11 @@ struct ProjectsView: View {
     @Environment(AppModel.self) private var appModel
     @Environment(\.dataVersion) private var dataVersion
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.crowMotion) private var crowMotion
     @State private var path = NavigationPath()
+    /// Con `crow_motion`, al crear un proyecto se corta la herramienta escalonada (paso 95e).
+    @State private var justCreated = false
+    @State private var hasLoaded = false
     @State private var projects: [Project] = []
     @State private var isLoading = true
     @State private var loadError: Error?
@@ -47,10 +51,11 @@ struct ProjectsView: View {
             }
             .sparkDestinations()
             .task(id: dataVersion) { await load() }
-            .refreshable { await load() }
+            .crowRefreshable { await load() }
             // Con "tirar para actualizar" el rebote hace falta aunque el contenido entre.
             .scrollBounceBehavior(.always)
             .onAppear { Analytics.screen("projects") }
+
             .projectEditor($editor) { await load() }
             .confirmationDialog(
                 "¿Borrar este proyecto?",
@@ -67,6 +72,18 @@ struct ProjectsView: View {
 
     private var list: some View {
         List {
+            if justCreated {
+                Section {
+                    HStack(spacing: Space.s3) {
+                        SteppedToolCut().frame(width: 56)
+                        Text("Proyecto creado")
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(Palette.ink)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                .listRowBackground(Palette.surface)
+            }
             Section {
                 ForEach(projects) { project in
                     NavigationLink(value: ProjectRoute.detail(project)) {
@@ -129,12 +146,23 @@ struct ProjectsView: View {
 
     private func load() async {
         do {
+            let before = projects.count
             projects = try await api.projects()
             loadError = nil
+            if crowMotion, hasLoaded, projects.count > before { showCreated() }
+            hasLoaded = true
         } catch {
             loadError = error
         }
         isLoading = false
+    }
+
+    private func showCreated() {
+        withAnimation { justCreated = true }
+        Task {
+            try? await Task.sleep(for: .seconds(2.5))
+            withAnimation { justCreated = false }
+        }
     }
 
     private func delete(_ project: Project) {

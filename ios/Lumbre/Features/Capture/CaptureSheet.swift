@@ -160,8 +160,12 @@ struct CaptureSheet: View {
                         .foregroundStyle(Palette.inkMuted)
                 }
                 VStack(alignment: .leading, spacing: Space.s1) {
-                    linkQuestion
-                        .font(.headline)
+                    HStack(alignment: .firstTextBaseline) {
+                        linkQuestion
+                            .font(.headline)
+                        Spacer(minLength: Space.s2)
+                        QuillMark()
+                    }
                     LumbreTextField(thesisPrompt, text: $form.thesis, axis: .vertical, lines: 2...6)
                         .focused($focus, equals: .thesis)
                         .accessibilityLabel(linkQuestion)

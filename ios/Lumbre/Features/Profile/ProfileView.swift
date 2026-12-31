@@ -10,6 +10,7 @@ struct ProfileView: View {
     @Environment(\.api) private var api
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.crowMotion) private var crowMotion
     @AppStorage("theme") private var theme: ThemePreference = .light
 
     @State private var credits: [Credit] = []
@@ -119,6 +120,16 @@ struct ProfileView: View {
                 PlanBadge(plan: profile.plan)
             }
             if profile.isPro {
+                if crowMotion {
+                    // El logo Pro, fijo: el cuervo con el ala abierta (paso 95e).
+                    HStack(spacing: Space.s3) {
+                        CrowProMark().frame(width: 40)
+                        Text("Lumbre Pro")
+                            .font(.headline)
+                            .foregroundStyle(Palette.ink)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
                 Button("Administrar suscripción") { isManagingSubscription = true }
                     .foregroundStyle(Palette.ink)
             } else if FeatureFlag.paywall.isEnabled {

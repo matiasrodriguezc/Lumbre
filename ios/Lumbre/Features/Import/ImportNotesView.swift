@@ -237,7 +237,7 @@ struct ImportNotesView: View {
 
     private var readingView: some View {
         VStack(spacing: Space.s3) {
-            ProgressView()
+            CrowLoader()
             Text("Leyendo tus notas…")
                 .foregroundStyle(Palette.inkMuted)
         }

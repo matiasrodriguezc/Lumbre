@@ -32,7 +32,7 @@ struct SaveSparkSheet: View {
                         )
                     }
                     if isLoading {
-                        ProgressView().frame(maxWidth: .infinity)
+                        CrowLoader(width: 48).frame(maxWidth: .infinity)
                     }
                 } header: {
                     Text("Dónde lo guardás")

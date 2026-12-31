@@ -829,6 +829,46 @@ def hook_world(art, extras, frag):
     frag["leaf"] = svg(LEAF[0], LEAF[1], f'<path class="n-dormant" d="{path_d(leaf)}"/>')
 
 
+def feather():
+    """La pluma, segundo elemento del mundo junto a la ramita (paso 95e): cañón que se afina y un vexilo asimétrico
+    con dos hendiduras. Lienzo de 60 × 20; el cañón empieza en (1, 10.6), que es la punta cuando escribe."""
+    from shapely.affinity import scale as _scale, translate as _translate
+    top = _scale(Point(0, 0).buffer(1, 48), 23, 7.2).intersection(Polygon([(-30, -10), (30, -10), (30, 0), (-30, 0)]))
+    bot = _scale(Point(0, 0).buffer(1, 48), 23, 4.8).intersection(Polygon([(-30, 0), (30, 0), (30, 10), (-30, 10)]))
+    vane = _translate(unary_union([top, bot]), 35, 10)
+    notches = unary_union([Polygon([(45, 1), (41.5, 9.6), (43.2, 1)]), Polygon([(25, 15.6), (29.5, 10.4), (27.4, 15.9)])])
+    shaft = taper([(1, 10.6), (14, 10.2), (36, 9.9), (58.5, 9.6)], 1.9, .7)
+    return organic([vane.difference(notches), shaft], .5, .04)
+
+
+def araucaria_branch():
+    """Rama de araucaria (paisaje de Nueva Caledonia, no un dato del cuervo): una rama larga con ramitas en pisos que
+    suben. Lienzo de 240 × 40; el cuervo se posa en y ≈ 20."""
+    lift = lambda x: (x - 120) ** 2 / 9000
+    parts = [taper([(-10, 28), (120, 20), (250, 26)], 6, 4)]
+    parts += [taper([(x, 25 - lift(x)), (x + 9, 13 - lift(x)), (x + 13, 8 - lift(x))], 3.2, 1.6) for x in (0, 34, 160, 196, 228)]
+    parts += [taper([(x, 25), (x + 7, 33), (x + 12, 36)], 2.8, 1.4) for x in (16, 178, 212)]
+    return organic(parts, 1, .2).intersection(Polygon([(0, 0), (240, 0), (240, 40), (0, 40)]))
+
+
+def motion_world(art, extras, frag):
+    """Las piezas del catálogo de movimiento (paso 95e, design/exploraciones/movimiento/): el ala, la cola corta,
+    el ala plegada, la pluma, la rama de araucaria y la herramienta escalonada por escalones."""
+    _, body_open = crow_parts(True)
+    art["crowBodyOpen"] = (120, 112, [("active", body_open)])
+    art["crowWing"] = (120, 112, [("active", crow_wing())])
+    art["crowFolded"] = (120, 112, [("active", folded_wing())])
+    extras["crowShoulder"] = f"CGPoint(x: {WING_SHOULDER[0]}, y: {WING_SHOULDER[1]})"
+    art["feather"] = (60, 20, [("active", feather())])
+    extras["featherTip"] = "CGPoint(x: 1, y: 10.6)"
+    art["araucariaBranch"] = (240, 40, [("dormant", araucaria_branch())])
+    st = stepped_tool()
+    for i, (x0, x1) in enumerate([(0, 36), (36, 68), (68, 101)]):
+        art[f"steppedStep{i}"] = (100, 27, [("active", st.intersection(Polygon([(x0, -2), (x1, -2), (x1, 29), (x0, 29)])))])
+    stem, _, hook = fork_parts()
+    art["forkTool"] = (240, 80, [("active", unary_union([stem, hook]))])
+
+
 def extras_circle(center, radius):
     """Un círculo spark desde los textos de `extras` (CGPoint y CGFloat)."""
     cx, cy = re.findall(r"[\d.]+", center)
@@ -1003,6 +1043,7 @@ def main():
 
     crow_world(art, extras, frag)
     hook_world(art, extras, frag)
+    motion_world(art, extras, frag)
     write_swift(art, extras)
     for name, preview in export_tab_icons().items():
         frag[name] = preview

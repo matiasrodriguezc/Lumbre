@@ -25,6 +25,7 @@ struct PrinciplesEditor: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s4) {
+                QuillMark()
                 Text("Dos o tres frases con las que decidís si una idea vale la pena. El planificador las usa para preguntarte, nunca para decidir por vos.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)

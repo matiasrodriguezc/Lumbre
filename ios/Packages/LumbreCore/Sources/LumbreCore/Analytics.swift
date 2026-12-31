@@ -416,6 +416,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// La horquilla y el gancho (paso 95d): la horquilla en vez del roce, la hoja de pandano en Anteriores y la
     /// herramienta escalonada en la pestaña Proyectos. Necesita `crow_world`.
     case forkHook = "fork_hook"
+    /// El movimiento del cuervo (paso 95e): el logo Pro con el ala, el splash en vuelo, la pluma, ¡Picó! y el resto del
+    /// catálogo de design/exploraciones/movimiento/. Necesita `crow_world`.
+    case crowMotion = "crow_motion"
 
     public var defaultValue: Bool { true }
 

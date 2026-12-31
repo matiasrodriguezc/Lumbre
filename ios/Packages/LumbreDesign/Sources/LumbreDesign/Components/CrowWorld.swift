@@ -109,12 +109,15 @@ public struct Crow: View {
 public struct CrowCounter: View {
     let isAwake: Bool
     let blinks: Bool
+    let trigger: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var eyeOpen: Double = 1
 
-    public init(isAwake: Bool, blinks: Bool = false) {
+    /// `trigger` vuelve a parpadear cada vez que cambia (elegir la hora en el onboarding, paso 95e).
+    public init(isAwake: Bool, blinks: Bool = false, trigger: Int = 0) {
         self.isAwake = isAwake
         self.blinks = blinks
+        self.trigger = trigger
     }
 
     public var body: some View {
@@ -131,9 +134,9 @@ public struct CrowCounter: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)
-        .task(id: isAwake) {
+        .task(id: "\(isAwake)-\(trigger)") {
             guard isAwake, blinks, !reduceMotion else { return }
-            try? await Task.sleep(for: .milliseconds(600))
+            try? await Task.sleep(for: .milliseconds(trigger == 0 ? 600 : 250))
             withAnimation(.easeIn(duration: 0.08)) { eyeOpen = 0.12 }
             try? await Task.sleep(for: .milliseconds(110))
             withAnimation(.easeOut(duration: 0.12)) { eyeOpen = 1 }

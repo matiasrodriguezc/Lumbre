@@ -87,7 +87,7 @@ struct ProjectDetailView: View {
             }
         }
         .task(id: dataVersion) { await load() }
-        .refreshable { await load() }
+        .crowRefreshable { await load() }
         // Con "tirar para actualizar" el rebote hace falta aunque el contenido entre.
         .scrollBounceBehavior(.always)
         .onAppear { Analytics.screen("project_detail") }

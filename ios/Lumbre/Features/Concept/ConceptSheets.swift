@@ -142,7 +142,7 @@ struct CombinePickerSheet: View {
                         }
                     }
                 } else {
-                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                    CrowLoader().frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
             .background(Palette.surface)

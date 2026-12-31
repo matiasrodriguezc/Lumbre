@@ -1,0 +1,558 @@
+import SwiftUI
+
+// El movimiento del cuervo (plan.md §3, "Logo Pro y movimiento"; paso 95e). El catálogo aprobado está en
+// design/exploraciones/movimiento/index.html y las formas salen de design/system/identidad/generar.py.
+// Reglas: un gesto a la vez, un solo rosa por pantalla (siempre sobre negro) y nada se mueve con Reducir
+// movimiento: cada pieza aparece directo en su estado final. Del cuervo real solo contamos lo que tiene fuente.
+
+extension EnvironmentValues {
+    /// Las animaciones del catálogo de movimiento. La app lo ata al flag `crow_motion`.
+    @Entry public var crowMotion: Bool = true
+}
+
+// MARK: Curvas
+
+/// Una pista de cuadros clave `(segundo, valor)` con suavizado entre cada par. Fuera del rango queda en los extremos.
+struct MotionTrack {
+    let keys: [(Double, Double)]
+
+    init(_ keys: [(Double, Double)]) {
+        self.keys = keys
+    }
+
+    func callAsFunction(_ t: Double) -> Double {
+        guard let first = keys.first, let last = keys.last else { return 0 }
+        if t <= first.0 { return first.1 }
+        if t >= last.0 { return last.1 }
+        for (a, b) in zip(keys, keys.dropFirst()) where t <= b.0 {
+            let u = (t - a.0) / max(b.0 - a.0, 0.0001)
+            let e = u * u * (3 - 2 * u)
+            return a.1 + (b.1 - a.1) * e
+        }
+        return last.1
+    }
+}
+
+/// Corre un reloj desde que aparece la vista hasta `duration` y después lo congela en el final.
+/// Con Reducir movimiento, arranca directo en el final.
+struct MotionClock<Content: View>: View {
+    let duration: Double
+    let delay: Double
+    @ViewBuilder let content: (Double) -> Content
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var start: Date?
+    @State private var finished = false
+
+    var body: some View {
+        if reduceMotion || finished {
+            content(duration)
+        } else {
+            TimelineView(.animation) { context in
+                let t = start.map { context.date.timeIntervalSince($0) - delay } ?? 0
+                content(min(max(t, 0), duration))
+            }
+            .task {
+                start = .now
+                try? await Task.sleep(for: .seconds(duration + delay + 0.05))
+                finished = true
+            }
+        }
+    }
+}
+
+// MARK: El cuervo con el ala
+
+/// El cuervo con el ala como pieza aparte. `wing` va de 0 (plegada sobre el lomo) a 1 (abierta, el logo Pro);
+/// `flap` achica el ala en el aleteo (1 arriba, 0,22 abajo). Con el ala abierta, la diagonal larga del lomo,
+/// que es el ala plegada, desaparece y queda la cola corta.
+struct WingedCrow: View {
+    var wing: Double
+    var flap: Double = 1
+    var head: Double = 0
+    var eyeOpen: Double = 1
+    var showsEye = true
+
+    var body: some View {
+        let canvas = NeuralArt.crowBody.size
+        let unit = { (p: CGPoint) in UnitPoint(x: p.x / canvas.width, y: p.y / canvas.height) }
+        let shoulder = unit(NeuralAnchors.crowShoulder)
+        let neck = unit(NeuralAnchors.crowNeck)
+        let eye = unit(NeuralAnchors.crowEye)
+        let w = min(max(wing, 0), 1.1)
+        let size = 0.35 + 0.65 * w
+        ZStack {
+            NeuralShape(rings: NeuralArt.crowWing.layers[0].rings, canvas: canvas)
+                .fill(Palette.ink)
+                .scaleEffect(x: size, y: size * flap, anchor: shoulder)
+                .rotationEffect(.degrees(58 * (1 - min(w, 1))), anchor: shoulder)
+                .opacity(w < 0.04 ? 0 : 1)
+            NeuralShape(rings: NeuralArt.crowBodyOpen.layers[0].rings, canvas: canvas)
+                .fill(Palette.ink)
+            NeuralShape(rings: NeuralArt.crowFolded.layers[0].rings, canvas: canvas)
+                .fill(Palette.ink)
+                .opacity(w < 0.15 ? 1 - w / 0.15 : 0)
+            ZStack {
+                NeuralShape(rings: NeuralArt.crowHead.layers[0].rings, canvas: canvas)
+                    .fill(Palette.ink, style: FillStyle(eoFill: true))
+                if showsEye {
+                    NeuralDot(center: NeuralAnchors.crowEye, radius: NeuralAnchors.crowEyeRadius, canvas: canvas)
+                        .fill(Palette.spark)
+                        .scaleEffect(x: 1, y: max(eyeOpen, 0.12), anchor: eye)
+                }
+            }
+            .rotationEffect(.degrees(head), anchor: neck)
+        }
+        .aspectRatio(canvas, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+
+    /// El centro del ojo y su radio en una vista de `width` de ancho (para el punto del splash).
+    static func eye(width: CGFloat) -> (center: CGPoint, radius: CGFloat, height: CGFloat) {
+        let canvas = NeuralArt.crowBody.size
+        let s = width / canvas.width
+        return (CGPoint(x: NeuralAnchors.crowEye.x * s, y: NeuralAnchors.crowEye.y * s), NeuralAnchors.crowEyeRadius * s,
+                canvas.height * s)
+    }
+}
+
+// MARK: Logo Pro
+
+/// El logo Pro: el cuervo estirando el ala (un gesto nuestro, no un dato del cuervo; el ojo sigue siendo el único
+/// rosa). Fijo en el Perfil y en "ya sos Pro". Con `animated`, al aparecer el ala se despliega desde el lomo, con
+/// el háptico de éxito, se suelta una pluma que cae hamacándose y el cuervo parpadea: el momento de la compra.
+public struct CrowProMark: View {
+    let animated: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var opened = false
+
+    public init(animated: Bool = false) {
+        self.animated = animated
+    }
+
+    static let duration = 2.3
+    static let wing = MotionTrack([(0, 0), (0.1, 0.06), (0.42, 1.05), (0.55, 0.98), (0.65, 1)])
+    static let eye = MotionTrack([(0, 1), (1.85, 1), (1.93, 0.12), (2.05, 1)])
+    // La pluma se suelta del ala y cae hamacándose hacia adelante, lejos de la cola, para que no se lea como cola.
+    static let featherY = MotionTrack([(0.6, 4), (1.0, 34), (1.35, 62), (1.7, 90), (1.95, 104)])
+    static let featherX = MotionTrack([(0.6, 108), (1.0, 88), (1.35, 66), (1.7, 40), (1.95, 26)])
+    static let featherTurn = MotionTrack([(0.6, 20), (1.0, -14), (1.35, 30), (1.7, -10), (1.95, 0)])
+
+    public var body: some View {
+        if animated {
+            MotionClock(duration: Self.duration, delay: 0.15) { t in
+                ZStack(alignment: .topLeading) {
+                    WingedCrow(wing: Self.wing(t), eyeOpen: Self.eye(t))
+                    if t > 0.6 && !reduceMotion {
+                        GeometryReader { proxy in
+                            let s = proxy.size.width / NeuralArt.crowBody.size.width
+                            Feather()
+                                .frame(width: 30 * s)
+                                .rotationEffect(.degrees(Self.featherTurn(t)))
+                                .position(x: Self.featherX(t) * s, y: Self.featherY(t) * s)
+                        }
+                    }
+                }
+                .aspectRatio(NeuralArt.crowBody.size, contentMode: .fit)
+            }
+            .sensoryFeedback(.success, trigger: opened)
+            .task {
+                guard !reduceMotion else { return }
+                try? await Task.sleep(for: .milliseconds(560))
+                opened = true
+            }
+        } else {
+            WingedCrow(wing: 1)
+        }
+    }
+}
+
+// MARK: El vuelo del splash
+
+/// El cuervo llega volando desde la derecha, aletea, abre el ala para frenar y la pliega al posarse.
+/// Alas anchas, de ave de bosque (Kenward et al. 2004). `t` en segundos; termina posado en `flightDuration`.
+/// `showsEye` apaga el ojo cuando el punto rosa sale de ahí.
+public struct CrowFlight: View {
+    let t: Double
+    let showsEye: Bool
+
+    public init(t: Double, showsEye: Bool = true) {
+        self.t = t
+        self.showsEye = showsEye
+    }
+
+    public static let flightDuration = 1.2
+
+    /// El ojo del cuervo posado, en una vista de `width` de ancho: centro desde la esquina de arriba a la izquierda,
+    /// radio y alto. Para el punto rosa que sale de ahí en el splash.
+    public static func eye(width: CGFloat) -> (center: CGPoint, radius: CGFloat, height: CGFloat) {
+        WingedCrow.eye(width: width)
+    }
+    static let x = MotionTrack([(0, 1.7), (0.35, 1.1), (0.7, 0.52), (0.95, 0.12), (1.1, 0)])
+    static let y = MotionTrack([(0, -0.18), (0.35, -0.22), (0.7, -0.16), (0.95, -0.06), (1.1, 0)])
+    static let turn = MotionTrack([(0, -8), (0.7, -6), (0.95, 5), (1.1, 3), (1.2, 0)])
+    static let flap = MotionTrack([(0, 1), (0.1, 0.22), (0.2, 1), (0.3, 0.22), (0.4, 1), (0.5, 0.22), (0.6, 1)])
+    static let wing = MotionTrack([(0, 1), (0.85, 1.03), (1.0, 0.6), (1.15, 0)])
+    static let squash = MotionTrack([(1.08, 1), (1.13, 0.95), (1.2, 1)])
+
+    public var body: some View {
+        GeometryReader { proxy in
+            WingedCrow(wing: Self.wing(t), flap: Self.flap(t), showsEye: showsEye)
+                .scaleEffect(x: 1, y: Self.squash(t), anchor: .bottom)
+                .rotationEffect(.degrees(Self.turn(t)))
+                .offset(x: Self.x(t) * proxy.size.width, y: Self.y(t) * proxy.size.height * 2.4)
+        }
+        .aspectRatio(NeuralArt.crowBody.size, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+}
+
+/// La rama de araucaria donde se posa el cuervo: paisaje de Nueva Caledonia, no un dato del cuervo.
+/// El cuervo se apoya a la mitad del alto.
+public struct AraucariaBranch: View {
+    public init() {}
+
+    public var body: some View {
+        let art = NeuralArt.araucariaBranch
+        NeuralShape(rings: art.layers[0].rings, canvas: art.size)
+            .fill(Palette.border)
+            .aspectRatio(art.size, contentMode: .fit)
+            .accessibilityHidden(true)
+    }
+}
+
+// MARK: La pluma
+
+/// La pluma: el segundo elemento del mundo, junto a la ramita. Aparece donde hay algo liviano (escribir, esperar una
+/// actualización, el ala de Pro). Nunca es rosa.
+public struct Feather: View {
+    public init() {}
+
+    public var body: some View {
+        let art = NeuralArt.feather
+        NeuralShape(rings: art.layers[0].rings, canvas: art.size)
+            .fill(Palette.ink)
+            .aspectRatio(art.size, contentMode: .fit)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Escribir con tus palabras: al aparecer, la pluma traza una línea una vez y queda al final, como ícono del campo.
+public struct QuillLine: View {
+    public init() {}
+
+    static let duration = 0.6
+
+    public var body: some View {
+        MotionClock(duration: Self.duration, delay: 0.2) { t in
+            let p = t / Self.duration
+            let eased = 1 - pow(1 - p, 3)
+            GeometryReader { proxy in
+                let w = proxy.size.width, h = proxy.size.height
+                let line = Self.wave(width: w - h * 0.9, height: h)
+                let tip = Self.point(on: w - h * 0.9, height: h, at: eased)
+                ZStack(alignment: .topLeading) {
+                    line.trim(from: 0, to: eased)
+                        .stroke(Palette.ink, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
+                    // La punta del cañón apoya en la línea; la pluma sube hacia la derecha.
+                    Feather()
+                        .frame(width: h * 1.5)
+                        .rotationEffect(.degrees(-35), anchor: UnitPoint(x: 1 / 60, y: 10.6 / 20))
+                        .offset(x: tip.x - h * 1.5 / 60, y: tip.y - h * 1.5 / 3 * 10.6 / 20)
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    static func wave(width: CGFloat, height: CGFloat) -> Path {
+        var path = Path()
+        let y = height * 0.78
+        path.move(to: CGPoint(x: 0, y: y))
+        path.addCurve(to: CGPoint(x: width * 0.5, y: y - 1), control1: CGPoint(x: width * 0.18, y: y - 4),
+                      control2: CGPoint(x: width * 0.32, y: y + 3))
+        path.addCurve(to: CGPoint(x: width, y: y - 2), control1: CGPoint(x: width * 0.68, y: y - 4),
+                      control2: CGPoint(x: width * 0.84, y: y + 1))
+        return path
+    }
+
+    static func point(on width: CGFloat, height: CGFloat, at p: Double) -> CGPoint {
+        let y = height * 0.78
+        return CGPoint(x: width * p, y: y - 1.5 * sin(.pi * 2 * p))
+    }
+}
+
+/// Esperando una actualización: una pluma que cae hamacándose, en lugar del indicador del sistema.
+public struct FeatherSway: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    public init() {}
+
+    public var body: some View {
+        TimelineView(.animation(paused: reduceMotion)) { context in
+            let t = reduceMotion ? 0.5 : context.date.timeIntervalSinceReferenceDate
+            let s = sin(t * .pi / 0.8)
+            Feather()
+                .frame(width: 34)
+                .rotationEffect(.degrees(16 * s))
+                .offset(x: 14 * s, y: 5 * s * s)
+        }
+        .frame(width: 70, height: 30)
+        .accessibilityElement()
+        .accessibilityLabel(Text("Actualizando"))
+    }
+}
+
+// MARK: Herramientas
+
+/// Guardar el gancho: el cuervo baja y queda parado sobre el gancho, como guarda la herramienta bajo la pata
+/// entre un uso y otro (Klump et al. 2015).
+public struct CrowKeepsHook: View {
+    @State private var landed = false
+
+    public init() {}
+
+    static let land = MotionTrack([(0, -0.5), (0.3, 0), (0.36, 0.03), (0.45, 0)])
+
+    public var body: some View {
+        MotionClock(duration: 0.45, delay: 0.1) { t in
+            GeometryReader { proxy in
+                let w = proxy.size.width
+                ZStack(alignment: .bottom) {
+                    NeuralShape(rings: NeuralArt.forkTool.layers[0].rings, canvas: NeuralArt.forkTool.size)
+                        .fill(Palette.ink)
+                        .frame(width: w, height: w / 3)
+                        .offset(y: w * 0.05)
+                    // Sin el ojo rosa: el rosa de la pantalla es el nudo del gancho.
+                    Crow(asleep: true)
+                        .frame(width: w * 0.5)
+                        .offset(x: w * 0.12, y: Self.land(t) * w * 0.5 - w * 0.07)
+                        .opacity(t < 0.02 ? 0 : 1)
+                }
+                .frame(width: w, height: proxy.size.height, alignment: .bottom)
+            }
+        }
+        .aspectRatio(1.4, contentMode: .fit)
+        .sensoryFeedback(.impact(weight: .light), trigger: landed)
+        .task {
+            try? await Task.sleep(for: .milliseconds(400))
+            landed = true
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// ¡Picó!: el gancho tiembla en el hueco del tronco y sale con un tirón. Pasa cuando contestás "Sí, hice algo":
+/// la larva muerde la punta y el cuervo la saca colgada (Bluff et al. 2010). No dibujamos la larva.
+public struct HookPull: View {
+    @State private var tugged = false
+
+    public init() {}
+
+    static let duration = 0.75
+    // Arranca con el mango asomando del tronco, tiembla y sale de un tirón; termina entero adentro del cuadro.
+    static let x = MotionTrack([(0, 0), (0.08, 0.025), (0.13, -0.018), (0.18, 0.02), (0.42, -0.31), (0.52, -0.27), (0.6, -0.28)])
+
+    public var body: some View {
+        MotionClock(duration: Self.duration, delay: 0.15) { t in
+            GeometryReader { proxy in
+                let w = proxy.size.width, h = proxy.size.height
+                let hole = CGPoint(x: w * 0.8, y: h * 0.55)
+                ZStack(alignment: .topLeading) {
+                    // El gancho arranca adentro del tronco: el tronco tapa el nudo y la curva.
+                    NeuralShape(rings: NeuralArt.forkTool.layers[0].rings, canvas: NeuralArt.forkTool.size)
+                        .fill(Palette.ink)
+                        .frame(width: w * 0.66, height: w * 0.22)
+                        .position(x: hole.x - w * 0.66 * (185 - 120) / 240, y: hole.y - w * 0.22 * (32 - 40) / 80)
+                        .offset(x: Self.x(t) * w)
+                    RoundedRectangle(cornerRadius: h * 0.12)
+                        .fill(Palette.borderStrong)
+                        .frame(width: w * 0.28, height: h)
+                        .offset(x: w * 0.72)
+                    Ellipse()
+                        .fill(Palette.ink.opacity(0.85))
+                        .frame(width: h * 0.16, height: h * 0.3)
+                        .position(x: w * 0.74, y: hole.y)
+                }
+            }
+        }
+        .aspectRatio(2.4, contentMode: .fit)
+        .sensoryFeedback(.impact(weight: .light), trigger: tugged)
+        .task {
+            try? await Task.sleep(for: .milliseconds(450))
+            tugged = true
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Crear un proyecto: la herramienta escalonada se corta escalón por escalón, de la base a la punta, como el cuervo
+/// la corta del borde de la hoja con cortes sucesivos (Hunt y Gray 2004). Un háptico de selección por escalón.
+public struct SteppedToolCut: View {
+    @State private var steps = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    public init() {}
+
+    public var body: some View {
+        let parts = [NeuralArt.steppedStep0, NeuralArt.steppedStep1, NeuralArt.steppedStep2]
+        ZStack {
+            ForEach(parts.indices, id: \.self) { i in
+                NeuralShape(rings: parts[i].layers[0].rings, canvas: parts[i].size)
+                    .fill(Palette.ink)
+                    .opacity(steps > i ? 1 : 0)
+                    .offset(y: steps > i ? 0 : 3)
+            }
+        }
+        .aspectRatio(NeuralArt.steppedStep0.size, contentMode: .fit)
+        .sensoryFeedback(.selection, trigger: steps)
+        .task {
+            if reduceMotion { steps = parts.count; return }
+            for i in 1...parts.count {
+                try? await Task.sleep(for: .milliseconds(i == 1 ? 150 : 120))
+                withAnimation(.easeOut(duration: 0.12)) { steps = i }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Guardar un gancho en un proyecto: el gancho entra en un hueco del tronco, donde el cuervo también guarda la
+/// herramienta (Klump et al. 2015).
+public struct HookStash: View {
+    @State private var stashed = false
+
+    public init() {}
+
+    static let x = MotionTrack([(0, -0.55), (0.3, 0.04), (0.4, 0.06)])
+    static let fade = MotionTrack([(0, 0), (0.08, 1)])
+
+    public var body: some View {
+        MotionClock(duration: 0.45, delay: 0.1) { t in
+            GeometryReader { proxy in
+                let w = proxy.size.width, h = proxy.size.height
+                let hole = CGPoint(x: w * 0.76, y: h * 0.55)
+                ZStack(alignment: .topLeading) {
+                    // El gancho entra al hueco y queda el mango asomando: el tronco tapa la punta.
+                    NeuralShape(rings: NeuralArt.forkTool.layers[0].rings, canvas: NeuralArt.forkTool.size)
+                        .fill(Palette.ink)
+                        .frame(width: w * 0.66, height: w * 0.22)
+                        .position(x: hole.x - w * 0.66 * (185 - 120) / 240, y: hole.y - w * 0.22 * (32 - 40) / 80)
+                        .offset(x: Self.x(t) * w)
+                        .opacity(Self.fade(t))
+                    RoundedRectangle(cornerRadius: h * 0.12)
+                        .fill(Palette.borderStrong)
+                        .frame(width: w * 0.36, height: h)
+                        .offset(x: w * 0.64)
+                    Ellipse()
+                        .fill(Palette.ink.opacity(0.85))
+                        .frame(width: h * 0.16, height: h * 0.3)
+                        .position(x: w * 0.66, y: hole.y)
+                }
+            }
+        }
+        .aspectRatio(2.4, contentMode: .fit)
+        .sensoryFeedback(.impact(weight: .light), trigger: stashed)
+        .task {
+            try? await Task.sleep(for: .milliseconds(450))
+            stashed = true
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: Ramitas
+
+/// No me sirve: la ramita cae y se desvanece. Sin reproche.
+public struct TwigDrop: View {
+    public init() {}
+
+    public var body: some View {
+        MotionClock(duration: 0.5, delay: 0.05) { t in
+            let p = t / 0.5
+            Twig()
+                .rotationEffect(.degrees(28 * p))
+                .offset(y: 26 * p * p)
+                .opacity(1 - p)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Elegir intereses: cada interés suma una ramita a la pila (hasta seis). Háptico de selección por ramita.
+public struct TwigPile: View {
+    let count: Int
+
+    public init(count: Int) {
+        self.count = count
+    }
+
+    public var body: some View {
+        let shown = min(max(count, 0), 6)
+        ZStack(alignment: .bottom) {
+            ForEach(0..<shown, id: \.self) { i in
+                Twig()
+                    .frame(width: 34)
+                    .rotationEffect(.degrees(Double(i % 2 == 0 ? 1 : -1) * Double(10 + i * 5) - 45))
+                    .offset(x: CGFloat(i % 3 - 1) * 6, y: -CGFloat(i) * 5)
+                    .transition(.asymmetric(insertion: .offset(y: -24).combined(with: .opacity), removal: .opacity))
+            }
+        }
+        .frame(width: 70, height: 56, alignment: .bottom)
+        .animation(.spring(duration: 0.3, bounce: 0.3), value: shown)
+        .sensoryFeedback(.selection, trigger: shown)
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: Hoja de pandano animada
+
+/// La hoja de la semana: los negativos aparecen uno por uno (120 ms cada uno). Cada herramienta deja su negativo
+/// en la hoja (Hunt 2000).
+public struct PandanusLeafReveal: View {
+    let cuts: Int
+    @State private var shown = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    public init(cuts: Int) {
+        self.cuts = cuts
+    }
+
+    public var body: some View {
+        PandanusLeaf(cuts: shown)
+            .task(id: cuts) {
+                if reduceMotion { shown = cuts; return }
+                shown = 0
+                for i in 0..<max(cuts, 0) {
+                    try? await Task.sleep(for: .milliseconds(i == 0 ? 200 : 120))
+                    withAnimation(.easeOut(duration: 0.15)) { shown = i + 1 }
+                }
+            }
+    }
+}
+
+#Preview("Movimiento del cuervo") {
+    ScrollView {
+        VStack(spacing: Space.s6) {
+            HStack {
+                CrowProMark().frame(width: 90)
+                CrowProMark(animated: true).frame(width: 90)
+            }
+            MotionClock(duration: CrowFlight.flightDuration, delay: 0.3) { t in
+                VStack(spacing: -12) {
+                    CrowFlight(t: t).frame(width: 100)
+                    AraucariaBranch().frame(width: 220)
+                }
+            }
+            QuillLine().frame(width: 200, height: 24)
+            FeatherSway()
+            CrowKeepsHook().frame(width: 120)
+            HookPull().frame(width: 220)
+            HookStash().frame(width: 220)
+            SteppedToolCut().frame(width: 120)
+            TwigPile(count: 4)
+            PandanusLeafReveal(cuts: 5).frame(width: 240)
+        }
+        .padding()
+    }
+    .background(Palette.bg)
+}

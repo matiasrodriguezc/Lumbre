@@ -10,6 +10,7 @@ struct TodayView: View {
     @Environment(\.neuralIdentity) private var neuralIdentity
     @Environment(\.crowWorld) private var crowWorld
     @Environment(\.forkHook) private var forkHook
+    @Environment(\.crowMotion) private var crowMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Sin un "Acepto" no se pide `/today`: generaría la chispa con IA.
     @AppStorage(AIConsent.storageKey) private var aiConsent: Bool?
@@ -55,7 +56,7 @@ struct TodayView: View {
             .navigationTitle("Hoy")
             .sparkDestinations()
             .task(id: "\(dataVersion)-\(aiConsent.map { String($0) } ?? "nil")") { await load() }
-            .refreshable { await load() }
+            .crowRefreshable { await load() }
             // Con "tirar para actualizar" el rebote hace falta aunque el contenido entre.
             .scrollBounceBehavior(.always)
             .onAppear { Analytics.screen("today") }
@@ -430,8 +431,15 @@ struct TodayView: View {
     private func sparkList(title: LocalizedStringKey, sparks: [Spark], leaf: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: neuralIdentity ? 0 : Space.s3) {
             if leaf && crowWorld && forkHook {
-                PandanusLeaf(cuts: min(sparks.filter { !$0.isPending }.count, 7))
-                    .frame(maxWidth: 240)
+                Group {
+                    if crowMotion {
+                        // Los negativos aparecen uno por uno (paso 95e).
+                        PandanusLeafReveal(cuts: min(sparks.filter { !$0.isPending }.count, 7))
+                    } else {
+                        PandanusLeaf(cuts: min(sparks.filter { !$0.isPending }.count, 7))
+                    }
+                }
+                .frame(maxWidth: 240)
                     .padding(.bottom, Space.s2)
             }
             Text(title)
