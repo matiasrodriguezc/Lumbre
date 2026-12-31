@@ -225,12 +225,16 @@ public struct AraucariaBranch: View {
 /// La pluma: el segundo elemento del mundo, junto a la ramita. Aparece donde hay algo liviano (escribir, esperar una
 /// actualización, el ala de Pro). Nunca es rosa.
 public struct Feather: View {
-    public init() {}
+    let color: Color
+
+    public init(color: Color = Palette.ink) {
+        self.color = color
+    }
 
     public var body: some View {
         let art = NeuralArt.feather
         NeuralShape(rings: art.layers[0].rings, canvas: art.size)
-            .fill(Palette.ink)
+            .fill(color)
             .aspectRatio(art.size, contentMode: .fit)
             .accessibilityHidden(true)
     }
@@ -661,5 +665,109 @@ public struct HowItWorksArt: View {
             CrowKeepsHook()
                 .frame(width: 190)
         }
+    }
+}
+
+// MARK: El cuervo talla el gancho (paso 95i, flag `crow_craft`)
+
+/// El cuervo quieto en una pose: la cabeza girada `headAngle` grados sobre el cuello, el ojo rosa con `eyeLit`
+/// (si no, tinta) y el ala abierta con `open`. Para coreografías que llevan su propio reloj.
+public struct CrowPose: View {
+    let headAngle: Double
+    let eyeLit: Bool
+    let open: Bool
+
+    public init(headAngle: Double = 0, eyeLit: Bool = true, open: Bool = false) {
+        self.headAngle = headAngle
+        self.eyeLit = eyeLit
+        self.open = open
+    }
+
+    public var body: some View {
+        let canvas = NeuralArt.crowBody.size
+        let neck = UnitPoint(x: NeuralAnchors.crowNeck.x / canvas.width, y: NeuralAnchors.crowNeck.y / canvas.height)
+        ZStack {
+            NeuralShape(rings: (open ? NeuralArt.crowBodyOpen : NeuralArt.crowBody).layers[0].rings, canvas: canvas)
+                .fill(Palette.ink)
+            ZStack {
+                NeuralShape(rings: NeuralArt.crowHead.layers[0].rings, canvas: canvas)
+                    .fill(Palette.ink, style: FillStyle(eoFill: true))
+                NeuralDot(center: NeuralAnchors.crowEye, radius: NeuralAnchors.crowEyeRadius, canvas: canvas)
+                    .fill(eyeLit ? Palette.spark : Palette.ink)
+            }
+            .rotationEffect(.degrees(headAngle), anchor: neck)
+        }
+        // Se funde entero: sin esto, donde la cabeza pisa el cuerpo queda más oscuro.
+        .compositingGroup()
+        .aspectRatio(canvas, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+}
+
+/// "Hacé gancho" con el cuervo: llega a la horquilla, las dos ramitas se juntan y talla el gancho en el nudo con
+/// tres picotazos, como el cuervo real que talla la madera de la unión con el pico (Hunt y Gray 2004). Al terminar,
+/// el rosa pasa de su ojo al nudo (un solo rosa) y se va volando. `t` son los segundos desde el toque; `nil` es el
+/// final quieto, sin cuervo (también con Reducir movimiento). Mismo lienzo de 3:1 que la horquilla.
+public struct CrowCarving: View {
+    let t: Double?
+
+    /// Cuándo queda tallado y se prende el nudo, en segundos desde el toque.
+    public static let ignition = 1.25
+    /// Cuándo ya se fue el cuervo y la escena queda quieta.
+    public static let settled = 1.7
+    /// Cuándo levanta vuelo: el rosa deja su ojo y el gancho termina de aparecer mientras se va.
+    static let takeoff = 1.02
+
+    public init(t: Double?) {
+        self.t = t
+    }
+
+    public var body: some View {
+        let canvas = NeuralArt.forkStem.size
+        let time = t ?? .infinity
+        let ignition = Self.ignition
+        let enter = t == nil ? 1 : Self.ease(Self.lin(time, 0, 0.25))
+        let approach = t == nil ? 1 : Self.ease(Self.lin(time, 0.15, 0.45))
+        let pecks = [0.55, 0.71, 0.87]
+        // Cada picotazo talla un poco; el resto aparece mientras el cuervo se va, así no tapa el gancho.
+        let cut = t == nil ? 1 : pecks.reduce(0) { $0 + Self.ease(Self.lin(time, $1 + 0.06, 0.08)) * 0.12 }
+            + 0.64 * Self.ease(Self.lin(time, Self.takeoff + 0.05, 0.18))
+        let lit = Self.lin(time, ignition, 0.07)
+        let carve = time < ignition ? 0.1 : 1 + 0.14 * sin(min(time - ignition, 0.4) / 0.4 * .pi) * (1 - Self.lin(time, ignition, 0.4))
+        ZStack {
+            ForkHook(approach: approach, enter: enter, carve: carve, knotOpacity: lit, cut: cut)
+            if let t, t < Self.settled {
+                GeometryReader { proxy in
+                    let frame = NeuralFrame(canvas: canvas, in: CGRect(origin: .zero, size: proxy.size))
+                    // Escala 0,55 del cuervo: la punta del pico queda justo arriba del nudo.
+                    let scale = 0.55
+                    let size = CGSize(width: 120 * scale * frame.scale, height: 112 * scale * frame.scale)
+                    let arrive = Self.ease(Self.lin(t, 0.05, 0.35))
+                    let leave = Self.ease(Self.lin(t, Self.takeoff, 0.3))
+                    let peck = pecks.map { Self.bump(Self.lin(t, $0, 0.16)) }.max() ?? 0
+                    let dx = 40 * (1 - arrive) + 130 * leave, dy = -30 * (1 - arrive) - 45 * leave
+                    CrowPose(headAngle: -28 * peck, eyeLit: t < Self.takeoff, open: arrive < 1 || leave > 0)
+                        .frame(width: size.width, height: size.height)
+                        .position(frame.point(181 + dx, 38.3 + dy))
+                        .opacity(min(arrive * 1.6, 1) * (1 - leave))
+                }
+            }
+        }
+        .aspectRatio(canvas, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+
+    static func lin(_ t: Double, _ start: Double, _ length: Double) -> Double {
+        min(max((t - start) / length, 0), 1)
+    }
+
+    static func ease(_ x: Double) -> Double {
+        x * x * (3 - 2 * x)
+    }
+
+    /// Baja rápido y vuelve: 0 → 1 → 0.
+    static func bump(_ x: Double) -> Double {
+        guard x > 0, x < 1 else { return 0 }
+        return x < 0.35 ? x / 0.35 : (1 - x) / 0.65
     }
 }

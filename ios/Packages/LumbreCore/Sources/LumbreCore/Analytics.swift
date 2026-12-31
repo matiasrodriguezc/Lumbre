@@ -432,6 +432,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case quietScreens = "quiet_screens"
     /// Segunda chance (paso 104): si el primer gancho no sirve, Hoy ofrece hasta 2 más sin gastar cupo.
     case onboardingRetry = "onboarding_retry"
+    /// Paso 95i: el cuervo talla el gancho en el reveal, el gancho tiene dos maderas, "¿Por qué no te sirve?" va con el
+    /// cuervo y las listas de Hoy usan plumas.
+    case crowCraft = "crow_craft"
 
     public var defaultValue: Bool { true }
 

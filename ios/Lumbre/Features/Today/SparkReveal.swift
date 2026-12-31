@@ -400,14 +400,19 @@ private struct SparkRevealModal: View {
 /// La línea de tiempo del reveal (design/reveal/README.md, §2 y §3), en segundos desde el toque.
 /// Todo sale de un solo reloj, con las curvas exactas de la especificación.
 enum SynapseRevealTimeline {
+    /// El cuervo talla el gancho (paso 95i, flag `crow_craft`): lo que tarda de más antes de prender el nudo.
+    static var lead: Double {
+        FeatureFlag.crowWorld.isEnabled && FeatureFlag.crowCraft.isEnabled ? CrowCarving.ignition - baseIgnition : 0
+    }
+    static let baseIgnition = 0.65
     /// Fin de la coreografía: cruz, toque afuera, escape, anuncio y `spark_revealed`.
-    static let duration = 0.9
+    static var duration: Double { 0.9 + lead }
     /// La estrella, el `glow-spark`, el háptico y el título.
-    static let ignition = 0.65
+    static var ignition: Double { baseIgnition + lead }
     /// Con Reducir movimiento: el fundido del modal entero.
     static let reducedDuration = 0.2
     /// Después de esto la estrella ya quedó quieta y el reloj se puede parar.
-    static let settled = 1.0
+    static var settled: Double { lead > 0 ? CrowCarving.settled : 1.0 }
 
     enum Curve {
         case fade, enter, reach, impulse, calm
@@ -440,7 +445,7 @@ enum SynapseRevealTimeline {
         let impulse = linear(t, from: 0.45, length: 0.2)
         // Aparece en los primeros 40 ms y se apaga en los últimos 40.
         let impulseOpacity = t <= 0.45 || t >= 0.65 ? 0 : min(impulse / 0.2, (1 - impulse) / 0.2, 1)
-        let sinceIgnition = max(t - ignition, 0)
+        let sinceIgnition = max(t - baseIgnition, 0)
         return SynapseProgress(
             enter: track(t, from: 0, length: 0.25, .enter),
             // Con los conos de crecimiento, `reach` es el avance: se tocan justo antes de la estrella.
@@ -448,8 +453,8 @@ enum SynapseRevealTimeline {
             impulse: track(t, from: 0.45, length: 0.2, .impulse),
             impulseOpacity: impulseOpacity,
             star: 0.1 + ignite.value(target: 0.9, time: sinceIgnition),
-            starOpacity: linear(t, from: ignition, length: 0.07),
-            grip: track(t, from: ignition - 0.05, length: 0.3, .calm)
+            starOpacity: linear(t, from: baseIgnition, length: 0.07),
+            grip: track(t, from: baseIgnition - 0.05, length: 0.3, .calm)
         )
     }
 }
@@ -518,7 +523,7 @@ private struct SynapseRevealModal: View {
         typealias T = SynapseRevealTimeline
         let motion = !reduceMotion
         let modal = motion ? T.track(t, from: 0, length: 0.2, .fade) : T.track(t, from: 0, length: T.reducedDuration, .calm)
-        let actions = motion ? T.track(t, from: 0.75, length: 0.15, .fade) : 1
+        let actions = motion ? T.track(t, from: 0.75 + T.lead, length: 0.15, .fade) : 1
         return GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: Space.s6) {
@@ -568,8 +573,8 @@ private struct SynapseRevealModal: View {
         let enter = motion ? T.track(t, from: 0, length: 0.25, .enter) : 1
         let glow = motion ? T.track(t, from: T.ignition, length: 0.25, .fade) : 1
         let title = motion ? T.track(t, from: T.ignition, length: 0.25, .enter) : 1
-        let bodyText = motion ? T.track(t, from: 0.7, length: 0.2, .enter) : 1
-        let actions = motion ? T.track(t, from: 0.75, length: 0.15, .fade) : 1
+        let bodyText = motion ? T.track(t, from: 0.7 + T.lead, length: 0.2, .enter) : 1
+        let actions = motion ? T.track(t, from: 0.75 + T.lead, length: 0.15, .fade) : 1
         let cross = motion ? T.track(t, from: T.duration, length: 0.1, .fade) : 1
         return VStack(alignment: .leading, spacing: Space.s4) {
             HStack(alignment: .top) {
@@ -599,7 +604,13 @@ private struct SynapseRevealModal: View {
             .frame(minHeight: 32, alignment: .top)
             SparkPairHeader(a: SparkSide(spark.conceptA), b: SparkSide(spark.conceptB), enter: enter)
                 .accessibilityHidden(!isRevealed)
-            SynapseReveal(motion ? T.synapse(at: t) : .end)
+            Group {
+                if T.lead > 0 {
+                    CrowCarving(t: motion ? t : nil)
+                } else {
+                    SynapseReveal(motion ? T.synapse(at: t) : .end)
+                }
+            }
                 .frame(maxWidth: 320)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Space.s2)

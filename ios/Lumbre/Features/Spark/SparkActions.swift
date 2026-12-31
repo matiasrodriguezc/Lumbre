@@ -24,6 +24,7 @@ struct SparkActions: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.crowMotion) private var crowMotion
+    @Environment(\.crowCraft) private var crowCraft
     @State private var isChoosingProject = false
     @State private var isAskingFeedback = false
     @State private var isAskingReport = false
@@ -47,16 +48,10 @@ struct SparkActions: View {
         }
         .animation(reduceMotion ? nil : .snappy, value: notice)
         .animation(reduceMotion ? nil : .snappy, value: spark.status)
-        .confirmationDialog("¿Por qué no te sirve?", isPresented: $isAskingFeedback, titleVisibility: .visible) {
-            ForEach(SparkFeedback.offered, id: \.self) { reason in
-                Button(reason.label) {
-                    requestChoseOption = true
-                    sendFeedback(reason)
-                }
-            }
-        } message: {
-            Text("Con esto elegimos mejor los próximos ganchos.")
-        }
+        .modifier(FeedbackPrompt(isPresented: $isAskingFeedback, crowCraft: crowCraft) { reason in
+            requestChoseOption = true
+            sendFeedback(reason)
+        })
         .confirmationDialog("Reportar este gancho", isPresented: $isAskingReport, titleVisibility: .visible) {
             ForEach(ReportReason.allCases, id: \.self) { reason in
                 Button(reason.label) { report(reason) }
@@ -364,5 +359,92 @@ private struct ActionLabelStyle: LabelStyle {
         } else {
             Label(configuration)
         }
+    }
+}
+
+// MARK: "¿Por qué no te sirve?" (paso 95i)
+
+/// Con `crowCraft`, una hoja propia: el cuervo mira con un ojo la ramita que se cayó y abajo van los motivos, sin
+/// íconos del sistema. Sin él, el diálogo del sistema de siempre. Cerrar sin elegir es cancelar.
+private struct FeedbackPrompt: ViewModifier {
+    @Binding var isPresented: Bool
+    let crowCraft: Bool
+    let onChoose: (SparkFeedback) -> Void
+
+    func body(content: Content) -> some View {
+        if crowCraft {
+            content.sheet(isPresented: $isPresented) {
+                FeedbackSheet { reason in
+                    onChoose(reason)
+                    isPresented = false
+                } onCancel: {
+                    isPresented = false
+                }
+            }
+        } else {
+            content.confirmationDialog("¿Por qué no te sirve?", isPresented: $isPresented, titleVisibility: .visible) {
+                ForEach(SparkFeedback.offered, id: \.self) { reason in
+                    Button(reason.label) { onChoose(reason) }
+                }
+            } message: {
+                Text("Con esto elegimos mejor los próximos ganchos.")
+            }
+        }
+    }
+}
+
+private struct FeedbackSheet: View {
+    let onChoose: (SparkFeedback) -> Void
+    let onCancel: () -> Void
+    @State private var height: CGFloat = 420
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s5) {
+            // El cuervo ladea la cabeza hacia la ramita que se le cayó. Sin rosa: el de la pantalla es el del gancho.
+            HStack(alignment: .bottom, spacing: -Space.s1) {
+                // La ramita en el suelo, delante del pico.
+                Twig(isDim: true)
+                    .frame(width: 34)
+                    .rotationEffect(.degrees(62))
+                    .offset(y: 4)
+                Crow(.tilt, asleep: true)
+                    .frame(height: 58)
+            }
+            .padding(.top, Space.s2)
+            VStack(alignment: .leading, spacing: Space.s1) {
+                Text("¿Por qué no te sirve?")
+                    .lumbreDisplay(.title2)
+                    .foregroundStyle(Palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Con esto elegimos mejor los próximos ganchos.")
+                    .font(.callout)
+                    .foregroundStyle(Palette.inkMuted)
+            }
+            VStack(spacing: 0) {
+                ForEach(Array(SparkFeedback.offered.enumerated()), id: \.element) { index, reason in
+                    if index > 0 { Divider().overlay(Palette.border) }
+                    Button { onChoose(reason) } label: {
+                        Text(reason.label)
+                            .font(.body)
+                            .foregroundStyle(Palette.ink)
+                            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            Button("Ahora no", action: onCancel)
+                .font(.callout.weight(.medium))
+                .foregroundStyle(Palette.inkMuted)
+                .frame(maxWidth: .infinity)
+        }
+        .padding(.horizontal, Space.s6)
+        .padding(.top, Space.s4)
+        .padding(.bottom, Space.s2)
+        .onGeometryChange(for: CGFloat.self, of: \.size.height) { height = $0 + Space.s6 }
+        .presentationDetents([.height(height)])
+        .presentationDragIndicator(.visible)
+        .presentationBackground(Palette.surface)
+        .presentationCornerRadius(Radius.lg)
     }
 }

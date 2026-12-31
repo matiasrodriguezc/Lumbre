@@ -11,6 +11,9 @@ extension EnvironmentValues {
     @Entry public var crowWorld: Bool = true
     /// Dibuja la horquilla y el gancho en vez del roce (paso 95d). La app lo ata al flag `fork_hook`.
     @Entry public var forkHook: Bool = true
+    /// El cuervo talla el gancho (paso 95i): el mango es una rama con corteza y el gancho, madera pelada; el reveal
+    /// muestra al cuervo tallándolo. La app lo ata al flag `crow_craft`.
+    @Entry public var crowCraft: Bool = false
 }
 
 // MARK: El cuervo
@@ -232,19 +235,23 @@ public struct ForkHook: View {
     let enter: Double
     let carve: Double
     let knotOpacity: Double
+    /// Cuánto del gancho ya está tallado (0 a 1). Sin él, va con `knotOpacity`.
+    let cut: Double?
+    @Environment(\.crowCraft) private var crowCraft
 
-    public init(approach: Double, enter: Double = 1, carve: Double = 1, knotOpacity: Double = 1) {
+    public init(approach: Double, enter: Double = 1, carve: Double = 1, knotOpacity: Double = 1, cut: Double? = nil) {
         self.approach = approach
         self.enter = enter
         self.carve = carve
         self.knotOpacity = knotOpacity
+        self.cut = cut
     }
 
     public var body: some View {
         let stem = NeuralArt.forkStem, twig = NeuralArt.forkTwig, hook = NeuralArt.forkHook
         let canvas = stem.size
         let away = 1 - min(max(approach, 0), 1)
-        let cut = min(max(knotOpacity, 0), 1)
+        let cut = min(max(self.cut ?? knotOpacity, 0), 1)
         GeometryReader { proxy in
             let frame = NeuralFrame(canvas: canvas, in: CGRect(origin: .zero, size: proxy.size))
             let knot = frame.point(NeuralAnchors.forkKnot.x, NeuralAnchors.forkKnot.y)
@@ -253,15 +260,16 @@ public struct ForkHook: View {
             let shift = 60 * away * frame.scale
             let dot = NeuralAnchors.forkKnotRadius * 2 * frame.scale
             ZStack {
-                NeuralShape(rings: stem.layers[0].rings, canvas: canvas)
-                    .fill(Palette.ink)
-                    .offset(x: -shift)
-                NeuralShape(rings: twig.layers[0].rings, canvas: canvas)
-                    .fill(Palette.ink)
+                ZStack {
+                    NeuralShape(rings: stem.layers[0].rings, canvas: canvas)
+                        .fill(Palette.ink)
+                    if crowCraft { BarkStubs(frame: frame) }
+                }
+                .offset(x: -shift)
+                wood(NeuralShape(rings: twig.layers[0].rings, canvas: canvas), scale: frame.scale)
                     .offset(x: shift)
                     .opacity(1 - cut)
-                NeuralShape(rings: hook.layers[0].rings, canvas: canvas)
-                    .fill(Palette.ink)
+                wood(NeuralShape(rings: hook.layers[0].rings, canvas: canvas), scale: frame.scale)
                     .scaleEffect(0.3 + 0.7 * cut, anchor: knotAnchor)
                     .opacity(cut)
                 Circle()
@@ -276,6 +284,32 @@ public struct ForkHook: View {
         }
         .aspectRatio(canvas, contentMode: .fit)
         .accessibilityHidden(true)
+    }
+
+    /// Con `crowCraft`, el otro hallazgo es de otra madera: pelada, clara y con el borde en tinta, como queda la
+    /// ramita cuando el cuervo le saca la corteza. Sin él, tinta como el mango.
+    @ViewBuilder private func wood(_ shape: NeuralShape, scale: CGFloat) -> some View {
+        if crowCraft {
+            shape.fill(Palette.bone)
+                .overlay(shape.stroke(Palette.ink, style: StrokeStyle(lineWidth: max(1.4, 2.2 * scale), lineJoin: .round)))
+        } else {
+            shape.fill(Palette.ink)
+        }
+    }
+}
+
+/// La corteza del mango: dos muñones donde había hojas, que salen de la rama hacia la punta.
+private struct BarkStubs: View {
+    let frame: NeuralFrame
+
+    var body: some View {
+        Path { path in
+            for (base, tip) in [((62.0, 52.0), (70.0, 43.0)), ((108.0, 46.0), (115.0, 37.5))] {
+                path.move(to: frame.point(base.0, base.1))
+                path.addLine(to: frame.point(tip.0, tip.1))
+            }
+        }
+        .stroke(Palette.ink, style: StrokeStyle(lineWidth: 3.2 * frame.scale, lineCap: .round))
     }
 }
 

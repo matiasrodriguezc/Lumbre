@@ -727,6 +727,7 @@ struct SparkRow: View {
     var showsProject = true
 
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowCraft) private var crowCraft
 
     var body: some View {
         if neuralIdentity { node } else { card }
@@ -747,6 +748,12 @@ struct SparkRow: View {
         .axonRow(spacing: 0) {
             if spark.isPending {
                 MiniNeuron(isLit: true)
+            } else if crowCraft {
+                // Paso 95i: cada gancho de la lista es una pluma; la que no sirvió queda gris.
+                Feather(color: spark.status == .discarded ? Palette.borderStrong : Palette.ink)
+                    .frame(width: 30)
+                    .rotationEffect(.degrees(-62))
+                    .background(Circle().fill(Palette.bg).frame(width: 14, height: 14))
             } else {
                 Circle()
                     .fill(spark.status == .discarded ? Palette.border : Palette.ink)
