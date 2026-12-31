@@ -115,6 +115,21 @@ Reglas clave (decidido el 2026-10-13, reemplaza a Sunset Nebula; ajustado con el
 - **Export a Markdown.**
 - **Exportar datos y borrar cuenta desde la app** (obligatorio en ambas tiendas).
 
+### Decisiones de la auditoría (2026-12-31)
+Salen de `docs/auditoria-2026-12-31.md`; el estado de cada punto está ahí.
+- **El gancho es una idea, no una tarea:** la idea en una oración y un ejemplo ("Por ejemplo, …"); "Probala esta semana" solo con un proyecto en la mira (`spark.v2`, elegible con `app_config.spark_prompt_version`; `spark.v1` queda como base del eval). La demo web sigue la misma regla.
+- **El planificador no escribe el insight:** abre con la idea y qué toma de cada hallazgo, y le pide el insight a la persona (`planner.v3.2`). Los atajos sirven a cualquier campo: "La prueba más chica", "¿A quién se la mostrarías?" y "Una pregunta difícil"; el abogado del diablo devuelve preguntas, no un veredicto.
+- **Hoy muestra una sola tarjeta secundaria por visita**, por prioridad: repaso, pregunta, Tu semana, temas puente, widget y tu gusto. Visita = entrar a la pestaña Hoy. El único botón negro es el del gancho.
+- **Tu semana pregunta primero "¿Con cuál seguirías vos?"** y después muestra la elección de Lumbre. "Sigo con este" pone en la mira el proyecto del gancho si tiene problema; si no, abre el planificador.
+- **Seguimiento con nota:** "¿Qué pasó?" después de "Sí, hice algo" y "¿Por qué?" después de "La dejo". Las notas aparecen en Tus principios como "De lo que anotaste"; los principios los escribe la persona. Los principios también se piden desde Tu semana después de 3 elecciones.
+- **Tu gusto vuelve una vez por mes:** un conteo sin IA de las palabras de "¿Qué te gustó?" que aparecen en 3 hallazgos o más.
+- **Avisos que rotan** con la voz del cuervo y la categoría como pista; después de 5 sin abrir, uno semanal de "volver sin culpa". A quien se aflojó le llega un empujón semanal sin IA. Entre los dos, como mucho uno cada 7 días. El aviso local de la app cubre solo los próximos 5 días.
+- **Onboarding corto:** bienvenida, una tarjeta de "Cómo funciona" (las cuatro quedan en Perfil), perfil, semillas de un toque desde una biblioteca de ejemplos y un paso opcional "¿Tenés algo entre manos?" que crea el proyecto en la mira (usa el único proyecto del plan gratis). El permiso de avisos se pide después del primer gancho, una sola vez.
+- **Compartir:** la tarjeta lleva el gancho tallado con el cuervo, "¿Qué harías vos con esto?" y el link de la tienda (con `ct=` para medir); "¡Picó!" tiene su propia tarjeta. La reseña se pide una vez por versión, después del tercer gancho guardado o de "¡Picó!".
+- **Paywall por trigger:** titular y primer beneficio según desde dónde se abre; el planificador y el seguimiento primero, los 10 ganchos por día al final; "Lo gratis no cambia".
+- **Por qué se ve bien:** formas suaves que invitan, espacio vacío, rasgos de marca estables que cambian despacio y nada sin intención (`design/system/README.md`).
+- **Pendientes de decisión:** frase de posicionamiento, paywall suave el día 3, gancho extra solo por hallazgos con línea propia, soltar ganchos con motivo, referidos y "Hacé gancho con alguien", email de soporte y dominio, galería pública, y las esquinas de 3 pt de los botones de marca frente a la regla de formas suaves.
+
 ### Versión 1.1
 - ~~**Modo problema (Pro):**~~ reemplazado el 2026-12-31 por **Proyectos en la mira** (ver §3), que se adelanta y entra también en free.
 - **Circuitos con tablero** (antes Proyectos): 1 en free, ilimitados en Pro.
@@ -225,6 +240,7 @@ Archivos de video subidos (caros, y el valor está en el audio) y formatos de of
 - App Attest (iOS) y Play Integrity (Android) en los endpoints de IA.
 - Moderación de entrada y salida; reporte de contenido generado por IA desde la app (requisito de Play).
 - Gateway con reintentos, backoff y modelo de respaldo.
+- Cupos nuevos (decidido 2026-12-31, auditoría): `aim_change` 3 por día en todos los planes (cambiar la mira siempre se guarda; rehacer el gancho del día cuesta un cupo y sin cupo el gancho nuevo llega mañana); `first_retry` 2 de por vida, atómico con `claim_first_retry()`; `concept_edit` 30 por día para editar el principio de un hallazgo (recalcula el embedding en el servidor).
 
 ### Calidad
 Set de evaluación de 100 pares de conceptos por perfil, puntuados a mano en "sorprende" y "sirve" (1 a 5). Cada cambio de prompt o de modelo corre contra ese set. Objetivo: promedio de 3,5 o más.
