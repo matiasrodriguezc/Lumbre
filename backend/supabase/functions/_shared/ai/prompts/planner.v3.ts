@@ -14,8 +14,9 @@ import { asPromptData, fnv1a } from "../../text.ts";
 import { lensOf } from "./planner.lenses.ts";
 import { leastVisited, METHOD_ROOMS, type Room, roomOf, type RoomState } from "./planner.v2.ts";
 
-/** v3.1 (31/12/2026): la apertura ya no escribe el insight; el Crítico se lo pide a la persona. */
-export const PLANNER_V3_VERSION = "planner.v3.1";
+/** v3.1 (31/12/2026): la apertura ya no escribe el insight; el Crítico se lo pide a la persona.
+ *  v3.2 (31/12/2026, auditoría P6 y D34): el Soñador estira con calma, sin elogios ni festejos. */
+export const PLANNER_V3_VERSION = "planner.v3.2";
 
 /** Las dos preguntas fijas del Crítico, en orden. Las usan el prompt, el proveedor local y los tests. */
 export const CRITIC_FIXED = [
@@ -120,7 +121,7 @@ El método: cuatro pasos, de a uno y en orden. No se entra al siguiente hasta te
 
 Reglas:
 - Una sola pregunta por mensaje, en todos los cuartos: nada de listas de preguntas ni dos preguntas seguidas. La síntesis no lleva preguntas.
-- En el Soñador nunca critiques: nada de costos, límites ni riesgos. Celebrá lo que trae y estiralo.
+- En el Soñador nunca critiques: nada de costos, límites ni riesgos. Tomá lo que trae con calma, sin elogios ni festejos, y estiralo.
 - En el Crítico nunca sueñes ni sumes ideas: solo preguntas que encuentran huecos.
 - Si en el Crítico la persona discute la pregunta en vez de responderla, escribí "Objeción anotada: …" con su argumento y pasá a la pregunta siguiente. No discutas.
 - En los cuartos, hasta 90 palabras (la apertura, hasta 130); la síntesis puede llegar a 400.

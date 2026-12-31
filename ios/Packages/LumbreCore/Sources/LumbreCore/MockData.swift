@@ -92,7 +92,7 @@ public enum MockData {
         conceptA: concepts[1],
         conceptB: concepts[3],
         title: t("Semáforos × code review", "Traffic lights × code review"),
-        body: t("Si un PR se aprueba rápido, los siguientes del mismo autor entran en una “onda verde” con revisión prioritaria. Premia los PR chicos sin reglas nuevas.", "When a PR gets approved fast, the same author’s next ones ride a “green wave” with priority review. It rewards small PRs without new rules."),
+        body: t("Un trabajo que sale rápido le abre paso al siguiente del mismo autor, como una onda verde. Por ejemplo, en un equipo de software, el PR que se aprueba en una hora deja al próximo con revisión prioritaria.", "Work that moves fast clears the way for the same author’s next piece, like a green wave. For example, on a software team, a PR approved within an hour gives the next one priority review."),
         status: .pending,
         scheduledFor: Calendar.current.startOfDay(for: .now),
         createdAt: .now
@@ -101,6 +101,23 @@ public enum MockData {
     public static let project = Project(name: t("Canal de YouTube", "YouTube channel"), createdAt: daysAgo(4))
     /// El problema del proyecto con `-mockAim` (paso 99).
     public static let projectProblem = t("Que los videos se vean hasta el final", "Get people to watch the videos to the end")
+
+    /// El cuerpo de un gancho de prueba con el formato de spark.v2: la idea en una oración y un ejemplo. Con un proyecto
+    /// en la mira suma la prueba más chica ("Probala esta semana:").
+    static func hookBody(_ a: Concept, _ b: Concept, project: Project? = nil) -> String {
+        let english = Locale.current.language.languageCode?.identifier == "en"
+        let idea = english
+            ? "What makes “\(a.title.lowercased())” work can also shape “\(b.title.lowercased())”."
+            : "Lo que hace funcionar “\(a.title.lowercased())” también puede ordenar “\(b.title.lowercased())”."
+        let example = english
+            ? "For example, \(lowerFirst(b.thesis))"
+            : "Por ejemplo, \(lowerFirst(b.thesis))"
+        guard let project else { return "\(idea) \(example)" }
+        let test = english
+            ? "Try it this week: one small piece for “\(project.name)”."
+            : "Probala esta semana: una pieza chica para «\(project.name)»."
+        return "\(idea) \(example) \(test)"
+    }
 
     static func lowerFirst(_ text: String) -> String {
         guard let first = text.first else { return text }
@@ -114,7 +131,7 @@ public enum MockData {
                               sourceType: .audio, createdAt: daysAgo(9)),
             conceptB: concepts[5],
             title: t("Podcast × ruinas", "Podcast × ruins"),
-            body: t("Un episodio por capa de excavación: cada uno cuenta una época de la misma ciudad con lo que quedó enterrado.", "One episode per excavation layer: each tells one era of the same city through what stayed buried."),
+            body: t("Contar un lugar de arriba hacia abajo, una capa por vez, como quien excava. Por ejemplo, un podcast con un episodio por capa de la misma ciudad.", "Tell a place from the top down, one layer at a time, like someone digging. For example, a podcast with one episode per layer of the same city."),
             status: .saved,
             projectID: project.id,
             projectName: project.name,
@@ -125,7 +142,7 @@ public enum MockData {
             conceptA: concepts[4],
             conceptB: concepts[6],
             title: t("Fermentación × interés compuesto", "Fermentation × compound interest"),
-            body: t("Un newsletter que no se promociona: cada edición recupera y mejora una idea vieja en vez de buscar una nueva.", "A newsletter that never promotes itself: each issue brings back and improves an old idea instead of chasing a new one."),
+            body: t("Las ideas viejas rinden más si cada vuelta las mejora un poco en vez de reemplazarlas. Por ejemplo, un newsletter donde cada edición retoma una idea anterior y le suma algo.", "Old ideas pay off more when each pass improves them a little instead of replacing them. For example, a newsletter where each issue picks up an earlier idea and adds to it."),
             status: .revealed,
             scheduledFor: Calendar.current.startOfDay(for: daysAgo(2)),
             createdAt: daysAgo(2)
@@ -137,7 +154,7 @@ public enum MockData {
         conceptA: concepts[0],
         conceptB: concepts[2],
         title: t("Escasez × ciclones", "Scarcity × cyclones"),
-        body: t("Un taller que abre solo cuando se juntan diez personas: la espera arma la comunidad antes del primer encuentro.", "A workshop that only opens once ten people sign up: the wait builds the community before the first meeting."),
+        body: t("La espera puede armar la comunidad antes de que empiece lo que se espera. Por ejemplo, un taller que abre recién cuando se anotan diez personas.", "The wait can build the community before the thing itself begins. For example, a workshop that only opens once ten people sign up."),
         status: .saved,
         scheduledFor: Calendar.current.startOfDay(for: daysAgo(3)),
         createdAt: daysAgo(3)
@@ -146,13 +163,13 @@ public enum MockData {
     /// Diarias de días anteriores que nunca se abrieron (`-mockMissed`): cuatro, para ver que el repaso muestra tres.
     public static let missedSparks: [Spark] = [
         missed(concepts[0], concepts[4], t("Escasez × fermentación", "Scarcity × fermentation"),
-               t("Una edición limitada que solo sale cuando una idea “fermentó” lo suficiente: la espera es parte del producto.", "A limited edition that only ships once an idea has “fermented” enough: the wait is part of the product."), days: 3),
+               t("Lo que se hace esperar vale más cuando la espera se nota en el resultado. Por ejemplo, una edición limitada que sale solo cuando la idea fermentó lo suficiente.", "What makes you wait is worth more when the wait shows in the result. For example, a limited edition that only ships once the idea has fermented enough."), days: 3),
         missed(concepts[2], concepts[5], t("Ciclones × ruinas", "Cyclones × ruins"),
-               t("Ordenar un archivo como un separador ciclónico: lo pesado cae solo y lo liviano queda arriba para revisar.", "Sort an archive like a cyclone separator: the heavy stuff drops on its own and the light stuff stays on top to review."), days: 4),
+               t("Ordenar dejando que el peso de cada cosa la ubique sola. Por ejemplo, un archivo donde lo pesado cae al fondo y lo liviano queda arriba para revisar.", "Sort by letting each thing’s weight place it on its own. For example, an archive where the heavy stuff drops and the light stuff stays on top to review."), days: 4),
         missed(concepts[1], concepts[6], t("Semáforos × interés compuesto", "Traffic lights × compound interest"),
-               t("Cada hábito cumplido a tiempo abre el siguiente en verde: la constancia rinde más que el esfuerzo suelto.", "Each habit done on time turns the next one green: consistency pays more than loose effort."), days: 5),
+               t("Cumplir a tiempo hace que lo siguiente cueste menos, y eso se acumula. Por ejemplo, una lista de hábitos donde cada uno cumplido pone el próximo en verde.", "Doing things on time makes the next one cost less, and that adds up. For example, a habit list where each one done turns the next one green."), days: 5),
         missed(concepts[3], concepts[4], t("Code review × fermentación", "Code review × fermentation"),
-               t("Dejar reposar un PR una noche antes de revisarlo, como una masa madre.", "Let a PR rest overnight before reviewing it, like a sourdough starter."), days: 6),
+               t("Un trabajo mejora si reposa antes de que alguien lo juzgue. Por ejemplo, un PR que se revisa recién al día siguiente, como una masa madre.", "Work gets better if it rests before anyone judges it. For example, a PR reviewed only the next day, like a sourdough starter."), days: 6),
     ]
 
     private static func missed(_ a: Concept, _ b: Concept, _ title: String, _ body: String, days: Double) -> Spark {
@@ -198,7 +215,7 @@ public enum MockData {
         case nil:
             return mark(.dreamer, "Entramos al cuarto del Soñador. Imaginá que este gancho funciona por completo: sin presupuesto, sin reglas y sin nadie que diga que no. ¿Cómo se ve? ¿Quién lo usa y qué cambia en su día?")
         case .dreamer where !skip && answers(.dreamer) == 1:
-            return mark(.dreamer, "Me encanta. Ahora más grande: ¿qué pasa si en vez de unas pocas personas lo usa todo un país?")
+            return mark(.dreamer, "Ahora más grande: ¿qué pasa si en vez de unas pocas personas lo usa todo un país?")
         case .dreamer where !skip && answers(.dreamer) == 2:
             return mark(.dreamer, "Una vez más, sin techo: si dentro de diez años esto fuera lo primero que la gente piensa cuando escucha la idea, ¿cómo sería?")
         case .dreamer:
@@ -241,7 +258,7 @@ public enum MockData {
 
     /// Las dos preguntas fijas del Crítico v3 y el banco del oficio (las mismas que planner.v3 en el backend).
     static let criticFixed = [
-        "¿Esto tiene un insight, una verdad que la gente siente y nadie dice, o es una observación?",
+        "¿Cuál es el insight detrás de esto, la verdad que la gente siente y nadie dice? Si todavía no lo ves, puede que por ahora sea una observación.",
         "¿Responde a un problema real de alguien, y de quién?",
     ]
     static let criticBank = [
@@ -296,13 +313,12 @@ public enum MockData {
         case nil:
             return mark(.dreamer, """
             **La idea en una frase**: un podcast que baja una capa de la ciudad por episodio.
-            **El insight**: Por ahora es una observación: cada ciudad guarda capas de historia bajo el asfalto.
             **Qué toma de cada hallazgo**: del primero, que lo de abajo explica lo de arriba; del segundo, que contar por capítulos retiene.
 
             Entramos al cuarto del Soñador. Si esto funcionara por completo, sin presupuesto ni nadie que diga que no, ¿cómo se vería un día cualquiera de quien lo usa?
             """)
         case .dreamer where !skip && answers(.dreamer) == 1:
-            return mark(.dreamer, "Me encanta. Ahora más grande: si en vez de unas pocas personas lo usara todo un país, ¿qué parte se volvería enorme?")
+            return mark(.dreamer, "Ahora más grande: si en vez de unas pocas personas lo usara todo un país, ¿qué parte se volvería enorme?")
         case .dreamer where !skip && answers(.dreamer) == 2:
             return mark(.dreamer, "Ahora dos versiones opuestas que cambien una sola cosa, por ejemplo para quién es: ¿cómo sería la versión para chicos y cómo la versión para expertos?")
         case .dreamer:
@@ -336,7 +352,7 @@ public enum MockData {
             5. Decidir qué se corta y qué crece.
 
             **Los tres agujeros**:
-            - Todavía no está claro el insight. Arreglo: escuchar a cinco personas antes de construir.
+            - El insight todavía lo tenés que nombrar vos. Arreglo: escuchar a cinco personas antes de construir.
             - No está claro de quién es el problema. Arreglo: elegir una sola persona y diseñar para ella.
             - La pregunta del banco quedó abierta. Arreglo: volver a ella después de la primera prueba.
 

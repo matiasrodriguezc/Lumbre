@@ -446,14 +446,19 @@ public struct TodayState: Hashable, Sendable {
     public let conceptCount: Int
     /// Segunda chance (paso 104): ganchos que se pueden pedir sin cupo porque el primero no sirvió (0 a 2).
     public let firstRetries: Int
+    /// Solo en la respuesta de un cambio de mira (auditoría L1): la mira cambió pero el gancho de hoy no se rehízo
+    /// porque se usaron los 3 cambios del día. La mira nueva rige desde mañana.
+    public let aimLimitReached: Bool
 
-    public init(spark: Spark?, quota: SparkQuota, extras: [Spark] = [], runwayDays: Int, conceptCount: Int, firstRetries: Int = 0) {
+    public init(spark: Spark?, quota: SparkQuota, extras: [Spark] = [], runwayDays: Int, conceptCount: Int, firstRetries: Int = 0,
+                aimLimitReached: Bool = false) {
         self.spark = spark
         self.quota = quota
         self.extras = extras
         self.runwayDays = runwayDays
         self.conceptCount = conceptCount
         self.firstRetries = firstRetries
+        self.aimLimitReached = aimLimitReached
     }
 
     /// Como `retriesLeft` del backend: vale mientras todos los ganchos estén descartados y sean 1 o 2.

@@ -231,7 +231,7 @@ function localDisney(task: Extract<CompletionRequest["local"], { kind: "planner"
   }
   if (state.current === "dreamer") {
     const n = answers("dreamer");
-    if (!skip && n === 1) return mark("dreamer", `Me encanta. Ahora más grande: ¿qué pasa si en vez de unas pocas personas lo usa todo un país? ¿Qué parte de «${a.title}» se vuelve enorme?`);
+    if (!skip && n === 1) return mark("dreamer", `Ahora más grande: ¿qué pasa si en vez de unas pocas personas lo usa todo un país? ¿Qué parte de «${a.title}» se vuelve enorme?`);
     if (!skip && n === 2) return mark("dreamer", `Una vez más, sin techo: si dentro de diez años esto fuera lo que todos asocian con «${b.title}», ¿cómo sería?`);
     return mark("realist", "Pasamos al cuarto del Realista. Para volver real ese sueño: ¿cuáles son los pasos, qué gente hace falta, cuánta plata y qué es lo primero que tiene que pasar?");
   }
@@ -294,7 +294,7 @@ function localDisneyV3(task: Extract<CompletionRequest["local"], { kind: "planne
   }
   if (state.current === "dreamer") {
     const n = answers("dreamer");
-    if (!skip && n === 1) return mark("dreamer", `Me encanta. Ahora más grande: si en vez de unas pocas personas lo usara todo un país, ¿qué parte de «${a.title}» se volvería enorme?`);
+    if (!skip && n === 1) return mark("dreamer", `Ahora más grande: si en vez de unas pocas personas lo usara todo un país, ¿qué parte de «${a.title}» se volvería enorme?`);
     if (!skip && n === 2) return mark("dreamer", "Ahora dos versiones opuestas que cambien una sola cosa, por ejemplo para quién es: ¿cómo sería la versión para chicos y cómo la versión para expertos?");
     return mark("realist", "Pasamos al cuarto del Realista. Para que pase, ¿qué es lo primero que tiene que ocurrir, con qué gente y con qué plata?");
   }

@@ -63,6 +63,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, @preconcurrency UNUser
         let minutes = Int(Date.now.timeIntervalSince(response.notification.date) / 60)
         Analytics.track(.notificationOpened(type: type, minutesAfterSent: max(0, minutes)))
 
+        // Las push sin gancho (resumen semanal, seguimiento, volver sin culpa `comeback` y la semana liviana
+        // `weekly_nudge`) abren Hoy.
         if let rawID = userInfo["spark_id"] as? String, let sparkID = UUID(uuidString: rawID) {
             appModel.open(.spark(sparkID, entry: "push"))
         } else {
@@ -93,15 +95,26 @@ enum PushPermission {
     }
 }
 
-/// Notificación local de respaldo a la hora de la chispa, para que el loop funcione sin APNs
-/// mientras no hay claves. Cuando el backend mande la push diaria (paso 32), esto se apaga
-/// para no avisar dos veces.
+/// Notificación local de respaldo a la hora del gancho, para que el loop funcione sin APNs mientras no hay claves
+/// (paso 32, H1). Cuando el backend mande la push diaria, se apaga con el flag `local_spark_reminder` para no avisar
+/// dos veces.
+///
+/// Auditoría del 31/12/2026: antes era un aviso que se repetía todos los días para siempre, y pisaba la regla del
+/// backend de callarse después de 5 avisos sin abrir (`push_quiet_after`, G4). Ahora son avisos sueltos para los
+/// próximos 5 días, que se vuelven a programar cada vez que se abre la app: si la persona no entra en 5 días, dejan
+/// de sonar solos, como la push. El de hoy se saca cuando ya abrió el gancho del día.
 enum SparkReminder {
-    static let identifier = "daily-spark-local"
+    /// El identificador del aviso que se repetía (versiones anteriores): se borra al reprogramar.
+    static let legacyIdentifier = "daily-spark-local"
+    /// Como `push_quiet_after` del backend.
+    static let quietAfter = 5
 
-    /// Programa (o reprograma) el aviso diario. No hace nada si no hay permiso.
-    static func schedule(at time: SparkTime) async {
+    /// Programa los avisos de los próximos días. No hace nada sin permiso o con el flag apagado.
+    /// `openedToday`: el gancho de hoy ya se abrió, así que hoy no avisa.
+    static func schedule(at time: SparkTime, openedToday: Bool = false, now: Date = .now) async {
         let center = UNUserNotificationCenter.current()
+        await cancelAll()
+        guard FeatureFlag.localSparkReminder.isEnabled else { return }
         let status = await center.notificationSettings().authorizationStatus
         guard status == .authorized || status == .provisional else { return }
 
@@ -111,20 +124,48 @@ enum SparkReminder {
         content.sound = .default
         content.userInfo = ["type": "daily_spark"]
 
-        var components = DateComponents()
-        components.hour = time.hour
-        components.minute = time.minute
-        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
-
-        center.removePendingNotificationRequests(withIdentifiers: [identifier])
-        do {
-            try await center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
-        } catch {
-            logger.error("No se pudo programar el aviso local: \(error.localizedDescription, privacy: .public)")
+        for date in fireDates(at: time, openedToday: openedToday, now: now) {
+            let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+            do {
+                try await center.add(UNNotificationRequest(identifier: identifier(for: date), content: content, trigger: trigger))
+            } catch {
+                logger.error("No se pudo programar el aviso local: \(error.localizedDescription, privacy: .public)")
+            }
         }
     }
 
+    /// Las próximas `quietAfter` horas del gancho, desde ahora. Hoy entra solo si la hora no pasó y no lo abrió.
+    static func fireDates(at time: SparkTime, openedToday: Bool, now: Date = .now, calendar: Calendar = .current) -> [Date] {
+        var dates: [Date] = []
+        var offset = 0
+        while dates.count < quietAfter, offset <= quietAfter {
+            defer { offset += 1 }
+            guard let day = calendar.date(byAdding: .day, value: offset, to: now),
+                  let date = calendar.date(bySettingHour: time.hour, minute: time.minute, second: 0, of: day), date > now else { continue }
+            if offset == 0, openedToday { continue }
+            dates.append(date)
+        }
+        return dates
+    }
+
+    /// Ya abrió el gancho del día: el aviso de hoy sobra.
+    static func todayOpened() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier(for: .now)])
+    }
+
     static func cancel() {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier])
+        Task { await cancelAll() }
+    }
+
+    private static func cancelAll() async {
+        let center = UNUserNotificationCenter.current()
+        let pending = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(legacyIdentifier) }
+        center.removePendingNotificationRequests(withIdentifiers: pending + [legacyIdentifier])
+    }
+
+    private static func identifier(for date: Date) -> String {
+        let day = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return "\(legacyIdentifier)-\(day.year ?? 0)-\(day.month ?? 0)-\(day.day ?? 0)"
     }
 }

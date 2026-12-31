@@ -1601,13 +1601,13 @@
         }
       }
     },
-    "Con tres el primer gancho sale mejor, pero podés seguir y sumar más después." : {
+    "Con tres hay más pares para el primer gancho, pero podés seguir y sumar más después." : {
       "comment" : "[onboarding.seeds.fewer_ok]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Three make a better first hook, but you can keep going and add more later."
+            "value" : "With three there are more pairs for your first hook, but you can continue and add more later."
           }
         }
       }
@@ -2558,6 +2558,17 @@
         }
       }
     },
+    "El cuervo ya probó las horquillas que quedaban. Tu próximo gancho llega mañana, a tu hora." : {
+      "comment" : "Auditoría L2: la segunda chance respondió 429 quota_exceeded. Sin tono de error. [hoy.retry.exhausted]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The crow already tried the forks that were left. Your next hook arrives tomorrow, at your usual time."
+          }
+        }
+      }
+    },
     "El dictado no está disponible" : {
       "comment" : "[capturar.dictate.unavailable]",
       "localizations" : {
@@ -2774,6 +2785,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pick another period or see all discoveries."
+          }
+        }
+      }
+    },
+    "Elegí un momento en que puedas mirarlo con calma. La podés cambiar en Perfil." : {
+      "comment" : "Auditoría P6 (D33): sin cifras que no tenemos. [onboarding.hour.tip]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick a time when you can look at it calmly. You can change it in Profile."
           }
         }
       }
@@ -2998,13 +3020,13 @@
         }
       }
     },
-    "Escribí diez ideas malas a propósito. La séptima suele no ser tan mala." : {
+    "Escribí diez ideas malas a propósito. Después fijate si alguna esconde algo que sirve." : {
       "comment" : "[circuitos.prompt_ten_bad]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Write ten bad ideas on purpose. The seventh usually isn't that bad."
+            "value" : "Write ten bad ideas on purpose. Then see if any of them hides something useful."
           }
         }
       }
@@ -3733,13 +3755,13 @@
         }
       }
     },
-    "Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan los mejores ganchos." : {
+    "Guardá hallazgos de otros temas: Lumbre hace gancho entre mundos distintos." : {
       "comment" : "[hoy.empty.no_pair_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save discoveries on other topics. Connections between different worlds make the best hooks."
+            "value" : "Save discoveries on other topics: Lumbre makes hooks between different worlds."
           }
         }
       }
@@ -4306,13 +4328,13 @@
         }
       }
     },
-    "La mayoría la elige a la mañana, antes de arrancar el día. La podés cambiar en Perfil." : {
-      "comment" : "[onboarding.hour.tip]",
+    "La mira cambia. El gancho nuevo llega mañana." : {
+      "comment" : "Auditoría L1: aviso después de cambiar la mira cuando ya se usaron los 3 cambios del día; el gancho de hoy queda. [reveal.aim_limit]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Most people pick the morning, before the day gets going. You can change it in Profile."
+            "value" : "Your aim changes. The new hook arrives tomorrow."
           }
         }
       }

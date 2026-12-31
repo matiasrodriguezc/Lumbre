@@ -65,7 +65,7 @@ struct SeedsStepView: View {
             }
 
             if model.filledSeedCount > 0 && model.filledSeedCount < OnboardingModel.seedCount {
-                Text("Con tres el primer gancho sale mejor, pero podés seguir y sumar más después.")
+                Text("Con tres hay más pares para el primer gancho, pero podés seguir y sumar más después.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .multilineTextAlignment(.center)
@@ -94,7 +94,7 @@ struct SeedsStepView: View {
     }
 }
 
-private struct SeedCard: View {
+struct SeedCard: View {
     let index: Int
     @Environment(OnboardingModel.self) private var model
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -204,7 +204,7 @@ struct SparkHourStepView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Space.s2)
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-            Text("La mayoría la elige a la mañana, antes de arrancar el día. La podés cambiar en Perfil.")
+            Text("Elegí un momento en que puedas mirarlo con calma. La podés cambiar en Perfil.")
                 .font(.footnote)
                 .foregroundStyle(Palette.inkMuted)
         } footer: {

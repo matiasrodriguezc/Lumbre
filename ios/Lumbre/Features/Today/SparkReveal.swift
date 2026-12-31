@@ -150,6 +150,8 @@ struct SparkHero: View {
         var revealed = spark
         revealed.status = .revealed
         onChange(revealed)
+        // Ya vio el gancho del día: el aviso local de hoy sobra.
+        if spark.mode == .daily { SparkReminder.todayOpened() }
         try? await api.revealSpark(id: spark.id)
     }
 
@@ -217,6 +219,11 @@ private struct AimLine: View {
                 Analytics.track(.projectAimChanged(aimed: aimed, context: aimed ? "today" : "free_today"))
                 appModel.dataChanged()
                 onChanged(state)
+                // Auditoría L1: con los 3 cambios del día usados, la mira cambia pero el gancho de hoy queda.
+                if state.aimLimitReached {
+                    appModel.showToast(String(localized: "La mira cambia. El gancho nuevo llega mañana."), art: .projectTool,
+                                       after: .milliseconds(150), for: .milliseconds(2600))
+                }
             }
         }
     }

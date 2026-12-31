@@ -151,7 +151,7 @@
         {"id": "onboarding.seeds.title", "es": "Tus primeros hallazgos", "en": "Your first discoveries"},
         {"id": "onboarding.seeds.subtitle", "es": "Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primer gancho.", "en": "Something you read, saw or thought. Every idea you save is a discovery, and your first hook comes from these."},
         {"id": "onboarding.seeds.tip", "es": "Mejor si son de temas distintos: así se conectan mundos lejanos. Podés dictarlas con el micrófono del teclado.", "en": "Better if they're about different things: that's how distant worlds connect. You can dictate them with the keyboard mic."},
-        {"id": "onboarding.seeds.fewer_ok", "es": "Con tres el primer gancho sale mejor, pero podés seguir y sumar más después.", "en": "Three make a better first hook, but you can keep going and add more later."},
+        {"id": "onboarding.seeds.fewer_ok", "es": "Con tres hay más pares para el primer gancho, pero podés seguir y sumar más después.", "en": "With three there are more pairs for your first hook, but you can continue and add more later."},
         {"id": "onboarding.seeds.save_one", "es": "Guardar hallazgo y seguir", "en": "Save discovery and continue"},
         {"id": "onboarding.seeds.save_many", "es": "Guardar %lld hallazgos y seguir", "en": "Save %lld discoveries and continue"},
         {"id": "onboarding.seeds.idea_n", "es": "Hallazgo %lld", "en": "Discovery %lld"},
@@ -162,7 +162,7 @@
         {"id": "onboarding.seeds.suggested", "es": "Categorías sugeridas", "en": "Suggested categories"},
         {"id": "onboarding.hour.title", "es": "¿A qué hora te avisamos?", "en": "What time should we notify you?"},
         {"id": "onboarding.hour.subtitle", "es": "Todos los días, a esta hora, te llega el aviso de tu gancho.", "en": "Every day at this time, you get a notification for your hook."},
-        {"id": "onboarding.hour.tip", "es": "La mayoría la elige a la mañana, antes de arrancar el día. La podés cambiar en Perfil.", "en": "Most people pick the morning, before the day gets going. You can change it in Profile."},
+        {"id": "onboarding.hour.tip", "es": "Elegí un momento en que puedas mirarlo con calma. La podés cambiar en Perfil.", "en": "Pick a time when you can look at it calmly. You can change it in Profile.", "note": "Auditoría P6 (D33): sin cifras que no tenemos."},
         {"id": "onboarding.push.title", "es": "¿Te avisamos cuando esté listo?", "en": "Should we let you know when it's ready?"},
         {"id": "onboarding.push.subtitle", "es": "Un aviso por día, cuando sale tu gancho. Nada más.", "en": "One notification a day, when your hook is ready. Nothing else."},
         {"id": "onboarding.push.skip_note", "es": "Si preferís sin avisos, el gancho te espera igual en Hoy.", "en": "If you'd rather not get notifications, your hook still waits for you in Today."},
@@ -295,7 +295,7 @@
         {"id": "hoy.empty.no_material", "es": "Todavía no hay material para conectar", "en": "Nothing to connect yet"},
         {"id": "hoy.empty.no_pair", "es": "Hoy no encontramos un buen par", "en": "We couldn't find a good pair today"},
         {"id": "hoy.empty.no_material_body", "es": "Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre hace tu primer gancho.", "en": "Save a few discoveries on different topics: a quote, a link or a voice note. That's what Lumbre needs to make your first hook."},
-        {"id": "hoy.empty.no_pair_body", "es": "Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan los mejores ganchos.", "en": "Save discoveries on other topics. Connections between different worlds make the best hooks."},
+        {"id": "hoy.empty.no_pair_body", "es": "Guardá hallazgos de otros temas: Lumbre hace gancho entre mundos distintos.", "en": "Save discoveries on other topics: Lumbre makes hooks between different worlds."},
         {"id": "hoy.pending_a11y", "es": "Gancho por hacer", "en": "Hook waiting to be made"},
         {"id": "hoy.status.saved_in", "es": "Guardado en “%@”", "en": "Saved in “%@”", "note": "Estado de un gancho en Anteriores. %@ es el proyecto."},
         {"id": "hoy.status.saved", "es": "Guardado", "en": "Saved", "note": "Estado de un gancho guardado sin proyecto, en Anteriores."},
@@ -327,7 +327,8 @@
         {"id": "hoy.retry.again", "es": "Este tampoco. Va uno más, también sin gastar el del día.", "en": "Not this one either. Here's one more, also without using up today's.", "note": "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."},
         {"id": "hoy.retry.button", "es": "Hacé otro gancho", "en": "Make another hook", "note": "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."},
         {"id": "hoy.previous.see_all", "es": "Ver los %lld", "en": "See all %lld", "note": "Fila al pie de Anteriores en Hoy cuando hay más de 3 ganchos anteriores. Siempre son 4 o más."},
-        {"id": "hoy.retry.crow_a11y", "es": "El cuervo vuelve a la rama por otra horquilla", "en": "The crow goes back to the branch for another fork", "note": "Escena de Probemos con otro (paso 104)."}
+        {"id": "hoy.retry.crow_a11y", "es": "El cuervo vuelve a la rama por otra horquilla", "en": "The crow goes back to the branch for another fork", "note": "Escena de Probemos con otro (paso 104)."},
+        {"id": "hoy.retry.exhausted", "es": "El cuervo ya probó las horquillas que quedaban. Tu próximo gancho llega mañana, a tu hora.", "en": "The crow already tried the forks that were left. Your next hook arrives tomorrow, at your usual time.", "note": "Auditoría L2: la segunda chance respondió 429 quota_exceeded. Sin tono de error."}
       ]
     },
     {
@@ -345,6 +346,7 @@
         {"id": "reveal.for_project", "es": "Para %@", "en": "For %@", "note": "Sobre el gancho pendiente, con un proyecto en la mira (paso 99). %@ es el proyecto."},
         {"id": "reveal.aim_hint", "es": "Cambiar para qué proyecto es el gancho", "en": "Change which project the hook is for", "note": "Hint de accesibilidad."},
         {"id": "reveal.free_today", "es": "Libre por hoy", "en": "Free for today", "note": "En el menú del proyecto: el gancho de hoy sin proyecto."},
+        {"id": "reveal.aim_limit", "es": "La mira cambia. El gancho nuevo llega mañana.", "en": "Your aim changes. The new hook arrives tomorrow.", "note": "Auditoría L1: aviso después de cambiar la mira cuando ya se usaron los 3 cambios del día; el gancho de hoy queda."},
         {"id": "reveal.panel_project", "es": "Tu gancho para %@", "en": "Your hook for %@", "note": "Encabezado del reveal con un proyecto en la mira."}
       ]
     },
@@ -717,7 +719,7 @@
         {"id": "circuitos.stuck_pro", "es": "Sin límite con Pro", "en": "No limit with Pro"},
         {"id": "circuitos.stuck_few", "es": "Todavía hay pocos hallazgos para cruzar. Guardá algunos más y volvé.", "en": "There aren't enough discoveries to cross yet. Save a few more and come back."},
         {"id": "circuitos.for_today", "es": "Para hoy", "en": "For today", "note": "Encima de la consigna de \"Estoy trabado\"."},
-        {"id": "circuitos.prompt_ten_bad", "es": "Escribí diez ideas malas a propósito. La séptima suele no ser tan mala.", "en": "Write ten bad ideas on purpose. The seventh usually isn't that bad."},
+        {"id": "circuitos.prompt_ten_bad", "es": "Escribí diez ideas malas a propósito. Después fijate si alguna esconde algo que sirve.", "en": "Write ten bad ideas on purpose. Then see if any of them hides something useful."},
         {"id": "circuitos.prompt_smallest_test", "es": "¿Cuál es la prueba más chica que podés hacer hoy, en menos de una hora?", "en": "What's the smallest test you can run today, in under an hour?"},
         {"id": "circuitos.prompt_explain", "es": "Contale el problema a alguien en dos líneas. Si no entra, todavía es grande.", "en": "Explain the problem to someone in two lines. If it doesn't fit, it's still too big."},
         {"id": "circuitos.prompt_steal", "es": "Buscá a alguien que resolvió algo parecido en otro campo y copiale una sola cosa.", "en": "Find someone who solved something similar in another field and borrow just one thing."},

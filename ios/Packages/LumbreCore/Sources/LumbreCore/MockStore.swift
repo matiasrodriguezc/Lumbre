@@ -94,10 +94,18 @@ actor MockStore {
 
     var aimedProject: Project? { projects.first { $0.isAimed && $0.hasProblem } }
 
-    /// Como /today al cambiar la mira: el diario sin abrir se rehace para la mira nueva.
-    private func aimToday(_ project: Project?) {
-        guard let index = sparks.firstIndex(where: { $0.id == todaySpark?.id }), sparks[index].status == .pending else { return }
+    /// Cambios de mira que rehicieron el gancho hoy (cupo `aim_change`: 3 por día, auditoría L1).
+    var aimChangesToday = 0
+
+    /// Como /today al cambiar la mira: el diario sin abrir se rehace para la mira nueva, hasta 3 veces por día.
+    /// Devuelve true si no se pudo rehacer porque se usaron los 3 (la mira cambia igual).
+    private func aimToday(_ project: Project?) -> Bool {
+        guard let index = sparks.firstIndex(where: { $0.id == todaySpark?.id }), sparks[index].status == .pending,
+              sparks[index].aimedProject?.id != project?.id else { return false }
+        guard aimChangesToday < 3 else { return true }
+        aimChangesToday += 1
         sparks[index] = Self.retarget(sparks[index], to: project)
+        return false
     }
 
     private static func retarget(_ spark: Spark, to project: Project?) -> Spark {
@@ -137,16 +145,19 @@ actor MockStore {
     }
 
     func changeAim(_ change: AimChange) throws -> TodayState {
+        let limitReached: Bool
         switch change {
         case .project(let id):
             try setAim(id)
             aimSkipToday = false
-            aimToday(aimedProject)
+            limitReached = aimToday(aimedProject)
         case .freeToday:
             aimSkipToday = true
-            aimToday(nil)
+            limitReached = aimToday(nil)
         }
-        return today()
+        let state = today()
+        return TodayState(spark: state.spark, quota: state.quota, extras: state.extras, runwayDays: state.runwayDays,
+                          conceptCount: state.conceptCount, firstRetries: state.firstRetries, aimLimitReached: limitReached)
     }
 
     func stuck(projectID: Project.ID, reason: StuckReason) throws -> StuckResult {
@@ -168,7 +179,7 @@ actor MockStore {
         let spark = Spark(
             conceptA: pair.0, conceptB: pair.1,
             title: "\(pair.0.title) × \(pair.1.title)",
-            body: "Para «\(project.name)»: tratá “\(pair.1.title.lowercased())” como si fuera “\(pair.0.title.lowercased())”. Probalo esta semana con \(MockData.lowerFirst(project.problem ?? "")).",
+            body: MockData.hookBody(pair.0, pair.1, project: project),
             mode: .extra, status: .pending, aimedProject: project.ref, createdAt: .now
         )
         sparks.insert(spark, at: 0)
@@ -333,7 +344,7 @@ actor MockStore {
         let spark = Spark(
             conceptA: pair.0, conceptB: pair.1,
             title: "\(pair.0.title) × \(pair.1.title)",
-            body: "¿Y si “\(pair.0.title.lowercased())” funcionara como “\(pair.1.title.lowercased())”? \(pair.1.thesis)",
+            body: MockData.hookBody(pair.0, pair.1),
             mode: .extra, status: .pending, createdAt: .now
         )
         sparks.insert(spark, at: 0)
@@ -360,7 +371,7 @@ actor MockStore {
         let spark = Spark(
             conceptA: pair.0, conceptB: pair.1,
             title: "\(pair.0.title) × \(pair.1.title)",
-            body: "¿Y si “\(pair.0.title.lowercased())” funcionara como “\(pair.1.title.lowercased())”? \(pair.1.thesis)",
+            body: MockData.hookBody(pair.0, pair.1),
             mode: pick == nil ? .extra : .pick, status: .pending, createdAt: .now
         )
         sparks.insert(spark, at: 0)

@@ -405,6 +405,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case projectAim = "project_aim"
     /// Paso 99: "Estoy trabado" adentro del proyecto.
     case stuckButton = "stuck_button"
+    /// Aviso local a la hora del gancho mientras no haya push de APNs (paso 32). Se apaga cuando el backend mande la
+    /// push diaria, para no avisar dos veces. Son avisos sueltos para 5 días: callan solos como `push_quiet_after`.
+    case localSparkReminder = "local_spark_reminder"
 
     public var defaultValue: Bool { true }
 

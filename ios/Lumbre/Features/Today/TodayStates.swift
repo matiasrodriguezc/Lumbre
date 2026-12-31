@@ -96,19 +96,29 @@ extension TodayView {
             .foregroundStyle(Palette.inkMuted)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
-            Button(action: requestRetry) {
-                HStack(spacing: Space.s2) {
-                    if isRequestingExtra {
-                        CrowLoader(width: 30, ink: Palette.onAccent)
-                    } else {
-                        HookGlyph().frame(width: 30).rotationEffect(.degrees(-30))
+            if retryExhausted {
+                // Auditoría L2: el servidor ya no da reintentos (429 quota_exceeded). Sin error rojo: es un límite, no una falla.
+                Text("El cuervo ya probó las horquillas que quedaban. Tu próximo gancho llega mañana, a tu hora.")
+                    .font(.callout)
+                    .foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, Space.s4)
+            } else {
+                Button(action: requestRetry) {
+                    HStack(spacing: Space.s2) {
+                        if isRequestingExtra {
+                            CrowLoader(width: 30, ink: Palette.onAccent)
+                        } else {
+                            HookGlyph().frame(width: 30).rotationEffect(.degrees(-30))
+                        }
+                        Text(isRequestingExtra ? "Haciendo gancho…" : "Hacé otro gancho")
                     }
-                    Text(isRequestingExtra ? "Haciendo gancho…" : "Hacé otro gancho")
                 }
+                .buttonStyle(.lumbre(.primary, fullWidth: true))
+                .disabled(isRequestingExtra)
+                .padding(.top, Space.s4)
             }
-            .buttonStyle(.lumbre(.primary, fullWidth: true))
-            .disabled(isRequestingExtra)
-            .padding(.top, Space.s4)
             if let extraError {
                 ActionNotice(text: "\(extraError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
             }
@@ -137,6 +147,8 @@ extension TodayView {
                 }
                 heroID = spark.id
                 appModel.dataChanged()
+            } catch LumbreAPIError.quotaExceeded {
+                withAnimation { retryExhausted = true }
             } catch {
                 extraError = error.localizedDescription
             }
@@ -169,7 +181,7 @@ extension TodayView {
                 // Ya tuvo chispas: no es la primera.
                 Text("Guardá algunos hallazgos más, de temas distintos, para que Lumbre haga el próximo gancho.")
             } else {
-                Text("Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan los mejores ganchos.")
+                Text("Guardá hallazgos de otros temas: Lumbre hace gancho entre mundos distintos.")
             }
         } actions: {
             Button("Capturar hallazgos") { appModel.presentCapture(entry: "earn_extra") }

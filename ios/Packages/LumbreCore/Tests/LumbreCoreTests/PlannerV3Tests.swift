@@ -33,13 +33,16 @@ import Testing
         #expect(synthesis.contains("Me entusiasma, aunque es un nicho"))
     }
 
-    @Test func theOpeningBringsTheCoreOfTheIdea() async throws {
+    @Test func theOpeningBringsTheCoreOfTheIdeaWithoutTheInsight() async throws {
         let api = MockLumbreAPI(latency: .zero, plan: .pro)
         let spark = try #require(try await api.today().spark)
         let opening = PlannerRoom.split(try await send(api, spark.id, "Empecemos")).text
-        for title in ["La idea en una frase", "El insight", "Qué toma de cada hallazgo"] {
+        for title in ["La idea en una frase", "Qué toma de cada hallazgo"] {
             #expect(opening.contains("**\(title)**"), "\(title)")
         }
+        // planner.v3.1 (auditoría P2): el insight no lo escribe el planificador; se lo pregunta el Crítico.
+        #expect(!opening.localizedCaseInsensitiveContains("insight"))
+        #expect(!opening.localizedCaseInsensitiveContains("observación"))
     }
 
     @Test func yourTakeCannotBeSkipped() async throws {

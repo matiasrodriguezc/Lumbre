@@ -53,6 +53,28 @@ import Testing
         #expect(free.spark?.aimedProject == nil)
     }
 
+    /// Auditoría L1: 3 cambios por día rehacen el gancho; el cuarto cambia la mira y avisa que el gancho llega mañana.
+    @Test func aimChangesRegenerateThreeTimesADayThenReportTheLimit() async throws {
+        let api = MockLumbreAPI(latency: .zero, aim: true)
+        let aimed = try #require(try await api.projects().first(where: \.isAimed))
+        for change in [AimChange.freeToday, .project(aimed.id), .freeToday] {
+            #expect(try await api.changeAim(change).aimLimitReached == false)
+        }
+        let fourth = try await api.changeAim(.project(aimed.id))
+        #expect(fourth.aimLimitReached)
+        #expect(fourth.spark?.aimedProject == nil, "el gancho de hoy queda como estaba")
+    }
+
+    @Test func todayDecodesTheAimResult() throws {
+        let json = """
+        { "spark": null, "quota": { "available": 0, "total": 1, "refills_at": "2026-10-10T11:00:00Z", "concepts_until_extra": 0, "extra_remaining": 0 },
+          "extras": [], "runway_days": 9, "concept_count": 9, "aim": { "regenerated": false, "limit_reached": true } }
+        """
+        #expect(try decoder.decode(TodayDTO.self, from: Data(json.utf8)).model.aimLimitReached)
+        let plain = json.replacingOccurrences(of: #", "aim": { "regenerated": false, "limit_reached": true }"#, with: "")
+        #expect(try decoder.decode(TodayDTO.self, from: Data(plain.utf8)).model.aimLimitReached == false)
+    }
+
     @Test func aimNeedsAProblemAndThereIsOnlyOne() async throws {
         let api = MockLumbreAPI(latency: .zero, plan: .pro)
         let first = try await api.createProject(ProjectDraft(name: "A", problem: "Resolver A"), aim: true)

@@ -401,7 +401,7 @@ struct StuckSheet: View {
 extension StuckPrompt {
     var text: String {
         switch self {
-        case .tenBad: String(localized: "Escribí diez ideas malas a propósito. La séptima suele no ser tan mala.")
+        case .tenBad: String(localized: "Escribí diez ideas malas a propósito. Después fijate si alguna esconde algo que sirve.")
         case .smallestTest: String(localized: "¿Cuál es la prueba más chica que podés hacer hoy, en menos de una hora?")
         case .explainTwoLines: String(localized: "Contale el problema a alguien en dos líneas. Si no entra, todavía es grande.")
         case .stealOne: String(localized: "Buscá a alguien que resolvió algo parecido en otro campo y copiale una sola cosa.")

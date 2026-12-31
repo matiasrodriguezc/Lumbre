@@ -25,6 +25,8 @@ struct TodayView: View {
     @State var extraError: String?
     /// Ganchos pedidos con la segunda chance (paso 104) en esta sesión.
     @State var trackedEmptyReason: String?
+    /// La segunda chance respondió 429: no quedan reintentos (auditoría L2).
+    @State var retryExhausted = false
     /// Temas puente (Pro, flag `bridge_topics`): solo cuando quedan pocos pares buenos.
     @State var bridge: BridgeTopics?
     @State var trackedBridge: BridgeTopics.ID?

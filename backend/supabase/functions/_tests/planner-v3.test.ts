@@ -211,10 +211,19 @@ Deno.test("los principios van al contexto fijo como datos, sin poder cerrar el b
   assert(!none.includes("Principios de criterio"));
 });
 
-Deno.test("planner.v3.1: el prompt no pide escribir el insight y el Crítico se lo pregunta a la persona", () => {
-  assertEquals(PLANNER_V3_VERSION, "planner.v3.1");
+Deno.test("planner.v3.2: el prompt no pide escribir el insight y el Crítico se lo pregunta a la persona", () => {
+  assertEquals(PLANNER_V3_VERSION, "planner.v3.2");
   assert(!PLANNER_V3_SYSTEM.includes("**El insight**"), "la apertura ya no lleva el insight");
   assert(PLANNER_V3_SYSTEM.includes("No escribas el insight por la persona"));
   assert(CRITIC_FIXED[0].startsWith("¿Cuál es el insight"), "una pregunta abierta: lo nombra la persona");
   assertEquals((CRITIC_FIXED[0].match(/\?/g) ?? []).length, 1, "una sola pregunta");
+});
+
+Deno.test("planner.v3.2: el Soñador estira con voz calma (D34), sin celebrar", async () => {
+  assert(!PLANNER_V3_SYSTEM.includes("Celebrá"), "nada de festejos en el Soñador");
+  assert(PLANNER_V3_SYSTEM.includes("sin elogios"));
+  const ai = new AIGateway(new LocalProvider(), new LocalEmbeddings(), { store: memoryStore().store });
+  const history = [{ role: "assistant" as const, content: (await ai.complete(v3Request("hilo-calma", [], "Empecemos."))).text }];
+  const push = (await ai.complete(v3Request("hilo-calma", history, "Lo usaría una persona por día."))).text;
+  assert(!/me encanta|genial|increíble/i.test(push), push);
 });

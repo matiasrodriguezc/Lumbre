@@ -192,6 +192,13 @@ struct TodayDTO: Codable, Sendable {
     let runwayDays: Int
     let conceptCount: Int
     let firstRetries: Int?
+    /// Solo cuando el pedido trae `aim` (auditoría L1).
+    let aim: AimResultDTO?
+
+    struct AimResultDTO: Codable, Sendable {
+        let regenerated: Bool
+        let limitReached: Bool
+    }
 
     init(_ model: TodayState) {
         spark = model.spark.map(SparkDTO.init)
@@ -200,11 +207,12 @@ struct TodayDTO: Codable, Sendable {
         runwayDays = model.runwayDays
         conceptCount = model.conceptCount
         firstRetries = model.firstRetries
+        aim = model.aimLimitReached ? AimResultDTO(regenerated: false, limitReached: true) : nil
     }
 
     var model: TodayState {
         TodayState(spark: spark?.model, quota: quota.model, extras: (extras ?? []).map(\.model), runwayDays: runwayDays, conceptCount: conceptCount,
-                   firstRetries: firstRetries ?? 0)
+                   firstRetries: firstRetries ?? 0, aimLimitReached: aim?.limitReached ?? false)
     }
 }
 
