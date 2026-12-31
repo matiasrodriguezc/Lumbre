@@ -2319,17 +2319,6 @@
         }
       }
     },
-    "Ej.: Un buen gancho deja una pregunta abierta" : {
-      "comment" : "[perfiles.ex.writing]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "E.g. A good hook leaves a question open"
-          }
-        }
-      }
-    },
     "Ej.: Un personaje se define por lo que elige perder" : {
       "comment" : "[perfiles.ex.narrative]",
       "localizations" : {
@@ -2337,6 +2326,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "E.g. A character is defined by what they choose to lose"
+          }
+        }
+      }
+    },
+    "Ej.: Una buena primera línea deja una pregunta abierta" : {
+      "comment" : "[perfiles.ex.writing]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E.g. A good opening line leaves a question open"
           }
         }
       }

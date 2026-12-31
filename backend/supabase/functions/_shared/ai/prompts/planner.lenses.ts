@@ -29,7 +29,7 @@ export function lensOf(text: string): PlannerLens | null {
 export const LENS_SECTIONS: Record<PlannerLens, string[]> = {
   business_model: ["Para quién", "El problema", "La propuesta", "Por qué estos dos hallazgos", "Cómo llega", "Cómo cobra", "Qué cuesta", "El experimento"],
   plot: ["Logline", "El mundo", "Protagonista", "El conflicto", "Tres actos", "El giro", "Primera escena"],
-  post: ["Gancho", "El post", "Cierre", "Otros dos ganchos"],
+  post: ["Primera línea", "El post", "Cierre", "Otras dos primeras líneas"],
   three_places: ["Lugar 1", "Lugar 2", "Lugar 3", "Dónde se sostiene mejor"],
   pitch: ["La historia en 5 líneas", "Las tres objeciones", "La frase para cerrar"],
 };
@@ -62,11 +62,11 @@ Sin cifras inventadas: si hace falta un número, escribilo como supuesto a valid
 **El giro**: la vuelta que sale de cruzar los dos hallazgos.
 **Primera escena**: cómo abre, en dos o tres oraciones.
 Los dos hallazgos tienen que mover la historia, no decorarla.`,
-  post: `Convertí el gancho en un post para redes o para un blog, en primera persona, como si lo escribiera la persona. Ojo: en este formato, "Gancho" y "Otros dos ganchos" son la primera línea del post y sus alternativas, no la idea. Con estos títulos en negrita, en este orden:
-**Gancho**: la primera línea, la que hace frenar el scroll. Sin clickbait.
+  post: `Convertí el gancho en un post para redes o para un blog, en primera persona, como si lo escribiera la persona. Con estos títulos en negrita, en este orden:
+**Primera línea**: la que hace frenar el scroll. Sin clickbait.
 **El post**: entre 80 y 150 palabras (hasta 250 en plan profundo), en párrafos cortos: las dos ideas, el cruce y qué haría con él.
 **Cierre**: una pregunta o una invitación para quien lo lee.
-**Otros dos ganchos**: dos alternativas a la primera línea, para probar.
+**Otras dos primeras líneas**: dos alternativas a la primera línea, para probar.
 Sin emojis ni hashtags de relleno. No inventes anécdotas, datos ni cifras que la persona no contó.`,
   three_places: `Probá la idea en tres lugares distintos donde podría aparecer (un producto, un evento, una pieza, un servicio, un espacio físico, una campaña: lo que encaje con su perfil), para ver si es una idea o una sola ejecución. Con estos títulos en negrita, en este orden:
 **Lugar 1**, **Lugar 2** y **Lugar 3**: cada uno con el nombre del lugar y, en dos oraciones, cómo se vería la idea ahí y qué cambia.

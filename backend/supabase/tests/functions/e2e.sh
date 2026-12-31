@@ -259,7 +259,7 @@ check_true "planner lente: responde con el formato de la trama" \
   "$(last_answer | grep -q '^\[\[lens:plot\]\]' && last_answer | grep -q '^\*\*Tres actos\*\*' && echo true || echo false)"
 lens post "Convertila en un post."
 check_true "planner lente: responde con el formato del post" \
-  "$(last_answer | grep -q '^\[\[lens:post\]\]' && last_answer | grep -q '^\*\*Otros dos ganchos\*\*' && echo true || echo false)"
+  "$(last_answer | grep -q '^\[\[lens:post\]\]' && last_answer | grep -q '^\*\*Otras dos primeras líneas\*\*' && echo true || echo false)"
 disney "Pasos, gente y plata"
 check_true "planner lente: el método sigue en el Realista" "$(last_answer | grep -q '^\[\[room:realist\]\]' && echo true || echo false)"
 call planner "{\"spark_id\": \"$DAILY_ID\", \"message\": \"Hola\", \"mode\": \"quick\", \"lens\": \"poema\"}"

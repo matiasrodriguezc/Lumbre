@@ -14,17 +14,17 @@ import Testing
     }
 
     @Test func onlyAnswersCarryALens() {
-        let answer = PlannerMessage(id: 2, role: .assistant, content: "[[lens:post]]\n\n**Gancho**: …", createdAt: .now)
+        let answer = PlannerMessage(id: 2, role: .assistant, content: "[[lens:post]]\n\n**Primera línea**: …", createdAt: .now)
         let question = PlannerMessage(id: 1, role: .user, content: "[[lens:post]] hola", createdAt: .now)
         #expect(answer.lens == .post)
-        #expect(answer.displayText == "**Gancho**: …")
+        #expect(answer.displayText == "**Primera línea**: …")
         #expect(question.lens == nil)
     }
 
     @Test(arguments: [
         (PlannerLens.businessModel, ["Para quién", "El problema", "La propuesta", "Por qué estos dos hallazgos", "Cómo llega", "Cómo cobra", "Qué cuesta", "El experimento"]),
         (PlannerLens.plot, ["Logline", "El mundo", "Protagonista", "El conflicto", "Tres actos", "El giro", "Primera escena"]),
-        (PlannerLens.post, ["Gancho", "El post", "Cierre", "Otros dos ganchos"]),
+        (PlannerLens.post, ["Primera línea", "El post", "Cierre", "Otras dos primeras líneas"]),
         (PlannerLens.threePlaces, ["Lugar 1", "Lugar 2", "Lugar 3", "Dónde se sostiene mejor"]),
         (PlannerLens.pitch, ["La historia en 5 líneas", "Las tres objeciones", "La frase para cerrar"]),
     ])

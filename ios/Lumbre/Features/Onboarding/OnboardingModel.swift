@@ -120,7 +120,7 @@ final class OnboardingModel {
     private static let examples: [String: String] = [
         String(localized: "Software"): String(localized: "Ej.: Los PR chicos se revisan más rápido y con menos errores"),
         String(localized: "Producto"): String(localized: "Ej.: La gente usa lo que ve primero, no lo que es mejor"),
-        String(localized: "Escritura"): String(localized: "Ej.: Un buen gancho deja una pregunta abierta"),
+        String(localized: "Escritura"): String(localized: "Ej.: Una buena primera línea deja una pregunta abierta"),
         String(localized: "Narrativa"): String(localized: "Ej.: Un personaje se define por lo que elige perder"),
         String(localized: "Negocios"): String(localized: "Ej.: Cobrar por suscripción cambia quién te elige"),
         String(localized: "Marketing"): String(localized: "Ej.: Limitar la oferta sube el valor percibido"),

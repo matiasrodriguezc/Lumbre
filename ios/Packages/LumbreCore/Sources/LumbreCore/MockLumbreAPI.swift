@@ -1035,7 +1035,7 @@ public enum MockData {
             **Primera escena**: abre en un día cualquiera, con un gesto repetido mil veces. Esta vez, algo no encaja.
             """
         case .post: """
-            **Gancho**: Junté dos ideas que no tenían nada que ver y no me lo esperaba.
+            **Primera línea**: Junté dos ideas que no tenían nada que ver y no me lo esperaba.
             **El post**: Hace un tiempo guardé una idea sobre cómo las ciudades esconden capas de historia.
 
             Hace poco guardé otra sobre por qué una historia por capítulos retiene más que un dato suelto.
@@ -1044,7 +1044,7 @@ public enum MockData {
 
             Todavía no sé si funciona, pero esta semana lo voy a probar en chico.
             **Cierre**: ¿Qué dos ideas tuyas, que no tienen nada que ver, cruzarías?
-            **Otros dos ganchos**:
+            **Otras dos primeras líneas**:
             - Dos ideas que no tenían nada que ver, y una tercera que no puedo dejar de pensar.
             - ¿Qué pasa si mirás un podcast con los ojos de un arqueólogo?
             """

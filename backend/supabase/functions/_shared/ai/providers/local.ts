@@ -174,7 +174,7 @@ function localLens(task: Extract<CompletionRequest["local"], { kind: "planner" }
       ]);
     case "post":
       return mark([
-        `**Gancho**: Junté «${shortTitle(a.title)}» con «${shortTitle(b.title)}» y no me lo esperaba.`,
+        `**Primera línea**: Junté «${shortTitle(a.title)}» con «${shortTitle(b.title)}» y no me lo esperaba.`,
         `**El post**: Hace un tiempo guardé una idea: ${lowerFirst(stripEnd(a.thesis))}.`,
         "",
         `Hace poco guardé otra que no tenía nada que ver: ${lowerFirst(stripEnd(b.thesis))}.`,
@@ -183,7 +183,7 @@ function localLens(task: Extract<CompletionRequest["local"], { kind: "planner" }
         "",
         "Todavía no sé si funciona, pero esta semana lo voy a probar en chico.",
         "**Cierre**: ¿Qué dos ideas tuyas, que no tienen nada que ver, cruzarías?",
-        "**Otros dos ganchos**:",
+        "**Otras dos primeras líneas**:",
         "- Dos ideas que no tenían nada que ver, y una tercera que no puedo dejar de pensar.",
         `- ¿Qué pasa si mirás «${shortTitle(b.title)}» con los ojos de «${shortTitle(a.title)}»?`,
       ]);

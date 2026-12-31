@@ -188,7 +188,7 @@
         {"id": "perfiles.cat.music", "es": "Música", "en": "Music"},
         {"id": "perfiles.ex.software", "es": "Ej.: Los PR chicos se revisan más rápido y con menos errores", "en": "E.g. Small PRs get reviewed faster and with fewer bugs"},
         {"id": "perfiles.ex.product", "es": "Ej.: La gente usa lo que ve primero, no lo que es mejor", "en": "E.g. People use what they see first, not what's best"},
-        {"id": "perfiles.ex.writing", "es": "Ej.: Un buen gancho deja una pregunta abierta", "en": "E.g. A good hook leaves a question open"},
+        {"id": "perfiles.ex.writing", "es": "Ej.: Una buena primera línea deja una pregunta abierta", "en": "E.g. A good opening line leaves a question open"},
         {"id": "perfiles.role_body", "es": "Contá a qué te dedicás o qué querés crear. Lo usamos solo para que los ganchos y el planificador te hablen a vos.", "en": "Tell us what you do or what you want to create. We only use it so your hooks and the planner speak to you."},
         {"id": "perfiles.ex.narrative", "es": "Ej.: Un personaje se define por lo que elige perder", "en": "E.g. A character is defined by what they choose to lose"},
         {"id": "perfiles.ex.business", "es": "Ej.: Cobrar por suscripción cambia quién te elige", "en": "E.g. Charging by subscription changes who chooses you"},
