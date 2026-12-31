@@ -41,8 +41,12 @@ I save a lot: articles, quotes, screenshots of tweets, voice notes at 1 a.m. Lik
 So Lumbre does it for you:
 
 → You save anything, from any app (Share sheet, voice, screenshots, book pages).
-→ It conceptualizes each thing into a "neuron": one line with the principle behind it.
+→ It conceptualizes each thing into a "discovery": one line with the principle behind it.
 → Every morning, two discoveries from different domains connect and you get a "hook": a concrete idea, like "Green-wave code reviews: staggered review windows so a PR never waits at a red light."
+→ Put a project in your sights and the daily hook goes to that problem. Stuck? Tap "I'm stuck" and it asks what's holding you back.
+→ Bring what you already have: import Markdown, an Obsidian vault or Apple Notes. There's a widget too.
+
+Why a crow: the New Caledonian crow carves hooks out of twigs and pandanus leaves to fish larvae out of dead wood. Making a useful hook out of two things that weren't meant for it is what Lumbre tries to do with your notes.
 
 The part I'm proudest of is what it doesn't do. It doesn't pair your most similar notes (you'd get "coffee × tea") or your most distant ones (nonsense). It learns the middle distance that works for you every time you tap "Not useful".
 
@@ -60,14 +64,14 @@ I'd love to know: what are the two ideas you'd want to see collide? Drop them be
 | # | Qué muestra | Texto en la imagen |
 |---|---|---|
 | 1 | El reveal del gancho (captura 1 de `docs/tiendas/capturas.md`) al lado de los dos hallazgos | Two ideas meet. A hook takes shape. |
-| 2 | Video de 30 s: capturar desde Safari → neurona conceptualizada → push a la mañana → reveal | (el video de vista previa) |
+| 2 | Video de 30 s: capturar desde Safari → hallazgo conceptualizado → push a la mañana → reveal | (el video de vista previa) |
 | 3 | Hoy con el gancho del día | A new hook every morning |
-| 4 | Una nota larga y la neurona de una línea que sale | Everything you save, in one line |
+| 4 | Una nota larga y el hallazgo de una línea que sale | Everything you save, in one line |
 | 5 | Diagrama simple: hallazgos muy cercanos (obvio) · banda media (gancho) · muy lejanos (disparate) | Not obvious. Not random. |
 | 6 | El planificador con la síntesis en cinco pasos | From hook to a plan for this week |
 | 7 | La tarjeta para compartir | Share your hooks |
 
-Thumbnail (240×240): el ícono de la app.
+Thumbnail (240×240): el ícono de la app (el cuervo).
 
 ## El día del lanzamiento
 
