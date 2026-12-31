@@ -554,7 +554,7 @@ private struct SynapseRevealModal: View {
                 VStack(spacing: Space.s6) {
                     withSwipeGesture(
                         // La tarjeta ocupa casi todo el alto: deja lugar solo para los botones de abajo.
-                        panel(at: t, motion: motion, minHeight: usesButtons ? max(proxy.size.height - 150, 0) : 0)
+                        panel(at: t, motion: motion, minHeight: usesButtons ? max(proxy.size.height - 250, 0) : 0)
                             .frame(maxWidth: 440)
                             .onGeometryChange(for: CGFloat.self, of: \.size.width) { panelWidth = $0 }
                             .offset(x: dragX, y: dragY)
@@ -629,6 +629,8 @@ private struct SynapseRevealModal: View {
             }
             .frame(minHeight: 32, alignment: .top)
             SparkPairHeader(a: SparkSide(spark.conceptA), b: SparkSide(spark.conceptB), enter: enter)
+                // Pegado al encabezado: los dos hallazgos arriba y el aire queda para el gancho.
+                .padding(.top, -Space.s3)
                 .accessibilityHidden(!isRevealed)
             // Con la tarjeta más alta, el gancho queda en el medio del aire que sobra.
             Spacer(minLength: 0)
@@ -675,6 +677,8 @@ private struct SynapseRevealModal: View {
         }
         .padding(Space.s5)
         .frame(minHeight: minHeight, alignment: .top)
+        // Alto propio (contenido o el mínimo): si no, los espacios de adentro se comen todo el alto de la pantalla.
+        .fixedSize(horizontal: false, vertical: true)
         .background {
             ZStack {
                 // El `glow-spark` en su propia capa: se enciende con la estrella, de 650 a 900.
