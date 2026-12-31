@@ -82,3 +82,41 @@ deno test -A supabase/functions/_tests/ eval/      # links, prompts, adjuntos, A
 supabase/tests/functions/e2e.sh                    # punta a punta (con supabase functions serve)
 git grep -nE "sk-ant-|sb_secret_|BEGIN (EC |RSA )?PRIVATE KEY" -- . ':!*.md'
 ```
+
+## Revisión del 31/12/2026 (auditoría, ítem L8)
+
+Revisado sobre `main` más los cambios de la auditoría del 31/12 (`docs/auditoria-2026-12-31.md`, ítems L1, L2, O2, O6, P1, P2, G4, G5). Superficies nuevas desde la revisión anterior: resumen semanal (`weekly-summary`), temas puente (`bridge-topics`), prueba del planificador (`planner_trial()`), proyecto en la mira (`set_project_aim()`, `aim` en `/today`), "Estoy trabado" (`/spark` modo `stuck`), segunda chance del onboarding (`/spark` modo `retry`) y los avisos que rotan (`send-pushes`). Mismos ejes: autenticación, RLS, cupos que se puedan saltear, inyección de prompt (lo de afuera y lo que escribe la persona es dato, nunca instrucción) y logs con contenido.
+
+| # | Hallazgo | Severidad | Estado |
+|---|---|---|---|
+| 14 | `/today` con `aim`: cada cambio de mira borraba el gancho pendiente y generaba otro sin pasar por `consume_credit()`. Alternando proyecto y "libre por hoy" salían ~300 llamadas a la IA por hora | Alta (costo) | Arreglado |
+| 15 | El mismo camino borraba la diaria sin mirar el consentimiento para la IA (la persona se quedaba sin gancho) y regeneraba aunque `project_aim_enabled` estuviera apagado | Media | Arreglado |
+| 16 | Segunda chance (`retry`): no pasaba por `consume_credit()` y la condición se leía y se escribía en dos pasos; dos pedidos simultáneos pasaban los dos | Media (costo) | Arreglado |
+| 17 | Planificador: el resumen del hilo (texto que escribió el modelo con lo que dijo la persona) entraba al prompt sin delimitar ni escapar | Baja | Arreglado |
+| 18 | La guarda de funciones `security definer` de `01_rls.sql` no listaba `answer_followup`, `planner_trial` ni `set_project_aim` (el test fallaría al correrlo) | Baja | Arreglado |
+| 19 | `02_cuotas.sql` quedó viejo respecto de los cupos de los pasos 92, 99, 102 y 103 (planificador free total 10, filas nuevas de `credit_status`) | Baja (tests) | Pendiente |
+
+### Lo que se revisó y está bien
+
+**Autenticación.** `weekly-summary`, `bridge-topics`, `today`, `spark` y `planner` validan el token con `requireUser`; `send-pushes` y `daily-sparks` exigen la clave de servicio. Los invitados no tienen resumen semanal, temas puente ni "Estoy trabado" (`account_required` o respuesta vacía).
+
+**Funciones de la base.** Las `security definer` que llama la app son once y todas toman el usuario de `auth.uid()`: `answer_followup`, `capture_concept`, `create_project`, `credit_status`, `delete_my_account`, `export_my_data`, `move_concept`, `planner_trial`, `register_push_token`, `save_spark` y `set_project_aim` (esta además valida que el proyecto sea de la persona). Las nuevas de esta revisión (`claim_first_retry`, `claim_comeback_push`, `due_spark_pushes`, `due_weekly_nudge_pushes`) son solo service role, con `revoke` explícito a `anon` y `authenticated` y `search_path` fijo. `match_concepts`, `pending_followup` y `planned_ideas_count` son `security invoker`.
+
+**Cupos.** Resumen semanal (`weekly_summary`), temas puente (`bridge_topics`), "Estoy trabado" (`stuck`) y planificador pasan por `consume_credit()` antes de llamar a la IA y devuelven el cupo si la IA falla antes de responder. "Estoy trabado" con razón `start` no llama a la IA (elige una pregunta fija) pero igual consume cupo.
+
+**Inyección de prompt.** Los textos de la persona y de afuera pasan por `asPromptData` dentro de bloques delimitados: ganchos y principios en `weekly.v1`, ejemplos en `bridge.v1` (el nombre del dominio sale de la lista cerrada `domains`, no lo escribe la persona), proyecto y nota de "Estoy trabado" en `projectBrief`, conceptos en `spark.v1`/`spark.v2` y el contexto del planificador. Las push no pasan por la IA: el único dato de la persona que llevan es el nombre de la categoría del gancho, como pista, nunca el texto de una nota.
+
+**Logs.** Revisados los `console.*` de las funciones nuevas: JSON con función, nivel, códigos, ids y cantidades. Analytics manda el id del texto de la push (`copy: "d2"`), nunca el texto. Los tests de `/capture` y `/spark` comprueban que los logs no llevan el contenido de la nota.
+
+### Detalle de los arreglos
+
+14. **Cambio de mira con cupo** (migración `20261231120000_cupos_mira_y_segunda_chance.sql`, `today/index.ts`). Nuevo tipo de cupo `aim_change`: 3 por día en todos los planes. Cambiar la mira siempre se guarda; regenerar la diaria pendiente consume uno y, sin cupo, la diaria queda como estaba hasta mañana. La respuesta trae `aim: { regenerated, limit_reached }`. Si la generación falla o no hay par, se devuelve el cupo. Tests: `_tests/today.test.ts`.
+15. **Consentimiento y flag** en el mismo camino: la diaria solo se borra y se rehace con `ai_consent_at` y con `project_aim_enabled` prendido.
+16. **Segunda chance atómica** (misma migración, `spark/index.ts`, `_shared/first-retry.ts`). `claim_first_retry(p_user)` bloquea la fila del perfil (`for update`), revisa los últimos ganchos y consume el cupo `first_retry` (2 en total, de por vida) en la misma transacción: el segundo pedido simultáneo espera el bloqueo y ve el cupo ya usado. Se devuelve el cupo si no hay par, si la IA falla o si no se creó el gancho. Tests: `_tests/spark.test.ts` (incluida la carrera).
+17. **Resumen del planificador** (`planner/index.ts`): va dentro de `<resumen>` y pasa por `asPromptData`.
+18. **Guarda de funciones** (`tests/database/01_rls.sql`): lista actualizada a las once de arriba.
+
+### Pendiente
+
+- `tests/database/02_cuotas.sql` y los pgTAP nuevos (`22_auditoria_cupos_y_avisos.sql`) no se corrieron: en esta máquina no hay Docker para `supabase test db`. Correrlos en CI o con el stack local antes de aplicar las migraciones al remoto, y poner al día `02_cuotas.sql`.
+- La demo web (`demo-spark/prompt.ts`) todavía pide un gancho "accionable esta semana"; no se tocó porque es la superficie pública con su propio anti-abuso.

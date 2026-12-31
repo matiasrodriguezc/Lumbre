@@ -48,14 +48,15 @@ select is(
 
 -- Guarda para funciones futuras (paso 62): una función security definer salta RLS, así que las que puede llamar
 -- la app son una lista cerrada, y todas usan auth.uid() en vez de recibir el usuario por parámetro.
--- Si agregás una, revisá que no acepte un user id ajeno y sumala acá.
+-- Si agregás una, revisá que no acepte un user id ajeno y sumala acá. Revisada el 31/12/2026: answer_followup,
+-- planner_trial y set_project_aim usan auth.uid() y set_project_aim valida que el proyecto sea del usuario.
 select is(
   (select array_agg(p.proname::text order by p.proname)
      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef
       and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))),
-  array['capture_concept', 'create_project', 'credit_status', 'delete_my_account', 'export_my_data', 'move_concept',
-        'register_push_token', 'save_spark'],
+  array['answer_followup', 'capture_concept', 'create_project', 'credit_status', 'delete_my_account', 'export_my_data',
+        'move_concept', 'planner_trial', 'register_push_token', 'save_spark', 'set_project_aim'],
   'solo estas funciones security definer las puede llamar la app'
 );
 select is(
