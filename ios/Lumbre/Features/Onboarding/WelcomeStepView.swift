@@ -153,9 +153,9 @@ private struct CollisionIllustration: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var start = Date.now
 
-    /// Se tantean (0 – 1,4 s), avanzan y se tocan (1,4 – 2,0), salta la chispa y se agarran (1,95 – 2,4) y aparece
-    /// la idea (2,2 – 2,7). Después queda quieta, conectada.
-    private static let end = 2.7
+    /// Con el cuervo: trae una ramita de cada lado, talla el gancho (hasta 3,0 s) y aparece la idea (2,6 – 3,2).
+    /// Sin el cuervo: se tantean, se tocan, salta la chispa y aparece la idea (2,2 – 2,7).
+    private var end: Double { crowWorld ? 3.2 : 2.7 }
     private static let shift = -0.2
 
     var body: some View {
@@ -167,7 +167,7 @@ private struct CollisionIllustration: View {
                 }
                 .task {
                     guard !reduceMotion else { return onFinished() }
-                    try? await Task.sleep(for: .seconds(Self.end + Self.shift))
+                    try? await Task.sleep(for: .seconds(end + Self.shift))
                     onFinished()
                 }
             } else {
@@ -185,7 +185,7 @@ private struct CollisionIllustration: View {
         // Rebote corto de la estrella: pasa un 15 % y vuelve.
         let pop = progress(t, 2.15, 2.5)
         let star = pop < 1 ? 0.2 + 0.95 * sin(pop * .pi * 0.62) / sin(.pi * 0.62) : 1
-        let idea = ease(progress(t, 2.4, 2.9))
+        let idea = crowWorld ? ease(progress(t, 2.6, 3.1)) : ease(progress(t, 2.4, 2.9))
         return VStack(alignment: .leading, spacing: Space.s4) {
             SparkPairHeader(
                 a: SparkSide(category: String(localized: "Urbanismo"), categorySymbol: "building.2",
@@ -195,8 +195,9 @@ private struct CollisionIllustration: View {
             )
             Group {
                 if crowWorld {
-                    // El roce: dos ramitas de mundos distintos se cruzan y salta la chispa.
-                    TwigCross(approach: 0.15 + 0.85 * approach, star: star, starOpacity: starOpacity)
+                    // El mismo armado que "Hacé gancho": el cuervo trae una ramita de cada mundo y talla el gancho.
+                    CrowCarving(t: reduceMotion || t >= CrowCarving.settled ? nil : max(t, 0), stays: true)
+                        .padding(.top, Space.s8)
                 } else {
                     GrowthConeSynapse(approach: 0.12 + 0.88 * approach, grip: grip, star: star, starOpacity: starOpacity, live: !reduceMotion)
                 }

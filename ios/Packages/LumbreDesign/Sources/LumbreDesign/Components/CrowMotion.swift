@@ -662,7 +662,7 @@ public struct HowItWorksArt: View {
         case crow
         /// Los hallazgos son ramitas: se apilan de a una.
         case twigs
-        /// Dos ramitas se juntan en el nudo y de ahí sale el gancho (Hunt y Gray 2004).
+        /// El cuervo trae una ramita de cada lado, las junta y talla el gancho en el nudo (Hunt y Gray 2004).
         case fork
         /// El cuervo guarda el gancho bajo la pata (Klump et al. 2015).
         case keep
@@ -703,12 +703,11 @@ public struct HowItWorksArt: View {
                 .frame(width: 220, height: 180, alignment: .bottom)
             }
         case .fork:
-            MotionClock(duration: 1.3, delay: 0.15) { t in
-                let approach = min(t / 0.6, 1)
-                ForkHook(approach: 1 - pow(1 - approach, 3),
-                         carve: t < 0.9 ? 0.6 : 1,
-                         knotOpacity: min(max((t - 0.7) / 0.4, 0), 1))
-                    .frame(width: 280)
+            // El mismo armado que "Hacé gancho": así el primer gancho de verdad ya resulta conocido.
+            MotionClock(duration: CrowCarving.settled, delay: 0.3) { t in
+                CrowCarving(t: t >= CrowCarving.settled ? nil : t, stays: true)
+                    .frame(width: 300)
+                    .padding(.top, Space.s8)
             }
         case .keep:
             CrowKeepsHook()
@@ -765,6 +764,9 @@ public struct CrowPose: View {
 /// toque; `nil` es el final quieto, sin cuervo (también con Reducir movimiento). Mismo lienzo de 3:1 que la horquilla.
 public struct CrowCarving: View {
     let t: Double?
+    /// En el onboarding el cuervo no se va: queda parado sobre la vara mirando el gancho (con el ojo en tinta, porque
+    /// el rosa ya pasó al nudo).
+    let stays: Bool
 
     /// Cuándo queda tallado y se prende el nudo, en segundos desde el toque.
     public static let ignition = 2.55
@@ -778,8 +780,9 @@ public struct CrowCarving: View {
     /// Cuándo se para sobre la vara para tallar.
     static let land = (start: 1.5, end: 1.75)
 
-    public init(t: Double?) {
+    public init(t: Double?, stays: Bool = false) {
         self.t = t
+        self.stays = stays
     }
 
     public var body: some View {
@@ -798,7 +801,8 @@ public struct CrowCarving: View {
         ZStack {
             CraftedHook(approach: approach, broken: broken, crafted: crafted, carve: carve, knotOpacity: lit,
                         shaftIn: shaftIn, branchIn: branchIn)
-            if let t, t < Self.settled {
+            if stays || (t.map { $0 < Self.settled } ?? false) {
+                let t = min(t ?? 99, 99)
                 GeometryReader { proxy in
                     let frame = NeuralFrame(canvas: canvas, in: CGRect(origin: .zero, size: proxy.size))
                     let scale = 0.62
@@ -812,11 +816,12 @@ public struct CrowCarving: View {
                     } else {
                         // Parado sobre la vara, con la pata encima (así la sostiene mientras talla), mirando a la unión.
                         let arrive = Self.ease(Self.lin(t, Self.land.start, Self.land.end - Self.land.start))
-                        let leave = Self.ease(Self.lin(t, Self.takeoff, 0.3))
+                        let leave = stays ? 0 : Self.ease(Self.lin(t, Self.takeoff, 0.3))
                         let peck = pecks.map { Self.bump(Self.lin(t, $0, 0.16)) }.max() ?? 0
                         let dx = 34 * (1 - arrive) + 110 * leave, dy = -34 * (1 - arrive) - 60 * leave
                         let feet = frame.point(Self.feet.x + dx, Self.feet.y + dy)
-                        CrowPose(headAngle: -38 * peck, eyeLit: t < Self.takeoff, open: arrive < 1 || leave > 0)
+                        CrowPose(headAngle: -38 * peck - (stays ? 12 * Self.lin(t, Self.takeoff, 0.3) : 0),
+                                 eyeLit: t < Self.takeoff, open: arrive < 1 || leave > 0)
                             .scaleEffect(x: -1, y: 1)
                             .frame(width: size.width, height: size.height)
                             .rotationEffect(.degrees(30 * peck), anchor: UnitPoint(x: 0.58, y: 0.96))
