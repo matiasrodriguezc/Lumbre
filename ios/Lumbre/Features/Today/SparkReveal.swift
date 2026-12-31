@@ -105,7 +105,7 @@ struct SparkHero: View {
                     .padding(.vertical, Space.s2)
             }
             VStack(spacing: Space.s1) {
-                Text(forkArrival ? (spark.mode == .daily ? "Tenés un gancho para hacer" : "Tenés un gancho extra para hacer")
+                Text(forkArrival ? (spark.mode == .daily ? "Tenés un gancho disponible" : "Tenés un gancho extra disponible")
                      : spark.mode == .daily ? "Tu gancho de hoy está listo" : "Tu gancho extra está listo")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
@@ -134,6 +134,8 @@ struct SparkHero: View {
             .disabled(phase > .idle)
             .opacity(phase > .idle ? 0 : 1)
             .accessibilityHint("Revela el gancho")
+            // Con el cuervo en la horquilla, el botón respira un poco más debajo del texto (paso 95o).
+            .padding(.top, forkArrival ? Space.s4 : 0)
         }
         .padding(.vertical, Space.s2)
     }

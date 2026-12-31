@@ -343,8 +343,8 @@
     <!-- También el aviso push si una extra se genera en segundo plano. -->
     <string name="reveal_ready_extra">Tu gancho extra está listo</string>
     <!-- Antes de hacer gancho, debajo del cuervo que llega a la horquilla (paso 95o). -->
-    <string name="reveal_to_make_daily">Tenés un gancho para hacer</string>
-    <string name="reveal_to_make_extra">Tenés un gancho extra para hacer</string>
+    <string name="reveal_to_make_daily">Tenés un gancho disponible</string>
+    <string name="reveal_to_make_extra">Tenés un gancho extra disponible</string>
     <string name="reveal_about_to_connect">Dos hallazgos tuyos de mundos distintos están por conectarse.</string>
     <!-- Botón principal negro con el punto rosa. -->
     <string name="reveal_ignite">Hacé gancho</string>

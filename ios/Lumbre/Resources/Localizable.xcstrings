@@ -7423,8 +7423,28 @@
         }
       }
     },
-    "Tenés un gancho extra para hacer" : {},
-    "Tenés un gancho para hacer" : {},
+    "Tenés un gancho disponible" : {
+      "comment" : "Antes de hacer gancho, debajo del cuervo que llega a la horquilla (paso 95o). [reveal.to_make_daily]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have a hook available"
+          }
+        }
+      }
+    },
+    "Tenés un gancho extra disponible" : {
+      "comment" : "[reveal.to_make_extra]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have an extra hook available"
+          }
+        }
+      }
+    },
     "Tesis" : {
       "comment" : "La idea del hallazgo en una frase. [comun.thesis]",
       "localizations" : {

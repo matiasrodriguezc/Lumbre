@@ -271,8 +271,8 @@ hoy.retry.first,Hoy,"Tu primer gancho no te sirvió. Te hacemos otro, sin gastar
 hoy.retry.again,Hoy,"Este tampoco. Va uno más, también sin gastar el del día.","Not this one either. Here's one more, also without using up today's.",,,ambas,app,"Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."
 hoy.retry.button,Hoy,Hacé otro gancho,Make another hook,,,ambas,app,"Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."
 reveal.ready_extra,Reveal del gancho,Tu gancho extra está listo,Your extra hook is ready,,,ambas,app,También el aviso push si una extra se genera en segundo plano.
-reveal.to_make_daily,Reveal del gancho,Tenés un gancho para hacer,You have a hook to make,,,ambas,app,"Antes de hacer gancho, debajo del cuervo que llega a la horquilla (paso 95o)."
-reveal.to_make_extra,Reveal del gancho,Tenés un gancho extra para hacer,You have an extra hook to make,,,ambas,app,
+reveal.to_make_daily,Reveal del gancho,Tenés un gancho disponible,You have a hook available,,,ambas,app,"Antes de hacer gancho, debajo del cuervo que llega a la horquilla (paso 95o)."
+reveal.to_make_extra,Reveal del gancho,Tenés un gancho extra disponible,You have an extra hook available,,,ambas,app,
 reveal.about_to_connect,Reveal del gancho,Dos hallazgos tuyos de mundos distintos están por conectarse.,Two of your discoveries from different worlds are about to connect.,,,ambas,app,
 reveal.ignite,Reveal del gancho,Hacé gancho,Make the hook,,,ambas,app,Botón principal negro con el punto rosa.
 reveal.ignite_hint,Reveal del gancho,Revela el gancho,Reveals the hook,,,ambas,app,Hint de accesibilidad.
