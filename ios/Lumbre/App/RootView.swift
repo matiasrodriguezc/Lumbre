@@ -57,6 +57,8 @@ struct RootView: View {
             .sheet(item: $appModel.importRequest) { request in
                 ImportNotesView(request: request)
             }
+            // El permiso de avisos, después del primer reveal (auditoría G3).
+            .sheet(isPresented: Bindable(PushAsk.shared).isPresented) { PushAskSheet() }
             .onOpenURL { url in
                 guard EmailAccount.isCallback(url) else { return }
                 Task { await completeEmailLink(url) }

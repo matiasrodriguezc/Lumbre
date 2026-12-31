@@ -82,6 +82,7 @@ struct ExtensionsBridge: ViewModifier {
         case "share": debugShareSpark = spark
         case "consent": appModel.presentAIConsent()
         case "import": appModel.presentImport()
+        case "pushask": PushAsk.shared.isPresented = true
         case "vault": appModel.selectedTab = .vault
         case "projects": appModel.selectedTab = .projects
         case "profile": appModel.selectedTab = .profile

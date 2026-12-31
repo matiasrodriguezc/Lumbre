@@ -43,6 +43,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// `format`: `story` (1080 × 1920) o `feed` (1080 × 1350).
     case shareCardCreated(mode: SparkMode, format: String)
     case sparkShared(activityType: String?)
+    /// La tarjeta de "¡Picó!" (flag `done_share`): `format` como en `share_card_created`.
+    case doneCardCreated(format: String)
+    /// Se pidió la reseña de la App Store (flag `review_prompt`): `trigger` es `third_saved` o `pico`.
+    case reviewRequested(trigger: String)
     case aiContentReported(object: String, reason: ReportReason)
     // Bóveda
     case vaultSearched(words: Int, results: Int)
@@ -119,6 +123,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .catchUpAction: "catch_up_action"
         case .shareCardCreated: "share_card_created"
         case .sparkShared: "spark_shared"
+        case .doneCardCreated: "done_card_created"
+        case .reviewRequested: "review_requested"
         case .aiContentReported: "ai_content_reported"
         case .vaultSearched: "vault_searched"
         case .vaultFiltered: "vault_filtered"
@@ -211,6 +217,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["action": .string(action), "position": .int(position)]
         case let .shareCardCreated(mode, format):
             ["mode": .string(mode.rawValue), "format": .string(format)]
+        case let .doneCardCreated(format):
+            ["format": .string(format)]
+        case let .reviewRequested(trigger):
+            ["trigger": .string(trigger)]
         case let .sparkShared(activityType):
             ["activity_type": activityType.map(AnalyticsValue.string) ?? .null]
         case let .aiContentReported(object, reason):
@@ -405,9 +415,28 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case projectAim = "project_aim"
     /// Paso 99: "Estoy trabado" adentro del proyecto.
     case stuckButton = "stuck_button"
+    /// Onboarding corto (auditoría G1): "Cómo funciona" en una sola tarjeta y semillas de un toque desde una biblioteca
+    /// de ejemplos (o pegar e importar). Las cuatro tarjetas siguen en Perfil.
+    case shortOnboarding = "short_onboarding"
+    /// Paso opcional del onboarding "¿Tenés algo entre manos?" (auditoría G2): crea un proyecto y lo pone en la mira.
+    case onboardingProject = "onboarding_project"
+    /// El permiso de avisos se pide después del primer reveal, con la hora (auditoría G3), y no en el onboarding.
+    case pushAfterReveal = "push_after_reveal"
+    /// La tarjeta para compartir con el gancho tallado y el cuervo, "¿Qué harías vos con esto?" y el link de la tienda
+    /// en el texto (auditoría G7).
+    case shareCardCrow = "share_card_crow"
+    /// Pedido de reseña de la App Store después del tercer gancho guardado o de "¡Picó!" (auditoría G8).
+    case reviewPrompt = "review_prompt"
+    /// Después de "¡Picó!", una tarjeta para contarle a alguien lo que hiciste (auditoría G9).
+    case doneShare = "done_share"
+    /// El paywall cambia el titular y el primer beneficio según el trigger, y ordena los beneficios por resultado
+    /// (auditoría G10 y G11).
+    case paywallByTrigger = "paywall_by_trigger"
     /// Aviso local a la hora del gancho mientras no haya push de APNs (paso 32). Se apaga cuando el backend mande la
     /// push diaria, para no avisar dos veces. Son avisos sueltos para 5 días: callan solos como `push_quiet_after`.
     case localSparkReminder = "local_spark_reminder"
+    /// Auditoría P5: el principio del hallazgo se corrige en el detalle y recalcula el embedding (`POST /concept`).
+    case editablePrinciple = "editable_principle"
 
     public var defaultValue: Bool { true }
 

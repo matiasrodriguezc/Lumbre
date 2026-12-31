@@ -7,13 +7,22 @@ import Observation
 /// `story` es "Cómo funciona" (paso 95g).
 enum OnboardingStep: String, CaseIterable, Hashable {
     case welcome, story, profile, seeds
+    /// "¿Tenés algo entre manos?" (auditoría G2, flag `onboarding_project`).
+    case project
     case push
     case sparkHour = "spark_hour"
 
-    /// 1 a 6.
-    var index: Int { (Self.allCases.firstIndex(of: self) ?? 0) + 1 }
     /// Nombre de pantalla de `docs/analytics.md` §6.
     var screenName: String { "onboarding_\(rawValue)" }
+
+    /// Los pasos que tocan con los flags de ahora. Con `push_after_reveal` el aviso y la hora salen del onboarding: se
+    /// piden después del primer reveal (auditoría G3).
+    static var active: [OnboardingStep] {
+        var steps: [OnboardingStep] = [.welcome, .story, .profile, .seeds]
+        if FeatureFlag.onboardingProject.isEnabled { steps.append(.project) }
+        if !FeatureFlag.pushAfterReveal.isEnabled { steps += [.push, .sparkHour] }
+        return steps
+    }
 }
 
 /// Una idea semilla del onboarding.
@@ -38,6 +47,23 @@ final class OnboardingModel {
     static let seedCount = 3
 
     var path: [OnboardingStep] = []
+    /// Los pasos de este onboarding, fijos desde que arranca (aunque cambie un flag en el medio).
+    let steps = OnboardingStep.active
+    /// Onboarding corto (flag `short_onboarding`): una sola tarjeta de "Cómo funciona" y semillas de un toque.
+    let isShort = FeatureFlag.shortOnboarding.isEnabled
+    /// Hallazgos elegidos de la biblioteca, en el orden en que se tocaron.
+    var pickedSeeds: [LibrarySeed.ID] = []
+    /// Los de la biblioteca que ya se guardaron (no se vuelven a mandar si vuelve atrás).
+    private(set) var savedPicks: Set<LibrarySeed.ID> = []
+    /// El proyecto del paso "¿Tenés algo entre manos?".
+    var projectDraft = ProjectDraft()
+    /// Ya creado (si vuelve atrás no se crea otro: se edita).
+    private(set) var createdProject: Project?
+    private(set) var isSavingProject = false
+    /// Si no se pudo guardar el perfil al final.
+    var finishError: String?
+    private var api: (any LumbreAPI)?
+    private var appModel: AppModel?
     var profiles: [CreativeProfile] {
         didSet { refreshSuggestedCategories() }
     }
@@ -63,18 +89,44 @@ final class OnboardingModel {
 
     // MARK: Pasos
 
+    /// Lo que hace falta para terminar el onboarding desde el último paso.
+    func attach(api: any LumbreAPI, appModel: AppModel) {
+        self.api = api
+        self.appModel = appModel
+    }
+
+    /// 1 a la cantidad de pasos activos.
+    func index(of step: OnboardingStep) -> Int { (steps.firstIndex(of: step) ?? 0) + 1 }
+
+    /// Los pasos con barra de progreso (todos menos la bienvenida y "Cómo funciona").
+    var progressSteps: [OnboardingStep] { steps.filter { $0 != .welcome && $0 != .story } }
+
     func trackStartIfNeeded() {
         guard !didTrackStart else { return }
         didTrackStart = true
         Analytics.track(.onboardingStarted)
     }
 
-    /// Registra el paso terminado y pasa al siguiente.
+    /// Registra el paso terminado y pasa al siguiente. Si era el último, guarda el perfil y termina.
     func complete(_ step: OnboardingStep) {
-        Analytics.track(.onboardingStepCompleted(step: step.rawValue, index: step.index))
-        let all = OnboardingStep.allCases
-        guard let position = all.firstIndex(of: step), position + 1 < all.count else { return }
-        path.append(all[position + 1])
+        guard let position = steps.firstIndex(of: step), position + 1 < steps.count else {
+            Task { await finishFromLastStep(step) }
+            return
+        }
+        Analytics.track(.onboardingStepCompleted(step: step.rawValue, index: index(of: step)))
+        path.append(steps[position + 1])
+    }
+
+    /// Termina desde el último paso activo: guarda el perfil, reprograma el aviso (si ya hay permiso) y cae en Hoy.
+    func finishFromLastStep(_ step: OnboardingStep) async {
+        guard let api, let appModel, !isFinishing else { return }
+        do {
+            let profile = try await finish(api: api, lastStep: step)
+            await SparkReminder.schedule(at: profile.sparkTime)
+            appModel.completeOnboarding(with: profile)
+        } catch {
+            finishError = error.localizedDescription
+        }
     }
 
     // MARK: Semillas
@@ -132,13 +184,47 @@ final class OnboardingModel {
         String(localized: "Naturaleza"): String(localized: "Ej.: Las hormigas encuentran el camino más corto dejando rastros"),
     ]
 
-    var filledSeedCount: Int { seeds.filter(\.isFilled).count }
-    var savedSeedCount: Int { seeds.filter(\.isSaved).count }
+    var filledSeedCount: Int { seeds.filter(\.isFilled).count + pickedSeeds.count }
+    var savedSeedCount: Int { seeds.filter(\.isSaved).count + savedPicks.count }
+    /// Lo que falta guardar: semillas escritas y hallazgos elegidos de la biblioteca.
+    var pendingSeedCount: Int { seeds.filter { $0.isFilled && !$0.isSaved }.count + pickedSeeds.filter { !savedPicks.contains($0) }.count }
 
-    /// Guarda en la bóveda las semillas escritas que todavía no se guardaron.
+    // MARK: Biblioteca
+
+    /// Hasta seis: alcanza para el primer gancho y no se pasa del cupo de capturas de un invitado.
+    static let maxPicks = 6
+
+    var libraryFields: [LibraryField] { SeedLibrary.fields(for: profiles) }
+
+    func isPicked(_ id: LibrarySeed.ID) -> Bool { pickedSeeds.contains(id) }
+
+    var canPickMore: Bool { pickedSeeds.count + seeds.filter(\.isFilled).count < Self.maxPicks }
+
+    /// Elige o suelta un hallazgo de la biblioteca. Uno ya guardado no se suelta.
+    func togglePick(_ id: LibrarySeed.ID) {
+        if let index = pickedSeeds.firstIndex(of: id) {
+            guard !savedPicks.contains(id) else { return }
+            pickedSeeds.remove(at: index)
+        } else if canPickMore {
+            pickedSeeds.append(id)
+        }
+    }
+
+    /// De cuántos campos distintos son los elegidos (para animar a cruzar mundos).
+    var pickedFieldCount: Int {
+        Set(pickedSeeds.compactMap { SeedLibrary.seed($0)?.1.id }).count
+    }
+
+    /// Guarda en la bóveda las semillas escritas y las elegidas que todavía no se guardaron.
     func saveSeeds(api: any LumbreAPI) async throws {
         isSavingSeeds = true
         defer { isSavingSeeds = false }
+        for (offset, id) in pickedSeeds.enumerated() where !savedPicks.contains(id) {
+            guard let (seed, field) = SeedLibrary.seed(id) else { continue }
+            _ = try await api.capture(CaptureRequest(thesis: seed.thesis, category: field.name, source: .text, sourceTitle: seed.title))
+            savedPicks.insert(id)
+            Analytics.track(.seedIdeaAdded(index: offset + 1, input: "library"))
+        }
         let fallback = defaultCategories
         for index in seeds.indices where seeds[index].isFilled && !seeds[index].isSaved {
             let seed = seeds[index]
@@ -146,6 +232,31 @@ final class OnboardingModel {
             _ = try await api.capture(CaptureRequest(thesis: seed.trimmedText, category: category, source: .text))
             seeds[index].isSaved = true
             Analytics.track(.seedIdeaAdded(index: index + 1, input: "text"))
+        }
+    }
+
+    // MARK: Proyecto
+
+    var canSaveProject: Bool {
+        !projectDraft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !projectDraft.problem.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// Crea el proyecto con su problema y lo pone en la mira (si el flag `project_aim` está prendido). Si ya lo creó y
+    /// volvió atrás, lo actualiza. Si el plan no deja más proyectos (ya tenía uno), sigue sin crear.
+    func saveProject(api: any LumbreAPI) async throws {
+        isSavingProject = true
+        defer { isSavingProject = false }
+        let aim = FeatureFlag.projectAim.isEnabled
+        if let createdProject {
+            try await api.updateProject(id: createdProject.id, projectDraft)
+            return
+        }
+        do {
+            createdProject = try await api.createProject(projectDraft, aim: aim)
+            Analytics.track(.projectSaved(created: true, hasProblem: true, aimed: aim))
+        } catch LumbreAPIError.tooManyProjects {
+            return
         }
     }
 
@@ -176,7 +287,7 @@ final class OnboardingModel {
             completeOnboarding: true,
             creativeRole: trimmedRole
         ))
-        Analytics.track(.onboardingStepCompleted(step: lastStep.rawValue, index: lastStep.index))
+        Analytics.track(.onboardingStepCompleted(step: lastStep.rawValue, index: index(of: lastStep)))
         Analytics.track(.onboardingCompleted(
             durationSeconds: Int(Date.now.timeIntervalSince(startedAt)),
             profilesCount: profiles.count,

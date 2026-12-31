@@ -6,6 +6,7 @@ import SwiftUI
 /// Termina guardando el perfil y cae en Hoy, donde espera la primera chispa.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var appModel
+    @Environment(\.api) private var api
     @State private var model: OnboardingModel
 
     init(profile: Profile?) {
@@ -20,18 +21,33 @@ struct OnboardingView: View {
                     case .welcome: WelcomeStepView()
                     case .story: StoryStepView()
                     case .profile: ProfileStepView()
-                    case .seeds: SeedsStepView()
+                    case .seeds:
+                        if model.isShort { SeedLibraryStepView() } else { SeedsStepView() }
+                    case .project: ProjectStepView()
                     case .sparkHour: SparkHourStepView()
                     case .push: PushStepView()
                     }
                 }
         }
         .environment(model)
+        .task { model.attach(api: api, appModel: appModel) }
+        .alert("No pudimos guardar tu perfil", isPresented: Binding(get: { model.finishError != nil }, set: { if !$0 { model.finishError = nil } })) {
+            Button("Reintentar") {
+                if let last = model.steps.last { Task { await model.finishFromLastStep(last) } }
+            }
+            Button("Cancelar", role: .cancel) {}
+        } message: {
+            Text(model.finishError ?? "")
+        }
         #if DEBUG
         .task {
             // `-mockGuest -open seeds`: arranca en ese paso, con los anteriores en la pila.
-            if let raw = UserDefaults.standard.string(forKey: "open"), let step = OnboardingStep(rawValue: raw) {
-                model.path = OnboardingStep.allCases.filter { $0 != .welcome && $0.index <= step.index }
+            if let raw = UserDefaults.standard.string(forKey: "open"), let step = OnboardingStep(rawValue: raw), model.steps.contains(step) {
+                model.path = model.steps.filter { $0 != .welcome && model.index(of: $0) <= model.index(of: step) }
+            }
+            // `-pickSeeds nature-1,history-2`: hallazgos de la biblioteca ya elegidos.
+            if let picks = UserDefaults.standard.string(forKey: "pickSeeds") {
+                picks.split(separator: ",").forEach { model.togglePick(String($0)) }
             }
         }
         #endif
@@ -82,16 +98,17 @@ struct OnboardingScaffold<Content: View, Footer: View>: View {
     }
 }
 
-/// Barra de progreso de los pasos 2 a 5.
+/// Barra de progreso de los pasos con formulario (desde el perfil).
 struct OnboardingProgress: View {
     let step: OnboardingStep
-    private let steps: [OnboardingStep] = [.profile, .seeds, .push, .sparkHour]
+    @Environment(OnboardingModel.self) private var model
+    private var steps: [OnboardingStep] { model.progressSteps }
 
     var body: some View {
         HStack(spacing: Space.s1) {
             ForEach(steps, id: \.self) { item in
                 Capsule()
-                    .fill(item.index <= step.index ? Palette.ink : Palette.border)
+                    .fill(model.index(of: item) <= model.index(of: step) ? Palette.ink : Palette.border)
                     .frame(height: 4)
             }
         }

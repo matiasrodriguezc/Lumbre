@@ -160,6 +160,17 @@
         }
       }
     },
+    "%lld elegidos" : {
+      "comment" : "[onboarding.library.picked]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld picked"
+          }
+        }
+      }
+    },
     "%lld extra" : {
       "comment" : "Pantallas más simples (paso 95h): fila \"Otro gancho\". [hoy.quiet.extra_many]",
       "localizations" : {
@@ -442,17 +453,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "3. Run the shortcut: Lumbre opens with the preview."
-          }
-        }
-      }
-    },
-    "Abogado del diablo" : {
-      "comment" : "[planificador.shortcut.devil]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Devil's advocate"
           }
         }
       }
@@ -776,6 +776,28 @@
         }
       }
     },
+    "Algunas bacterias liberan moléculas señal y solo encienden ciertos genes, como los de la bioluminiscencia, cuando la concentración indica que son muchas." : {
+      "comment" : "[biblioteca.nature.1.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some bacteria release signal molecules and only switch on certain genes, like the ones for bioluminescence, when the concentration shows there are many of them."
+          }
+        }
+      }
+    },
+    "Anne Lamott defiende escribir primeros borradores malos a propósito, porque sin ellos no hay material para corregir." : {
+      "comment" : "[biblioteca.writing.2.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anne Lamott argues for writing bad first drafts on purpose, because without them there's nothing to revise."
+          }
+        }
+      }
+    },
     "Anotado" : {
       "comment" : "[chispa.feedback.thanks]",
       "localizations" : {
@@ -805,6 +827,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noted. We'll ask again in two weeks."
+          }
+        }
+      }
+    },
+    "Ante la sequía, el tardígrado pierde casi toda su agua, frena el metabolismo y puede revivir años después al rehidratarse." : {
+      "comment" : "[biblioteca.nature.2.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In a drought, the tardigrade loses almost all its water, halts its metabolism and can revive years later when it gets wet again."
           }
         }
       }
@@ -864,24 +897,13 @@
         }
       }
     },
-    "Armá un backlog" : {
-      "comment" : "[planificador.shortcut.backlog]",
+    "Arte" : {
+      "comment" : "Campo de la biblioteca de hallazgos de ejemplo; es también la categoría del hallazgo. [biblioteca.art]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Build a backlog"
-          }
-        }
-      }
-    },
-    "Armá un backlog de 5 tareas para arrancar con esta idea." : {
-      "comment" : "[planificador.shortcut.backlog_msg]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Build a 5-task backlog to get started with this idea."
+            "value" : "Art"
           }
         }
       }
@@ -904,6 +926,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Audio"
+          }
+        }
+      }
+    },
+    "Auguste Escoffier organizó la cocina en partidas con un responsable cada una, para que las partes de un plato se preparen en paralelo." : {
+      "comment" : "[biblioteca.cooking.1.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auguste Escoffier organized the kitchen into stations, each with its own lead, so the parts of a dish get made in parallel."
+          }
+        }
+      }
+    },
+    "Aunque un parlante chico no reproduzca la nota grave de un bajo, el oído la escucha igual a partir de sus armónicos." : {
+      "comment" : "[biblioteca.art.3.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even when a small speaker can't play a bass's low note, the ear still hears it from its harmonics."
+          }
+        }
+      }
+    },
+    "Aversión a la pérdida" : {
+      "comment" : "[biblioteca.psychology.6.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loss aversion"
           }
         }
       }
@@ -959,6 +1014,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn each idea into a plan with Walt Disney's three-room method: dream it big, make it real and find its holes."
+          }
+        }
+      }
+    },
+    "Benjamin Franklin aprendió a escribir resumiendo ensayos del Spectator, reescribiéndolos días después y comparándolos con el original." : {
+      "comment" : "[biblioteca.writing.4.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benjamin Franklin learned to write by summarizing essays from the Spectator, rewriting them days later and comparing them with the original."
           }
         }
       }
@@ -1080,6 +1146,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete project"
+          }
+        }
+      }
+    },
+    "Brian Eno y Peter Schmidt crearon un mazo de cartas con consignas raras para sacar una sesión de grabación de un bloqueo." : {
+      "comment" : "[biblioteca.art.1.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brian Eno and Peter Schmidt made a deck of cards with odd prompts to get a recording session unstuck."
           }
         }
       }
@@ -1249,6 +1326,17 @@
         }
       }
     },
+    "Capas de un edificio" : {
+      "comment" : "[biblioteca.design.4.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shearing layers"
+          }
+        }
+      }
+    },
     "Captura de pantalla" : {
       "comment" : "[red.source.screenshot]",
       "localizations" : {
@@ -1414,6 +1502,17 @@
         }
       }
     },
+    "Ceviche sin fuego" : {
+      "comment" : "[biblioteca.cooking.5.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ceviche without fire"
+          }
+        }
+      }
+    },
     "Ciencia" : {
       "comment" : "[perfiles.cat.science]",
       "localizations" : {
@@ -1421,6 +1520,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Science"
+          }
+        }
+      }
+    },
+    "Clayton Christensen descubrió que muchos compraban milkshakes a la mañana para hacer más llevadero el viaje al trabajo." : {
+      "comment" : "[biblioteca.business.6.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clayton Christensen found that many people bought milkshakes in the morning to make the commute to work easier to bear."
+          }
+        }
+      }
+    },
+    "Cocina" : {
+      "comment" : "Campo de la biblioteca de hallazgos de ejemplo; es también la categoría del hallazgo. [biblioteca.cooking]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking"
+          }
+        }
+      }
+    },
+    "Cocinar el maíz con cal libera la niacina; cuando Europa adoptó el maíz sin esa técnica aparecieron epidemias de pelagra." : {
+      "comment" : "[biblioteca.cooking.4.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking corn with lime frees up its niacin; when Europe adopted corn without the technique, pellagra epidemics followed."
           }
         }
       }
@@ -1601,6 +1733,28 @@
         }
       }
     },
+    "Con feature flags el código se sube apagado y después se prende de a poco para un porcentaje creciente de usuarios." : {
+      "comment" : "[biblioteca.software.2.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With feature flags, code ships turned off and is then switched on little by little for a growing share of users."
+          }
+        }
+      }
+    },
+    "Con seis alcanza para empezar. Después sumás los tuyos desde Capturar." : {
+      "comment" : "[onboarding.library.max]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Six is plenty to start. You can add your own later from Capture."
+          }
+        }
+      }
+    },
     "Con tres hay más pares para el primer gancho, pero podés seguir y sumar más después." : {
       "comment" : "[onboarding.seeds.fewer_ok]",
       "localizations" : {
@@ -1755,6 +1909,17 @@
         }
       }
     },
+    "Contabilidad por partida doble" : {
+      "comment" : "[biblioteca.history.2.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double-entry bookkeeping"
+          }
+        }
+      }
+    },
     "Contale el problema a alguien en dos líneas. Si no entra, todavía es grande." : {
       "comment" : "[circuitos.prompt_explain]",
       "localizations" : {
@@ -1876,6 +2041,17 @@
         }
       }
     },
+    "Coyote time" : {
+      "comment" : "[biblioteca.software.6.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coyote time"
+          }
+        }
+      }
+    },
     "Crear" : {
       "comment" : "[comun.create]",
       "localizations" : {
@@ -1953,6 +2129,17 @@
         }
       }
     },
+    "Criptobiosis del tardígrado" : {
+      "comment" : "[biblioteca.nature.2.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tardigrade cryptobiosis"
+          }
+        }
+      }
+    },
     "Crítico" : {
       "comment" : "[planificador.room.critic]",
       "localizations" : {
@@ -1971,6 +2158,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "When you save a hook, pick this project to add it."
+          }
+        }
+      }
+    },
+    "Cuando una medida se convierte en objetivo deja de ser una buena medida, porque la gente empieza a optimizar el número." : {
+      "comment" : "[biblioteca.business.1.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When a measure becomes a target it stops being a good measure, because people start optimizing the number."
           }
         }
       }
@@ -2052,6 +2250,17 @@
         }
       }
     },
+    "Código Morse y frecuencia" : {
+      "comment" : "[biblioteca.history.1.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morse code and frequency"
+          }
+        }
+      }
+    },
     "Código de 6 dígitos" : {
       "comment" : "[cuenta.code_a11y]",
       "localizations" : {
@@ -2096,6 +2305,17 @@
         }
       }
     },
+    "Dan Ariely mostró que agregar una suscripción que casi nadie elegiría cambiaba cuál de las otras opciones compraba la gente." : {
+      "comment" : "[biblioteca.business.3.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dan Ariely showed that adding a subscription almost nobody would pick changed which of the other options people bought."
+          }
+        }
+      }
+    },
     "De la biblioteca de Lumbre" : {
       "comment" : "[neurona.from_library]",
       "localizations" : {
@@ -2114,6 +2334,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "From a link"
+          }
+        }
+      }
+    },
+    "Debugging con patito de goma" : {
+      "comment" : "[biblioteca.software.3.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rubber duck debugging"
+          }
+        }
+      }
+    },
+    "Dejar la masa de pan en la heladera durante la noche hace la fermentación más lenta y le da más sabor." : {
+      "comment" : "[biblioteca.cooking.3.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leaving bread dough in the fridge overnight slows down fermentation and gives it more flavor."
           }
         }
       }
@@ -2151,6 +2393,17 @@
         }
       }
     },
+    "Después de un incendio, las primeras plantas que crecen preparan el suelo y la sombra para las especies que las van a reemplazar." : {
+      "comment" : "[biblioteca.nature.3.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a fire, the first plants to grow prepare the soil and the shade for the species that will replace them."
+          }
+        }
+      }
+    },
     "Después, %@ por año. Cancelás cuando quieras." : {
       "comment" : "[paywall.after_trial_year]",
       "localizations" : {
@@ -2173,6 +2426,17 @@
         }
       }
     },
+    "Deuda técnica" : {
+      "comment" : "[biblioteca.software.4.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technical debt"
+          }
+        }
+      }
+    },
     "Dice algo falso" : {
       "comment" : "[chispa.report.wrong]",
       "localizations" : {
@@ -2191,6 +2455,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dictate"
+          }
+        }
+      }
+    },
+    "Dieter Rams sostenía que un buen producto es discreto como una herramienta y deja lugar a quien lo usa." : {
+      "comment" : "[biblioteca.design.2.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieter Rams held that a good product is as unobtrusive as a tool and leaves room for the person using it."
           }
         }
       }
@@ -2261,6 +2536,17 @@
         }
       }
     },
+    "Ecolocalización de murciélagos" : {
+      "comment" : "[biblioteca.nature.6.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bat echolocation"
+          }
+        }
+      }
+    },
     "Editar" : {
       "comment" : "[comun.edit]",
       "localizations" : {
@@ -2312,6 +2598,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edit project"
+          }
+        }
+      }
+    },
+    "Efecto IKEA" : {
+      "comment" : "[biblioteca.psychology.5.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The IKEA effect"
+          }
+        }
+      }
+    },
+    "Efecto señuelo" : {
+      "comment" : "[biblioteca.business.3.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The decoy effect"
           }
         }
       }
@@ -2514,6 +2822,17 @@
         }
       }
     },
+    "El cronómetro de Harrison" : {
+      "comment" : "[biblioteca.history.5.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harrison's chronometer"
+          }
+        }
+      }
+    },
     "El cuervo no talla el gancho de cualquier lado: lo saca del nudo donde se juntan dos ramitas. Lumbre hace lo mismo. Cada mañana junta dos hallazgos de mundos distintos y te muestra la idea que sale del cruce: tu gancho del día." : {
       "comment" : "Hunt y Gray 2004. [onboarding.story.fork_body]",
       "localizations" : {
@@ -2569,6 +2888,17 @@
         }
       }
     },
+    "El código Morse asignó los códigos más cortos a las letras más usadas en inglés, como la E, que es un solo punto." : {
+      "comment" : "[biblioteca.history.1.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morse code gave the shortest codes to the most common letters in English, like E, which is a single dot."
+          }
+        }
+      }
+    },
     "El dictado no está disponible" : {
       "comment" : "[capturar.dictate.unavailable]",
       "localizations" : {
@@ -2576,6 +2906,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dictation isn't available"
+          }
+        }
+      }
+    },
+    "El efecto rampa" : {
+      "comment" : "[biblioteca.design.6.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The curb-cut effect"
           }
         }
       }
@@ -2591,6 +2932,28 @@
         }
       }
     },
+    "El kintsugi japonés repara la cerámica rota con laca y polvo de oro, y deja la grieta a la vista en vez de esconderla." : {
+      "comment" : "[biblioteca.art.5.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Japanese kintsugi repairs broken pottery with lacquer and gold powder, and leaves the crack in view instead of hiding it."
+          }
+        }
+      }
+    },
+    "El milkshake de Christensen" : {
+      "comment" : "[biblioteca.business.6.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Christensen's milkshake"
+          }
+        }
+      }
+    },
     "El método todavía no arrancó" : {
       "comment" : "[planificador.not_started]",
       "localizations" : {
@@ -2598,6 +2961,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The method hasn't started yet"
+          }
+        }
+      }
+    },
+    "El nivel 1-1 de Mario" : {
+      "comment" : "[biblioteca.software.5.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mario's level 1-1"
+          }
+        }
+      }
+    },
+    "El panal hexagonal" : {
+      "comment" : "[biblioteca.nature.5.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hexagonal honeycomb"
           }
         }
       }
@@ -2624,6 +3009,28 @@
         }
       }
     },
+    "El premortem de Gary Klein" : {
+      "comment" : "[biblioteca.psychology.4.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gary Klein's premortem"
+          }
+        }
+      }
+    },
+    "El primer nivel de Super Mario Bros. enseña a saltar, esquivar y agarrar hongos sin una sola línea de texto." : {
+      "comment" : "[biblioteca.software.5.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first level of Super Mario Bros. teaches you to jump, dodge and grab mushrooms without a single line of text."
+          }
+        }
+      }
+    },
     "El principio lo saca la conceptualización y no se edita." : {
       "comment" : "[neurona.principle_locked]",
       "localizations" : {
@@ -2631,6 +3038,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The principle comes from conceptualization and can't be edited."
+          }
+        }
+      }
+    },
+    "El problema de medir la longitud en el mar lo resolvió John Harrison, un carpintero y relojero, mientras los astrónomos buscaban la respuesta en el cielo." : {
+      "comment" : "[biblioteca.history.5.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measuring longitude at sea was solved by John Harrison, a carpenter and clockmaker, while astronomers looked for the answer in the sky."
           }
         }
       }
@@ -2675,6 +3093,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose photo"
+          }
+        }
+      }
+    },
+    "Elegir hallazgos de ejemplo" : {
+      "comment" : "[onboarding.library.today_button]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick example discoveries"
           }
         }
       }
@@ -2844,6 +3273,28 @@
         }
       }
     },
+    "En Nueva Caledonia vive un cuervo que junta dos ramitas y, del nudo donde se cruzan, talla un gancho. Lumbre hace lo mismo con tus hallazgos: cada mañana junta dos de mundos distintos y te muestra la idea que sale del cruce." : {
+      "comment" : "[onboarding.story_short.text]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In New Caledonia lives a crow that brings two twigs together and, from the knot where they meet, carves a hook. Lumbre does the same with your discoveries: every morning it brings together two from different worlds and shows you the idea that comes out of the crossing."
+          }
+        }
+      }
+    },
+    "En el ceviche el jugo de limón cambia las proteínas del pescado y lo vuelve opaco y firme, como si se hubiera cocinado." : {
+      "comment" : "[biblioteca.cooking.5.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In ceviche, lime juice changes the fish's proteins and makes it opaque and firm, as if it had been cooked."
+          }
+        }
+      }
+    },
     "En la mira" : {
       "comment" : "Etiqueta arriba del problema, junto a la cabeza del cuervo. [circuitos.in_sight]",
       "localizations" : {
@@ -2862,6 +3313,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In its sights · %@"
+          }
+        }
+      }
+    },
+    "En la noticia periodística clásica lo más importante va primero y los detalles después, en orden decreciente." : {
+      "comment" : "[biblioteca.writing.3.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the classic news story the most important part comes first and the details follow, in decreasing order."
+          }
+        }
+      }
+    },
+    "En la primera Bauhaus cada taller tenía dos maestros: un artista que enseñaba la forma y un artesano que enseñaba el oficio." : {
+      "comment" : "[biblioteca.history.4.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the early Bauhaus each workshop had two masters: an artist who taught form and a craftsman who taught the trade."
+          }
+        }
+      }
+    },
+    "En las reuniones directivas de Amazon no se usan diapositivas: se empieza leyendo en silencio un memo narrativo de seis páginas." : {
+      "comment" : "[biblioteca.business.4.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amazon's leadership meetings don't use slides: they start by reading a six-page narrative memo in silence."
+          }
+        }
+      }
+    },
+    "En una escena de diálogo la cámara se queda de un lado de una línea imaginaria para que el público no pierda quién mira a quién." : {
+      "comment" : "[biblioteca.writing.6.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In a dialogue scene the camera stays on one side of an imaginary line so the audience doesn't lose track of who is looking at whom."
           }
         }
       }
@@ -3009,6 +3504,17 @@
         }
       }
     },
+    "Escribir o pegar uno propio" : {
+      "comment" : "[onboarding.library.own]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write or paste your own"
+          }
+        }
+      }
+    },
     "Escribirlos" : {
       "comment" : "Principios propios (paso 101), flag own_principles. [planificador.principles.write]",
       "localizations" : {
@@ -3075,6 +3581,17 @@
         }
       }
     },
+    "Especies pioneras" : {
+      "comment" : "[biblioteca.nature.3.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pioneer species"
+          }
+        }
+      }
+    },
     "Esperando" : {
       "comment" : "Etiqueta de accesibilidad del indicador de carga. [comun.waiting]",
       "localizations" : {
@@ -3115,6 +3632,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You haven't saved discoveries this week"
+          }
+        }
+      }
+    },
+    "Estado de flujo" : {
+      "comment" : "[biblioteca.psychology.1.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow state"
           }
         }
       }
@@ -3196,6 +3724,28 @@
         }
       }
     },
+    "Estrategias oblicuas de Eno" : {
+      "comment" : "[biblioteca.art.1.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eno's Oblique Strategies"
+          }
+        }
+      }
+    },
+    "Explicarle el código línea por línea a un patito de goma suele revelar el error antes de terminar la explicación." : {
+      "comment" : "[biblioteca.software.3.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explaining your code line by line to a rubber duck often reveals the bug before you finish explaining."
+          }
+        }
+      }
+    },
     "Exportar a Markdown" : {
       "comment" : "[comun.export_markdown]",
       "localizations" : {
@@ -3262,6 +3812,17 @@
         }
       }
     },
+    "Fermentación en frío" : {
+      "comment" : "[biblioteca.cooking.3.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cold fermentation"
+          }
+        }
+      }
+    },
     "Filtrar hallazgos" : {
       "comment" : "[neurona.filter]",
       "localizations" : {
@@ -3302,6 +3863,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Highlighted excerpt: %@"
+          }
+        }
+      }
+    },
+    "Franklin reescribe el Spectator" : {
+      "comment" : "[biblioteca.writing.4.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Franklin rewrites the Spectator"
           }
         }
       }
@@ -3418,6 +3990,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hooks and conceptualizing with AI"
+          }
+        }
+      }
+    },
+    "Gary Klein propone que, antes de arrancar un proyecto, el equipo imagine que ya fracasó y escriba por qué pasó." : {
+      "comment" : "[biblioteca.psychology.4.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gary Klein suggests that, before a project starts, the team imagines it already failed and writes down why."
           }
         }
       }
@@ -3565,6 +4148,17 @@
         }
       }
     },
+    "Guardar %lld hallazgos" : {
+      "comment" : "[onboarding.library.save_many]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save %lld discoveries"
+          }
+        }
+      }
+    },
     "Guardar %lld hallazgos y seguir" : {
       "comment" : "[onboarding.seeds.save_many]",
       "localizations" : {
@@ -3638,6 +4232,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save an idea in Lumbre"
+          }
+        }
+      }
+    },
+    "Guardar y seguir" : {
+      "comment" : "[onboarding.project.save]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save and continue"
           }
         }
       }
@@ -3810,6 +4415,39 @@
         }
       }
     },
+    "Guías de néctar ultravioletas" : {
+      "comment" : "[biblioteca.nature.4.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultraviolet nectar guides"
+          }
+        }
+      }
+    },
+    "Haceme la pregunta más difícil sobre esta idea, sin darme tu veredicto." : {
+      "comment" : "El servidor reconoce el atajo por este texto (detectPreset en planner.v1.ts). [planificador.shortcut.stack_msg]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask me the hardest question about this idea, without giving me your verdict."
+          }
+        }
+      }
+    },
+    "Hacer cosas que no escalan" : {
+      "comment" : "[biblioteca.business.5.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do things that don't scale"
+          }
+        }
+      }
+    },
     "Haciendo gancho…" : {
       "comment" : "[hoy.extra.lighting]",
       "localizations" : {
@@ -3817,17 +4455,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Making the hook…"
-          }
-        }
-      }
-    },
-    "Hacé de abogado del diablo: ¿por qué podría fallar esta idea?" : {
-      "comment" : "[planificador.shortcut.devil_msg]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play devil's advocate: why could this idea fail?"
           }
         }
       }
@@ -3887,6 +4514,28 @@
         }
       }
     },
+    "Hallazgos de ejemplo" : {
+      "comment" : "[onboarding.library.sheet_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Example discoveries"
+          }
+        }
+      }
+    },
+    "Hallazgos guardados" : {
+      "comment" : "[onboarding.library.saved_toast]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discoveries saved"
+          }
+        }
+      }
+    },
     "Hasta %lld caracteres." : {
       "comment" : "Principios propios (paso 101), flag own_principles. [perfil.principles.limit]",
       "localizations" : {
@@ -3927,6 +4576,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "That’s the end of the trial"
+          }
+        }
+      }
+    },
+    "Hay puertas con manijas que invitan a tirar cuando hay que empujar, y la gente se equivoca aunque haya un cartel." : {
+      "comment" : "[biblioteca.design.1.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some doors have handles that invite you to pull when you need to push, and people get it wrong even when there's a sign."
+          }
+        }
+      }
+    },
+    "Hemingway sostenía que si el escritor conoce bien lo que omite, el lector siente esas partes como si estuvieran escritas." : {
+      "comment" : "[biblioteca.writing.1.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hemingway held that if writers know well what they leave out, readers feel those parts as if they had been written."
           }
         }
       }
@@ -4185,6 +4856,17 @@
         }
       }
     },
+    "Importar mis notas" : {
+      "comment" : "[onboarding.library.import]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import my notes"
+          }
+        }
+      }
+    },
     "Importar notas" : {
       "comment" : "[importar.title]",
       "localizations" : {
@@ -4262,6 +4944,83 @@
         }
       }
     },
+    "Jane Jacobs observó que las veredas con comercios y gente a toda hora son más seguras porque siempre hay alguien mirando." : {
+      "comment" : "[biblioteca.design.3.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jane Jacobs observed that sidewalks with shops and people around at all hours are safer because someone is always watching."
+          }
+        }
+      }
+    },
+    "Jock Kinneir y Margaret Calvert diseñaron las señales viales británicas con minúsculas porque la forma de la palabra se reconoce mejor a velocidad." : {
+      "comment" : "[biblioteca.history.3.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jock Kinneir and Margaret Calvert designed British road signs in lowercase because the shape of a word is easier to recognize at speed."
+          }
+        }
+      }
+    },
+    "Kahneman encontró que juzgamos una experiencia por su momento más intenso y por cómo terminó, no por el promedio." : {
+      "comment" : "[biblioteca.psychology.3.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kahneman found that we judge an experience by its most intense moment and by how it ended, not by the average."
+          }
+        }
+      }
+    },
+    "Kahneman y Tversky mostraron que perder algo duele más o menos el doble de lo que alegra ganar algo del mismo valor." : {
+      "comment" : "[biblioteca.psychology.6.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kahneman and Tversky showed that losing something hurts about twice as much as gaining something of the same value feels good."
+          }
+        }
+      }
+    },
+    "Kintsugi, la grieta dorada" : {
+      "comment" : "[biblioteca.art.5.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kintsugi, the golden crack"
+          }
+        }
+      }
+    },
+    "La Orquesta de Cámara Orpheus toca sin director: los músicos rotan quién lidera según la obra." : {
+      "comment" : "[biblioteca.art.2.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Orpheus Chamber Orchestra plays without a conductor: the musicians rotate who leads depending on the piece."
+          }
+        }
+      }
+    },
+    "La brigada de Escoffier" : {
+      "comment" : "[biblioteca.cooking.1.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escoffier's brigade"
+          }
+        }
+      }
+    },
     "La bóveda entera, con sus subcarpetas. Cada carpeta sugiere una categoría." : {
       "comment" : "[importar.source.obsidian_detail]",
       "localizations" : {
@@ -4317,6 +5076,17 @@
         }
       }
     },
+    "La fundamental ausente" : {
+      "comment" : "[biblioteca.art.3.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The missing fundamental"
+          }
+        }
+      }
+    },
     "La herramienta ya tiene forma. Con Lumbre Pro seguís con este gancho y con todos los que vengan." : {
       "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.end_body]",
       "localizations" : {
@@ -4324,6 +5094,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The tool has taken shape. With Lumbre Pro you keep going with this hook and every one that comes next."
+          }
+        }
+      }
+    },
+    "La historia completa del cuervo queda en Perfil." : {
+      "comment" : "[onboarding.story_short.more]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The crow's full story is in Profile."
           }
         }
       }
@@ -4350,6 +5131,61 @@
         }
       }
     },
+    "La palabra cuarentena viene de los cuarenta días que Venecia hacía esperar a los barcos durante las epidemias de peste." : {
+      "comment" : "[biblioteca.history.6.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The word quarantine comes from the forty days Venice made ships wait during plague epidemics."
+          }
+        }
+      }
+    },
+    "La partida doble, que Luca Pacioli describió en 1494, registra cada movimiento dos veces para que los errores salten solos." : {
+      "comment" : "[biblioteca.history.2.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double entry, which Luca Pacioli described in 1494, records every transaction twice so that mistakes stand out on their own."
+          }
+        }
+      }
+    },
+    "La pirámide invertida" : {
+      "comment" : "[biblioteca.writing.3.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The inverted pyramid"
+          }
+        }
+      }
+    },
+    "La podés cambiar en Perfil." : {
+      "comment" : "[onboarding.push_ask.change]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change it in Profile."
+          }
+        }
+      }
+    },
+    "La prueba más chica" : {
+      "comment" : "Auditoría P3: atajos para cualquier campo. [planificador.shortcut.backlog]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The smallest test"
+          }
+        }
+      }
+    },
     "La revista del barrio" : {
       "comment" : "Ejemplo en el campo vacío. [circuitos.name_placeholder]",
       "localizations" : {
@@ -4368,6 +5204,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The subscription is charged to your Apple account and renews automatically at the same price unless you cancel at least 24 hours before the end of the period."
+          }
+        }
+      }
+    },
+    "La teoría del iceberg" : {
+      "comment" : "[biblioteca.writing.1.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The iceberg theory"
           }
         }
       }
@@ -4416,6 +5263,28 @@
         }
       }
     },
+    "Las celdas hexagonales del panal dividen el espacio usando la menor cantidad de cera, algo que Thomas Hales demostró en 1999." : {
+      "comment" : "[biblioteca.nature.5.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hexagonal cells of a honeycomb divide space with the least amount of wax, something Thomas Hales proved in 1999."
+          }
+        }
+      }
+    },
+    "Las fórmulas homéricas" : {
+      "comment" : "[biblioteca.writing.5.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homeric formulas"
+          }
+        }
+      }
+    },
     "Las notas de este grupo entran en esta categoría. Si no existe, se crea." : {
       "comment" : "[importar.preview.change_category_body]",
       "localizations" : {
@@ -4438,6 +5307,61 @@
         }
       }
     },
+    "Las personas valoran más un mueble que armaron ellas mismas que uno idéntico que les dieron armado." : {
+      "comment" : "[biblioteca.psychology.5.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People value a piece of furniture they put together themselves more than an identical one that came assembled."
+          }
+        }
+      }
+    },
+    "Las radiografías de cuadros antiguos muestran figuras borradas y posturas corregidas debajo de la pintura final." : {
+      "comment" : "[biblioteca.art.6.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "X-rays of old paintings show erased figures and corrected poses beneath the final layer of paint."
+          }
+        }
+      }
+    },
+    "Las rampas en las esquinas se hicieron para sillas de ruedas y hoy las usan cochecitos, valijas, bicicletas y repartidores." : {
+      "comment" : "[biblioteca.design.6.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curb ramps were made for wheelchairs, and today strollers, suitcases, bikes and delivery workers use them."
+          }
+        }
+      }
+    },
+    "Las series de Monet" : {
+      "comment" : "[biblioteca.art.4.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monet's series"
+          }
+        }
+      }
+    },
+    "Las torres de viento de Irán captan la brisa en lo alto y la bajan a la casa, enfriándola sin gastar energía." : {
+      "comment" : "[biblioteca.design.5.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iran's wind towers catch the breeze up high and bring it down into the house, cooling it without using energy."
+          }
+        }
+      }
+    },
     "Leer la política de privacidad" : {
       "comment" : "[onboarding.consent.read_policy]",
       "localizations" : {
@@ -4456,6 +5380,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lens: %@"
+          }
+        }
+      }
+    },
+    "Ley de Conway" : {
+      "comment" : "[biblioteca.software.1.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conway's law"
+          }
+        }
+      }
+    },
+    "Ley de Goodhart" : {
+      "comment" : "[biblioteca.business.1.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goodhart's law"
           }
         }
       }
@@ -4592,6 +5538,17 @@
         }
       }
     },
+    "Lo podés sumar cuando quieras, desde Proyectos." : {
+      "comment" : "[onboarding.project.later]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can add it anytime from Projects."
+          }
+        }
+      }
+    },
     "Lo primero que tiene que pasar y lo que podés hacer esta semana." : {
       "comment" : "Planificador v3 (paso 100), flag planner_v3. [planificador.room.realist_desc_v3]",
       "localizations" : {
@@ -4636,6 +5593,17 @@
         }
       }
     },
+    "Los cocineros prueban la comida durante toda la cocción y ajustan sal, ácido o fuego antes de servir, no después." : {
+      "comment" : "[biblioteca.cooking.2.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooks taste the food all through cooking and adjust salt, acid or heat before serving, not after."
+          }
+        }
+      }
+    },
     "Los dos hallazgos" : {
       "comment" : "[chispa.the_two]",
       "localizations" : {
@@ -4669,6 +5637,17 @@
         }
       }
     },
+    "Los murciélagos emiten chillidos y, por el eco que vuelve, saben la distancia y la forma de lo que tienen adelante." : {
+      "comment" : "[biblioteca.nature.6.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bats send out calls and, from the echo that comes back, they know the distance and shape of whatever is ahead."
+          }
+        }
+      }
+    },
     "Los pasos, la gente, la plata y lo primero que tiene que pasar." : {
       "comment" : "[planificador.room.realist_desc]",
       "localizations" : {
@@ -4676,6 +5655,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The steps, the people, the money and the first thing that has to happen."
+          }
+        }
+      }
+    },
+    "Los sistemas que diseña una organización terminan copiando la estructura de comunicación de los equipos que los construyen." : {
+      "comment" : "[biblioteca.software.1.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The systems an organization designs end up copying the communication structure of the teams that build them."
+          }
+        }
+      }
+    },
+    "Los talleres de la Bauhaus" : {
+      "comment" : "[biblioteca.history.4.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Bauhaus workshops"
           }
         }
       }
@@ -4862,6 +5863,17 @@
         }
       }
     },
+    "Markdown, Obsidian o Apple Notes" : {
+      "comment" : "[onboarding.library.import_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown, Obsidian or Apple Notes"
+          }
+        }
+      }
+    },
     "Marketing" : {
       "comment" : "[perfiles.cat.marketing]",
       "localizations" : {
@@ -4880,6 +5892,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Better if they're about different things: that's how distant worlds connect. You can dictate them with the keyboard mic."
+          }
+        }
+      }
+    },
+    "Memos de seis páginas" : {
+      "comment" : "[biblioteca.business.4.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Six-page memos"
+          }
+        }
+      }
+    },
+    "Menos, pero mejor" : {
+      "comment" : "[biblioteca.design.2.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Less, but better"
           }
         }
       }
@@ -4906,6 +5940,28 @@
         }
       }
     },
+    "Mihály Csíkszentmihályi describió el flujo como la concentración total que aparece cuando el desafío está a la altura de la habilidad." : {
+      "comment" : "[biblioteca.psychology.1.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mihály Csíkszentmihályi described flow as the total focus that shows up when the challenge matches your skill."
+          }
+        }
+      }
+    },
+    "Milman Parry mostró que los epítetos repetidos de Homero eran piezas listas que permitían a los aedos componer versos en vivo." : {
+      "comment" : "[biblioteca.writing.5.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milman Parry showed that Homer's repeated epithets were ready-made pieces that let bards compose verse live."
+          }
+        }
+      }
+    },
     "Modelo de negocio" : {
       "comment" : "[planificador.lens.business_model]",
       "localizations" : {
@@ -4924,6 +5980,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Models, services and opportunities"
+          }
+        }
+      }
+    },
+    "Monet pintó la misma catedral de Ruan y las mismas parvas de heno decenas de veces, a distintas horas y estaciones." : {
+      "comment" : "[biblioteca.art.4.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monet painted the same Rouen cathedral and the same haystacks dozens of times, at different hours and seasons."
           }
         }
       }
@@ -4957,6 +6024,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move hook"
+          }
+        }
+      }
+    },
+    "Muchas flores tienen dibujos que solo se ven en ultravioleta y que guían a las abejas hasta el néctar." : {
+      "comment" : "[biblioteca.nature.4.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Many flowers have patterns that only show in ultraviolet light and guide bees to the nectar."
+          }
+        }
+      }
+    },
+    "Muchos juegos de plataformas dejan saltar unos instantes después de haber salido del borde, y el jugador ni lo nota." : {
+      "comment" : "[biblioteca.software.6.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Many platform games let you jump for a moment after you've run off the edge, and players don't even notice."
           }
         }
       }
@@ -5078,6 +6167,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "None"
+          }
+        }
+      }
+    },
+    "Nixtamalización del maíz" : {
+      "comment" : "[biblioteca.cooking.4.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nixtamalized corn"
           }
         }
       }
@@ -5632,6 +6732,17 @@
         }
       }
     },
+    "Ojos en la calle" : {
+      "comment" : "[biblioteca.design.3.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eyes on the street"
+          }
+        }
+      }
+    },
     "Onda verde de semáforos" : {
       "comment" : "[onboarding.welcome.example_a]",
       "localizations" : {
@@ -5694,6 +6805,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Options for %@"
+          }
+        }
+      }
+    },
+    "Origen de la cuarentena" : {
+      "comment" : "[biblioteca.history.6.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where quarantine comes from"
+          }
+        }
+      }
+    },
+    "Orquesta sin director" : {
+      "comment" : "[biblioteca.art.2.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An orchestra without a conductor"
           }
         }
       }
@@ -5885,6 +7018,17 @@
         }
       }
     },
+    "Paradoja de Jevons" : {
+      "comment" : "[biblioteca.business.2.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Jevons paradox"
+          }
+        }
+      }
+    },
     "Parar el dictado" : {
       "comment" : "[capturar.dictate.stop]",
       "localizations" : {
@@ -6001,6 +7145,17 @@
         }
       }
     },
+    "Paul Graham aconseja que una startup consiga sus primeros usuarios a mano, uno por uno, aunque no sea sostenible." : {
+      "comment" : "[biblioteca.business.5.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paul Graham advises a startup to get its first users by hand, one by one, even if it isn't sustainable."
+          }
+        }
+      }
+    },
     "Pedir un gancho" : {
       "comment" : "[circuitos.stuck_ask]",
       "localizations" : {
@@ -6019,6 +7174,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Think of one person who needs it. What would solve their week?"
+          }
+        }
+      }
+    },
+    "Pentimentos bajo la pintura" : {
+      "comment" : "[biblioteca.art.6.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pentimenti under the paint"
           }
         }
       }
@@ -6298,6 +7464,17 @@
         }
       }
     },
+    "Primeros borradores malos" : {
+      "comment" : "[biblioteca.writing.2.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bad first drafts"
+          }
+        }
+      }
+    },
     "Principio" : {
       "comment" : "El mecanismo de fondo que sale de la conceptualización. [comun.principle]",
       "localizations" : {
@@ -6360,6 +7537,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try %lld days free"
+          }
+        }
+      }
+    },
+    "Probar mientras se cocina" : {
+      "comment" : "[biblioteca.cooking.2.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taste as you cook"
           }
         }
       }
@@ -6529,6 +7717,17 @@
         }
       }
     },
+    "Puertas de Norman" : {
+      "comment" : "[biblioteca.design.1.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Norman doors"
+          }
+        }
+      }
+    },
     "Página escaneada" : {
       "comment" : "[capturar.scanned_one]",
       "localizations" : {
@@ -6595,6 +7794,17 @@
         }
       }
     },
+    "Quorum sensing bacteriano" : {
+      "comment" : "[biblioteca.nature.1.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bacterial quorum sensing"
+          }
+        }
+      }
+    },
     "Qué falta, qué puede salir mal y quién lo odiaría." : {
       "comment" : "[planificador.room.critic_desc]",
       "localizations" : {
@@ -6624,6 +7834,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Realist"
+          }
+        }
+      }
+    },
+    "Regla de los 180 grados" : {
+      "comment" : "[biblioteca.writing.6.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 180-degree rule"
+          }
+        }
+      }
+    },
+    "Regla del pico y el final" : {
+      "comment" : "[biblioteca.psychology.3.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The peak-end rule"
           }
         }
       }
@@ -6723,6 +7955,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Report sent"
+          }
+        }
+      }
+    },
+    "Residuo de atención" : {
+      "comment" : "[biblioteca.psychology.2.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attention residue"
           }
         }
       }
@@ -6986,6 +8229,28 @@
         }
       }
     },
+    "Separar deploy de lanzamiento" : {
+      "comment" : "[biblioteca.software.2.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separate deploy from release"
+          }
+        }
+      }
+    },
+    "Señales viales de Kinneir y Calvert" : {
+      "comment" : "[biblioteca.history.3.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kinneir and Calvert's road signs"
+          }
+        }
+      }
+    },
     "Si Lumbre no conceptualiza la nota, entra con esta frase. Después la podés cambiar en tu colección." : {
       "comment" : "[importar.preview.edit_thesis_body]",
       "localizations" : {
@@ -7206,6 +8471,17 @@
         }
       }
     },
+    "Sophie Leroy mostró que al saltar de una tarea a otra parte de la atención se queda pegada en la anterior y baja el rendimiento." : {
+      "comment" : "[biblioteca.psychology.2.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sophie Leroy showed that when you jump from one task to another, part of your attention stays stuck on the first one and performance drops."
+          }
+        }
+      }
+    },
     "Soñador" : {
       "comment" : "[planificador.room.dreamer]",
       "localizations" : {
@@ -7217,6 +8493,17 @@
         }
       }
     },
+    "Stewart Brand describe los edificios en capas que cambian a distinta velocidad: terreno, estructura, fachada, instalaciones, distribución y muebles." : {
+      "comment" : "[biblioteca.design.4.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stewart Brand describes buildings as layers that change at different speeds: site, structure, skin, services, space plan and stuff."
+          }
+        }
+      }
+    },
     "Su hallazgo queda sin categoría. No se borra." : {
       "comment" : "[red.cat.delete_one]",
       "localizations" : {
@@ -7224,6 +8511,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Its discovery is left without a category. It isn't deleted."
+          }
+        }
+      }
+    },
+    "Sumá uno de otro campo: los cruces entre mundos lejanos dan mejores ganchos." : {
+      "comment" : "[onboarding.library.other_field]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add one from another field: crossings between distant worlds make better hooks."
           }
         }
       }
@@ -7725,6 +9023,17 @@
         }
       }
     },
+    "Tocá los que te llamen la atención, mejor de mundos distintos. Con estos sale tu primer gancho." : {
+      "comment" : "[onboarding.library.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the ones that catch your eye, ideally from different worlds. Your first hook comes from these."
+          }
+        }
+      }
+    },
     "Tocá para hacerlo" : {
       "comment" : "Debajo del título cuando hay gancho. [widget.tap_to_light]",
       "localizations" : {
@@ -7941,6 +9250,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Every day at this time, you get a notification for your hook."
+          }
+        }
+      }
+    },
+    "Torres de viento persas" : {
+      "comment" : "[biblioteca.design.5.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persian wind towers"
           }
         }
       }
@@ -8319,6 +9639,17 @@
         }
       }
     },
+    "Un proyecto y qué querés resolver. Los ganchos de cada mañana van a trabajar para eso." : {
+      "comment" : "[onboarding.project.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A project and what you want to solve. Each morning's hooks will work toward it."
+          }
+        }
+      }
+    },
     "Una captura que guardaste sin conexión no se pudo mandar y la sacamos de la cola. %@" : {
       "comment" : "%@ es el motivo (otro texto de error). [capturar.queue.failed_body]",
       "localizations" : {
@@ -8337,6 +9668,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "An Obsidian folder"
+          }
+        }
+      }
+    },
+    "Una pizca de sal en lo dulce" : {
+      "comment" : "[biblioteca.cooking.6.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pinch of salt in sweets"
+          }
+        }
+      }
+    },
+    "Una pizca de sal en un postre baja el amargor y hace que lo dulce se sienta más claro." : {
+      "comment" : "[biblioteca.cooking.6.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pinch of salt in a dessert tones down bitterness and makes the sweetness come through clearer."
+          }
+        }
+      }
+    },
+    "Una pregunta difícil" : {
+      "comment" : "Auditoría P3: el planificador pregunta, no dictamina (D24). [planificador.shortcut.stack]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hard question"
           }
         }
       }
@@ -8524,6 +9888,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voice"
+          }
+        }
+      }
+    },
+    "Ward Cunningham comparó los atajos en el código con una deuda: ahorran tiempo hoy y cobran intereses en cada cambio futuro." : {
+      "comment" : "[biblioteca.software.4.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ward Cunningham compared shortcuts in code to a debt: they save time today and charge interest on every future change."
+          }
+        }
+      }
+    },
+    "William Jevons notó que las máquinas de vapor más eficientes no redujeron el consumo de carbón en Inglaterra: lo aumentaron." : {
+      "comment" : "[biblioteca.business.2.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "William Jevons noticed that more efficient steam engines didn't reduce coal use in England: they increased it."
           }
         }
       }
@@ -8732,6 +10118,28 @@
     "·" : {
       "shouldTranslate" : false
     },
+    "¿A quién le mostrarías esta idea primero, y qué le preguntarías?" : {
+      "comment" : "El servidor reconoce el atajo por este texto (detectPreset en planner.v1.ts). [planificador.shortcut.devil_msg]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who would you show this idea to first, and what would you ask them?"
+          }
+        }
+      }
+    },
+    "¿A quién se la mostrarías?" : {
+      "comment" : "Auditoría P3: reemplaza a \"Abogado del diablo\", que daba un veredicto (D24). [planificador.shortcut.devil]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who would you show it to?"
+          }
+        }
+      }
+    },
     "¿A qué hora te avisamos?" : {
       "comment" : "[onboarding.hour.title]",
       "localizations" : {
@@ -8809,6 +10217,17 @@
         }
       }
     },
+    "¿Cuál es la prueba más chica que puedo hacer esta semana para saber si esta idea funciona?" : {
+      "comment" : "El servidor reconoce el atajo por este texto (detectPreset en planner.v1.ts). [planificador.shortcut.backlog_msg]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's the smallest test I can run this week to know if this idea works?"
+          }
+        }
+      }
+    },
     "¿Da para muchas piezas?" : {
       "comment" : "[hoy.weekly.q_pieces]",
       "localizations" : {
@@ -8849,6 +10268,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Did you do anything with “%@”?"
+          }
+        }
+      }
+    },
+    "¿Mañana te aviso a esta hora?" : {
+      "comment" : "Después del primer reveal (auditoría G3). Habla el cuervo, en primera persona. [onboarding.push_ask.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Want a reminder at this time tomorrow?"
           }
         }
       }
@@ -8908,28 +10338,6 @@
         }
       }
     },
-    "¿Qué stack usarías para construir esto?" : {
-      "comment" : "[planificador.shortcut.stack_msg]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What stack would you use to build this?"
-          }
-        }
-      }
-    },
-    "¿Qué stack usarías?" : {
-      "comment" : "[planificador.shortcut.stack]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What stack would you use?"
-          }
-        }
-      }
-    },
     "¿Qué te frena?" : {
       "comment" : "[circuitos.stuck_title]",
       "localizations" : {
@@ -8981,6 +10389,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Should we let you know when it's ready?"
+          }
+        }
+      }
+    },
+    "¿Tenés algo entre manos?" : {
+      "comment" : "[onboarding.project.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Got something in the works?"
           }
         }
       }

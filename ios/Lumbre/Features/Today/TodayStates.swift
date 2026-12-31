@@ -184,6 +184,7 @@ extension TodayView {
                 Text("Guardá hallazgos de otros temas: Lumbre hace gancho entre mundos distintos.")
             }
         } actions: {
+            if fewConcepts { SeedLibraryShortcut() }
             Button("Capturar hallazgos") { appModel.presentCapture(entry: "earn_extra") }
                 .buttonStyle(.lumbre(.secondary))
         }

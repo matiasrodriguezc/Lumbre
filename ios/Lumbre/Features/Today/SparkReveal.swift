@@ -62,7 +62,7 @@ struct SparkHero: View {
                         try? await Task.sleep(for: .milliseconds(100))
                         onPlan(spark.id)
                     }
-                }) { dismissRevealWithoutSliding() }
+                }) { dismissRevealWithoutSliding(); PushAsk.shared.revealClosed() }
                     .presentationBackground(.clear)
             }
         }

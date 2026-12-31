@@ -36,16 +36,26 @@ struct HowItWorksCard: Identifiable {
             scene: .keep
         ),
     ]
+
+    /// Onboarding corto (auditoría G1, flag `short_onboarding`): todo en una tarjeta, con el cuervo tallando el gancho.
+    /// Las cuatro quedan en Perfil.
+    @MainActor static let short: [HowItWorksCard] = [
+        HowItWorksCard(
+            id: 0,
+            title: "Dos ramitas, un gancho",
+            text: "En Nueva Caledonia vive un cuervo que junta dos ramitas y, del nudo donde se cruzan, talla un gancho. Lumbre hace lo mismo con tus hallazgos: cada mañana junta dos de mundos distintos y te muestra la idea que sale del cruce.",
+            scene: .fork
+        ),
+    ]
 }
 
 /// Las tarjetas, una por página, con "Saltar" arriba y "Siguiente" o "Entendido" abajo.
 /// `onClose` recibe cuántas tarjetas vio y si la salteó.
 struct HowItWorksPager: View {
+    var cards = HowItWorksCard.all
     var onClose: (_ cardsSeen: Int, _ skipped: Bool) -> Void
     @State private var page = 0
     @State private var seen = 1
-
-    private let cards = HowItWorksCard.all
     private var isLast: Bool { page == cards.count - 1 }
 
     var body: some View {
@@ -70,6 +80,14 @@ struct HowItWorksPager: View {
             .tabViewStyle(.page(indexDisplayMode: .never))
             .onChange(of: page) { _, newValue in seen = max(seen, newValue + 1) }
 
+            if cards.count == 1 {
+                Text("La historia completa del cuervo queda en Perfil.")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.inkMuted)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, Space.s4)
+                    .padding(.bottom, Space.s4)
+            } else {
             HStack(spacing: Space.s2) {
                 ForEach(cards) { card in
                     // Plumas en vez de puntitos, como las listas de Hoy (paso 95l): la de la tarjeta actual, en tinta.
@@ -83,6 +101,7 @@ struct HowItWorksPager: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Tarjeta \(page + 1) de \(cards.count)"))
             .padding(.bottom, Space.s4)
+            }
 
             Button(isLast ? "Entendido" : "Siguiente") {
                 if isLast {
@@ -128,7 +147,7 @@ struct StoryStepView: View {
     @Environment(OnboardingModel.self) private var model
 
     var body: some View {
-        HowItWorksPager { seen, skipped in
+        HowItWorksPager(cards: model.isShort ? HowItWorksCard.short : HowItWorksCard.all) { seen, skipped in
             Analytics.track(.howItWorksClosed(context: "onboarding", cardsSeen: seen, skipped: skipped))
             model.complete(.story)
         }
