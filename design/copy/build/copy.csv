@@ -266,6 +266,10 @@ hoy.quiet.n_hooks,Hoy,%lld ganchos,%lld hooks,,,ambas,app,Pantallas más simples
 hoy.quiet.one_hook,Hoy,1 gancho,1 hook,,,ambas,app,Pantallas más simples (paso 95h).
 hoy.quiet.extra_one,Hoy,1 extra,1 extra,,,ambas,app,"Pantallas más simples (paso 95h): fila ""Otro gancho""."
 hoy.quiet.extra_many,Hoy,%lld extra,%lld extra,,,ambas,app,"Pantallas más simples (paso 95h): fila ""Otro gancho""."
+hoy.retry.title,Hoy,Probemos con otro,Let's try another,,,ambas,app,"Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."
+hoy.retry.first,Hoy,"Tu primer gancho no te sirvió. Te hacemos otro, sin gastar el del día.","Your first hook didn't work for you. We'll make another one, without using up today's.",,,ambas,app,"Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."
+hoy.retry.again,Hoy,"Este tampoco. Va uno más, también sin gastar el del día.","Not this one either. Here's one more, also without using up today's.",,,ambas,app,"Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."
+hoy.retry.button,Hoy,Hacé otro gancho,Make another hook,,,ambas,app,"Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."
 reveal.ready_extra,Reveal del gancho,Tu gancho extra está listo,Your extra hook is ready,,,ambas,app,También el aviso push si una extra se genera en segundo plano.
 reveal.about_to_connect,Reveal del gancho,Dos hallazgos tuyos de mundos distintos están por conectarse.,Two of your discoveries from different worlds are about to connect.,,,ambas,app,
 reveal.ignite,Reveal del gancho,Hacé gancho,Make the hook,,,ambas,app,Botón principal negro con el punto rosa.

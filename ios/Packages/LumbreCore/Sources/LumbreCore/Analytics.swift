@@ -430,6 +430,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Pantallas más simples (paso 95h): Hoy, Colección, Proyectos, Perfil y Capturar con la misma estructura y sin íconos
     /// del sistema, y la pluma y la ramita en las pestañas Perfil y Capturar.
     case quietScreens = "quiet_screens"
+    /// Segunda chance (paso 104): si el primer gancho no sirve, Hoy ofrece hasta 2 más sin gastar cupo.
+    case onboardingRetry = "onboarding_retry"
 
     public var defaultValue: Bool { true }
 

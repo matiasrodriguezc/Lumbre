@@ -11,7 +11,7 @@ import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
 import { Analytics } from "../_shared/analytics.ts";
 import { loadSpark, loadSparks } from "../_shared/data.ts";
 import { ApiError, describeError, handler, json } from "../_shared/http.ts";
-import { generateSpark } from "../_shared/sparks.ts";
+import { firstSparkRetriesLeft, generateSpark } from "../_shared/sparks.ts";
 import { admin, background, dbError, hasAIConsent, requireUser, rpc } from "../_shared/supabase.ts";
 
 interface Clock {
@@ -86,9 +86,10 @@ Deno.serve(handler("today", async (req) => {
   const dailyAvailable = spark && (spark.status === "pending" || spark.status === "revealed") ? 1 : 0;
   const extraRemaining = extra?.remaining ?? 0;
 
-  const [runway, countResult] = await Promise.all([
+  const [runway, countResult, firstRetries] = await Promise.all([
     rpc<number>(admin(), "spark_runway_days", { p_user: user.id }),
     admin().from("concepts").select("id", { count: "exact", head: true }).eq("user_id", user.id),
+    firstSparkRetriesLeft(user.id, { offered: true }),
   ]);
 
   await background(analytics.flush());
@@ -105,5 +106,7 @@ Deno.serve(handler("today", async (req) => {
     extras,
     runway_days: runway ?? 0,
     concept_count: countResult.count ?? 0,
+    // Segunda chance (paso 104): ganchos que se pueden pedir sin cupo porque el primero no sirvió.
+    first_retries: firstRetries,
   });
 }));

@@ -150,7 +150,7 @@ paths:
               type: object
               required: [mode]
               properties:
-                mode: { type: string, enum: [extra, pick] }
+                mode: { type: string, enum: [extra, pick, retry], description: "retry: segunda chance del primer gancho (paso 104), sin cupo" }
                 concept_ids:
                   type: array
                   minItems: 2
@@ -556,6 +556,7 @@ components:
           items: { $ref: '#/components/schemas/Spark' }
         runway_days: { type: integer, description: "Días de pares buenos que quedan; con menos de 7 la app pide capturar más" }
         concept_count: { type: integer }
+        first_retries: { type: integer, description: "Segunda chance (paso 104): ganchos sin cupo que se ofrecen si el más nuevo no sirve (0 a 2). Se piden con mode retry cuando el más nuevo queda descartado" }
 
     WeeklySummary:
       type: object

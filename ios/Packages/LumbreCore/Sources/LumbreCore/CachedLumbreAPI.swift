@@ -137,6 +137,7 @@ public struct CachedLumbreAPI: LumbreAPI {
     public func saveSpark(id: Spark.ID, projectID: Project.ID?) async throws { try await base.saveSpark(id: id, projectID: projectID) }
     public func sendFeedback(sparkID: Spark.ID, feedback: SparkFeedback) async throws { try await base.sendFeedback(sparkID: sparkID, feedback: feedback) }
     public func requestSpark(pick: (Concept.ID, Concept.ID)?) async throws -> Spark { try await base.requestSpark(pick: pick) }
+    public func requestFirstSparkRetry() async throws -> Spark { try await base.requestFirstSparkRetry() }
     public func spark(id: Spark.ID) async throws -> Spark { try await base.spark(id: id) }
     public func reportSpark(id: Spark.ID, reason: ReportReason, note: String?) async throws { try await base.reportSpark(id: id, reason: reason, note: note) }
     public func searchConcepts(_ query: String) async throws -> [Concept] { try await base.searchConcepts(query) }

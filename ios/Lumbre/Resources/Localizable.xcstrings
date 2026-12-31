@@ -3004,6 +3004,17 @@
         }
       }
     },
+    "Este tampoco. Va uno más, también sin gastar el del día." : {
+      "comment" : "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona. [hoy.retry.again]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not this one either. Here's one more, also without using up today's."
+          }
+        }
+      }
+    },
     "Esto no se puede deshacer" : {
       "comment" : "[perfil.delete.cant_undo]",
       "localizations" : {
@@ -3702,6 +3713,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Make the hook"
+          }
+        }
+      }
+    },
+    "Hacé otro gancho" : {
+      "comment" : "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona. [hoy.retry.button]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make another hook"
           }
         }
       }
@@ -6139,6 +6161,17 @@
         }
       }
     },
+    "Probemos con otro" : {
+      "comment" : "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona. [hoy.retry.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let's try another"
+          }
+        }
+      }
+    },
     "Probá con otras palabras o sacá el filtro de categoría." : {
       "comment" : "[red.no_results_filtered]",
       "localizations" : {
@@ -7793,6 +7826,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your take"
+          }
+        }
+      }
+    },
+    "Tu primer gancho no te sirvió. Te hacemos otro, sin gastar el del día." : {
+      "comment" : "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona. [hoy.retry.first]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first hook didn't work for you. We'll make another one, without using up today's."
           }
         }
       }

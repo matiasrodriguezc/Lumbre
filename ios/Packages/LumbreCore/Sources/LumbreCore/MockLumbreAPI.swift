@@ -11,11 +11,12 @@ public final class MockLumbreAPI: LumbreAPI {
     /// `runwayDays` pisa los días de pares buenos de Hoy (por ejemplo, 3 para ver el aviso de pocas combinaciones).
     /// `missedSparks` suma cuatro diarias de días anteriores sin abrir, para probar el repaso de "Volver sin culpa".
     /// `plannedIdeas` arranca con esa cantidad de ideas con plan, para ver el pedido de principios propios.
+    /// `firstSpark`: solo el gancho de hoy, sin anteriores, para ver la segunda chance del primer gancho (paso 104).
     public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false,
-                plannedIdeas: Int = 0, weekly: Bool = false) {
+                plannedIdeas: Int = 0, weekly: Bool = false, firstSpark: Bool = false) {
         self.latency = latency
         store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks, plannedIdeas: plannedIdeas,
-                          weekly: weekly)
+                          weekly: weekly, firstSpark: firstSpark)
     }
 
     // MARK: Sesión y perfil
@@ -113,6 +114,11 @@ public final class MockLumbreAPI: LumbreAPI {
     public func requestSpark(pick: (Concept.ID, Concept.ID)?) async throws -> Spark {
         try await Task.sleep(for: latency * 3)
         return try await store.extraSpark(pick: pick)
+    }
+
+    public func requestFirstSparkRetry() async throws -> Spark {
+        try await Task.sleep(for: latency * 3)
+        return try await store.retrySpark()
     }
 
     public func weeklySummary() async throws -> WeeklySummary? {
@@ -367,7 +373,8 @@ private actor MockStore {
         trialUsed += 1
     }
 
-    init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false, plannedIdeas: Int = 0, weekly: Bool = false) {
+    init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false, plannedIdeas: Int = 0, weekly: Bool = false,
+         firstSpark: Bool = false) {
         runwayOverride = runwayDays
         plannedIdeasBase = plannedIdeas
         weeklyEnabled = weekly
@@ -377,6 +384,7 @@ private actor MockStore {
         if onboarded && missedSparks { sparks += MockData.missedSparks }
         // El resumen necesita al menos 2 chispas guardadas en la semana.
         if onboarded && weekly { sparks.append(MockData.weeklySavedSpark) }
+        if onboarded && firstSpark { sparks = sparks.filter { $0.id == MockData.todaySpark.id } }
     }
 
     func reset(onboarded: Bool) {
@@ -492,7 +500,8 @@ private actor MockStore {
             extraRemaining: extraRemaining
         )
         let pairs = concepts.count * (concepts.count - 1) / 2
-        return TodayState(spark: daily, quota: quota, extras: extras, runwayDays: runwayOverride ?? max(0, pairs / 3 - sparks.count), conceptCount: concepts.count)
+        return TodayState(spark: daily, quota: quota, extras: extras, runwayDays: runwayOverride ?? max(0, pairs / 3 - sparks.count), conceptCount: concepts.count,
+                          firstRetries: TodayState.offeredRetries(statuses: sparks.sorted { $0.createdAt > $1.createdAt }.map(\.status)))
     }
 
     func recent() -> [Spark] {
@@ -523,6 +532,24 @@ private actor MockStore {
         guard let index = sparks.firstIndex(where: { $0.id == sparkID }) else { return }
         sparks[index].status = .discarded
         sparks[index].feedback = feedback
+    }
+
+    /// Como `mode: retry` de /spark: otro gancho sin cupo mientras el primero (y el reintento) estén descartados.
+    func retrySpark() throws -> Spark {
+        guard TodayState.firstRetries(statuses: sparks.map(\.status)) > 0 else { throw LumbreAPIError.quotaExceeded }
+        let used = Set(sparks.map { Set([$0.conceptA.id, $0.conceptB.id]) })
+        let candidates = concepts.flatMap { a in concepts.compactMap { b -> (Concept, Concept)? in
+            a.id.uuidString < b.id.uuidString && a.category != b.category && !a.isSparkRelative(of: b) && !used.contains([a.id, b.id]) ? (a, b) : nil
+        } }
+        guard let pair = candidates.randomElement() else { throw LumbreAPIError.notEnoughConcepts }
+        let spark = Spark(
+            conceptA: pair.0, conceptB: pair.1,
+            title: "\(pair.0.title) × \(pair.1.title)",
+            body: "¿Y si “\(pair.0.title.lowercased())” funcionara como “\(pair.1.title.lowercased())”? \(pair.1.thesis)",
+            mode: .extra, status: .pending, createdAt: .now
+        )
+        sparks.insert(spark, at: 0)
+        return spark
     }
 
     func extraSpark(pick: (Concept.ID, Concept.ID)?) throws -> Spark {

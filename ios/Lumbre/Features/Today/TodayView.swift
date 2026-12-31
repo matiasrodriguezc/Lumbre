@@ -24,6 +24,7 @@ struct TodayView: View {
     @State private var revealEntries: [Spark.ID: String] = [:]
     @State private var isRequestingExtra = false
     @State private var extraError: String?
+    /// Ganchos pedidos con la segunda chance (paso 104) en esta sesión.
     @State private var trackedEmptyReason: String?
     /// Temas puente (Pro, flag `bridge_topics`): solo cuando quedan pocos pares buenos.
     @State private var bridge: BridgeTopics?
@@ -73,7 +74,9 @@ struct TodayView: View {
     private func content(_ today: TodayState) -> some View {
         // Sin chispa del día (cuenta nueva o sin un buen par) no hubo nada que usar: el contador diría
         // "Usaste los ganchos de hoy". El estado vacío ya dice qué hacer.
-        if today.spark != nil || !today.extras.isEmpty {
+        // Con la segunda chance a la vista (paso 104) el contador no dice nada: el gancho nuevo no gasta cupo.
+        let offersRetry = FeatureFlag.onboardingRetry.isEnabled && today.firstRetries > 0 && hero(in: today)?.status == .discarded
+        if (today.spark != nil || !today.extras.isEmpty) && !offersRetry {
             if quiet {
                 quietMeter(today)
             } else {
@@ -82,7 +85,9 @@ struct TodayView: View {
         }
 
         if let hero = hero(in: today) {
-            if hero.status == .discarded {
+            if offersRetry {
+                retryState(retries: today.firstRetries)
+            } else if hero.status == .discarded {
                 usedState(hero, quota: today.quota)
             } else {
                 SparkHero(spark: hero, entry: revealEntries[hero.id] ?? "app", onPlan: { id in path.append(.planner(id, entry: "spark_detail")) },
@@ -481,6 +486,66 @@ struct TodayView: View {
         .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.border, lineWidth: 1))
     }
 
+    /// Segunda chance (paso 104): el primer gancho no sirvió y quedan reintentos sin cupo.
+    private func retryState(retries: Int) -> some View {
+        VStack(alignment: .leading, spacing: Space.s3) {
+            Text("Probemos con otro")
+                .font(.headline)
+                .foregroundStyle(Palette.ink)
+            Group {
+                if retries >= 2 {
+                    Text("Tu primer gancho no te sirvió. Te hacemos otro, sin gastar el del día.")
+                } else {
+                    Text("Este tampoco. Va uno más, también sin gastar el del día.")
+                }
+            }
+            .font(.callout)
+            .foregroundStyle(Palette.inkMuted)
+            .fixedSize(horizontal: false, vertical: true)
+            Button(action: requestRetry) {
+                HStack(spacing: Space.s2) {
+                    if isRequestingExtra {
+                        ProgressView().tint(Palette.onAccent)
+                    } else {
+                        HookGlyph().frame(width: 30).rotationEffect(.degrees(-30))
+                    }
+                    Text(isRequestingExtra ? "Haciendo gancho…" : "Hacé otro gancho")
+                }
+            }
+            .buttonStyle(.lumbre(.primary, fullWidth: true))
+            .disabled(isRequestingExtra)
+            if let extraError {
+                ActionNotice(text: "\(extraError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
+            }
+        }
+        .onAppear { trackEmpty("first_retry") }
+    }
+
+    private func requestRetry() {
+        guard !isRequestingExtra else { return }
+        guard AIConsent.isGranted else {
+            appModel.presentAIConsent()
+            return
+        }
+        isRequestingExtra = true
+        extraError = nil
+        Analytics.track(.sparkExtraRequested(mode: .extra, source: "first_retry"))
+        Task {
+            defer { isRequestingExtra = false }
+            do {
+                let spark = try await api.requestFirstSparkRetry()
+                if let today {
+                    self.today = TodayState(spark: today.spark, quota: today.quota, extras: [spark] + today.extras, runwayDays: today.runwayDays,
+                                            conceptCount: today.conceptCount, firstRetries: max(0, today.firstRetries - 1))
+                }
+                heroID = spark.id
+                appModel.dataChanged()
+            } catch {
+                extraError = error.localizedDescription
+            }
+        }
+    }
+
     private func usedState(_ spark: Spark, quota: SparkQuota) -> some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             Text("Ya usaste el gancho de hoy")
@@ -621,7 +686,10 @@ struct TodayView: View {
         guard let today else { return }
         let daily = today.spark?.id == spark.id ? spark : today.spark
         let extras = today.extras.map { $0.id == spark.id ? spark : $0 }
-        self.today = TodayState(spark: daily, quota: today.quota, extras: extras, runwayDays: today.runwayDays, conceptCount: today.conceptCount)
+        // Segunda chance (paso 104): si un gancho sirvió, se termina.
+        let firstRetries = spark.status == .saved ? 0 : today.firstRetries
+        self.today = TodayState(spark: daily, quota: today.quota, extras: extras, runwayDays: today.runwayDays, conceptCount: today.conceptCount,
+                                firstRetries: firstRetries)
     }
 
     /// Links profundos, pushes y el widget: `.today` vuelve a la raíz; `.spark(id)` abre esa chispa;

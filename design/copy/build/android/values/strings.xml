@@ -331,6 +331,14 @@
     <string name="hoy_quiet_extra_one">1 extra</string>
     <!-- Pantallas más simples (paso 95h): fila "Otro gancho". -->
     <string name="hoy_quiet_extra_many">%d extra</string>
+    <!-- Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona. -->
+    <string name="hoy_retry_title">Probemos con otro</string>
+    <!-- Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona. -->
+    <string name="hoy_retry_first">Tu primer gancho no te sirvió. Te hacemos otro, sin gastar el del día.</string>
+    <!-- Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona. -->
+    <string name="hoy_retry_again">Este tampoco. Va uno más, también sin gastar el del día.</string>
+    <!-- Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona. -->
+    <string name="hoy_retry_button">Hacé otro gancho</string>
     <!-- Reveal del gancho -->
     <!-- También el aviso push si una extra se genera en segundo plano. -->
     <string name="reveal_ready_extra">Tu gancho extra está listo</string>

@@ -279,6 +279,10 @@
     <string name="hoy_quiet_one_hook">1 hook</string>
     <string name="hoy_quiet_extra_one">1 extra</string>
     <string name="hoy_quiet_extra_many">%d extra</string>
+    <string name="hoy_retry_title">Let\'s try another</string>
+    <string name="hoy_retry_first">Your first hook didn\'t work for you. We\'ll make another one, without using up today\'s.</string>
+    <string name="hoy_retry_again">Not this one either. Here\'s one more, also without using up today\'s.</string>
+    <string name="hoy_retry_button">Make another hook</string>
     <!-- Reveal del gancho -->
     <string name="reveal_ready_extra">Your extra hook is ready</string>
     <string name="reveal_about_to_connect">Two of your discoveries from different worlds are about to connect.</string>

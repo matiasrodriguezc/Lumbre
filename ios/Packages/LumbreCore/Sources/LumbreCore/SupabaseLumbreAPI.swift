@@ -286,6 +286,14 @@ public struct SupabaseLumbreAPI: LumbreAPI {
         }
     }
 
+    public func requestFirstSparkRetry() async throws -> Spark {
+        let body = SparkRequestBody(mode: "retry", conceptIds: nil)
+        return try await perform {
+            let response: SparkEnvelopeDTO = try await functions.call("spark", body: body, timeout: 90)
+            return response.spark.model
+        }
+    }
+
     public func recentSparks() async throws -> [Spark] {
         try await perform {
             let data = try await client.from("sparks")

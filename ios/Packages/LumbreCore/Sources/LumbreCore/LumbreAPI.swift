@@ -48,6 +48,8 @@ public protocol LumbreAPI: Sendable {
     func sendFeedback(sparkID: Spark.ID, feedback: SparkFeedback) async throws
     /// Pide una chispa extra (cupo `spark_extra`). En Pro, `pick` combina dos conceptos elegidos.
     func requestSpark(pick: (Concept.ID, Concept.ID)?) async throws -> Spark
+    /// Segunda chance (paso 104): otro gancho sin cupo cuando el primero no sirvió. Sin reintentos: `quotaExceeded`.
+    func requestFirstSparkRetry() async throws -> Spark
     /// Temas puente de la semana (Pro, `POST /bridge-topics`): nil si no hay dos dominios fuertes y poco cruzados,
     /// si no es Pro o si no aceptó la IA. Pide a la IA una vez por semana como mucho; después devuelve la misma.
     func bridgeTopics() async throws -> BridgeTopics?

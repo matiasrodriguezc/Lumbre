@@ -147,8 +147,9 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `spark_saved` | S | `mode`, `entry` (lo manda la app en la llamada), `is_first`, `has_project` | El gancho pasa a guardado. **Evento de la métrica norte** |
 | `spark_feedback_given` | S | `mode`, `reason`: `obvious`, `too_far` (flag `too_far_reason`), `irrelevant`, `already_had`; `distance_percentile`, `uses_library_concept` | "No me sirve" con motivo |
 | `spark_swiped` | A | `mode`, `direction`: `save`, `dismiss`; `input`: `gesture`, `accessibility_action` | En el modal del reveal, suelta la tarjeta pasado el umbral o usa la acción de VoiceOver, antes de que se abra la acción (flag `reveal_swipe`, design/reveal §12). El resultado sigue en `spark_saved` y `spark_feedback_given` |
-| `spark_extra_requested` | A | `mode`, `source`: `earned`, `pro` | Pide un gancho más |
-| `spark_empty_state_shown` | A | `reason`: `used_today`, `no_candidates`, `few_concepts` | Hoy no tiene gancho para mostrar |
+| `spark_extra_requested` | A | `mode`, `source`: `earned`, `pro`, `first_retry` (flag `onboarding_retry`) | Pide un gancho más |
+| `first_spark_retry` | S | `retries_left`: 0 o 1 | Se hace un gancho de la segunda chance: el primero no sirvió y se pide otro sin cupo (paso 104) |
+| `spark_empty_state_shown` | A | `reason`: `used_today`, `no_candidates`, `few_concepts`, `first_retry` | Hoy no tiene gancho para mostrar. `first_retry`: ofrece la segunda chance |
 | `catch_up_shown` | A | `count`: 1 a 3 | Hoy muestra el repaso de diarias sin abrir (flag `return_no_guilt`) |
 | `catch_up_action` | A | `action`: `saved`, `skipped`, `opened`; `position`: desde 1 | En el repaso, guarda, deja pasar o abre el gancho entero |
 | `share_card_created` | A | `mode`, `format`: `story`, `feed` | Se genera la tarjeta para compartir (historias o publicaciones) |
@@ -241,6 +242,7 @@ Se arman en PostHog en el paso 44 y se validan con los primeros datos de TestFli
 5. **Captura:** `capture_opened` → `capture_submitted` → `concept_saved`, separado por `entry` y `source_type`. Incluye aceptación de categoría y borradores resueltos.
 6. **Ganchos y calidad:** feedback por motivo, por modo, por `distance_percentile` y según si usa un concepto de la biblioteca; apertura de push según la hora.
 7. **Pro:** `paywall_shown` por `trigger` → `purchase_started` → prueba iniciada → pago.
+   Segunda chance: `spark_feedback_given` del primer gancho → `spark_empty_state_shown` con `first_retry` → `first_spark_retry` → `spark_saved`, y D7 de quienes la usaron contra quienes no.
    Prueba del planificador en free: `planner_trial_started` → `planner_trial_ended` → `paywall_shown` con `trigger` `planner_trial_end` o `planner_trial` → `purchase_started`.
 8. **Beta (F4):** cohorte de TestFlight externo, D7 y porcentaje con al menos una idea guardada en la primera semana. Es la compuerta que decide si se hace Android.
 

@@ -462,6 +462,7 @@ private final class FlakyAPI: LumbreAPI {
     func saveSpark(id: Spark.ID, projectID: Project.ID?) async throws {}
     func sendFeedback(sparkID: Spark.ID, feedback: SparkFeedback) async throws {}
     func requestSpark(pick: (Concept.ID, Concept.ID)?) async throws -> Spark { try await check(); return try await mock.requestSpark(pick: pick) }
+    func requestFirstSparkRetry() async throws -> Spark { try await check(); return try await mock.requestFirstSparkRetry() }
     func recentSparks() async throws -> [Spark] { try await check(); return try await mock.recentSparks() }
     func spark(id: Spark.ID) async throws -> Spark { try await check(); return try await mock.spark(id: id) }
     func reportSpark(id: Spark.ID, reason: ReportReason, note: String?) async throws {}

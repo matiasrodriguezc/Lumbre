@@ -326,7 +326,11 @@
         {"id": "hoy.quiet.n_hooks", "es": "%lld ganchos", "en": "%lld hooks", "note": "Pantallas más simples (paso 95h)."},
         {"id": "hoy.quiet.one_hook", "es": "1 gancho", "en": "1 hook", "note": "Pantallas más simples (paso 95h)."},
         {"id": "hoy.quiet.extra_one", "es": "1 extra", "en": "1 extra", "note": "Pantallas más simples (paso 95h): fila \"Otro gancho\"."},
-        {"id": "hoy.quiet.extra_many", "es": "%lld extra", "en": "%lld extra", "note": "Pantallas más simples (paso 95h): fila \"Otro gancho\"."}
+        {"id": "hoy.quiet.extra_many", "es": "%lld extra", "en": "%lld extra", "note": "Pantallas más simples (paso 95h): fila \"Otro gancho\"."},
+        {"id": "hoy.retry.title", "es": "Probemos con otro", "en": "Let's try another", "note": "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."},
+        {"id": "hoy.retry.first", "es": "Tu primer gancho no te sirvió. Te hacemos otro, sin gastar el del día.", "en": "Your first hook didn't work for you. We'll make another one, without using up today's.", "note": "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."},
+        {"id": "hoy.retry.again", "es": "Este tampoco. Va uno más, también sin gastar el del día.", "en": "Not this one either. Here's one more, also without using up today's.", "note": "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."},
+        {"id": "hoy.retry.button", "es": "Hacé otro gancho", "en": "Make another hook", "note": "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."}
       ]
     },
     {

@@ -2,6 +2,7 @@
 // Lo usan Hoy (si falta el diario), el gancho extra y el batch nocturno con el proveedor local.
 
 import type { Analytics } from "./analytics.ts";
+import { FIRST_SPARK_RETRIES, offeredRetries, retriesLeft } from "./first-retry.ts";
 import { writeSpark } from "./ai/tasks.ts";
 import { conceptBriefs } from "./data.ts";
 import { admin, rpc } from "./supabase.ts";
@@ -84,6 +85,15 @@ export async function createSparkFromPair(
     });
   }
   return { id, pair };
+}
+
+/** Segunda chance (paso 104): cuántos ganchos se pueden pedir sin cupo porque el primero no sirvió. */
+export async function firstSparkRetriesLeft(userId: string, opts: { offered?: boolean } = {}): Promise<number> {
+  const { data, error } = await admin().from("sparks").select("status").eq("user_id", userId)
+    .order("created_at", { ascending: false }).limit(FIRST_SPARK_RETRIES + 2);
+  if (error) throw error;
+  const statuses = (data ?? []).map((r) => r.status as string);
+  return opts.offered ? offeredRetries(statuses) : retriesLeft(statuses);
 }
 
 /** Par + texto + guardado. Null si el usuario no tiene material para un gancho. */

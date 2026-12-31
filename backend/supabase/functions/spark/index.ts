@@ -1,5 +1,7 @@
-// POST /spark — gancho extra (chispa extra en el código) en tiempo real (contrato: { mode: extra | pick, concept_ids? }).
+// POST /spark — gancho extra (chispa extra en el código) en tiempo real (contrato: { mode: extra | pick | retry, concept_ids? }).
 //
+// - retry (paso 104, segunda chance): si el primer gancho no sirvió, otro sin gastar cupo, hasta 2. También para el
+//   invitado. Se guarda como extra. Sin reintentos disponibles: 409 quota_exceeded.
 // - Descuenta `spark_extra` (free: las ganadas; pro: hasta 10 por día). Invitado: 403 account_required.
 // - Sin consentimiento para la IA (profiles.ai_consent_at): 403 ai_consent_required, antes de cobrar.
 // - pick (solo Pro): combina los dos conceptos elegidos, que tienen que ser suyos y de dominios (o categorías) distintos.
@@ -10,7 +12,7 @@ import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
 import { Analytics } from "../_shared/analytics.ts";
 import { loadSpark } from "../_shared/data.ts";
 import { ApiError, describeError, handler, json, readJson } from "../_shared/http.ts";
-import { createSparkFromPair, type PickedPair, pickPair } from "../_shared/sparks.ts";
+import { createSparkFromPair, firstSparkRetriesLeft, type PickedPair, pickPair } from "../_shared/sparks.ts";
 import {
   admin,
   background,
@@ -47,12 +49,47 @@ async function pickedPair(userId: string, ids: string[]): Promise<PickedPair | {
   return { concept_lo: lo, concept_hi: hi, distance: null, distance_percentile: null, uses_library: false, candidates_count: 1 };
 }
 
+/** Segunda chance: sin cupo y sin plan; solo mientras todos los ganchos de la persona estén descartados. */
+async function retry(userId: string): Promise<Response> {
+  await requireAIConsent(userId);
+  if ((await firstSparkRetriesLeft(userId)) === 0) {
+    throw new ApiError("quota_exceeded");
+  }
+  const analytics = new Analytics();
+  try {
+    const pair = await pickPair(userId, "extra");
+    if (!pair) throw new ApiError("not_enough_concepts");
+    let created;
+    try {
+      created = await createSparkFromPair(userId, pair, "extra", analytics);
+    } catch (error) {
+      console.warn(
+        JSON.stringify({
+          fn: "spark",
+          level: "warn",
+          mode: "retry",
+          error: describeError(error),
+        }),
+      );
+      throw new ApiError("ai_unavailable");
+    }
+    if (!created.id) throw new ApiError("not_enough_concepts");
+    analytics.track("first_spark_retry", userId, {
+      retries_left: await firstSparkRetriesLeft(userId, { offered: true }),
+    });
+    return json({ spark: await loadSpark(admin(), created.id) });
+  } finally {
+    await background(analytics.flush());
+  }
+}
+
 Deno.serve(handler("spark", async (req) => {
   const user = await requireUser(req);
   await requireDeviceIntegrity(req, "spark", user.id);
   const body = await readJson<{ mode?: unknown; concept_ids?: unknown }>(req);
   const mode = body.mode;
-  if (mode !== "extra" && mode !== "pick") throw new ApiError("invalid_request");
+  if (mode !== "extra" && mode !== "pick" && mode !== "retry") throw new ApiError("invalid_request");
+  if (mode === "retry") return await retry(user.id);
   let ids: string[] = [];
   if (mode === "pick") {
     if (!Array.isArray(body.concept_ids) || body.concept_ids.length !== 2 ||

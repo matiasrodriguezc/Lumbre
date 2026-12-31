@@ -441,13 +441,30 @@ public struct TodayState: Hashable, Sendable {
     /// Días de pares buenos que quedan. Con menos de 7 se pide capturar más.
     public let runwayDays: Int
     public let conceptCount: Int
+    /// Segunda chance (paso 104): ganchos que se pueden pedir sin cupo porque el primero no sirvió (0 a 2).
+    public let firstRetries: Int
 
-    public init(spark: Spark?, quota: SparkQuota, extras: [Spark] = [], runwayDays: Int, conceptCount: Int) {
+    public init(spark: Spark?, quota: SparkQuota, extras: [Spark] = [], runwayDays: Int, conceptCount: Int, firstRetries: Int = 0) {
         self.spark = spark
         self.quota = quota
         self.extras = extras
         self.runwayDays = runwayDays
         self.conceptCount = conceptCount
+        self.firstRetries = firstRetries
+    }
+
+    /// Como `retriesLeft` del backend: vale mientras todos los ganchos estén descartados y sean 1 o 2.
+    public static func firstRetries(statuses: [SparkStatus]) -> Int {
+        guard (1...2).contains(statuses.count), statuses.allSatisfy({ $0 == .discarded }) else { return 0 }
+        return 3 - statuses.count
+    }
+
+    /// Como `offeredRetries` del backend: lo que Hoy ofrece si el gancho más nuevo no sirve. `statuses` va del más
+    /// nuevo al más viejo. La app lo muestra recién cuando el más nuevo queda descartado.
+    public static func offeredRetries(statuses: [SparkStatus]) -> Int {
+        guard (1...2).contains(statuses.count), let newest = statuses.first, newest != .saved,
+              statuses.dropFirst().allSatisfy({ $0 == .discarded }) else { return 0 }
+        return 3 - statuses.count
     }
 
     public var needsMoreConcepts: Bool { runwayDays < 7 }
