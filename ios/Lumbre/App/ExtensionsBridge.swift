@@ -18,6 +18,7 @@ struct ExtensionsBridge: ViewModifier {
     @AppStorage("theme") private var theme: ThemePreference = .light
     /// Solo Debug: la tarjeta para compartir que abre `-open share`.
     @State private var debugShareSpark: Spark?
+    @State private var debugDone = false
 
     func body(content: Content) -> some View {
         content
@@ -65,6 +66,7 @@ struct ExtensionsBridge: ViewModifier {
             }
             #if DEBUG
             .sheet(item: $debugShareSpark) { ShareCardSheet(spark: $0) }
+            .sheet(isPresented: $debugDone) { DoneShareSheet(sparkTitle: MockData.recentSparks[0].title) }
             #endif
     }
 
@@ -80,6 +82,7 @@ struct ExtensionsBridge: ViewModifier {
         case "draft": appModel.open(.concept(MockData.concepts[7].id))
         case "paywall": appModel.open(.paywall(trigger: "settings"))
         case "share": debugShareSpark = spark
+        case "done": debugDone = true
         case "consent": appModel.presentAIConsent()
         case "import": appModel.presentImport()
         case "pushask": PushAsk.shared.isPresented = true

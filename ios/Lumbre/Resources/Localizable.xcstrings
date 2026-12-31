@@ -1986,6 +1986,17 @@
         }
       }
     },
+    "Contáselo a alguien" : {
+      "comment" : "[compartir.done.button]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tell someone"
+          }
+        }
+      }
+    },
     "Convertí este gancho en un modelo de negocio." : {
       "comment" : "Mensaje que manda la lente; el formato lo pide el servidor. [planificador.lens.business_model_msg]",
       "localizations" : {
@@ -4631,6 +4642,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hemingway held that if writers know well what they leave out, readers feel those parts as if they had been written."
+          }
+        }
+      }
+    },
+    "Hice algo con esta idea:" : {
+      "comment" : "Tarjeta de ¡Picó! (auditoría G9), en primera persona: la manda quien la hizo. [compartir.done.made]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I did something with this idea:"
+          }
+        }
+      }
+    },
+    "Hice algo con una idea que me dio Lumbre. Hacé tu gancho: %@" : {
+      "comment" : "%@ es el link de la App Store. [compartir.done.message]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I did something with an idea Lumbre gave me. Make your hook: %@"
           }
         }
       }
@@ -10144,6 +10177,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Got a bite!"
+          }
+        }
+      }
+    },
+    "¡Picó! Hice algo con esta idea: %@" : {
+      "comment" : "Accesibilidad de la vista previa. %@ es el título del gancho. [compartir.done.a11y]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Got a bite! I did something with this idea: %@"
           }
         }
       }

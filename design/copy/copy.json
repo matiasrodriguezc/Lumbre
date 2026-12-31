@@ -1015,7 +1015,11 @@
         {"id": "compartir.local_failed", "es": "No pudimos guardarla en el teléfono. Probá de nuevo.", "en": "We couldn't save it on your phone. Try again."},
         {"id": "compartir.question", "es": "¿Qué harías vos con esto?", "en": "What would you do with this?"},
         {"id": "compartir.cta", "es": "Hacé tu gancho", "en": "Make your hook"},
-        {"id": "compartir.message", "es": "¿Qué harías vos con esto? Hacé tu gancho en Lumbre: %@", "en": "What would you do with this? Make your hook with Lumbre: %@", "note": "Texto que acompaña a la imagen al compartir. %@ es el link de la App Store."}
+        {"id": "compartir.message", "es": "¿Qué harías vos con esto? Hacé tu gancho en Lumbre: %@", "en": "What would you do with this? Make your hook with Lumbre: %@", "note": "Texto que acompaña a la imagen al compartir. %@ es el link de la App Store."},
+        {"id": "compartir.done.made", "es": "Hice algo con esta idea:", "en": "I did something with this idea:", "note": "Tarjeta de ¡Picó! (auditoría G9), en primera persona: la manda quien la hizo."},
+        {"id": "compartir.done.button", "es": "Contáselo a alguien", "en": "Tell someone"},
+        {"id": "compartir.done.a11y", "es": "¡Picó! Hice algo con esta idea: %@", "en": "Got a bite! I did something with this idea: %@", "note": "Accesibilidad de la vista previa. %@ es el título del gancho."},
+        {"id": "compartir.done.message", "es": "Hice algo con una idea que me dio Lumbre. Hacé tu gancho: %@", "en": "I did something with an idea Lumbre gave me. Make your hook: %@", "note": "%@ es el link de la App Store."}
       ]
     },
     {

@@ -219,6 +219,7 @@ struct FollowupCard: View {
                         .foregroundStyle(Palette.ink)
                 }
                 .accessibilityElement(children: .combine)
+                DoneShareButton(sparkTitle: followup.sparkTitle)
             }
             if let answered {
                 Text(answered == .notYet && followup.attempt == 1
