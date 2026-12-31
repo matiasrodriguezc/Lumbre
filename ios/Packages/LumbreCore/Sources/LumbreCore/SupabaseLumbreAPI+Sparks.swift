@@ -181,6 +181,11 @@ extension SupabaseLumbreAPI {
             if let name = update.categoryName {
                 try await client.rpc("move_concept", params: MoveConceptParams(p_concept: id, p_category: name)).execute()
             }
+            if let principle = update.principle {
+                // Auditoría P5: el principio se guarda en /concept, que recalcula el embedding en el momento.
+                let response: ConceptEnvelopeDTO = try await functions.call("concept", body: ConceptPrincipleBody(conceptId: id, principle: principle))
+                return response.concept.model
+            }
             return try await loadConcept(id)
         }
     }

@@ -382,6 +382,11 @@ actor MockStore {
         guard let index = concepts.firstIndex(where: { $0.id == conceptID }) else { throw LumbreAPIError.unexpected }
         if let title = update.title { concepts[index].title = title }
         if let thesis = update.thesis { concepts[index].thesis = thesis }
+        if let principle = update.principle {
+            let clean = ConceptUpdate.cleanPrinciple(principle)
+            guard (clean?.count ?? 0) <= ConceptUpdate.principleLimit else { throw LumbreAPIError.invalidThesis }
+            concepts[index].principle = clean
+        }
         if let name = update.categoryName { concepts[index].category = findOrCreateCategory(name).category }
         if update.confirm { concepts[index].status = .ready }
         return concepts[index]

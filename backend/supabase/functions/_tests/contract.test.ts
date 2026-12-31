@@ -21,7 +21,7 @@ const config = await Deno.readTextFile(new URL("supabase/config.toml", backendDi
 /** Funciones de la web pública (landing y demo): tienen su propio contrato informal en web/, no son de la app. */
 const WEB_FUNCTIONS = new Set(["waitlist", "demo-spark"]);
 /** Las que usan requireDeviceIntegrity (paso 40). */
-const ATTESTED = new Set(["capture", "today", "spark", "search", "planner", "bridge-topics", "weekly-summary"]);
+const ATTESTED = new Set(["capture", "today", "spark", "search", "planner", "bridge-topics", "weekly-summary", "concept"]);
 /** Errores que vienen de la base (RPCs con el JWT del usuario) y no aparecen como ApiError en el código. */
 const DB_ERRORS: Record<string, string[]> = {
   capture: ["quota_exceeded", "import_limit", "too_many_categories", "invalid_thesis", "invalid_category", "invalid_source"],

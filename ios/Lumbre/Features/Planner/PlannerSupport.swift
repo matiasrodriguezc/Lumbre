@@ -7,18 +7,18 @@ import SwiftUI
 extension PlannerPreset {
     var label: String {
         switch self {
-        case .backlog: String(localized: "Armá un backlog")
-        case .devilsAdvocate: String(localized: "Abogado del diablo")
-        case .stack: String(localized: "¿Qué stack usarías?")
+        case .smallestTest: String(localized: "La prueba más chica")
+        case .whoToAsk: String(localized: "¿A quién se la mostrarías?")
+        case .hardQuestion: String(localized: "Una pregunta difícil")
         }
     }
 
     /// Mensaje predefinido que manda el atajo.
     var prompt: String {
         switch self {
-        case .backlog: String(localized: "Armá un backlog de 5 tareas para arrancar con esta idea.")
-        case .devilsAdvocate: String(localized: "Hacé de abogado del diablo: ¿por qué podría fallar esta idea?")
-        case .stack: String(localized: "¿Qué stack usarías para construir esto?")
+        case .smallestTest: String(localized: "¿Cuál es la prueba más chica que puedo hacer esta semana para saber si esta idea funciona?")
+        case .whoToAsk: String(localized: "¿A quién le mostrarías esta idea primero, y qué le preguntarías?")
+        case .hardQuestion: String(localized: "Haceme la pregunta más difícil sobre esta idea, sin darme tu veredicto.")
         }
     }
 }

@@ -350,6 +350,42 @@ paths:
           description: Más de 60 pedidos por hora (`rate_limited`; provisorio, LUMBRE_WEEKLY_PER_HOUR)
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
 
+  /concept:
+    post:
+      summary: Corregir el principio de un hallazgo (auditoría P5) y recalcular su embedding
+      description: |
+        El principio es lo que el gancho usa para cruzar (el embedding sale de principio + tesis). Lo guarda con el JWT
+        del usuario (solo sus hallazgos; un id ajeno o inexistente da 404) y recalcula el embedding en el momento.
+        Vacío lo borra. Descuenta `concept_edit` (30 por día): sin cupo, 429 `quota_exceeded` y no guarda nada. Si el
+        embedding falla, el principio queda guardado, devuelve el cupo y `/process` lo recalcula (`embedded: false`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [concept_id, principle]
+              properties:
+                concept_id: { type: string, format: uuid }
+                principle: { type: string, maxLength: 600, description: Vacío borra el principio. }
+      responses:
+        '200':
+          description: El hallazgo actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [concept, embedded]
+                properties:
+                  concept: { $ref: '#/components/schemas/Concept' }
+                  embedded: { type: boolean, description: false si el embedding queda para /process }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429':
+          description: Sin cupo `concept_edit` del día (`quota_exceeded`)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
   /dev-plan:
     post:
       summary: Solo desarrollo local — cambia el plan del usuario sin pasar por la tienda

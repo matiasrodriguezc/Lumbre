@@ -216,6 +216,16 @@ struct TodayDTO: Codable, Sendable {
     }
 }
 
+/// Pedido y respuesta de `POST /concept` (auditoría P5).
+struct ConceptPrincipleBody: Encodable, Sendable {
+    let conceptId: UUID
+    let principle: String
+}
+
+struct ConceptEnvelopeDTO: Decodable, Sendable {
+    let concept: ConceptDTO
+}
+
 /// Respuesta de `POST /spark`.
 struct SparkEnvelopeDTO: Decodable, Sendable {
     let spark: SparkDTO

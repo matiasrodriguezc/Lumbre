@@ -243,12 +243,25 @@ public struct ConceptUpdate: Sendable, Equatable {
     public var categoryName: String?
     /// Confirma un borrador.
     public var confirm: Bool
+    /// Corrige el principio (auditoría P5, flag `editable_principle`): va por `POST /concept`, que recalcula el
+    /// embedding. Vacío lo borra.
+    public var principle: String?
 
-    public init(title: String? = nil, thesis: String? = nil, categoryName: String? = nil, confirm: Bool = false) {
+    /// Mismo tope que la tesis y que el principio que deja la conceptualización.
+    public static let principleLimit = 600
+
+    public init(title: String? = nil, thesis: String? = nil, categoryName: String? = nil, confirm: Bool = false, principle: String? = nil) {
         self.title = title
         self.thesis = thesis
         self.categoryName = categoryName
         self.confirm = confirm
+        self.principle = principle
+    }
+
+    /// El principio como lo guarda el servidor: espacios colapsados, sin bordes; nil si queda vacío.
+    public static func cleanPrinciple(_ text: String) -> String? {
+        let clean = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return clean.isEmpty ? nil : clean
     }
 }
 
@@ -700,9 +713,11 @@ extension PlannerMessage {
     public var displayText: String { role == .assistant ? PlannerRoom.split(content).text : content }
 }
 
-/// Atajos del planificador (plan.md §4: backlog, abogado del diablo, stack).
+/// Atajos del planificador. Desde la auditoría del 31/12/2026 (P3) sirven para cualquier campo, no solo software, y
+/// ninguno da un veredicto (D24): la prueba más chica, a quién mostrársela y una pregunta difícil. "Probarla en 3
+/// lugares" y "Presentarla" ya son lentes. El servidor reconoce el atajo por el texto (`detectPreset` en planner.v1).
 public enum PlannerPreset: String, Sendable, CaseIterable {
-    case backlog
-    case devilsAdvocate = "devils_advocate"
-    case stack
+    case smallestTest = "smallest_test"
+    case whoToAsk = "who_to_ask"
+    case hardQuestion = "hard_question"
 }

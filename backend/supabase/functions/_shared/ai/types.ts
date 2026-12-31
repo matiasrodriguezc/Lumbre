@@ -71,7 +71,8 @@ export type LocalTask =
   /** Resumen semanal (weekly.v1): los ganchos guardados de la semana y los principios de la persona. */
   | { kind: "weekly"; sparks: Array<{ id: string; title: string }>; principles: string[]; locale: "es" | "en" };
 
-export type PlannerPreset = "backlog" | "devils_advocate" | "stack";
+/** Los tres primeros son los atajos de la app desde la auditoría P3 (cualquier campo); los otros se reconocen si se escriben. */
+export type PlannerPreset = "smallest_test" | "who_to_ask" | "hard_question" | "backlog" | "devils_advocate" | "stack";
 
 /** Lentes del planificador: modelo de negocio, trama y post (prompts/planner.lenses.ts). */
 export type PlannerLens = "business_model" | "plot" | "post" | "three_places" | "pitch";

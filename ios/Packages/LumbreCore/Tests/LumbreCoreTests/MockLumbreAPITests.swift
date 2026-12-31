@@ -145,4 +145,15 @@ import Testing
         #expect(action.name == "catch_up_action")
         #expect(action.properties == ["action": .string("skipped"), "position": .int(2)])
     }
+
+    /// Auditoría P5: el principio se corrige; vacío lo borra y los espacios se colapsan como en /concept.
+    @Test func thePrincipleCanBeCorrected() async throws {
+        let api = MockLumbreAPI(latency: .zero)
+        let concept = try #require(try await api.concepts().first)
+        let fixed = try await api.updateConcept(id: concept.id, ConceptUpdate(principle: "  Lo escaso  se cuida más. "))
+        #expect(fixed.principle == "Lo escaso se cuida más.")
+        let cleared = try await api.updateConcept(id: concept.id, ConceptUpdate(principle: "  "))
+        #expect(cleared.principle == nil)
+        #expect(ConceptUpdate.cleanPrinciple("a\n b") == "a b")
+    }
 }

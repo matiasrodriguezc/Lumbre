@@ -366,6 +366,9 @@ export const PLAN_LIMITS: Array<{ plan: string; kind: string; period: string; ma
   { plan: "guest", kind: "first_retry", period: "total", max_count: 2 },
   { plan: "free", kind: "first_retry", period: "total", max_count: 2 },
   { plan: "pro", kind: "first_retry", period: "total", max_count: 2 },
+  { plan: "guest", kind: "concept_edit", period: "day", max_count: 30 },
+  { plan: "free", kind: "concept_edit", period: "day", max_count: 30 },
+  { plan: "pro", kind: "concept_edit", period: "day", max_count: 30 },
 ];
 
 function consume(db: FakeSupabase, userId: string, kind: string): boolean {

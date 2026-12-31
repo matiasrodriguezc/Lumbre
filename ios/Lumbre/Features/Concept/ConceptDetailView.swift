@@ -53,8 +53,14 @@ struct ConceptDetailView: View {
         }
         .sheet(isPresented: $isEditing) {
             if let concept {
-                ConceptEditSheet(concept: concept) { title, thesis in
-                    self.concept = try await api.updateConcept(id: conceptID, ConceptUpdate(title: title, thesis: thesis))
+                ConceptEditSheet(concept: concept) { title, thesis, principle in
+                    let textChanged = title != concept.title || thesis != concept.thesis
+                    if textChanged {
+                        self.concept = try await api.updateConcept(id: conceptID, ConceptUpdate(title: title, thesis: thesis))
+                    }
+                    if let principle {
+                        self.concept = try await api.updateConcept(id: conceptID, ConceptUpdate(principle: principle))
+                    }
                     appModel.dataChanged()
                 }
             }

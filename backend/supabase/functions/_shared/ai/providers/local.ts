@@ -4,7 +4,8 @@
 // - Destilación: título de las primeras palabras, tesis de la primera oración, principio con plantilla,
 //   confianza según el largo del texto (baja si no hay texto: no puede leer imágenes ni PDFs).
 // - Gancho (spark): "A × B" y 1–2 oraciones que cruzan los principios con plantillas elegidas por hash del par.
-// - Planificador: plantilla según el atajo (backlog, abogado del diablo, stack) o genérica, en streaming.
+// - Planificador: plantilla según el atajo (la prueba más chica, a quién mostrarla, una pregunta difícil; y backlog,
+//   abogado del diablo o stack si se escriben) o genérica, en streaming.
 //   Con el método de los tres cuartos, recorre Soñador, Realista y Crítico según el estado del hilo y cierra con la síntesis.
 //   Con una lente (modelo de negocio, trama, post, 3 lugares, presentarla), responde con su formato y la marca [[lens:…]].
 //   Con el método v3, sigue el flujo de planner.v3: núcleo (sin insight), versiones opuestas, "Tu opinión" y Crítico
@@ -109,6 +110,22 @@ export function localPlanner(task: Extract<CompletionRequest["local"], { kind: "
   const { spark, a, b, project, deep } = task;
   const where = project ? ` dentro de «${project}»` : "";
   switch (task.preset) {
+    case "smallest_test":
+      return [
+        `La prueba más chica para «${spark.title}»${where}:`,
+        `- Esta semana: mostrale lo de «${a.title}» con lo de «${b.title}» a tres personas, en lo que ya tengas a mano (un boceto, un mensaje, una charla).`,
+        `- Para seguir: que al menos una pida más sin que se lo ofrezcas.`,
+        `- Para soltarla: que nadie la entienda sin explicación.`,
+      ].join("\n");
+    case "who_to_ask":
+      return [
+        `A quién mostrarle «${spark.title}» primero:`,
+        `- A alguien que vive lo de «${a.title}» todos los días: ¿qué le cambiaría esto?`,
+        `- A alguien que sabe de «${b.title}»: ¿qué parte le suena forzada?`,
+        `- A alguien que no sabe nada de los dos: ¿lo entiende en una frase?`,
+      ].join("\n");
+    case "hard_question":
+      return `¿Qué tendría que ser cierto para que alguien deje lo que hace hoy por «${spark.title}», y cómo lo sabrías esta semana?`;
     case "backlog": {
       const items = [
         `Escribir en una frase qué problema resuelve «${spark.title}» y para quién.`,
@@ -122,7 +139,7 @@ export function localPlanner(task: Extract<CompletionRequest["local"], { kind: "
     }
     case "devils_advocate":
       return [
-        `Hago de abogado del diablo con «${spark.title}»:`,
+        `Tres preguntas difíciles para «${spark.title}», sin veredicto:`,
         `- ¿Por qué alguien cambiaría lo que hace hoy por esto? Si la respuesta es "porque es nuevo", no alcanza.`,
         `- «${a.title}» funciona en su contexto original por razones que quizás acá no están. ¿Cuáles se pierden?`,
         `- Lo de «${b.title}» puede sumar complejidad sin sumar valor. ¿Qué pasa si lo sacás?`,

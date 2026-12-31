@@ -11,9 +11,7 @@ extension PlannerView {
         ContentUnavailableView {
             Label { Text("El planificador es parte de Lumbre Pro") } icon: { BrandIcon(.feather) }
         } description: {
-            Text(true
-                 ? "Bajá cada idea a un plan con el método de los tres cuartos de Walt Disney: soñarla en grande, hacerla real y buscarle los agujeros."
-                 : "Bajá cada idea a un plan: un backlog para arrancar, un abogado del diablo y el stack que usarías.")
+            Text("Bajá cada idea a un plan con el método de los tres cuartos de Walt Disney: soñarla en grande, hacerla real y buscarle los agujeros.")
         } actions: {
             Button("Ver Lumbre Pro") { appModel.presentPaywall(trigger: "planner") }
                 .buttonStyle(.lumbre(.pro))

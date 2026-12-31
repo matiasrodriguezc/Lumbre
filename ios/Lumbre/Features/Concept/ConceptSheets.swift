@@ -5,20 +5,26 @@ import SwiftUI
 /// Editar título y tesis de un concepto.
 struct ConceptEditSheet: View {
     let concept: Concept
-    let onSave: (_ title: String, _ thesis: String) async throws -> Void
+    /// `principle` es nil si no cambió; vacío lo borra (auditoría P5).
+    let onSave: (_ title: String, _ thesis: String, _ principle: String?) async throws -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var title: String
     @State private var thesis: String
+    @State private var principle: String
     @State private var isSaving = false
     @State private var errorMessage: String?
 
-    init(concept: Concept, onSave: @escaping (_ title: String, _ thesis: String) async throws -> Void) {
+    init(concept: Concept, onSave: @escaping (_ title: String, _ thesis: String, _ principle: String?) async throws -> Void) {
         self.concept = concept
         self.onSave = onSave
         _title = State(initialValue: concept.title)
         _thesis = State(initialValue: concept.thesis)
+        _principle = State(initialValue: concept.principle ?? "")
     }
+
+    /// Auditoría P5: el principio es lo que el gancho usa para cruzar, así que se puede corregir.
+    private var editsPrinciple: Bool { FeatureFlag.editablePrinciple.isEnabled }
 
     var body: some View {
         NavigationStack {
@@ -31,7 +37,20 @@ struct ConceptEditSheet: View {
                             .font(.footnote)
                             .foregroundStyle(Palette.danger)
                     }
-                    if concept.principle != nil {
+                    if editsPrinciple {
+                        VStack(alignment: .leading, spacing: Space.s1) {
+                            field("Principio", text: $principle, lines: 2...6)
+                            Text("Es lo que Lumbre usa para cruzar este hallazgo con otros. Si se entendió mal, corregilo con tus palabras.")
+                                .font(.footnote)
+                                .foregroundStyle(Palette.inkMuted)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if principle.count > ConceptUpdate.principleLimit {
+                                Label("El principio puede tener hasta 600 caracteres.", systemImage: "exclamationmark.circle")
+                                    .font(.footnote)
+                                    .foregroundStyle(Palette.danger)
+                            }
+                        }
+                    } else if concept.principle != nil {
                         Text("El principio lo saca la conceptualización y no se edita.")
                             .font(.footnote)
                             .foregroundStyle(Palette.inkMuted)
@@ -70,9 +89,17 @@ struct ConceptEditSheet: View {
     private var cleanTitle: String { title.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var cleanThesis: String { thesis.trimmingCharacters(in: .whitespacesAndNewlines) }
 
+    /// El principio a mandar: nil si no cambió (o si no se edita); "" lo borra.
+    private var changedPrinciple: String? {
+        guard editsPrinciple else { return nil }
+        let clean = ConceptUpdate.cleanPrinciple(principle)
+        return clean == concept.principle ? nil : (clean ?? "")
+    }
+
     private var canSave: Bool {
         !cleanTitle.isEmpty && !cleanThesis.isEmpty && thesis.count <= CaptureForm.thesisLimit
-            && (cleanTitle != concept.title || cleanThesis != concept.thesis)
+            && principle.count <= ConceptUpdate.principleLimit
+            && (cleanTitle != concept.title || cleanThesis != concept.thesis || changedPrinciple != nil)
     }
 
     private func field(_ label: LocalizedStringKey, text: Binding<String>, lines: ClosedRange<Int>) -> some View {
@@ -87,7 +114,7 @@ struct ConceptEditSheet: View {
         isSaving = true
         Task {
             do {
-                try await onSave(cleanTitle, cleanThesis)
+                try await onSave(cleanTitle, cleanThesis, changedPrinciple)
                 dismiss()
             } catch {
                 errorMessage = error.localizedDescription
