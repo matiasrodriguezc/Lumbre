@@ -554,7 +554,12 @@ private struct AppToastView: View {
             case .twig: CrowKeepsTwig().frame(width: 22, height: 22)
             case .hookKept: CrowKeepsHook().frame(width: 40)
             case .hookStashed: HookStash().frame(width: 84)
-            case .twigDrop: TwigDrop().frame(width: 22, height: 22)
+            case .twigDrop:
+                // Como en la hoja de "No me sirve": la ramita en el suelo y el cuervo que baja la cabeza.
+                HStack(alignment: .bottom, spacing: -2) {
+                    Twig(isDim: true).frame(width: 18).rotationEffect(.degrees(62)).offset(y: 2)
+                    SadCrow().frame(height: 30)
+                }
             case .projectTool:
                 SteppedToolCut().frame(width: 40).rotationEffect(.degrees(-40)).frame(width: 34, height: 30)
             }

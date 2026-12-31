@@ -446,6 +446,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Paso 95m: la barra de pestañas es un bloque con Hoy, Colección, Proyectos y Perfil, y Capturar queda aparte, en
     /// su propio círculo a la derecha, con la pluma.
     case separateCapture = "separate_capture"
+    /// Paso 95n: antes de hacer gancho, Hoy y el widget no dicen qué dos hallazgos se van a unir; se ven en el reveal.
+    case hiddenPair = "hidden_pair"
 
     public var defaultValue: Bool { true }
 

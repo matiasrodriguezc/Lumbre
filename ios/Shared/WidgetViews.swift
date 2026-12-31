@@ -199,7 +199,9 @@ struct TodaySparkWidgetView: View {
 
     private var snapshot: LumbreShared.TodaySnapshot? {
         switch state {
-        case .spark(let snapshot), .pending(let snapshot): snapshot
+        case .spark(let snapshot): snapshot
+        // Sin adelantar el par antes de hacer gancho (paso 95n).
+        case .pending(let snapshot): FeatureFlag.hiddenPair.isEnabled ? nil : snapshot
         default: nil
         }
     }

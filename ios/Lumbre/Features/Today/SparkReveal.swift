@@ -83,7 +83,10 @@ struct SparkHero: View {
     /// y el botón negro con el punto rosa (el rosa siempre sobre negro).
     private var neuralStage: some View {
         VStack(spacing: Space.s4) {
-            SparkPairHeader(a: SparkSide(spark.conceptA), b: SparkSide(spark.conceptB))
+            // Sin adelantar el par (paso 95n): qué dos hallazgos se unen se ve recién en el reveal.
+            if !(crowWorld && FeatureFlag.hiddenPair.isEnabled) {
+                SparkPairHeader(a: SparkSide(spark.conceptA), b: SparkSide(spark.conceptB))
+            }
             // Mientras espera, los conos de crecimiento se tantean de lejos.
             Synapse(phase >= .collided ? .lit : phase >= .approaching ? .reaching : .apart, full: true, live: phase == .idle)
                 .frame(maxWidth: 320)

@@ -567,7 +567,7 @@ private struct FeedbackSheet: View {
 
 /// El cuervo triste de "No me sirve": al aparecer agacha la cabeza hacia la ramita que se le cayó y baja el párpado.
 /// Es un gesto nuestro, no una conducta del cuervo real. Sin rosa en el ojo. Con Reducir movimiento, ya agachado.
-private struct SadCrow: View {
+struct SadCrow: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var droop = 0.0
 
