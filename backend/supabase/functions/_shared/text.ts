@@ -70,3 +70,6 @@ export function fnv1a(input: string, seed = 0x811c9dc5): number {
 export function asPromptData(text: string): string {
   return text.replace(/</g, "‹").replace(/>/g, "›");
 }
+
+/** Un id con forma de UUID (los que llegan en el cuerpo de un pedido o en un webhook). */
+export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

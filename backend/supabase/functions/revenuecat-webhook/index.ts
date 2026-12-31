@@ -9,8 +9,8 @@
 
 import { errorResponse, handler, json, readJson } from "../_shared/http.ts";
 import { admin, dbError, timingSafeEqual } from "../_shared/supabase.ts";
+import { UUID } from "../_shared/text.ts";
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TO_PRO = new Set(["INITIAL_PURCHASE", "RENEWAL", "UNCANCELLATION", "PRODUCT_CHANGE"]);
 const ENTITLEMENT = "pro";
 

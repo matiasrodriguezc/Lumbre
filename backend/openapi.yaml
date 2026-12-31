@@ -120,7 +120,8 @@ paths:
         (`profiles.ai_consent_at` null) no lo genera: devuelve el que ya hubiera o null.
         Paso 99: con un proyecto en la mira, el diario va a ese proyecto. `aim` cambia la mira desde Hoy: `project_id`
         lo pone en la mira y `skip_today` elige "Libre por hoy". Si el diario sigue sin abrir y era para otra mira,
-        se rehace.
+        se rehace. Rehacerlo descuenta el cupo `aim_change` (3 por día, auditoría L1); sin cupo, la mira cambia igual
+        y el diario de hoy queda como está (`aim.limit_reached`). Si rehacerlo falla, el cupo se devuelve.
       requestBody:
         content:
           application/json:
@@ -163,7 +164,7 @@ paths:
               type: object
               required: [mode]
               properties:
-                mode: { type: string, enum: [extra, pick, retry, stuck], description: "retry: segunda chance del primer gancho (paso 104), sin cupo" }
+                mode: { type: string, enum: [extra, pick, retry, stuck], description: "retry: segunda chance del primer gancho (paso 104). No usa el cupo de extras: descuenta first_retry (2 en total, atómico); sin reintento disponible, 429 quota_exceeded" }
                 project_id: { type: string, format: uuid, description: "stuck: el proyecto (con problema)" }
                 reason: { type: string, enum: [start, none_fit, same, other], description: "stuck: qué lo frena" }
                 note: { type: string, maxLength: 140, description: "stuck con other: qué lo frena, en sus palabras" }
@@ -587,6 +588,13 @@ components:
         runway_days: { type: integer, description: "Días de pares buenos que quedan; con menos de 7 la app pide capturar más" }
         concept_count: { type: integer }
         first_retries: { type: integer, description: "Segunda chance (paso 104): ganchos sin cupo que se ofrecen si el más nuevo no sirve (0 a 2). Se piden con mode retry cuando el más nuevo queda descartado" }
+        aim:
+          type: object
+          description: "Solo si el pedido trajo aim (auditoría L1). regenerated: el diario sin abrir se rehízo para la mira nueva. limit_reached: ya se usaron los 3 cambios de hoy; la mira cambió pero el gancho de hoy sigue igual y la mira nueva rige desde mañana"
+          required: [regenerated, limit_reached]
+          properties:
+            regenerated: { type: boolean }
+            limit_reached: { type: boolean }
 
     WeeklySummary:
       type: object

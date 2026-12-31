@@ -1,7 +1,9 @@
 // POST /spark — gancho extra (chispa extra en el código) en tiempo real (contrato: { mode: extra | pick | retry, concept_ids? }).
 //
-// - retry (paso 104, segunda chance): si el primer gancho no sirvió, otro sin gastar cupo, hasta 2. También para el
-//   invitado. Se guarda como extra. Sin reintentos disponibles: 409 quota_exceeded.
+// - retry (paso 104, segunda chance): si el primer gancho no sirvió, otro sin gastar el cupo de extras, hasta 2. También
+//   para el invitado. Se guarda como extra. Pasa por consume_credit() con el cupo `first_retry` (2 en total), que toma
+//   claim_first_retry() en un solo paso: dos pedidos simultáneos no pasan los dos (auditoría L2). Si la IA falla o no
+//   hay par, devuelve el reintento. Sin reintentos disponibles: 429 quota_exceeded.
 // - Descuenta `spark_extra` (free: las ganadas; pro: hasta 10 por día). Invitado: 403 account_required.
 // - Sin consentimiento para la IA (profiles.ai_consent_at): 403 ai_consent_required, antes de cobrar.
 // - pick (solo Pro): combina los dos conceptos elegidos, que tienen que ser suyos y de dominios (o categorías) distintos.
@@ -30,7 +32,7 @@ import {
   requireUser,
   rpc,
 } from "../_shared/supabase.ts";
-import { fnv1a } from "../_shared/text.ts";
+import { fnv1a, UUID } from "../_shared/text.ts";
 
 // Consignas de "Estoy trabado" cuando no sabe por dónde empezar: la app tiene el texto de cada una en sus idiomas.
 export const STUCK_PROMPTS = ["ten_bad", "smallest_test", "explain_two_lines", "steal_one", "worst_version", "one_person"] as const;
@@ -39,7 +41,6 @@ type StuckReason = typeof STUCK_REASONS[number];
 // Cuánto se aleja la ramita lejana en "Estoy trabado".
 const STUCK_FAR_SHIFT = 0.15;
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function pickedPair(userId: string, ids: string[]): Promise<PickedPair | { existing: string }> {
   const { data, error } = await admin().from("concepts")
@@ -63,31 +64,35 @@ async function pickedPair(userId: string, ids: string[]): Promise<PickedPair | {
   return { concept_lo: lo, concept_hi: hi, distance: null, distance_percentile: null, uses_library: false, candidates_count: 1 };
 }
 
-/** Segunda chance: sin cupo y sin plan; solo mientras todos los ganchos de la persona estén descartados. */
+/**
+ * Segunda chance: sin plan y sin el cupo de extras, solo mientras todos los ganchos de la persona estén descartados.
+ * claim_first_retry() decide y descuenta `first_retry` en la base, atómico; cualquier falla después lo devuelve.
+ */
 async function retry(userId: string): Promise<Response> {
   await requireAIConsent(userId);
-  if ((await firstSparkRetriesLeft(userId)) === 0) {
+  if (!(await rpc<boolean>(admin(), "claim_first_retry", { p_user: userId }))) {
     throw new ApiError("quota_exceeded");
   }
   const analytics = new Analytics();
   try {
     const pair = await pickPair(userId, "extra");
-    if (!pair) throw new ApiError("not_enough_concepts");
+    if (!pair) {
+      await refundCredit(userId, "first_retry");
+      throw new ApiError("not_enough_concepts");
+    }
     let created;
     try {
       created = await createSparkFromPair(userId, pair, "extra", analytics);
     } catch (error) {
-      console.warn(
-        JSON.stringify({
-          fn: "spark",
-          level: "warn",
-          mode: "retry",
-          error: describeError(error),
-        }),
-      );
+      console.warn(JSON.stringify({ fn: "spark", level: "warn", mode: "retry", error: describeError(error) }));
+      await refundCredit(userId, "first_retry");
       throw new ApiError("ai_unavailable");
     }
-    if (!created.id) throw new ApiError("not_enough_concepts");
+    if (!created.id) {
+      // Otra llamada usó el mismo par en el mismo instante.
+      await refundCredit(userId, "first_retry");
+      throw new ApiError("not_enough_concepts");
+    }
     analytics.track("first_spark_retry", userId, {
       retries_left: await firstSparkRetriesLeft(userId, { offered: true }),
     });

@@ -7,14 +7,19 @@
 // - Cupo: el diario cuenta como disponible mientras está pending o revealed, más las extra que quedan.
 // - Proyectos en la mira (paso 99): con { aim: { project_id } } pone ese proyecto en la mira y con { aim: { skip_today: true } }
 //   elige "Libre por hoy". Si el diario de hoy sigue sin abrir y era para otro proyecto (o para ninguno), se rehace.
+//   Rehacerlo llama a la IA: pasa por consume_credit() con el cupo `aim_change` (3 por día, auditoría L1). Sin cupo, la
+//   mira cambia igual y el diario de hoy queda como está; la mira nueva rige desde mañana. La respuesta trae
+//   aim: { regenerated, limit_reached } para que la app lo diga. Si rehacerlo falla, el cupo se devuelve.
 // - refills_at: la próxima hora del gancho en su zona (la de mañana si la de hoy ya salió). concepts_until_extra: lo que falta hoy para ganar una extra (free).
 
 import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
 import { Analytics } from "../_shared/analytics.ts";
 import { loadSpark, loadSparks } from "../_shared/data.ts";
 import { ApiError, describeError, handler, json, readJson } from "../_shared/http.ts";
+import { configValue } from "../_web/abuse.ts";
 import { firstSparkRetriesLeft, generateSpark } from "../_shared/sparks.ts";
-import { admin, background, dbError, hasAIConsent, requireUser, rpc } from "../_shared/supabase.ts";
+import { admin, background, consumeCredit, dbError, hasAIConsent, refundCredit, requireUser, rpc } from "../_shared/supabase.ts";
+import { UUID } from "../_shared/text.ts";
 
 interface Clock {
   local_date: string;
@@ -35,7 +40,6 @@ interface Credit {
   remaining: number;
 }
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TODAY_PER_HOUR = Number(Deno.env.get("LUMBRE_TODAY_PER_HOUR") ?? 300);
 
 Deno.serve(handler("today", async (req) => {
@@ -54,6 +58,9 @@ Deno.serve(handler("today", async (req) => {
 
   // Cambio de mira desde Hoy (paso 99).
   const { aim } = await readJson<{ aim?: { project_id?: unknown; skip_today?: unknown } }>(req);
+  // Solo con aim en el pedido: si el diario se rehízo y si no se pudo por el cupo del día.
+  let aimResult: { regenerated: boolean; limit_reached: boolean } | null = null;
+  let aimCharged = false;
   if (aim) {
     let target: string | null;
     if (aim.skip_today === true) {
@@ -68,11 +75,20 @@ Deno.serve(handler("today", async (req) => {
     } else {
       throw new ApiError("invalid_request");
     }
-    // El diario sin abrir se rehace para la mira nueva: todavía no lo vio, así que no pierde nada.
+    aimResult = { regenerated: false, limit_reached: false };
+    // El diario sin abrir se rehace para la mira nueva: todavía no lo vio, así que no pierde nada. Solo si el
+    // proyecto en la mira está prendido en el servidor y hay consentimiento (sin él no se podría volver a generar).
     const { data: unopened } = await admin().from("sparks").select("id,aimed_project_id")
       .eq("user_id", user.id).eq("mode", "daily").eq("scheduled_for", clock.local_date).eq("status", "pending").maybeSingle();
-    if (unopened && (unopened.aimed_project_id ?? null) !== target) {
-      await admin().from("sparks").delete().eq("id", unopened.id);
+    const stale = unopened && (unopened.aimed_project_id ?? null) !== target;
+    if (stale && (await configValue<boolean>("project_aim_enabled", true)) === true && await hasAIConsent(user.id)) {
+      if (await consumeCredit(user.id, "aim_change")) {
+        aimCharged = true;
+        await admin().from("sparks").delete().eq("id", unopened.id);
+      } else {
+        aimResult.limit_reached = true;
+        analytics.track("quota_reached", user.id, { kind: "aim_change", plan: clock.plan });
+      }
     }
   }
 
@@ -83,11 +99,14 @@ Deno.serve(handler("today", async (req) => {
       const created = await generateSpark(user.id, "daily", analytics, { scheduledFor: clock.local_date });
       // Si otra llamada la creó a la vez, se usa esa.
       spark = created?.id ? await loadSpark(admin(), created.id) : await findDaily();
+      if (aimCharged && aimResult && created?.id) aimResult.regenerated = true;
     } catch (error) {
       console.error(JSON.stringify({ fn: "today", level: "error", generate: "failed", error: describeError(error) }));
       spark = await findDaily();
     }
   }
+  // El cupo del cambio de mira solo se gasta si el diario se rehízo de verdad.
+  if (aimCharged && !aimResult?.regenerated) await refundCredit(user.id, "aim_change");
 
   // Extras y elegidas de hoy (día local), de la más nueva a la más vieja.
   const extras = await loadSparks(admin(), (q) =>
@@ -135,5 +154,7 @@ Deno.serve(handler("today", async (req) => {
     concept_count: countResult.count ?? 0,
     // Segunda chance (paso 104): ganchos que se pueden pedir sin cupo porque el primero no sirvió.
     first_retries: firstRetries,
+    // Auditoría L1: solo cuando el pedido trae aim.
+    ...(aimResult ? { aim: aimResult } : {}),
   });
 }));
