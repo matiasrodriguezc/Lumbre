@@ -197,6 +197,25 @@ def crow_parts():
     return head.difference(Point(CROW_EYE).buffer(CROW_EYE_R, 16)), rest
 
 
+def _finger(a, b, w0, w1, n=14):
+    """Pluma primaria: discos a lo largo del segmento, de radio w0 a w1."""
+    return unary_union([Point(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t).buffer(w0 + (w1 - w0) * t, 16)
+                        for t in [i / (n - 1) for i in range(n)]])
+
+
+def crow_wing():
+    """El ala levantada, en coordenadas del cuervo, con el hombro en WING_SHOULDER: ancha, con las primarias
+    unidas casi hasta la punta y separadas al final, como las de los córvidos. Es el logo Pro y el vuelo."""
+    arm = Polygon([(56, 58), (58, 44), (64, 32), (74, 22), (84, 16), (92, 20), (96, 34), (90, 46), (80, 54), (68, 61)])
+    base = [(80, 22), (84, 26), (88, 30), (90, 35), (90, 40)]
+    tips = [(100, -4), (112, -8), (121, 0), (125, 12), (122, 24)]
+    secs = Polygon([(70, 60), (86, 50), (96, 42), (112, 34), (108, 42), (96, 52), (82, 60)])
+    return organic([arm, secs] + [_finger(a, b, 6.0, 3.0) for a, b in zip(base, tips)], 1.2, 0.05)
+
+
+WING_SHOULDER = (64, 56)
+
+
 def crow_head(awake=True):
     """Cabeza y pico, para el contador de Hoy: el ojo calado si está despierto, una ranura si duerme."""
     h = organic([crow_solid().intersection(Polygon([(0, 0), (74, 0), (74, 60), (0, 60)]))], 0.6, 0.1)

@@ -21,10 +21,8 @@ head, body = G.crow_parts()
 EYE, EYE_R, NECK = G.CROW_EYE, G.CROW_EYE_R, G.NECK
 stem, other, hook = G.fork_parts()
 tool = unary_union([stem, hook])
-WING = Polygon([(60, 54), (64, 40), (74, 26), (90, 12), (108, 4), (120, 4), (116, 12), (124, 14), (118, 22),
-                (126, 26), (116, 32), (122, 38), (108, 42), (112, 48), (96, 54), (86, 62)])
-wing = G.organic([WING], 1.2, 0.05)
-SHOULDER = (66, 56)
+wing = G.crow_wing()
+SHOULDER = G.WING_SHOULDER
 
 
 def feather():
@@ -210,7 +208,7 @@ GROUPS = [
         ("pro", "Ya sos Pro", "El cuervo estira el ala una vez y queda así: es el logo Pro. Se le suelta una pluma, que cae hamacándose, y después parpadea.", "700 ms + 1,2 s la pluma", "Éxito, con el ala abierta", None),
     ]),
     ("Onboarding y sistema", [
-        ("splash", "Splash", "El cuervo llega volando en arco, aletea, pliega el ala al posarse en la rama y ladea la cabeza.", "1,2 s", "Ninguno", None),
+        ("splash", "Splash", "El cuervo llega volando desde la derecha, aletea, abre el ala para frenar, la pliega al posarse en la rama y ladea la cabeza.", "1,2 s", "Ninguno", None),
         ("interests", "Elegir intereses", "Cada interés que elegís suma una ramita a la pila.", "250 ms por ramita", "Selección", None),
         ("hour", "Elegir la hora", "El contador dormido se despierta a la hora que elegiste.", "400 ms", "Ninguno", None),
         ("error", "Error de carga", "Las ramitas partidas y el cuervo que las mira.", "600 ms", "Ninguno", None),
@@ -270,7 +268,8 @@ svg g,svg circle,svg svg{transform-box:view-box}
 .blink{animation:blink 3.2s infinite}@keyframes blink{0%,30%,40%,100%{transform:none}35%{transform:scaleY(.12)}}
 .blink-late{animation:blink2 3.2s infinite}@keyframes blink2{0%,55%,63%,100%{transform:none}59%{transform:scaleY(.12)}}
 .wing-open{animation:wing 3.2s cubic-bezier(.2,.9,.3,1.1) infinite}
-@keyframes wing{0%,8%{transform:rotate(62deg) scale(.6);opacity:0}12%{opacity:1}35%,92%{transform:none;opacity:1}100%{transform:rotate(62deg) scale(.6);opacity:0}}
+@keyframes wing{0%,8%{transform:rotate(58deg) scale(.35);opacity:0}11%{transform:rotate(52deg) scale(.4);opacity:1}
+24%{transform:rotate(-5deg) scale(1.04)}30%{transform:rotate(2deg) scale(.99)}35%,92%{transform:none;opacity:1}100%{transform:rotate(58deg) scale(.35);opacity:0}}
 .pile{opacity:0;animation:pile 3.2s infinite}.p1{animation-delay:.25s}.p2{animation-delay:.5s}.p3{animation-delay:.75s}
 @keyframes pile{0%{opacity:0;transform:translateY(-30px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}
 .join-l{animation:jl 3.2s cubic-bezier(.3,.7,.2,1) infinite}.join-r{animation:jr 3.2s cubic-bezier(.3,.7,.2,1) infinite}
@@ -279,12 +278,12 @@ svg g,svg circle,svg svg{transform-box:view-box}
 .tb1{animation:tb 3.2s infinite}.tb2{animation:tb 3.2s .4s infinite}.tb3{animation:tb 3.2s .8s infinite}
 @keyframes tb{0%,100%{transform:none}6%{transform:scale(.86)}14%{transform:scale(1.06)}20%{transform:none}}
 .fly-in{animation:fly 3.2s cubic-bezier(.3,.6,.3,1) infinite}
-@keyframes fly{0%{transform:translate(-150px,-64px) rotate(-16deg);opacity:0}4%{opacity:1}
-14%{transform:translate(-100px,-52px) rotate(-12deg)}24%{transform:translate(-50px,-30px) rotate(-6deg)}
-33%{transform:translate(-8px,-6px) rotate(3deg)}37%{transform:translate(0,0) scaleY(.95)}41%,100%{transform:none;opacity:1}}
+@keyframes fly{0%{transform:translate(180px,-24px) rotate(-8deg);opacity:0}4%{opacity:1}
+14%{transform:translate(120px,-26px) rotate(-6deg)}24%{transform:translate(60px,-20px) rotate(-6deg)}
+31%{transform:translate(16px,-8px) rotate(5deg)}35%{transform:translate(0,-2px) rotate(3deg)}38%{transform:translate(0,0) scaleY(.95)}42%,100%{transform:none;opacity:1}}
 .flap{animation:flap 3.2s infinite}
-@keyframes flap{0%{transform:none}4%{transform:rotate(48deg)}8%{transform:none}12%{transform:rotate(48deg)}16%{transform:none}
-20%{transform:rotate(48deg)}24%{transform:none}29%{transform:rotate(30deg)}36%,100%{transform:rotate(62deg) scale(.6);opacity:0}}
+@keyframes flap{0%{transform:none}4%{transform:scaleY(.22)}8%{transform:none}12%{transform:scaleY(.22)}16%{transform:none}
+20%{transform:scaleY(.22)}24%{transform:none}31%{transform:rotate(-6deg) scale(1.03)}36%{transform:rotate(30deg) scale(.6);opacity:1}40%,100%{transform:rotate(58deg) scale(.35);opacity:0}}
 .tilt-last{animation:tilt3 3.2s infinite}@keyframes tilt3{0%,50%{transform:none}62%{transform:rotate(-11deg)}76%,100%{transform:none}}
 .fall{opacity:0;animation:fall 3.2s ease-in-out infinite}
 @keyframes fall{0%,30%{opacity:0;transform:none}34%{opacity:1}48%{transform:translate(-28px,60px) rotate(-30deg)}

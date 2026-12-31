@@ -43,8 +43,7 @@ st = translate(rotate(st, -40, origin=(0, 0)), 28, 38)
 stepped = unary_union([crow_g, st])
 
 # E. Alas abiertas: sin herramienta, el cuervo se estira. Alas anchas, de ave de bosque (Kenward et al. 2004).
-wing = Polygon([(60, 54), (64, 40), (74, 26), (90, 12), (108, 4), (120, 4), (116, 12), (124, 14), (118, 22),
-                (126, 26), (116, 32), (122, 38), (108, 42), (112, 48), (96, 54), (86, 62)])
+wing = G.crow_wing()  # la misma ala del catálogo de movimiento
 wings = G.organic([crow_g.union(Point(eye).buffer(G.CROW_EYE_R + .1, 16)), wing], 1.2, 0.05)
 wings = wings.difference(Point(eye).buffer(G.CROW_EYE_R, 16))
 
