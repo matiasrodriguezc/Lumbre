@@ -118,7 +118,8 @@ struct TodayView: View {
                     needsMoreNotice(showsCapture: !earnsExtras(today.quota))
                     bridgeCard
                 }
-                if FeatureFlag.extraSparks.isEnabled {
+                // En "Probemos con otro" el botón ya pide otro gancho: la fila de extras repetiría lo mismo.
+                if FeatureFlag.extraSparks.isEnabled && !offersRetry {
                     if quiet {
                         quietExtra(today.quota)
                     } else {
