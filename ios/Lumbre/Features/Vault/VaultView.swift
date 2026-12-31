@@ -43,7 +43,8 @@ struct VaultView: View {
             content
                 .neuralBackground()
                 .navigationTitle("Colección")
-                .searchable(text: $query, prompt: "Buscar ideas, no palabras")
+                // Como siempre en iOS: debajo del título, oculto hasta que se baja la lista (no fijo abajo).
+                .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Buscar ideas, no palabras")
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Menu {
