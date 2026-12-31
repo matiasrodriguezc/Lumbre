@@ -1,23 +1,55 @@
 #!/usr/bin/env bash
 # Copia a web/ lo que sale del design system, para que el sitio se publique solo (sin depender de ../design).
-# Correr desde la raíz del repo después de cambiar tokens, logos o la red: web/scripts/sync-assets.sh
+# Correr desde la raíz del repo después de cambiar tokens, logos o el mundo del cuervo: web/scripts/sync-assets.sh
+# Requiere Pillow (ícono de Apple y og.png) y fonttools (Fraunces recortada).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 web="$root/web"
 sys="$root/design/system"
 
 { echo "/* Copia de design/system/tokens.css (generado desde tokens.json). Para actualizarla: web/scripts/sync-assets.sh */"; cat "$sys/tokens.css"; } > "$web/assets/tokens.css"
-cp "$sys/logo/lumbre-mark.svg" "$sys/logo/lumbre-wordmark.svg" "$sys/identidad/estado-sin-chispa.svg" "$web/assets/img/"
+cp "$sys/logo/lumbre-mark.svg" "$sys/logo/lumbre-wordmark.svg" "$web/assets/img/"
 cp "$sys/logo/lumbre-app-icon.svg" "$web/favicon.svg"
 
+# Las piezas del cuervo salen de identidad.html, que arma design/system/identidad/generar.py con las mismas formas
+# que dibuja la app. Se escriben con el <style> de los roles (n-active, n-spark…) adentro, para usarlas en <img>.
 python3 - "$sys" "$web" <<'PY'
 import re, sys
+sys_dir, web = sys.argv[1], sys.argv[2]
+html = open(f"{sys_dir}/identidad.html", encoding="utf-8").read()
+style = ("<style>.n-dormant{fill:var(--surface-alt,#D5D5D0)}.n-link{fill:var(--border,#C6C6C0)}"
+         ".n-active{fill:var(--ink,#0E0E10)}.n-spark{fill:var(--spark,#FF3EA5)}</style>")
+
+def before(marker):
+    """El SVG que está justo antes de un texto de la página (la figura de una tarjeta va antes de su título)."""
+    i = html.index(marker)
+    start = html.rindex("<svg", 0, i)
+    return html[start:html.index("</svg>", start) + len("</svg>")]
+
+def inner(svg):
+    return svg[svg.index(">") + 1:svg.rindex("</svg>")]
+
+def write(name, w, h, body):
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{style}{body}</svg>'
+    open(f"{web}/assets/img/{name}", "w", encoding="utf-8").write(svg + "\n")
+
+crow = inner(before("<h3>El cuervo</h3>"))                                   # 120 × 112, el ojo en rosa
+hook = re.sub(r'<circle class="n-spark"[^>]*/>', "", inner(before("<h3>Hecho</h3>")))  # 240 × 80, sin el nudo rosa
+# El hero: el gancho tallado y el cuervo que lo mira. Un solo rosa, el ojo.
+write("cuervo-gancho.svg", 340, 132, f'<g transform="translate(0,46)">{hook}</g><g transform="translate(200,2) scale(1.15)">{crow}</g>')
+# Solo el gancho (lo usa og.py).
+write("gancho.svg", 240, 80, hook)
+# Junto al wordmark el cuervo va con el ojo calado, para que el punto sea el único rosa (design/system/README.md, Logo).
+mark = open(f"{sys_dir}/logo/lumbre-mark.svg", encoding="utf-8").read()
+open(f"{web}/assets/img/lumbre-mark-calado.svg", "w", encoding="utf-8").write(re.sub(r'<circle fill="#FF3EA5"[^>]*/>', "", mark))
+# Estados vacíos (404 y la fila sin lugar): el cuervo solo en el suelo, ladeando la cabeza.
+write("estado-vacio.svg", 240, 150, inner(before("<h3>Colección vacía</h3>")))
+PY
+
+python3 - "$sys" "$web" <<'PY'
+import sys
 from PIL import Image
 sys_dir, web = sys.argv[1], sys.argv[2]
-# La red del hero: toda dormida (el gancho de la página es el de la demo).
-s = open(f"{sys_dir}/identidad/red-horizontal.svg").read()
-s = re.sub(r'<path class="n-spark"[^>]*/>', "", s).replace('class="n-active"', 'class="n-dormant"')
-open(f"{web}/assets/img/red-dormida.svg", "w").write(s)
 icon = Image.open(f"{sys_dir}/logo/exportes/ios/AppIcon-light.png").convert("RGB")
 icon.resize((180, 180), Image.LANCZOS).save(f"{web}/apple-touch-icon.png", optimize=True)
 PY

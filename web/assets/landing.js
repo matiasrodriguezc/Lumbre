@@ -1,4 +1,4 @@
-// Landing: alta en la fila y demo del gancho con el reveal de la sinapsis.
+// Landing: alta en la fila y demo del gancho con el reveal de la horquilla.
 
 import { api, busy, campaign, captureCampaign, copyText, elapsedMs, errorText, loadFlags, locale, setStatus, store, t } from "./lumbre.js";
 
@@ -132,7 +132,7 @@ if (demo) {
 }
 
 // ---------------------------------------------------------------
-// Reveal: modal a pantalla completa, sinapsis de 900 ms
+// Reveal: modal a pantalla completa, la horquilla en 900 ms
 // ---------------------------------------------------------------
 function openReveal(data, returnFocus) {
   const template = document.getElementById("reveal-template");

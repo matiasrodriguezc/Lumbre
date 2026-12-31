@@ -25,7 +25,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 var(--space-4); }
 [hidden] { display: none !important; }
 
-/* Roles de la ilustración neuronal (las SVG en línea pintan por clase) */
+/* Roles de la ilustración del cuervo (las SVG en línea pintan por clase) */
 .n-dormant { fill: var(--surface-alt); } .n-link { fill: var(--border); } .n-active { fill: var(--ink); }
 .n-impulse { fill: var(--info-text); } .n-spark { fill: var(--spark); }
 .n-trace { fill: none; stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
@@ -72,12 +72,15 @@ h3 { font: 600 17px/22px var(--font-text); margin: 0 0 var(--space-1); }
 .btn:active { transform: scale(0.98); }
 .btn--primary { background: var(--accent); color: var(--on-accent); }
 .btn--primary.is-glow { box-shadow: var(--glow-spark); }
-.btn--secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--border-strong); }
+/* Sin contorno: el secundario se distingue por el tono de la superficie, como en la app */
+.btn--secondary { background: var(--surface-alt); color: var(--ink); }
+.btn--secondary:hover { background: var(--accent-soft); }
 .btn--ghost { background: transparent; color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; padding-left: var(--space-2); padding-right: var(--space-2); }
 .btn--sm { min-height: 40px; padding: var(--space-2) var(--space-4); font-size: 15px; }
 .btn[disabled], .btn[aria-busy="true"] { opacity: 0.55; cursor: progress; }
-.btn .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--spark); flex: none; }
-/* El pulso dentro del botón mientras enciende: un impulso recorre un axón en 1,2 s */
+/* "Hacé gancho" lleva el ganchito tallado del color del texto, como en la app: el rosa es del cuervo */
+.btn .dot { width: 20px; height: 20px; flex: none; fill: currentColor; }
+/* Mientras espera el gancho, un punto recorre una línea en 1,2 s dentro del botón */
 .btn-pulse { display: none; width: 40px; height: 10px; flex: none; }
 .btn-pulse rect { fill: color-mix(in srgb, var(--on-accent) 35%, transparent); }
 .btn-pulse circle { fill: var(--on-accent); animation: travel 1.2s linear infinite; }
@@ -91,9 +94,9 @@ h3 { font: 600 17px/22px var(--font-text); margin: 0 0 var(--space-1); }
 .input, .textarea {
   font: 400 17px/22px var(--font-text);
   color: var(--ink);
-  background: var(--surface);
+  background: var(--surface-alt);
   border: 0;
-  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+  box-shadow: none;
   border-radius: var(--radius-sm);
   padding: var(--space-3) var(--space-4);
   min-height: 48px;
@@ -111,15 +114,20 @@ h3 { font: 600 17px/22px var(--font-text); margin: 0 0 var(--space-1); }
 .status--ok { color: var(--success); }
 .status--info { color: var(--info-text); }
 
-/* Hero */
-.hero { position: relative; overflow: hidden; margin-top: -84px; padding-top: 84px; }
-/* La red: una franja arriba, detrás del título, que se desvanece hacia el contenido. Nunca animada. */
-.hero__net {
-  position: absolute; left: 0; right: 0; top: 0; height: clamp(300px, 46vw, 460px); overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%); mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+/* Hero: el texto y, al lado, la historia del cuervo como pieza ancla. Sin fondo: el espacio vacío es parte del diseño. */
+.hero { position: relative; overflow: hidden; }
+.hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; padding-top: clamp(40px, 9vw, 104px); padding-bottom: var(--space-10); }
+.hero__text { display: grid; gap: var(--space-5); align-content: start; }
+.story { margin: 0; display: grid; gap: var(--space-4); }
+.story img { width: 100%; max-width: 340px; height: auto; }
+.story figcaption { display: grid; gap: var(--space-2); color: var(--ink-muted); font-size: 15px; line-height: 22px; max-width: 40ch; }
+.story figcaption p { margin: 0; }
+.story figcaption p:nth-child(2) { color: var(--ink); }
+.story__src { font-size: 13px; line-height: 18px; }
+@media (max-width: 860px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .story img { max-width: 280px; }
 }
-.hero__net img { position: absolute; left: 50%; top: 0; width: max(1200px, 100%); max-width: none; height: auto; transform: translateX(-50%); }
-.hero__inner { position: relative; display: grid; gap: var(--space-5); padding-top: clamp(72px, 14vw, 150px); padding-bottom: var(--space-10); max-width: 760px; }
 .eyebrow { font: 600 15px/20px var(--font-text); color: var(--ink-muted); margin: 0; }
 
 .join { display: flex; gap: var(--space-2); flex-wrap: wrap; max-width: 560px; }
@@ -130,19 +138,20 @@ h3 { font: 600 17px/22px var(--font-text); margin: 0 0 var(--space-1); }
 section { padding: clamp(56px, 9vw, 96px) 0 0; }
 .section-head { max-width: 640px; margin-bottom: var(--space-8); }
 
-/* Cómo funciona: neuronas colgadas de un axón */
+/* Cómo funciona: las piezas del cuervo colgadas de un eje, como las listas de la app */
 .axon { list-style: none; margin: 0; padding: 0; max-width: 640px; }
 .axon li { position: relative; display: grid; grid-template-columns: 32px 1fr; gap: var(--space-4); padding: 0 0 var(--space-6); }
 .axon li::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: -8px; width: 2px; background: var(--border); }
 .axon li:last-child::before { display: none; }
 .axon .node { position: relative; width: 32px; height: 32px; }
-.axon .node svg { width: 32px; height: 32px; }
+.axon .node { display: grid; place-items: center; background: var(--bg); }
+.axon .node svg { width: 26px; height: 26px; }
 .axon p { margin: 0; color: var(--ink-muted); }
 
 /* Demo */
 .demo { display: grid; gap: var(--space-4); }
 .demo__pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-3); align-items: center; }
-.demo__syn { width: 88px; }
+.demo__fork { width: 140px; }
 .demo__row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: flex-end; }
 .demo__row .field { flex: 1 1 260px; }
 .demo__row .input { border-radius: var(--radius-full); padding-left: var(--space-5); }
@@ -151,15 +160,15 @@ section { padding: clamp(56px, 9vw, 96px) 0 0; }
   display: inline-flex; align-items: center; gap: var(--space-1);
   font: 500 14px/18px var(--font-text); color: var(--ink);
   padding: 8px var(--space-3); min-height: 36px;
-  border-radius: var(--radius-full); background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--border-strong); border: 0; cursor: pointer;
+  border-radius: var(--radius-full);
+  background: var(--surface-alt); border: 0; cursor: pointer;
 }
-.chip:hover { background: var(--surface-alt); }
+.chip:hover { background: var(--accent-soft); }
 .counter { font: 500 13px/18px var(--font-text); color: var(--ink-muted); text-align: right; }
 
 @media (max-width: 720px) {
   .demo__pair { grid-template-columns: 1fr; }
-  .demo__syn { width: 72px; margin: 0 auto; transform: rotate(90deg); }
+  .demo__fork { width: 96px; margin: 0 auto; }
 }
 
 /* Cierre */
@@ -172,7 +181,8 @@ footer p { margin: 0; }
 footer a { color: var(--ink-muted); }
 
 /* ---------------------------------------------------------------
-   Reveal: el gancho como una sinapsis (900 ms), en un modal sobre el fondo desenfocado
+   Reveal: la horquilla (900 ms), en un modal sobre el fondo desenfocado. Las dos ramitas entran desde
+   los costados, se juntan en el nudo, del nudo sale el gancho y el rosa se prende ahí, como en la app
    --------------------------------------------------------------- */
 .veil {
   position: fixed; inset: 0; z-index: 50;
@@ -203,10 +213,9 @@ footer a { color: var(--ink-muted); }
 .atom { background: var(--surface-alt); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font: 400 13px/18px var(--font-text); color: var(--ink-muted); min-width: 0; }
 .atom b { display: block; font: 600 15px/20px var(--font-text); color: var(--ink); overflow-wrap: break-word; hyphens: auto; }
 .atom--b { text-align: right; }
-.reveal__syn { width: 110px; overflow: visible; }
-.syn-l, .syn-r, .syn-star { transform-box: fill-box; }
-.syn-l { transform-origin: left center; } .syn-r { transform-origin: right center; } .syn-star { transform-origin: center; }
-.imp-l, .imp-r { opacity: 0; }
+.reveal__fork { width: 150px; overflow: visible; }
+.fork-stem, .fork-twig, .fork-hook, .fork-dot { transform-box: fill-box; }
+.fork-hook { transform-origin: left bottom; } .fork-dot { transform-origin: center; }
 .spark-title {
   font: 600 clamp(28px, 6vw, 34px)/1.1 var(--font-display);
   font-variation-settings: "SOFT" 100, "WONK" 1;
@@ -219,19 +228,17 @@ footer a { color: var(--ink-muted); }
 
 .play .atom--a { animation: inL 250ms cubic-bezier(.2,.8,.2,1) both; }
 .play .atom--b { animation: inR 250ms cubic-bezier(.2,.8,.2,1) both; }
-.play .syn-l, .play .syn-r { animation: grow 400ms 150ms cubic-bezier(.3,.7,.2,1) both; }
-.play .imp-l { animation: impL 200ms 450ms ease-in both; }
-.play .imp-r { animation: impR 200ms 450ms ease-in both; }
-.play .syn-star { animation: ignite 300ms 650ms cubic-bezier(.2,1.6,.4,1) both; }
-.play .reveal__syn { animation: glow 600ms 650ms ease-out both; }
+.play .fork-stem { animation: inL 400ms 150ms cubic-bezier(.3,.7,.2,1) both; }
+.play .fork-twig { animation: inR 400ms 150ms cubic-bezier(.3,.7,.2,1) both; }
+.play .fork-hook { animation: carve 250ms 550ms ease-out both; }
+.play .fork-dot { animation: ignite 300ms 650ms cubic-bezier(.2,1.6,.4,1) both; }
+.play .reveal__fork { animation: glow 600ms 650ms ease-out both; }
 .play .spark-title { animation: rise 250ms 650ms ease-out both; }
 .play .spark-body, .play .panel__after { animation: rise 250ms 800ms ease-out both; }
 
 @keyframes inL { from { transform: translateX(-36px); opacity: 0; } }
 @keyframes inR { from { transform: translateX(36px); opacity: 0; } }
-@keyframes grow { from { transform: scaleX(0); } }
-@keyframes impL { from { transform: translateX(0); opacity: 1; } to { transform: translateX(42px); opacity: 1; } }
-@keyframes impR { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-42px); opacity: 1; } }
+@keyframes carve { from { transform: scale(0.2); opacity: 0; } }
 @keyframes ignite { from { transform: scale(0); } }
 @keyframes glow { from { filter: drop-shadow(0 0 0 transparent); } 40% { filter: drop-shadow(0 0 10px var(--spark)); } to { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--spark) 50%, transparent)); } }
 @keyframes rise { from { transform: translateY(8px); opacity: 0; } }
@@ -242,10 +249,9 @@ footer a { color: var(--ink-muted); }
 @media (prefers-reduced-motion: reduce) {
   .play *, .veil, .panel { animation: none !important; }
   .play { animation: fade 200ms ease-out both !important; }
-  .imp-l, .imp-r { display: none; }
 }
 
-/* El pulso: carga propia solo para hacer gancho */
+/* Carga propia solo para hacer gancho: un punto que avanza */
 .pulse { display: inline-flex; align-items: center; gap: var(--space-2); }
 .pulse svg { width: 46px; height: 12px; }
 .pulse .imp { animation: travel 1.2s linear infinite; }
@@ -284,7 +290,7 @@ footer a { color: var(--ink-muted); }
   .btn { white-space: normal; }
   .join .btn, .demo__row .btn { width: 100%; }
   .panel { padding: var(--space-8) var(--space-4) var(--space-5); }
-  .reveal__syn { width: 56px; }
+  .reveal__fork { width: 84px; }
   .reveal { gap: var(--space-1); }
   .atom { padding: var(--space-2); }
   .atom b { font-size: 14px; line-height: 18px; }

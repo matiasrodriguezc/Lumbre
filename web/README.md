@@ -2,13 +2,13 @@
 
 Landing con la fila (waitlist con referidos) y la demo web del gancho. Pasos 5 y 6 de `plan-ejecucion.md`.
 
-HTML, CSS y JS sin build: lo que está en esta carpeta es exactamente lo que se publica. Tema gris (Gris neurona), Fraunces solo para marca y títulos, fuente del sistema para todo lo demás.
+HTML, CSS y JS sin build: lo que está en esta carpeta es exactamente lo que se publica. Tema gris (paleta Gris neurona), Fraunces solo para marca y títulos, fuente del sistema para todo lo demás. La identidad es el cuervo de Nueva Caledonia, como en la app (`plan.md` §3).
 
 ## Páginas
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Landing: hero con la fila, cómo funciona, demo del gancho (con el reveal de la sinapsis) y cierre con la fila |
+| `index.html` | Landing: hero con la fila y la historia del cuervo que talla ganchos (con fuentes), cómo funciona, demo del gancho (con el reveal de la horquilla) y cierre con la fila. El título es provisorio: "Donde tus ideas hacen gancho", la línea de la app, hasta elegir la frase de posicionamiento (auditoría, G13) |
 | `fila.html` | "Estás en el puesto N": confirma el email (link del mail), muestra el puesto, el link para compartir y permite salir de la fila |
 | `privacidad.html` | Aviso de privacidad (texto provisorio hasta la revisión legal) |
 | `404.html` | Página no encontrada (Netlify, Vercel y Cloudflare Pages la usan solas) |
@@ -87,7 +87,7 @@ Hosting estático: Cloudflare Pages, Netlify o Vercel, con `web/` como carpeta d
 
 ## Actualizar los assets
 
-Tokens, logos, la red del hero, el ícono, la fuente (Fraunces recortada a latín, peso 600 y SOFT 100) y la imagen para compartir salen del design system:
+Tokens, logos, las piezas del cuervo (el hero, el gancho y el estado vacío, sacados de `design/system/identidad.html`), el ícono, la fuente (Fraunces recortada a latín, peso 600 y SOFT 100) y la imagen para compartir salen del design system:
 
 ```bash
 web/scripts/sync-assets.sh   # requiere Pillow y fonttools
