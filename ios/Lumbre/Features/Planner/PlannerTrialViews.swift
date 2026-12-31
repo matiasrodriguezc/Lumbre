@@ -18,35 +18,6 @@ struct CuriousCrow: View {
     }
 }
 
-/// Aviso antes de usar la prueba: qué es, cuánto dura y que queda atada a esta chispa.
-struct PlannerTrialNotice: View {
-    let total: Int
-
-    var body: some View {
-        HStack(alignment: .top, spacing: Space.s3) {
-            CuriousCrow(size: 40)
-            VStack(alignment: .leading, spacing: Space.s2) {
-                Text("Una prueba, un gancho")
-                    .lumbreSectionTitle()
-                    .foregroundStyle(Palette.ink)
-                Text("El cuervo de Nueva Caledonia prueba una ramita antes de hacerla herramienta. Acá tenés \(total) mensajes para llevar este gancho a un plan, una sola vez.")
-                    .font(.callout)
-                    .foregroundStyle(Palette.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("La prueba queda con el primer gancho que planifiques.")
-                    .font(.footnote)
-                    .foregroundStyle(Palette.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(Space.s4)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.lg))
-        .accessibilityElement(children: .combine)
-        .onAppear { Analytics.track(.plannerTrialNoticeShown) }
-    }
-}
-
 /// Cierre de la prueba: reemplaza al composer cuando no quedan mensajes.
 struct PlannerTrialEnd: View {
     let onPro: () -> Void

@@ -70,7 +70,7 @@ struct ProjectDetailView: View {
                         }
                         .buttonStyle(.plain)
                         .contextMenu {
-                            if appModel.isPro && FeatureFlag.planner.isEnabled {
+                            if appModel.isPro {
                                 NavigationLink(value: SparkRoute.planner(spark.id, entry: "project")) {
                                     Label("Planificar", systemImage: "text.bubble")
                                 }
@@ -112,7 +112,7 @@ struct ProjectDetailView: View {
                         Label("Borrar proyecto", systemImage: "trash")
                     }
                 } label: {
-                    BrandIcon(.sprig, system: "ellipsis")
+                    BrandIcon(.sprig)
                         .accessibilityLabel(Text("Más acciones"))
                 }
             }
@@ -202,7 +202,7 @@ struct ProjectDetailView: View {
             }
             if FeatureFlag.stuckButton.isEnabled && current.hasProblem {
                 Button { isStuck = true } label: {
-                    Label { Text("Estoy trabado") } icon: { BrandIcon(.twig, system: "arrow.triangle.branch") }
+                    Label { Text("Estoy trabado") } icon: { BrandIcon(.twig) }
                 }
                 .buttonStyle(.lumbre(.secondary))
                 .padding(.top, Space.s1)

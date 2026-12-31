@@ -14,7 +14,6 @@ struct VaultView: View {
     @Environment(\.dataVersion) private var dataVersion
     @Environment(AppModel.self) private var appModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.crowMotion) private var crowMotion
     @State private var path: [VaultRoute] = []
     @State private var concepts: [Concept] = []
     @State private var categories: [LumbreCore.Category] = []
@@ -35,10 +34,6 @@ struct VaultView: View {
     /// Temas puente de la semana (Pro, flag `bridge_topics`).
     @State private var bridge: BridgeTopics?
     @State private var trackedBridge: BridgeTopics.ID?
-    @Environment(\.crowWorld) private var crowWorld
-    /// Pantallas más simples (paso 95h): filas de dos líneas sin íconos, los borradores en una fila y el filtro de
-    /// categorías dentro del menú.
-    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -58,7 +53,7 @@ struct VaultView: View {
                                     }
                                 }
                             }
-                            if quiet && !categories.isEmpty {
+                            if !categories.isEmpty {
                                 Picker("Categoría", selection: $selectedCategoryID) {
                                     Text("Todas").tag(LumbreCore.Category.ID?.none)
                                     ForEach(categories) { category in
@@ -79,7 +74,7 @@ struct VaultView: View {
                                 }
                             }
                         } label: {
-                            BrandIcon(.sprig, system: "ellipsis")
+                            BrandIcon(.sprig)
                                 .accessibilityLabel(Text("Más"))
                         }
                     }
@@ -106,7 +101,7 @@ struct VaultView: View {
         }
         .captureQueueMonitoring(pendingCount: $pendingCaptures, isWaitingForQuota: $capturesWaitForQuota)
         .onChange(of: pendingCaptures) { old, new in
-            guard crowMotion, old > 0, new == 0, !capturesWaitForQuota else { return }
+            guard old > 0, new == 0, !capturesWaitForQuota else { return }
             withAnimation { showsReconnected = true }
             Task {
                 try? await Task.sleep(for: .seconds(2.5))
@@ -122,7 +117,7 @@ struct VaultView: View {
 
     private var content: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: quiet ? 0 : Space.s3) {
+            LazyVStack(alignment: .leading, spacing: 0) {
                 if pendingCaptures > 0 {
                     PendingCapturesBanner(count: pendingCaptures, isWaitingForQuota: capturesWaitForQuota)
                 } else if showsReconnected {
@@ -137,11 +132,7 @@ struct VaultView: View {
                 if let loadError {
                     LoadErrorView(error: loadError) { Task { await load() } }
                 }
-                if quiet {
-                    quietHeader
-                } else if !categories.isEmpty {
-                    filters
-                }
+                quietHeader
                 if isSearchActive {
                     searchContent
                 } else {
@@ -150,7 +141,7 @@ struct VaultView: View {
             }
             .padding(.horizontal, Space.s4)
             .padding(.bottom, Space.s8)
-            .animation(crowMotion ? .spring(duration: 0.3) : nil, value: concepts.map(\.id))
+            .animation(.spring(duration: 0.3), value: concepts.map(\.id))
         }
         .crowRefreshable { await load() }
         // Con "tirar para actualizar" el rebote hace falta aunque el contenido entre.
@@ -171,19 +162,8 @@ struct VaultView: View {
             let filtered = filter(concepts)
             let drafts = filtered.filter(\.isDraft)
             let ready = filtered.filter { !$0.isDraft }
-            if quiet {
-                if !drafts.isEmpty {
-                    draftsLink(drafts)
-                }
-            } else if !drafts.isEmpty {
-                sectionHeader("Borradores para confirmar",
-                              detail: "Lumbre no estaba del todo seguro de estas ideas. Abrilas y confirmalas o corregilas.")
-                ForEach(drafts) { concept in
-                    conceptLink(concept, entry: "vault")
-                }
-                if !ready.isEmpty {
-                    sectionHeader("Hallazgos", detail: nil)
-                }
+            if !drafts.isEmpty {
+                draftsLink(drafts)
             }
             ForEach(ready) { concept in
                 conceptLink(concept, entry: "vault")
@@ -233,19 +213,15 @@ struct VaultView: View {
 
     private func conceptLink(_ concept: Concept, entry: String) -> some View {
         NavigationLink(value: VaultRoute.concept(concept.id, preview: concept, entry: entry)) {
-            if quiet {
-                // La ramita: cada hallazgo es una (universo del cuervo).
-                QuietRow(concept.title, subtitle: concept.thesis, trailing: concept.category?.name) {
-                    Twig()
-                        .frame(width: 30)
-                }
-            } else {
-                ConceptCard(concept)
+            // La ramita: cada hallazgo es una (universo del cuervo).
+            QuietRow(concept.title, subtitle: concept.thesis, trailing: concept.category?.name) {
+                Twig()
+                    .frame(width: 30)
             }
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("Abre el hallazgo"))
-        .crowRowTransition(crowMotion)
+        .crowRowTransition()
     }
 
     /// Cuántos hallazgos hay y, si hay filtro, cuál.
@@ -294,54 +270,6 @@ struct VaultView: View {
             .brandBackButton()
         } label: {
             QuietLinkLabel(drafts.count == 1 ? "1 borrador por confirmar" : "\(drafts.count) borradores por confirmar")
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func sectionHeader(_ title: LocalizedStringKey, detail: LocalizedStringKey?) -> some View {
-        VStack(alignment: .leading, spacing: Space.s1) {
-            Text(title)
-                .lumbreSectionTitle()
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            if let detail {
-                Text(detail)
-                    .font(.footnote)
-                    .foregroundStyle(Palette.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(.top, Space.s2)
-    }
-
-    private var filters: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Space.s2) {
-                chip(String(localized: "Todos"), systemImage: nil, isOn: selectedCategoryID == nil) { selectedCategoryID = nil }
-                ForEach(categories) { category in
-                    chip(category.name, systemImage: category.symbol, isOn: selectedCategoryID == category.id) {
-                        if selectedCategoryID == category.id {
-                            selectedCategoryID = nil
-                        } else {
-                            selectedCategoryID = category.id
-                            Analytics.track(.vaultFiltered(domain: category.domain?.slug ?? "unclassified"))
-                        }
-                    }
-                }
-            }
-        }
-        .scrollClipDisabled()
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(Text("Filtrar por categoría"))
-    }
-
-    private func chip(_ title: String, systemImage: String?, isOn: Bool, action: @escaping () -> Void) -> some View {
-        Button {
-            withAnimation(reduceMotion ? nil : .snappy) { action() }
-        } label: {
-            LumbreChip(title, systemImage: systemImage, variant: isOn ? .on : .select)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

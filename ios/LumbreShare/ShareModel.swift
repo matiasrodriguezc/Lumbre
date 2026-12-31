@@ -26,10 +26,6 @@ final class ShareModel {
     var errorMessage: String?
 
     func load(_ items: [NSExtensionItem]) async {
-        guard FeatureFlag.shareExtension.isEnabled else {
-            phase = .unavailable(String(localized: "Compartir con Lumbre todavía no está disponible."))
-            return
-        }
         let result = await ShareInput.read(items)
         draft = result.draft
         preview = result.preview

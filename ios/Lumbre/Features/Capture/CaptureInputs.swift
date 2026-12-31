@@ -164,15 +164,13 @@ struct PhotoInput: View {
             }
             .buttonStyle(.lumbre(.secondary))
         }
-        if FeatureFlag.distillation.isEnabled {
-            Button {
-                isImportingPDF = true
-            } label: {
-                Label("PDF", systemImage: "doc.richtext")
-            }
-            .buttonStyle(.lumbre(.secondary))
-            .accessibilityLabel(Text("Adjuntar un PDF"))
+        Button {
+            isImportingPDF = true
+        } label: {
+            Label("PDF", systemImage: "doc.richtext")
         }
+        .buttonStyle(.lumbre(.secondary))
+        .accessibilityLabel(Text("Adjuntar un PDF"))
     }
 
     @ViewBuilder
@@ -286,7 +284,6 @@ struct PhotoInput: View {
     }
 
     private func recognize(kind: String, _ work: () async throws -> String) async {
-        guard FeatureFlag.ocr.isEnabled else { return }
         let text = (try? await work()) ?? ""
         form.thesis = text
         Analytics.track(.ocrCompleted(kind: kind, success: !text.isEmpty, words: TextRecognition.wordCount(text)))
@@ -323,7 +320,7 @@ struct DistillToggle: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
             Toggle(isOn: $isOn) {
-                Label { Text(title) } icon: { BrandIcon(.crow, system: "wand.and.sparkles") }
+                Label { Text(title) } icon: { BrandIcon(.crow) }
                     .font(.body.weight(.medium))
             }
             .tint(Palette.pro)

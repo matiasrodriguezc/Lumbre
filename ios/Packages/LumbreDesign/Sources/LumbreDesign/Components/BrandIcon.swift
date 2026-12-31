@@ -1,13 +1,7 @@
 import SwiftUI
 
-extension EnvironmentValues {
-    /// Pantallas más simples (paso 95h, flag `quiet_screens`): los íconos del sistema pasan a piezas del cuervo.
-    @Entry public var quietScreens: Bool = false
-}
-
-/// Un ícono del universo del cuervo en lugar de un símbolo del sistema. Toma el color del texto que lo rodea, así sirve
-/// en filas, botones claros y botones negros. Con el mundo del cuervo o las pantallas simples apagados, dibuja el
-/// símbolo del sistema de antes.
+/// Un ícono del universo del cuervo en lugar de un símbolo del sistema (paso 95h). Toma el color del texto que lo
+/// rodea, así sirve en filas, botones claros y botones negros.
 public struct BrandIcon: View {
     public enum Kind: Sendable {
         /// El gancho: guardar, el gancho de origen.
@@ -33,28 +27,23 @@ public struct BrandIcon: View {
     }
 
     let kind: Kind
-    let system: String
-    @Environment(\.crowWorld) private var crowWorld
-    @Environment(\.quietScreens) private var quietScreens
     @ScaledMetric(relativeTo: .body) private var baseSize: CGFloat = 18
     private let scale: CGFloat
     private var size: CGFloat { baseSize * scale }
 
-    /// `system`: el símbolo que se usa si el universo del cuervo está apagado. `scale`: para los íconos que acompañan
-    /// texto chico, como las flechas de las filas.
-    public init(_ kind: Kind, system: String, scale: CGFloat = 1) {
+    /// `scale`: para los íconos que acompañan texto chico, como las flechas de las filas.
+    public init(_ kind: Kind, scale: CGFloat = 1) {
         self.kind = kind
-        self.system = system
         self.scale = scale
     }
 
     public var body: some View {
-        if crowWorld && quietScreens, kind.isStroke {
+        if kind.isStroke {
             Self.strokes(kind)
                 .stroke(.foreground, style: StrokeStyle(lineWidth: size * 0.1, lineCap: .round, lineJoin: .round))
                 .frame(width: size, height: size)
                 .accessibilityHidden(true)
-        } else if crowWorld && quietScreens {
+        } else {
             let art = Self.art(kind)
             // Las piezas largas (gancho, pluma, hoja) van en diagonal, como en las pestañas, para llenar el cuadrado.
             let diagonal = kind == .hook || kind == .feather || kind == .leaf
@@ -65,8 +54,6 @@ public struct BrandIcon: View {
                 .rotationEffect(.degrees(diagonal ? -45 : 0))
                 .frame(width: size, height: size)
                 .accessibilityHidden(true)
-        } else {
-            Image(systemName: system)
         }
     }
 
@@ -128,21 +115,20 @@ private struct UnitStrokes: Shape {
 
 #Preview {
     HStack(spacing: 20) {
-        BrandIcon(.hook, system: "bookmark")
-        BrandIcon(.twig, system: "plus.circle")
-        BrandIcon(.feather, system: "text.bubble")
-        BrandIcon(.crow, system: "wand.and.sparkles")
-        BrandIcon(.leaf, system: "calendar")
-        BrandIcon(.pass, system: "square.and.arrow.up")
-        BrandIcon(.sprig, system: "ellipsis")
+        BrandIcon(.hook)
+        BrandIcon(.twig)
+        BrandIcon(.feather)
+        BrandIcon(.crow)
+        BrandIcon(.leaf)
+        BrandIcon(.pass)
+        BrandIcon(.sprig)
     }
-    .environment(\.quietScreens, true)
     .padding()
     .background(Palette.bg)
 }
 
-/// Un `Label` que con las pantallas más simples pierde el símbolo del sistema y queda solo el texto. Para los íconos que
-/// no tienen pieza del cuervo que los reemplace (el tipo de fuente, el link).
+/// Un `Label` sin el símbolo del sistema: queda solo el texto (paso 95h). Para los íconos que no tienen pieza del
+/// cuervo que los reemplace (el tipo de fuente, el link).
 public struct QuietIconLabelStyle: LabelStyle {
     public init() {}
 
@@ -152,15 +138,9 @@ public struct QuietIconLabelStyle: LabelStyle {
 
     private struct QuietIconLabel: View {
         let configuration: LabelStyleConfiguration
-        @Environment(\.crowWorld) private var crowWorld
-        @Environment(\.quietScreens) private var quietScreens
 
         var body: some View {
-            if crowWorld && quietScreens {
-                configuration.title
-            } else {
-                Label(configuration)
-            }
+            configuration.title
         }
     }
 }
@@ -169,12 +149,10 @@ extension LabelStyle where Self == QuietIconLabelStyle {
     public static var quietIcon: QuietIconLabelStyle { QuietIconLabelStyle() }
 }
 
-/// La marca de elegido (planes, notas a importar): con las pantallas más simples, un círculo negro con el gancho
-/// adentro o un aro vacío, en vez del tilde del sistema.
+/// La marca de elegido (planes, notas a importar): un círculo negro con el gancho adentro o un aro vacío, en vez del
+/// tilde del sistema.
 public struct SelectionMark: View {
     let isSelected: Bool
-    @Environment(\.crowWorld) private var crowWorld
-    @Environment(\.quietScreens) private var quietScreens
     @ScaledMetric(relativeTo: .title2) private var size: CGFloat = 26
 
     public init(isSelected: Bool) {
@@ -182,22 +160,18 @@ public struct SelectionMark: View {
     }
 
     public var body: some View {
-        if crowWorld && quietScreens {
-            ZStack {
-                if isSelected {
-                    Circle().fill(Palette.ink)
-                    HookGlyph()
-                        .frame(width: size * 0.62)
-                        .rotationEffect(.degrees(-45))
-                        .foregroundStyle(Palette.onAccent)
-                } else {
-                    Circle().fill(Palette.border)
-                }
+        ZStack {
+            if isSelected {
+                Circle().fill(Palette.ink)
+                HookGlyph()
+                    .frame(width: size * 0.62)
+                    .rotationEffect(.degrees(-45))
+                    .foregroundStyle(Palette.onAccent)
+            } else {
+                Circle().fill(Palette.border)
             }
-            .frame(width: size, height: size)
-            .accessibilityHidden(true)
-        } else {
-            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
         }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }

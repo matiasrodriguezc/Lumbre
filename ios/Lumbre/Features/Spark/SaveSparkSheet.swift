@@ -18,23 +18,14 @@ struct SaveSparkSheet: View {
     /// El cuervo que picotea solo aparece si la carga tarda: si no, se ve un instante y no se entiende (paso 95l).
     @State private var showsLoader = false
     @FocusState private var isNaming: Bool
-    @Environment(\.brandButtons) private var brandButtons
 
     var body: some View {
-        Group {
-            if brandButtons {
-                brandBody
-            } else {
-                classicBody
-            }
-        }
+        brandBody
         .task {
             try? await Task.sleep(for: .milliseconds(500))
             showsLoader = true
         }
     }
-
-    // MARK: Con los botones de la marca (paso 95l)
 
     /// La misma hoja sin la lista del sistema: título en serif, filas con filete fino, el gancho para "sin proyecto" y
     /// la herramienta escalonada para cada proyecto, y el proyecto nuevo con un campo subrayado y un botón de la marca.
@@ -91,7 +82,7 @@ struct SaveSparkSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: {
-                        BrandIcon(.cross, system: "xmark")
+                        BrandIcon(.cross)
                             .accessibilityLabel(Text("Cancelar"))
                     }
                 }
@@ -120,7 +111,7 @@ struct SaveSparkSheet: View {
         } label: {
             QuietRow(name, subtitle: detail, trailing: isCurrent ? String(localized: "Acá está") : nil) {
                 Group {
-                    if isProject { SectionIcon(.circuit) } else { BrandIcon(.hook, system: "bookmark") }
+                    if isProject { SectionIcon(.circuit) } else { BrandIcon(.hook) }
                 }
                 .foregroundStyle(Palette.ink)
                 .frame(width: 28)
@@ -130,118 +121,12 @@ struct SaveSparkSheet: View {
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
     }
 
-    // MARK: Antes del paso 95l
-
-    private var classicBody: some View {
-        NavigationStack {
-            List {
-                Section {
-                    destinationRow(name: Text("Sin proyecto"), detail: Text("Queda guardado, sin proyecto"), systemImage: "bookmark", projectID: nil, projectName: nil)
-                    ForEach(projects) { project in
-                        destinationRow(
-                            name: Text(project.name),
-                            detail: Text(project.sparkCount == 1 ? String(localized: "1 gancho") : String(localized: "\(project.sparkCount) ganchos")),
-                            systemImage: nil,
-                            projectID: project.id,
-                            projectName: project.name
-                        )
-                    }
-                    if isLoading && showsLoader {
-                        CrowLoader(width: 48).frame(maxWidth: .infinity)
-                    }
-                } header: {
-                    Text("Dónde lo guardás").lumbreSectionTitle()
-                }
-
-                Section {
-                    if canCreateProject {
-                        HStack(spacing: Space.s2) {
-                            TextField("Nombre del proyecto", text: $newName)
-                                .focused($isNaming)
-                                .submitLabel(.done)
-                                .onSubmit(createAndSave)
-                            Button("Crear", action: createAndSave)
-                                .disabled(trimmedName.isEmpty || isWorking)
-                        }
-                    } else {
-                        Button {
-                            dismissThenPaywall()
-                        } label: {
-                            HStack {
-                                Text("Crear otro proyecto")
-                                    .foregroundStyle(Palette.ink)
-                                Spacer()
-                                Text("Pro")
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(Palette.proText)
-                            }
-                        }
-                    }
-                } header: {
-                    Text("Nuevo proyecto").lumbreSectionTitle()
-                } footer: {
-                    if !canCreateProject {
-                        Text("Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.")
-                    }
-                }
-
-                if let errorMessage {
-                    Section {
-                        Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(Palette.danger)
-                    }
-                }
-            }
-            .scrollContentBackground(.hidden)
-            .background(Palette.surface)
-            .navigationTitle(spark.status == .saved ? "Mover gancho" : "Guardar idea")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
-                }
-                .withoutGlass()
-            }
-            .disabled(isWorking)
-            .task { await load() }
-        }
-        .presentationDetents([.medium, .large])
-    }
-
     private var trimmedName: String {
         newName.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
     private var canCreateProject: Bool {
         appModel.isPro || projects.isEmpty
-    }
-
-    /// `systemImage` nil: el ícono de circuito.
-    private func destinationRow(name: Text, detail: Text, systemImage: String?, projectID: Project.ID?, projectName: String?) -> some View {
-        let isCurrent = spark.status == .saved && spark.projectID == projectID
-        return Button {
-            save(projectID: projectID, projectName: projectName)
-        } label: {
-            HStack(spacing: Space.s3) {
-                Group {
-                    if let systemImage { BrandIcon(.hook, system: systemImage) } else { SectionIcon(.circuit) }
-                }
-                .foregroundStyle(Palette.inkMuted)
-                .frame(width: 24)
-                VStack(alignment: .leading, spacing: 2) {
-                    name.foregroundStyle(Palette.ink)
-                    detail.font(.footnote).foregroundStyle(Palette.inkMuted)
-                }
-                Spacer(minLength: 0)
-                if isCurrent {
-                    BrandIcon(.hook, system: "checkmark")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Palette.ink)
-                }
-            }
-            .contentShape(Rectangle())
-        }
-        .accessibilityAddTraits(isCurrent ? .isSelected : [])
     }
 
     private func load() async {

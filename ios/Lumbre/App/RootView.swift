@@ -10,8 +10,8 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var hasLoadedOnce = false
     @State private var linkError: String?
-    /// El splash queda hasta que el punto termina su recorrido (solo al abrir; con el flag `splash_dot`).
-    @State private var splashDone = !FeatureFlag.splashDot.isEnabled
+    /// El splash queda hasta que el punto termina su recorrido (solo al abrir).
+    @State private var splashDone = false
 
     var body: some View {
         @Bindable var appModel = appModel
@@ -33,7 +33,7 @@ struct RootView: View {
                 Task { await appModel.loadProfile(api: api) }
             }
             .sheet(isPresented: Binding(
-                get: { appModel.paywallTrigger != nil && FeatureFlag.paywall.isEnabled },
+                get: { appModel.paywallTrigger != nil },
                 set: { if !$0 { appModel.paywallTrigger = nil } }
             )) {
                 PaywallView(trigger: appModel.paywallTrigger ?? "settings")
@@ -70,7 +70,6 @@ struct RootView: View {
 
     /// El link del email (`lumbre://auth-callback`) abierto en este teléfono: crea la cuenta o entra.
     private func completeEmailLink(_ url: URL) async {
-        guard FeatureFlag.emailAccount.isEnabled else { return }
         do {
             let profile = try await api.completeEmailLink(url)
             appModel.accountTrigger = nil
@@ -124,15 +123,12 @@ struct RootView: View {
     }
 }
 
-/// Splash mientras carga el perfil: el símbolo y el wordmark sobre la red dormida.
-/// Con el flag `splash_dot`, arranca con la neurona y su núcleo rosa; el punto baja hasta la línea del nombre y
-/// corre a la derecha escribiendo "Lumbre" a su paso, hasta quedar como el punto del wordmark.
+/// Splash mientras carga el perfil (paso 95e): el cuervo llega volando desde la derecha y se posa en una rama de
+/// araucaria; después el punto rosa sale del ojo, baja hasta la línea del nombre y corre a la derecha escribiendo
+/// "Lumbre" a su paso, hasta quedar como el punto del wordmark.
 private struct SplashView: View {
     var onFinished: () -> Void = {}
 
-    @Environment(\.neuralIdentity) private var neuralIdentity
-    @Environment(\.crowWorld) private var crowWorld
-    @Environment(\.crowMotion) private var crowMotion
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var start = Date.now
     @State private var textFrame: CGRect = .zero
@@ -140,17 +136,14 @@ private struct SplashView: View {
     @ScaledMetric(relativeTo: .largeTitle) private var dotSize: CGFloat = 8
 
     private static let markWidth: CGFloat = 104
-    /// Recorrido: quieto, baja (0,30 → 0,62 s), corre escribiendo (0,62 → 1,25 s) y llega.
+    /// Recorrido del punto: quieto, baja (0,30 → 0,62 s), corre escribiendo (0,62 → 1,25 s) y llega.
     private static let hold = 0.30, dropEnd = 0.62, writeEnd = 1.25, duration = 1.4
-    /// Con `crow_motion` (paso 95e): el cuervo llega volando desde la derecha y se posa en una rama de araucaria;
-    /// después el punto sale del ojo como antes.
+    /// El vuelo va antes que el recorrido del punto.
     private static let flightHold = CrowFlight.flightDuration + 0.05
-    private static let flightDuration = flightHold + (duration - hold)
-    private var flies: Bool { crowWorld && crowMotion }
+    private static let total = flightHold + (duration - hold)
     /// Pro (flag `pro_splash`): el cuervo se posa con el ala abierta. Sale del último plan conocido, porque el splash
     /// aparece antes de que cargue el perfil.
     private var pro: Bool { FeatureFlag.proSplash.isEnabled && UserDefaults.standard.bool(forKey: ProAppIcon.lastKnownProKey) }
-    private var total: Double { flies ? Self.flightDuration : Self.duration }
 
     /// Solo Debug: `-splashAt 800` congela el splash en ese instante (ms) y no sigue, para revisar cada cuadro.
     private static var frozenAt: Double? {
@@ -162,51 +155,14 @@ private struct SplashView: View {
     }
 
     var body: some View {
-        if neuralIdentity && FeatureFlag.splashDot.isEnabled {
-            TimelineView(.animation(paused: reduceMotion)) { context in
-                let t = Self.frozenAt ?? (reduceMotion ? total : context.date.timeIntervalSince(start))
-                if flies { flight(t: t) } else { animated(t: t) }
-            }
-            .task {
-                guard Self.frozenAt == nil else { return }
-                try? await Task.sleep(for: .seconds(reduceMotion ? 0.3 : total))
-                onFinished()
-            }
-        } else {
-            VStack(spacing: Space.s4) {
-                if neuralIdentity {
-                    LumbreMark().frame(width: Self.markWidth)
-                }
-                Wordmark()
-            }
-            .splashBackground(neuralIdentity: neuralIdentity)
-            .task { onFinished() }
+        TimelineView(.animation(paused: reduceMotion)) { context in
+            flight(t: Self.frozenAt ?? (reduceMotion ? Self.total : context.date.timeIntervalSince(start)))
         }
-    }
-
-    private func animated(t: Double) -> some View {
-        let drop = ease(progress(t, from: Self.hold, to: Self.dropEnd))
-        let write = ease(progress(t, from: Self.dropEnd, to: Self.writeEnd))
-        return VStack(spacing: Space.s4) {
-            LumbreMark().frame(width: Self.markWidth)
-            Text(verbatim: "Lumbre")
-                .lumbreDisplay(.sparkHero)
-                .foregroundStyle(Palette.ink)
-                // El nombre aparece detrás del punto, de izquierda a derecha.
-                .mask(alignment: .leading) {
-                    Rectangle().frame(width: max(textFrame.width * write, 0))
-                }
-                // Lugar del punto final (lo dibuja la capa de arriba).
-                .padding(.trailing, dotSize + 2)
-                .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named("splash")) }) { textFrame = $0 }
+        .task {
+            guard Self.frozenAt == nil else { return }
+            try? await Task.sleep(for: .seconds(reduceMotion ? 0.3 : Self.total))
+            onFinished()
         }
-        .overlay {
-            GeometryReader { _ in
-                dot(drop: drop, write: write)
-            }
-        }
-        .coordinateSpace(.named("splash"))
-        .splashBackground(neuralIdentity: true)
     }
 
     /// El vuelo: el cuervo llega, se posa en la rama y recién ahí el punto sale del ojo hacia el nombre.
@@ -239,15 +195,11 @@ private struct SplashView: View {
             }
         }
         .coordinateSpace(.named("splash"))
-        .splashBackground(neuralIdentity: true)
+        .splashBackground()
     }
 
     /// El punto: del ojo del cuervo al final del nombre, achicándose al tamaño del punto del wordmark.
-    private func dot(drop: Double, write: Double, nucleus fixedNucleus: CGPoint? = nil, startRadius: CGFloat? = nil) -> some View {
-        let mark = LumbreMark.eye(width: Self.markWidth)
-        let markTop: CGFloat = textFrame.minY - Space.s4 - mark.height
-        let markLeft: CGFloat = textFrame.midX - Self.markWidth / 2
-        let nucleus = fixedNucleus ?? CGPoint(x: markLeft + mark.center.x, y: markTop + mark.center.y)
+    private func dot(drop: Double, write: Double, nucleus: CGPoint, startRadius: CGFloat) -> some View {
         let textWidth: CGFloat = textFrame.width - dotSize - 2
         // La línea de base aproximada del nombre: el punto se apoya ahí, como en el wordmark.
         let lineY: CGFloat = textFrame.maxY - dotSize / 2 - textFrame.height * 0.2
@@ -263,7 +215,7 @@ private struct SplashView: View {
             // Al bajar hace un arco corto hacia arriba, como si saltara.
             y = nucleus.y + (lineY - nucleus.y) * drop - 18 * sin(.pi * drop)
         }
-        let startSize: CGFloat = (startRadius ?? mark.radius) * 2
+        let startSize: CGFloat = startRadius * 2
         let size: CGFloat = startSize + (dotSize - startSize) * drop
         return Circle()
             .fill(Palette.spark)
@@ -278,24 +230,18 @@ private struct SplashView: View {
 }
 
 private extension View {
-    func splashBackground(neuralIdentity: Bool) -> some View {
+    func splashBackground() -> some View {
         frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background {
-                if neuralIdentity { NeuralNetworkBackground(.tall).ignoresSafeArea() }
-            }
+            .background { NeuralNetworkBackground(.tall).ignoresSafeArea() }
             .background(Palette.bg)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Lumbre, cargando"))
     }
 }
 
-/// Barra flotante con los cuatro destinos y el botón Capturar separado a la derecha.
-/// En iOS 26 el sistema ubica la pestaña con `role: .search` aparte, en su propio círculo de Liquid Glass;
-/// acá se usa ese lugar para Capturar y la selección se intercepta para abrir la sheet.
+/// La barra de la marca con los cuatro destinos y Capturar aparte, en su propio círculo a la derecha (paso 95m).
 private struct MainTabsView: View {
     @Environment(AppModel.self) private var appModel
-    @Environment(\.neuralIdentity) private var neuralIdentity
-    @Environment(\.crowWorld) private var crowWorld
 
     var body: some View {
         tabs
@@ -319,80 +265,15 @@ private struct MainTabsView: View {
         )
     }
 
-    /// Capturar fuera del bloque de pestañas (paso 95m). La barra del sistema no separa una pestaña mientras está
-    /// expandida, así que en ese modo la barra es propia: el bloque de cuatro y el círculo de Capturar.
-    private var separatedCapture: Bool {
-        crowWorld && FeatureFlag.quietScreens.isEnabled && FeatureFlag.separateCapture.isEnabled
-    }
-
-    @ViewBuilder
     private var tabs: some View {
-        if separatedCapture {
-            BrandTabContainer(selection: selectionBinding) {
-                appModel.presentCapture(entry: "fab")
-            } content: { tab in
-                switch tab {
-                case .today: TodayView()
-                case .vault: VaultView()
-                case .projects: ProjectsView()
-                default: ProfileView()
-                }
-            }
-        } else if #available(iOS 18, *) {
-            TabView(selection: selectionBinding) {
-                Tab(value: .today) { TodayView() } label: { tabLabel(.today) }
-                Tab(value: .vault) { VaultView() } label: { tabLabel(.vault) }
-                Tab(value: .projects) { ProjectsView() } label: { tabLabel(.projects) }
-                Tab(value: .profile) { ProfileView() } label: { tabLabel(.profile) }
-                // Capturar se distingue de las otras: la pluma calada en un círculo lleno, para que se note que es la de
-                // escribir (paso 95k). El rol `.search` la deja última, donde el sistema pone la acción principal.
-                if crowWorld && FeatureFlag.quietScreens.isEnabled {
-                    Tab("Capturar", image: "tab-pluma-circulo", value: .capture, role: .search) { Color.clear }
-                } else {
-                    Tab(value: .capture, role: .search) { Color.clear } label: { tabLabel(.capture) }
-                }
-            }
-            .modifier(MinimizeTabBarOnScroll())
-        } else {
-            TabView(selection: selectionBinding) {
-                TodayView().tabItem { tabLabel(.today) }.tag(AppTab.today)
-                VaultView().tabItem { tabLabel(.vault) }.tag(AppTab.vault)
-                ProjectsView().tabItem { tabLabel(.projects) }.tag(AppTab.projects)
-                ProfileView().tabItem { tabLabel(.profile) }.tag(AppTab.profile)
-                Color.clear.tabItem { tabLabel(.capture) }.tag(AppTab.capture)
-            }
-        }
-    }
-}
-
-extension MainTabsView {
-    /// Pestañas: con el mundo del cuervo, Hoy es la cabeza del cuervo, Colección tres ramitas, Proyectos la herramienta
-    /// con gancho y Perfil una persona. Si no, la identidad neuronal o los símbolos del sistema de antes.
-    @ViewBuilder
-    func tabLabel(_ tab: AppTab) -> some View {
-        // Pantallas más simples (paso 95h): Hoy es el gancho, Perfil la cabeza del cuervo y Capturar la pluma,
-        // en vez de los símbolos del sistema.
-        let quiet = crowWorld && FeatureFlag.quietScreens.isEnabled
-        switch tab {
-        case .today:
-            if quiet {
-                Label { Text("Hoy") } icon: { Image("tab-gancho") }
-            } else {
-                Label { Text("Hoy") } icon: { SectionIcon(.today) }
-            }
-        case .vault: Label { Text("Colección") } icon: { SectionIcon(.network) }
-        case .projects: Label { Text("Proyectos") } icon: { SectionIcon(.circuit) }
-        case .profile:
-            if quiet {
-                Label { Text("Perfil") } icon: { Image("tab-cuervo") }
-            } else {
-                Label("Perfil", systemImage: neuralIdentity && !crowWorld ? "brain.head.profile" : "person.crop.circle")
-            }
-        case .capture:
-            if quiet {
-                Label { Text("Capturar") } icon: { Image("tab-pluma-circulo") }
-            } else {
-                Label("Capturar", systemImage: "plus")
+        BrandTabContainer(selection: selectionBinding) {
+            appModel.presentCapture(entry: "fab")
+        } content: { tab in
+            switch tab {
+            case .today: TodayView()
+            case .vault: VaultView()
+            case .projects: ProjectsView()
+            default: ProfileView()
             }
         }
     }
@@ -530,16 +411,6 @@ private struct BrandGlass<S: Shape>: ViewModifier {
     }
 }
 
-private struct MinimizeTabBarOnScroll: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
-            content.tabBarMinimizeBehavior(.onScrollDown)
-        } else {
-            content
-        }
-    }
-}
-
 private struct CaptureEntry: Identifiable {
     let id: String
 }
@@ -565,8 +436,6 @@ private struct CaptureEntry: Identifiable {
 private struct AppToastView: View {
     let toast: AppToast?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.crowWorld) private var crowWorld
-    @Environment(\.crowMotion) private var crowMotion
 
     var body: some View {
         ZStack {
@@ -594,27 +463,21 @@ private struct AppToastView: View {
         .allowsHitTesting(false)
     }
 
-    /// Con el movimiento del cuervo, cada aviso lleva su gesto; sin él, el cuervo quieto o el tilde.
+    /// Cada aviso lleva su gesto del cuervo.
     @ViewBuilder
     private func art(_ art: AppToast.Art) -> some View {
-        if crowMotion {
-            switch art {
-            case .twig: CrowKeepsTwig().frame(width: 22, height: 22)
-            case .hookKept: CrowKeepsHook().frame(width: 40)
-            case .hookStashed: HookStash().frame(width: 84)
-            case .twigDrop:
-                // Como en la hoja de "No me sirve": la ramita en el suelo y el cuervo que baja la cabeza.
-                HStack(alignment: .bottom, spacing: -2) {
-                    Twig(isDim: true).frame(width: 18).rotationEffect(.degrees(62)).offset(y: 2)
-                    SadCrow().frame(height: 30)
-                }
-            case .projectTool:
-                SteppedToolCut().frame(width: 40).rotationEffect(.degrees(-40)).frame(width: 34, height: 30)
+        switch art {
+        case .twig: CrowKeepsTwig().frame(width: 22, height: 22)
+        case .hookKept: CrowKeepsHook().frame(width: 40)
+        case .hookStashed: HookStash().frame(width: 84)
+        case .twigDrop:
+            // Como en la hoja de "No me sirve": la ramita en el suelo y el cuervo que baja la cabeza.
+            HStack(alignment: .bottom, spacing: -2) {
+                Twig(isDim: true).frame(width: 18).rotationEffect(.degrees(62)).offset(y: 2)
+                SadCrow().frame(height: 30)
             }
-        } else if crowWorld {
-            CrowKeepsTwig().frame(width: 22, height: 22)
-        } else {
-            Image(systemName: "checkmark.circle.fill")
+        case .projectTool:
+            SteppedToolCut().frame(width: 40).rotationEffect(.degrees(-40)).frame(width: 34, height: 30)
         }
     }
 }

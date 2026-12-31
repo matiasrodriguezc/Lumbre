@@ -24,10 +24,7 @@ struct CaptureSheet: View {
     @Environment(\.api) private var api
     @Environment(AppModel.self) private var appModel
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.brandButtons) private var brandButtons
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.neuralIdentity) private var neuralIdentity
-    @Environment(\.crowWorld) private var crowWorld
     @AppStorage("capture.lastCategory") private var lastCategory = ""
     @AppStorage("aiConsent") private var aiConsent: Bool?
     @State private var form = CaptureForm()
@@ -36,15 +33,10 @@ struct CaptureSheet: View {
     @State private var credits: [Credit]?
     @State private var path: [Step] = []
     @State private var isSaving = false
-    @State private var confirmation: String?
     @State private var errorMessage: String?
     @State private var entry = "fab"
     @State private var loggedFreeQuotaFallback = false
     @FocusState private var focus: Field?
-
-    /// Pantallas más simples (paso 95h): el tipo como cuatro palabras debajo del campo, la pluma en el campo de texto y
-    /// la categoría en un solo chip.
-    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
 
     private var access: DistillAccess {
         DistillAccess.resolve(isPro: appModel.isPro, isGuest: appModel.isGuest, credits: credits, aiConsent: aiConsent)
@@ -67,7 +59,6 @@ struct CaptureSheet: View {
                     .brandBackButton()
                 }
         }
-        .overlay { confirmationToast }
         .presentationDetents([.large])
         .presentationCornerRadius(Radius.lg)
         .interactiveDismissDisabled(isSaving || dictation.isListening)
@@ -84,15 +75,6 @@ struct CaptureSheet: View {
     private var editor: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s5) {
-                if !quiet {
-                    Picker("Tipo", selection: $form.kind) {
-                        ForEach(CaptureForm.Kind.available) { kind in
-                            Text(kind.label).tag(kind)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                }
-
                 if form.needsThesis {
                     notice(
                         "No pudimos sacar una idea de esto. Escribí qué idea te deja y lo guardamos con tus palabras.",
@@ -102,19 +84,15 @@ struct CaptureSheet: View {
 
                 input
 
-                if quiet {
-                    kindPicker
-                }
+                // Pantallas más simples (paso 95h): el tipo como cuatro palabras debajo del campo y la categoría en un
+                // solo chip.
+                kindPicker
 
                 if form.acceptsDistill && access != .off {
                     DistillToggle(title: distillTitle, isOn: $form.distill, access: access) { openPaywall() }
                 }
 
-                if quiet {
-                    QuietCategoryPicker(categories: categories, name: $form.categoryName, focus: $focus, focusValue: .category)
-                } else {
-                    CategoryPicker(categories: categories, name: $form.categoryName, focus: $focus, focusValue: .category)
-                }
+                QuietCategoryPicker(categories: categories, name: $form.categoryName, focus: $focus, focusValue: .category)
             }
             .padding(Space.s4)
         }
@@ -133,12 +111,8 @@ struct CaptureSheet: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button { close() } label: {
-                    if brandButtons {
-                        // La cruz fina de la marca, como en el reveal y en la hoja de guardar (paso 95l).
-                        BrandIcon(.cross, system: "xmark").accessibilityLabel(Text("Cancelar"))
-                    } else {
-                        Text("Cancelar")
-                    }
+                    // La cruz fina de la marca, como en el reveal y en la hoja de guardar (paso 95l).
+                    BrandIcon(.cross).accessibilityLabel(Text("Cancelar"))
                 }
                 .disabled(isSaving)
             }
@@ -156,7 +130,7 @@ struct CaptureSheet: View {
     /// Texto, voz, link o foto, como palabras: la elegida en negro.
     private var kindPicker: some View {
         HStack(spacing: Space.s5) {
-            ForEach(CaptureForm.Kind.available) { kind in
+            ForEach(CaptureForm.Kind.allCases) { kind in
                 Button {
                     form.kind = kind
                 } label: {
@@ -178,7 +152,7 @@ struct CaptureSheet: View {
         switch form.kind {
         case .text:
             VStack(alignment: .leading, spacing: Space.s3) {
-                if quiet { QuillMark() }
+                QuillMark()
                 LumbreTextField("¿Qué idea te quedó dando vueltas?", text: $form.thesis, axis: .vertical, lines: 4...10)
                     .focused($focus, equals: .thesis)
                     .accessibilityLabel(Text("Idea"))
@@ -327,35 +301,6 @@ struct CaptureSheet: View {
         .onAppear { Analytics.screen("capture_distilling") }
     }
 
-    @ViewBuilder
-    private var confirmationToast: some View {
-        if let confirmation {
-            VStack {
-                Spacer()
-                Label {
-                    Text(confirmation)
-                } icon: {
-                    if crowWorld {
-                        CrowKeepsTwig().frame(width: 22, height: 22)
-                    } else {
-                        Image(systemName: "checkmark.circle.fill")
-                    }
-                }
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(Palette.ink)
-                    .padding(.horizontal, Space.s5)
-                    .padding(.vertical, Space.s3)
-                    .background(Palette.surfaceAlt, in: Capsule())
-                    .padding(.horizontal, Space.s4)
-                    .padding(.bottom, Space.s10 + Space.s8)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Palette.scrim.opacity(0.3))
-            .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
-            .accessibilityAddTraits(.isStaticText)
-        }
-    }
-
     // MARK: - Carga
 
     private func load() async {
@@ -365,9 +310,7 @@ struct CaptureSheet: View {
         if form.categoryName.isEmpty { form.categoryName = lastCategory }
         form.distill = appModel.isPro
         focus = .thesis
-        if FeatureFlag.offlineQueue.isEnabled {
-            await CaptureQueue.shared.startMonitoring(api: api)
-        }
+        await CaptureQueue.shared.startMonitoring(api: api)
         let api = api
         let needsCredits = !appModel.isGuest && !appModel.isPro
         async let categories = try? api.categories()
@@ -400,7 +343,7 @@ struct CaptureSheet: View {
             handle(result)
         } catch LumbreAPIError.needsThesis {
             showNeedsThesis()
-        } catch let error where CaptureQueue.isConnectivityError(error) && FeatureFlag.offlineQueue.isEnabled {
+        } catch let error where CaptureQueue.isConnectivityError(error) {
             await enqueue(request)
         } catch {
             fail(error)
@@ -484,18 +427,9 @@ struct CaptureSheet: View {
 
     /// Muestra el aviso y cierra.
     private func finish(_ message: String, delay: Duration = .milliseconds(1000)) {
-        if FeatureFlag.toastAfterClose.isEnabled {
-            // Paso 95j: primero se cierra la hoja y después, sobre la pantalla de abajo, sale el aviso.
-            close()
-            appModel.showToast(message, for: delay + .milliseconds(800))
-            return
-        }
-        withAnimation(reduceMotion ? nil : .snappy) { confirmation = message }
-        AccessibilityNotification.Announcement(message).post()
-        Task {
-            try? await Task.sleep(for: delay)
-            close()
-        }
+        // Paso 95j: primero se cierra la hoja y después, sobre la pantalla de abajo, sale el aviso.
+        close()
+        appModel.showToast(message, for: delay + .milliseconds(800))
     }
 
     private func close() {

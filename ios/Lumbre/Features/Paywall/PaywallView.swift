@@ -16,7 +16,6 @@ struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.crowMotion) private var crowMotion
 
     @State private var offers: [PlanOffer] = []
     @State private var loadError: Error?
@@ -28,7 +27,7 @@ struct PaywallView: View {
     @State private var shownAt = Date.now
     @State private var didPurchase = false
     @State private var isManagingSubscription = false
-    /// Con `crow_motion`, después de comprar queda "Ya sos Pro" con el cuervo abriendo el ala, en vez de cerrar.
+    /// Después de comprar queda "Ya sos Pro" con el cuervo abriendo el ala, en vez de cerrar.
     @State private var welcomed = false
 
     var body: some View {
@@ -95,12 +94,10 @@ struct PaywallView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
             // El logo Pro arriba de todo: el cuervo con el ala abierta (paso 95e).
-            if crowMotion {
-                // Llega volando de derecha a izquierda y se posa con el ala abierta (el logo Pro).
-                CrowProArrival()
-                    .frame(width: 96)
-                    .padding(.bottom, Space.s2)
-            }
+            // Llega volando de derecha a izquierda y se posa con el ala abierta (el logo Pro).
+            CrowProArrival()
+                .frame(width: 96)
+                .padding(.bottom, Space.s2)
             Text("Lumbre Pro")
                 .lumbreDisplay(.title1)
                 .foregroundStyle(Palette.ink)
@@ -130,15 +127,10 @@ struct PaywallView: View {
                 .foregroundStyle(Palette.ink)
         } icon: {
             // Con el cuervo, cada beneficio lleva un ganchito en vez del tilde del sistema.
-            if crowMotion {
-                HookGlyph()
-                    .frame(width: 24)
-                    .rotationEffect(.degrees(-30))
-                    .foregroundStyle(Palette.ink)
-            } else {
-                Image(systemName: "checkmark.circle.fill")
-                    .foregroundStyle(Palette.proText)
-            }
+            HookGlyph()
+                .frame(width: 24)
+                .rotationEffect(.degrees(-30))
+                .foregroundStyle(Palette.ink)
         }
     }
 
@@ -216,12 +208,7 @@ struct PaywallView: View {
                     .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
             } icon: {
-                if crowMotion {
-                    CrowProMark().frame(width: 30)
-                } else {
-                    Image(systemName: "checkmark.seal.fill")
-                        .foregroundStyle(Palette.proText)
-                }
+                CrowProMark().frame(width: 30)
             }
             Text("Gracias por bancar Lumbre. Tu suscripción se administra desde tu cuenta de Apple.")
                 .font(.callout)
@@ -384,13 +371,9 @@ struct PaywallView: View {
         }
     }
 
-    /// Con `crow_motion` queda "Ya sos Pro" con el cuervo abriendo el ala; sin el flag, se cierra como antes.
+    /// Queda "Ya sos Pro" con el cuervo abriendo el ala.
     private func finishPurchase() {
-        if crowMotion {
-            withAnimation(.easeInOut(duration: 0.25)) { welcomed = true }
-        } else {
-            dismiss()
-        }
+        withAnimation(.easeInOut(duration: 0.25)) { welcomed = true }
     }
 
     /// Mientras no exista RevenueCat, en Debug se marca Pro a mano para poder probar el resto de la app.

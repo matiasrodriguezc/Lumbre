@@ -5,11 +5,6 @@ import SwiftUI
 // Reglas: un gesto a la vez, un solo rosa por pantalla (siempre sobre negro) y nada se mueve con Reducir
 // movimiento: cada pieza aparece directo en su estado final. Del cuervo real solo contamos lo que tiene fuente.
 
-extension EnvironmentValues {
-    /// Las animaciones del catálogo de movimiento. La app lo ata al flag `crow_motion`.
-    @Entry public var crowMotion: Bool = true
-}
-
 // MARK: Curvas
 
 /// Una pista de cuadros clave `(segundo, valor)` con suavizado entre cada par. Fuera del rango queda en los extremos.
@@ -603,22 +598,6 @@ public struct HookStash: View {
 
 // MARK: Ramitas
 
-/// No me sirve: la ramita cae y se desvanece. Sin reproche.
-public struct TwigDrop: View {
-    public init() {}
-
-    public var body: some View {
-        MotionClock(duration: 0.5, delay: 0.05) { t in
-            let p = t / 0.5
-            Twig()
-                .rotationEffect(.degrees(28 * p))
-                .offset(y: 26 * p * p)
-                .opacity(1 - p)
-        }
-        .accessibilityHidden(true)
-    }
-}
-
 /// Elegir intereses: cada interés suma una ramita a la pila (hasta seis). Háptico de selección por ramita.
 public struct TwigPile: View {
     let count: Int
@@ -804,7 +783,7 @@ public struct HowItWorksArt: View {
     }
 }
 
-// MARK: El cuervo talla el gancho (paso 95i, flag `crow_craft`)
+// MARK: El cuervo talla el gancho (paso 95i)
 
 /// El cuervo quieto en una pose: la cabeza girada `headAngle` grados sobre el cuello, el ojo rosa con `eyeLit`
 /// (si no, tinta) y el ala abierta con `open`. Para coreografías que llevan su propio reloj.
@@ -857,9 +836,9 @@ public struct CrowCarving: View {
     let stays: Bool
 
     /// Cuándo queda tallado y se prende el nudo, en segundos desde el toque.
-    public static let ignition = 2.55
+    nonisolated public static let ignition = 2.55
     /// Cuándo ya se fue el cuervo y la escena queda quieta.
-    public static let settled = 3.0
+    nonisolated public static let settled = 3.0
     /// Cuándo levanta vuelo: el rosa deja su ojo y el gancho termina de aparecer mientras se va.
     static let takeoff = 2.32
     /// Los dos viajes: trae la vara desde la izquierda y la otra ramita desde la derecha.

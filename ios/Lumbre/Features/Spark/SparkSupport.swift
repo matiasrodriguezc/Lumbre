@@ -130,35 +130,17 @@ struct MarkdownDocument: Transferable {
 
 // MARK: - Avisos
 
-/// Confirmación breve debajo de una acción ("Gancho guardado"). Siempre con ícono y palabra.
-/// Aviso con una animación del mundo del cuervo en lugar del ícono (paso 95e, flag `crow_motion`).
-struct MotionNotice<Art: View>: View {
-    let text: LocalizedStringKey
-    @ViewBuilder let art: () -> Art
-
-    var body: some View {
-        HStack(spacing: Space.s2) {
-            art()
-            Text(text)
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Palette.ink)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .transition(.opacity)
-    }
-}
-
+/// Confirmación breve debajo de una acción ("Reporte enviado") o un error. Siempre con ícono y palabra.
 struct ActionNotice: View {
     let text: LocalizedStringKey
     var symbol = "checkmark.circle.fill"
     var color = Palette.success
-    @Environment(\.brandButtons) private var brandButtons
 
     var body: some View {
         Group {
-            // Con los botones de la marca (paso 95l), lo que salió bien lleva el gancho en tinta, no el tilde verde.
-            if brandButtons && symbol == "checkmark.circle.fill" {
-                Label { Text(text) } icon: { BrandIcon(.hook, system: symbol) }
+            // Paso 95l: lo que salió bien lleva el gancho en tinta, no el tilde verde.
+            if symbol == "checkmark.circle.fill" {
+                Label { Text(text) } icon: { BrandIcon(.hook) }
                     .foregroundStyle(Palette.ink)
             } else {
                 Label(text, systemImage: symbol)

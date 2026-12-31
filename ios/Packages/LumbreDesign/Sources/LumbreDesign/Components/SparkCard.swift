@@ -13,15 +13,13 @@ public struct SparkSide: Sendable {
     }
 }
 
-/// La chispa del día: A × B, la idea que resulta y sus acciones. Es la única tarjeta con `radius-lg` y `glow-spark`.
+/// La chispa del día, sin tarjeta: los nombres de los dos hallazgos arriba, la horquilla, y la idea con sus acciones.
 public struct SparkCard<Actions: View>: View {
     let a: SparkSide
     let b: SparkSide
     let title: String
     let explanation: String
     let actions: Actions
-
-    @Environment(\.neuralIdentity) private var neuralIdentity
 
     public init(a: SparkSide, b: SparkSide, title: String, explanation: String, @ViewBuilder actions: () -> Actions) {
         self.a = a
@@ -32,14 +30,9 @@ public struct SparkCard<Actions: View>: View {
     }
 
     public var body: some View {
-        if neuralIdentity { open } else { card }
-    }
-
-    /// Sin tarjeta: los nombres de las dos neuronas arriba, la sinapsis encendida, y la idea con sus acciones.
-    private var open: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
             SparkPairHeader(a: a, b: b)
-            Synapse(.lit, full: true)
+            Synapse(.lit)
                 .frame(maxWidth: 320)
                 .frame(maxWidth: .infinity)
             VStack(alignment: .leading, spacing: Space.s3) {
@@ -57,58 +50,6 @@ public struct SparkCard<Actions: View>: View {
             actions
         }
         .padding(.vertical, Space.s2)
-    }
-
-    private var card: some View {
-        VStack(alignment: .leading, spacing: Space.s5) {
-            HStack(alignment: .top, spacing: Space.s2) {
-                side(a)
-                Text("×")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(Palette.inkMuted)
-                    .padding(.top, Space.s5)
-                    .accessibilityHidden(true)
-                side(b)
-            }
-            .accessibilityElement(children: .combine)
-
-            VStack(alignment: .leading, spacing: Space.s3) {
-                Text(title)
-                    .lumbreDisplay(.sparkHero)
-                    .foregroundStyle(Palette.ink)
-                    // Sin esto, un título largo (en inglés, sobre todo) se corta con "…" en vez de pasar a dos líneas.
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                Text(explanation)
-                    .font(.body)
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            actions
-        }
-        .padding(Space.s5)
-        .background {
-            // La sombra va en el fondo y no en la tarjeta entera, para que no se replique en cada elemento de adentro.
-            RoundedRectangle(cornerRadius: Radius.lg, style: .continuous)
-                .fill(Palette.surface)
-                .lumbreShadow(.glowSpark)
-        }
-    }
-
-    private func side(_ side: SparkSide) -> some View {
-        VStack(alignment: .leading, spacing: Space.s2) {
-            Label(side.category, systemImage: side.categorySymbol)
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Palette.inkMuted)
-            Text(side.title)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.s3)
-        .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
     }
 }
 

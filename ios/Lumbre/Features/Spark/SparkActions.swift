@@ -23,11 +23,6 @@ struct SparkActions: View {
     @Environment(AppModel.self) private var appModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.crowMotion) private var crowMotion
-    @Environment(\.crowWorld) private var crowWorld
-    @Environment(\.quietScreens) private var quietScreens
-    @Environment(\.crowCraft) private var crowCraft
-    @Environment(\.brandButtons) private var brandButtons
     @State private var isChoosingProject = false
     @State private var isAskingFeedback = false
     @State private var isAskingReport = false
@@ -45,13 +40,9 @@ struct SparkActions: View {
     var body: some View {
         VStack(spacing: Space.s2) {
             if showsButtons {
-                // Paso 95l: con los botones de la marca, las acciones vuelven a ser botones (se entienden mejor que el
-                // titular editorial del 95k), con la misma estética que el resto de la app.
-                if crowWorld && quietScreens && FeatureFlag.editorialActions.isEnabled && !brandButtons {
-                    editorialButtons
-                } else {
-                    buttons
-                }
+                // Paso 95l: las acciones son botones de la marca (se entienden mejor que el titular editorial del 95k),
+                // con la misma estética que el resto de la app.
+                buttons
             }
             if let notice {
                 noticeView(notice)
@@ -59,7 +50,7 @@ struct SparkActions: View {
         }
         .animation(reduceMotion ? nil : .snappy, value: notice)
         .animation(reduceMotion ? nil : .snappy, value: spark.status)
-        .modifier(FeedbackPrompt(isPresented: $isAskingFeedback, crowCraft: crowCraft) { reason in
+        .modifier(FeedbackPrompt(isPresented: $isAskingFeedback) { reason in
             requestChoseOption = true
             sendFeedback(reason)
         })
@@ -110,26 +101,24 @@ struct SparkActions: View {
     private var buttons: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             if spark.status == .saved { savedLine }
-            if spark.status == .saved && FeatureFlag.planner.isEnabled {
+            if spark.status == .saved {
                 planButton(.primary)
                     .labelStyle(ActionLabelStyle())
             } else if spark.status != .saved {
                 saveButton
             }
             pairLayout(spacing: Space.s2) {
-                if spark.status != .saved && FeatureFlag.planner.isEnabled {
+                if spark.status != .saved {
                     planButton(.secondary)
                         .labelStyle(ActionLabelStyle())
                 }
-                if FeatureFlag.shareCard.isEnabled {
-                    Button {
-                        isSharing = true
-                    } label: {
-                        Label { Text("Compartir") } icon: { BrandIcon(.pass, system: "square.and.arrow.up") }
-                    }
-                    .buttonStyle(.lumbre(.secondary, fullWidth: true))
-                    .labelStyle(ActionLabelStyle())
+                Button {
+                    isSharing = true
+                } label: {
+                    Label { Text("Compartir") } icon: { BrandIcon(.pass) }
                 }
+                .buttonStyle(.lumbre(.secondary, fullWidth: true))
+                .labelStyle(ActionLabelStyle())
                 moreMenu
             }
         }
@@ -150,28 +139,26 @@ struct SparkActions: View {
             Label {
                 spark.statusLine
             } icon: {
-                BrandIcon(.hook, system: "bookmark.fill")
+                BrandIcon(.hook)
             }
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Palette.ink)
-            if FeatureFlag.projects.isEnabled {
-                Text("·").foregroundStyle(Palette.inkMuted).accessibilityHidden(true)
-                Button("Cambiar") { isChoosingProject = true }
-                    .font(brandButtons ? .caption.weight(.semibold) : .subheadline.weight(.semibold))
-                    // Con los botones de la marca, en versalitas como los pies editoriales, sin el subrayado del sistema.
-                    .textCase(brandButtons ? .uppercase : nil)
-                    .tracking(brandButtons ? 1.1 : 0)
-                    .foregroundStyle(Palette.ink)
-                    .underline(!brandButtons)
-                    .accessibilityLabel("Mover a otro proyecto")
-            }
+            Text("·").foregroundStyle(Palette.inkMuted).accessibilityHidden(true)
+            Button("Cambiar") { isChoosingProject = true }
+                .font(.caption.weight(.semibold))
+                // En versalitas como los pies editoriales, sin el subrayado del sistema.
+                .textCase(.uppercase)
+                .tracking(1.1)
+                .foregroundStyle(Palette.ink)
+                .underline(false)
+                .accessibilityLabel("Mover a otro proyecto")
             Spacer(minLength: 0)
         }
     }
 
     private var saveButton: some View {
         Button(action: startSaving) {
-            Label { Text("Guardar idea") } icon: { BrandIcon(.hook, system: "bookmark") }
+            Label { Text("Guardar idea") } icon: { BrandIcon(.hook) }
         }
         .buttonStyle(.lumbre(.primary, fullWidth: true))
         .labelStyle(ActionLabelStyle())
@@ -180,7 +167,7 @@ struct SparkActions: View {
 
     private func planButton(_ role: LumbreButtonStyle.Variant) -> some View {
         planControl {
-            Label { Text("Planificar") } icon: { BrandIcon(.feather, system: "text.bubble") }
+            Label { Text("Planificar") } icon: { BrandIcon(.feather) }
         }
         .buttonStyle(.lumbre(role, fullWidth: true))
     }
@@ -202,86 +189,20 @@ struct SparkActions: View {
         }
     }
 
-    // MARK: Editorial (paso 95k)
-
-    /// La misma jerarquía que `buttons`, en clave editorial: la acción principal como un titular en serif entre dos
-    /// filetes, sin caja, y lo demás en versalitas chicas separadas por puntos, como el pie de una revista.
-    private var editorialButtons: some View {
-        VStack(alignment: .leading, spacing: Space.s4) {
-            if spark.status == .saved { savedLine }
-            if spark.status == .saved && FeatureFlag.planner.isEnabled {
-                planControl { EditorialMainLabel(text: "Planificar", icon: .feather, system: "text.bubble") }
-                    .buttonStyle(EditorialMainStyle())
-            } else if spark.status != .saved {
-                Button(action: startSaving) {
-                    EditorialMainLabel(text: "Guardar idea", icon: .hook, system: "bookmark")
-                }
-                .buttonStyle(EditorialMainStyle())
-                .disabled(isSaving)
-            }
-            editorialLinks
-        }
-    }
-
-    private var editorialLinks: some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.s3))
-            : AnyLayout(HStackLayout(spacing: Space.s3))
-        return layout {
-            if spark.status != .saved && FeatureFlag.planner.isEnabled {
-                planControl { EditorialLinkLabel(text: "Planificar", icon: .feather, system: "text.bubble") }
-                    .buttonStyle(.plain)
-                editorialDot
-            }
-            if FeatureFlag.shareCard.isEnabled {
-                Button {
-                    isSharing = true
-                } label: {
-                    EditorialLinkLabel(text: "Compartir", icon: .pass, system: "square.and.arrow.up")
-                }
-                .buttonStyle(.plain)
-                editorialDot
-            }
-            Menu {
-                moreItems
-            } label: {
-                EditorialLinkLabel(text: "Más", icon: .sprig, system: "ellipsis")
-            }
-            .accessibilityLabel("Más acciones")
-            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
-        }
-        .foregroundStyle(Palette.ink)
-    }
-
-    @ViewBuilder
-    private var editorialDot: some View {
-        if !dynamicTypeSize.isAccessibilitySize {
-            Text("·").foregroundStyle(Palette.inkMuted).accessibilityHidden(true)
-        }
-    }
-
     private var moreMenu: some View {
         Menu {
             moreItems
         } label: {
-            if brandButtons {
-                // La ramita con brotes en un botón cuadrado, sin borde, del mismo alto que los otros.
-                BrandIcon(.sprig, system: "ellipsis")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Palette.ink)
-                    .frame(width: 48, height: 48)
-                    .background {
-                        RoundedRectangle(cornerRadius: LumbreButtonStyle.brandRadius, style: .continuous)
-                            .fill(Palette.surfaceAlt)
-                    }
-                    .contentShape(Rectangle())
-            } else {
-                Image(systemName: "ellipsis")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Palette.ink)
-                    .frame(width: 48, height: 48)
-                    .contentShape(Rectangle())
-            }
+            // La ramita con brotes en un botón cuadrado, sin borde, del mismo alto que los otros.
+            BrandIcon(.sprig)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Palette.ink)
+                .frame(width: 48, height: 48)
+                .background {
+                    RoundedRectangle(cornerRadius: LumbreButtonStyle.brandRadius, style: .continuous)
+                        .fill(Palette.surfaceAlt)
+                }
+                .contentShape(Rectangle())
         }
         .accessibilityLabel("Más acciones")
     }
@@ -307,32 +228,11 @@ struct SparkActions: View {
             }
     }
 
+    /// Lo que salió bien va en el aviso de la app (`confirm`); debajo de los botones queda solo el error.
     @ViewBuilder
     private func noticeView(_ notice: Notice) -> some View {
-        switch notice {
-        case .saved:
-            if crowMotion {
-                // El cuervo baja y queda parado sobre el gancho (paso 95e).
-                MotionNotice(text: "Gancho guardado") { CrowKeepsHook().frame(width: 40) }
-            } else {
-                ActionNotice(text: "Gancho guardado")
-            }
-        case .savedInProject:
-            if crowMotion {
-                // El gancho entra en un hueco del tronco (paso 95e).
-                MotionNotice(text: "Gancho guardado") { HookStash().frame(width: 84) }
-            } else {
-                ActionNotice(text: "Gancho guardado")
-            }
-        case .feedback:
-            if crowMotion {
-                // La ramita cae y se desvanece, sin reproche (paso 95e).
-                MotionNotice(text: "Anotado") { TwigDrop().frame(width: 22, height: 22) }
-            } else {
-                ActionNotice(text: "Anotado")
-            }
-        case .reported: ActionNotice(text: "Reporte enviado")
-        case .failed(let message): ActionNotice(text: "\(message)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
+        if case .failed(let message) = notice {
+            ActionNotice(text: "\(message)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
         }
     }
 
@@ -360,14 +260,10 @@ struct SparkActions: View {
         onRequestFinished(succeeded)
     }
 
-    /// La confirmación de lo que se hizo. Con `toast_after_close` (paso 95j) sale abajo, en el aviso de la app, recién
-    /// cuando se cerró lo que estaba abierto: la hoja o el diálogo y, si vino del reveal, el reveal (que se cierra en
-    /// 0,2 s). Sin el flag queda debajo de los botones, como antes.
+    /// La confirmación de lo que se hizo (paso 95j): sale abajo, en el aviso de la app, recién cuando se cerró lo que
+    /// estaba abierto: la hoja o el diálogo y, si vino del reveal, el reveal (que se cierra en 0,2 s). Los errores
+    /// quedan debajo de los botones.
     private func confirm(_ notice: Notice, closingSheet: Bool) {
-        guard FeatureFlag.toastAfterClose.isEnabled else {
-            self.notice = notice
-            return
-        }
         let message: String, art: AppToast.Art
         switch notice {
         case .saved: (message, art) = (String(localized: "Gancho guardado"), .hookKept)
@@ -383,12 +279,10 @@ struct SparkActions: View {
 
     /// Guardar: con un proyecto en la mira (paso 99), el gancho va directo a ese proyecto, sin elegir.
     private func startSaving() {
-        if FeatureFlag.projects.isEnabled, FeatureFlag.projectAim.isEnabled, let aimed = spark.aimedProject {
+        if FeatureFlag.projectAim.isEnabled, let aimed = spark.aimedProject {
             save(into: aimed)
-        } else if FeatureFlag.projects.isEnabled {
-            isChoosingProject = true
         } else {
-            saveWithoutProject()
+            isChoosingProject = true
         }
     }
 
@@ -408,27 +302,6 @@ struct SparkActions: View {
                 finishRequest(true)
             } catch LumbreAPIError.tooManyProjects {
                 isChoosingProject = true
-            } catch {
-                notice = .failed(error.localizedDescription)
-                finishRequest(false)
-            }
-        }
-    }
-
-    private func saveWithoutProject() {
-        isSaving = true
-        Task {
-            defer { isSaving = false }
-            do {
-                try await api.saveSpark(id: spark.id, projectID: nil)
-                var updated = spark
-                updated.status = .saved
-                updated.projectID = nil
-                updated.projectName = nil
-                confirm(.saved, closingSheet: false)
-                onChange(updated)
-                appModel.dataChanged()
-                finishRequest(true)
             } catch {
                 notice = .failed(error.localizedDescription)
                 finishRequest(false)
@@ -498,30 +371,19 @@ private struct ActionLabelStyle: LabelStyle {
 
 // MARK: "¿Por qué no te sirve?" (paso 95i)
 
-/// Con `crowCraft`, una hoja propia: el cuervo mira con un ojo la ramita que se cayó y abajo van los motivos, sin
-/// íconos del sistema. Sin él, el diálogo del sistema de siempre. Cerrar sin elegir es cancelar.
+/// Una hoja propia: el cuervo mira con un ojo la ramita que se cayó y abajo van los motivos, sin íconos del sistema.
+/// Cerrar sin elegir es cancelar.
 private struct FeedbackPrompt: ViewModifier {
     @Binding var isPresented: Bool
-    let crowCraft: Bool
     let onChoose: (SparkFeedback) -> Void
 
     func body(content: Content) -> some View {
-        if crowCraft {
-            content.sheet(isPresented: $isPresented) {
-                FeedbackSheet { reason in
-                    onChoose(reason)
-                    isPresented = false
-                } onCancel: {
-                    isPresented = false
-                }
-            }
-        } else {
-            content.confirmationDialog("¿Por qué no te sirve?", isPresented: $isPresented, titleVisibility: .visible) {
-                ForEach(SparkFeedback.offered, id: \.self) { reason in
-                    Button(reason.label) { onChoose(reason) }
-                }
-            } message: {
-                Text("Con esto elegimos mejor los próximos ganchos.")
+        content.sheet(isPresented: $isPresented) {
+            FeedbackSheet { reason in
+                onChoose(reason)
+                isPresented = false
+            } onCancel: {
+                isPresented = false
             }
         }
     }
@@ -600,63 +462,5 @@ struct SadCrow: View {
                     withAnimation(.easeInOut(duration: 0.7)) { droop = 1 }
                 }
             }
-    }
-}
-
-/// La acción principal editorial: el ícono, el texto en serif y la flecha, entre dos filetes en tinta.
-private struct EditorialMainLabel: View {
-    let text: LocalizedStringKey
-    let icon: BrandIcon.Kind
-    let system: String
-
-    var body: some View {
-        HStack(spacing: Space.s3) {
-            BrandIcon(icon, system: system)
-            // Excepción a "Fraunces nunca en botones", elegida en el paso 95k: el titular es la acción.
-            Text(text)
-                .lumbreDisplay(.title2)
-            Spacer(minLength: Space.s3)
-            Text("→")
-                .lumbreDisplay(.title2)
-                .accessibilityHidden(true)
-        }
-        .foregroundStyle(Palette.ink)
-        .padding(.vertical, Space.s4)
-        .frame(maxWidth: .infinity)
-        .overlay(alignment: .top) { Rectangle().fill(Palette.ink).frame(height: 1) }
-        .overlay(alignment: .bottom) { Rectangle().fill(Palette.ink).frame(height: 1) }
-        .contentShape(Rectangle())
-    }
-}
-
-/// Lo demás: versalitas chicas con su pieza del cuervo.
-private struct EditorialLinkLabel: View {
-    let text: LocalizedStringKey
-    let icon: BrandIcon.Kind
-    let system: String
-
-    var body: some View {
-        HStack(spacing: Space.s2) {
-            BrandIcon(icon, system: system)
-                .scaleEffect(0.8)
-            Text(text)
-                .font(.caption.weight(.semibold))
-                .tracking(1.2)
-                .textCase(.uppercase)
-        }
-        .foregroundStyle(Palette.ink)
-        .frame(minHeight: 44)
-        .contentShape(Rectangle())
-    }
-}
-
-/// Sin caja: al apretar, el titular baja un poco la opacidad.
-private struct EditorialMainStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .opacity(configuration.isPressed ? 0.55 : (isEnabled ? 1 : 0.4))
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }

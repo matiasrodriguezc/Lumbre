@@ -23,13 +23,12 @@ struct LumbreWidgetsBundle: WidgetBundle {
 struct TodayEntry: TimelineEntry {
     let date: Date
     let state: TodayWidgetState
-    let isEnabled: Bool
     let colorScheme: ColorScheme?
 }
 
 struct TodayProvider: TimelineProvider {
     func placeholder(in context: Context) -> TodayEntry {
-        TodayEntry(date: .now, state: .empty, isEnabled: true, colorScheme: LumbreShared.widgetColorScheme)
+        TodayEntry(date: .now, state: .empty, colorScheme: LumbreShared.widgetColorScheme)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
@@ -44,8 +43,7 @@ struct TodayProvider: TimelineProvider {
     }
 
     private func entry(at date: Date) -> TodayEntry {
-        TodayEntry(date: date, state: .current(now: date), isEnabled: FeatureFlag.widgets.isEnabled,
-                   colorScheme: LumbreShared.widgetColorScheme)
+        TodayEntry(date: date, state: .current(now: date), colorScheme: LumbreShared.widgetColorScheme)
     }
 }
 
@@ -65,9 +63,7 @@ private struct TodaySparkEntryView: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        TodaySparkWidgetView(state: entry.state, family: family, isEnabled: entry.isEnabled)
-            .environment(\.crowWorld, FeatureFlag.crowWorld.isEnabled)
-            .environment(\.forkHook, FeatureFlag.forkHook.isEnabled)
+        TodaySparkWidgetView(state: entry.state, family: family)
             .widgetBackground()
             .themed(entry.colorScheme)
     }
@@ -77,17 +73,16 @@ private struct TodaySparkEntryView: View {
 
 struct CaptureEntry: TimelineEntry {
     let date: Date
-    let isEnabled: Bool
     let colorScheme: ColorScheme?
 }
 
 struct CaptureProvider: TimelineProvider {
     func placeholder(in context: Context) -> CaptureEntry {
-        CaptureEntry(date: .now, isEnabled: true, colorScheme: LumbreShared.widgetColorScheme)
+        CaptureEntry(date: .now, colorScheme: LumbreShared.widgetColorScheme)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (CaptureEntry) -> Void) {
-        completion(CaptureEntry(date: .now, isEnabled: FeatureFlag.widgets.isEnabled, colorScheme: LumbreShared.widgetColorScheme))
+        completion(CaptureEntry(date: .now, colorScheme: LumbreShared.widgetColorScheme))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<CaptureEntry>) -> Void) {
@@ -111,9 +106,7 @@ private struct QuickCaptureEntryView: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        QuickCaptureWidgetView(family: family, isEnabled: entry.isEnabled)
-            .environment(\.crowWorld, FeatureFlag.crowWorld.isEnabled)
-            .environment(\.forkHook, FeatureFlag.forkHook.isEnabled)
+        QuickCaptureWidgetView(family: family)
             .widgetBackground()
             .themed(entry.colorScheme)
     }

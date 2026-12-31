@@ -6,29 +6,23 @@ import WidgetKit
 // Vistas de los widgets (paso 55). Están en la carpeta compartida para que la app pueda renderizarlas
 // a imagen en Debug (`-renderWidgetSnapshots`, ver WidgetGallery.swift); el widget las usa tal cual.
 //
-// Identidad: la chispa del día no va en tarjeta; las dos neuronas a los costados de la sinapsis y el título en
-// Fraunces. El rosa aparece solo en la estrella de la sinapsis (entre las terminales negras) y en el núcleo de la neurona.
+// Identidad: el gancho del día no va en tarjeta; los dos hallazgos a los costados de la horquilla y el título en
+// Fraunces. El rosa aparece solo en el nudo de la horquilla y en el ojo del cuervo, siempre sobre negro.
 
 /// Widget "Gancho de hoy" en todas sus familias.
 struct TodaySparkWidgetView: View {
     let state: TodayWidgetState
     let family: WidgetFamily
-    var isEnabled = true
-    @Environment(\.crowWorld) private var crowWorld
 
     var body: some View {
         Group {
-            if !isEnabled {
-                UnavailableView(family: family)
-            } else {
-                switch family {
-                case .systemSmall: small
-                case .systemMedium: medium
-                case .accessoryRectangular: rectangular
-                case .accessoryInline: inline
-                case .accessoryCircular: QuickCaptureWidgetView(family: family)
-                default: large
-                }
+            switch family {
+            case .systemSmall: small
+            case .systemMedium: medium
+            case .accessoryRectangular: rectangular
+            case .accessoryInline: inline
+            case .accessoryCircular: QuickCaptureWidgetView(family: family)
+            default: large
             }
         }
         .widgetURL((state.sparkID.map { LumbreDeepLink.spark($0) } ?? .today).widgetURL(size: family.analyticsSize))
@@ -41,10 +35,8 @@ struct TodaySparkWidgetView: View {
     private var small: some View {
         VStack(alignment: .leading, spacing: Space.s1) {
             HStack(spacing: Space.s1) {
-                Group {
-                    // Con el cuervo: el ojo rosa si hay chispa (lista para encender o ya encendida); dormido si no.
-                    if crowWorld { CrowCounter(isAwake: isSparkLit || state.isPendingSpark) } else { MiniNeuron(isLit: isSparkLit) }
-                }
+                // El ojo rosa si hay gancho (listo para hacer o ya hecho); dormido si no.
+                CrowCounter(isAwake: isSparkLit || state.isPendingSpark)
                     .frame(width: 16, height: 16)
                 WidgetCaption(text: extensionsText("Gancho de hoy"))
             }
@@ -124,7 +116,7 @@ struct TodaySparkWidgetView: View {
                     NeuronName(concept: snapshot.conceptB, alignment: .trailing)
                 }
             }
-            Synapse(stage, full: true)
+            Synapse(stage)
                 .frame(maxWidth: 260)
                 .frame(maxWidth: .infinity)
             headline(size: 28, lines: 3)
@@ -201,7 +193,6 @@ struct TodaySparkWidgetView: View {
         switch state {
         case .spark(let snapshot): snapshot
         // Sin adelantar el par antes de hacer gancho (paso 95n).
-        case .pending(let snapshot): FeatureFlag.hiddenPair.isEnabled ? nil : snapshot
         default: nil
         }
     }
@@ -262,13 +253,10 @@ private extension TodayWidgetState {
 /// Widget "Guardar una idea": abre Capturar.
 struct QuickCaptureWidgetView: View {
     let family: WidgetFamily
-    var isEnabled = true
 
     var body: some View {
         Group {
-            if !isEnabled {
-                UnavailableView(family: family)
-            } else if family == .accessoryCircular {
+            if family == .accessoryCircular {
                 ZStack {
                     AccessoryWidgetBackground()
                     Image(systemName: "plus")
@@ -301,27 +289,6 @@ struct QuickCaptureWidgetView: View {
             }
         }
         .widgetURL(LumbreDeepLink.capture(entry: "widget").widgetURL(size: family.analyticsSize))
-    }
-}
-
-/// Con el feature flag apagado.
-private struct UnavailableView: View {
-    let family: WidgetFamily
-
-    var body: some View {
-        switch family {
-        case .accessoryInline, .accessoryCircular, .accessoryRectangular:
-            Text(extensionsText("Pronto en Lumbre"))
-        default:
-            VStack(alignment: .leading, spacing: Space.s2) {
-                MiniNeuron(isDim: true).frame(width: 28, height: 28)
-                Spacer(minLength: 0)
-                Text(extensionsText("Pronto en Lumbre"))
-                    .font(.headline)
-                    .foregroundStyle(Palette.ink)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        }
     }
 }
 

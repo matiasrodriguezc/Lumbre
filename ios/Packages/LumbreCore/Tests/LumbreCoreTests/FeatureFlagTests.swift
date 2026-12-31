@@ -3,17 +3,17 @@ import Testing
 @testable import LumbreCore
 
 @Suite struct FeatureFlagTests {
-    /// `-flag.reveal_synapse NO` deja en UserDefaults el texto "NO", no un Bool.
+    /// `-flag.reveal_swipe NO` deja en UserDefaults el texto "NO", no un Bool.
     @Test func launchArgumentOverrideAcceptsYesAndNo() {
-        let key = "flag.\(FeatureFlag.revealSynapse.rawValue)"
+        let key = "flag.\(FeatureFlag.revealSwipe.rawValue)"
         defer { UserDefaults.standard.removeObject(forKey: key) }
 
         UserDefaults.standard.set("NO", forKey: key)
-        #expect(FeatureFlag.revealSynapse.isEnabled == false)
+        #expect(FeatureFlag.revealSwipe.isEnabled == false)
         UserDefaults.standard.set("YES", forKey: key)
-        #expect(FeatureFlag.revealSynapse.isEnabled == true)
+        #expect(FeatureFlag.revealSwipe.isEnabled == true)
         UserDefaults.standard.set(false, forKey: key)
-        #expect(FeatureFlag.revealSynapse.isEnabled == false)
+        #expect(FeatureFlag.revealSwipe.isEnabled == false)
     }
 
     /// El swipe del reveal (paso 93): evento y flag con los nombres de docs/analytics.md.

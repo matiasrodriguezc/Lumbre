@@ -3,7 +3,7 @@ import LumbreDesign
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Los formatos de la tarjeta (design/compartir). Historias es el de siempre; feed es la segunda opción (flag `share_card_feed`).
+/// Los formatos de la tarjeta (design/compartir). Historias es el de siempre; feed es la segunda opción.
 enum ShareCardFormat: String, CaseIterable, Identifiable {
     /// 1080 × 1920, para historias de Instagram, TikTok y WhatsApp.
     case story
@@ -32,9 +32,6 @@ enum ShareCardFormat: String, CaseIterable, Identifiable {
 struct ShareCardView: View {
     let spark: Spark
     var format: ShareCardFormat = .story
-    /// Zonas seguras de design/compartir (flag `share_card_safe_zones`): margen de abajo de 340 para que la firma
-    /// no quede bajo la barra de responder de Instagram ni la de abajo de TikTok, y la categoría en una sola línea.
-    var safeZones = FeatureFlag.shareCardSafeZones.isEnabled
 
     /// Las medidas que cambian entre formatos (px a escala 1, de design/compartir/tarjeta.html).
     private struct Metrics {
@@ -50,7 +47,7 @@ struct ShareCardView: View {
         case .story:
             // Márgenes seguros de las historias: arriba y abajo la app de Instagram pone su interfaz.
             // La firma va lo más abajo que deja la barra de responder de Instagram (≈ 250 px).
-            Metrics(top: 250, bottom: safeZones ? 280 : 200, network: 1000, pairGap: 40, synapse: 880, synapseGap: 96,
+            Metrics(top: 250, bottom: 280, network: 1000, pairGap: 40, synapse: 880, synapseGap: 96,
                     title: 104, titleGap: 48, body: 46, bodyLines: 7, signatureGap: 96, leadSpace: 90)
         case .feed:
             Metrics(top: 120, bottom: 112, network: 700, pairGap: 28, synapse: 760, synapseGap: 64,
@@ -87,7 +84,7 @@ struct ShareCardView: View {
             }
             .padding(.bottom, m.pairGap)
 
-            Synapse(.lit, full: true)
+            Synapse(.lit)
                 .frame(width: m.synapse)
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, m.synapseGap)
@@ -134,7 +131,7 @@ struct ShareCardView: View {
                 .font(.system(size: 34, weight: .medium))
                 .foregroundStyle(Palette.neuron.opacity(0.65))
                 // Una categoría larga no empuja el título de su neurona ni desalinea las dos columnas.
-                .lineLimit(safeZones ? 1 : nil)
+                .lineLimit(1)
             Text(concept.title)
                 .font(.system(size: 48, weight: .semibold))
                 .foregroundStyle(Palette.neuron)
@@ -180,14 +177,12 @@ struct ShareCardSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: Space.s5) {
-                if FeatureFlag.shareCardFeed.isEnabled {
-                    Picker("Formato", selection: $format) {
-                        ForEach(ShareCardFormat.allCases) { format in
-                            Text(format.label).tag(format)
-                        }
+                Picker("Formato", selection: $format) {
+                    ForEach(ShareCardFormat.allCases) { format in
+                        Text(format.label).tag(format)
                     }
-                    .pickerStyle(.segmented)
                 }
+                .pickerStyle(.segmented)
                 // La vista previa es la misma vista que se renderiza, achicada para que entre.
                 GeometryReader { proxy in
                     let size = format.size
@@ -213,7 +208,7 @@ struct ShareCardSheet: View {
                         item: ShareCardImage(png: png),
                         preview: SharePreview(spark.title, image: Image(uiImage: image))
                     ) {
-                        Label { Text("Compartir imagen") } icon: { BrandIcon(.pass, system: "square.and.arrow.up") }
+                        Label { Text("Compartir imagen") } icon: { BrandIcon(.pass) }
                     }
                     .buttonStyle(.lumbre(.primary, fullWidth: true))
                 } else if renderFailed {

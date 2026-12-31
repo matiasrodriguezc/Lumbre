@@ -139,7 +139,7 @@ struct ProjectFormSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: {
-                        BrandIcon(.cross, system: "xmark")
+                        BrandIcon(.cross)
                             .accessibilityLabel(Text("Cancelar"))
                     }
                 }
@@ -257,7 +257,7 @@ struct StuckSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: {
-                        BrandIcon(.cross, system: "xmark")
+                        BrandIcon(.cross)
                             .accessibilityLabel(Text("Cerrar"))
                     }
                 }
@@ -303,7 +303,7 @@ struct StuckSheet: View {
                     isWriting = true
                 } label: {
                     QuietRow(String(localized: "Otra cosa…")) {
-                        BrandIcon(.sprig, system: "ellipsis").foregroundStyle(Palette.ink).frame(width: 28)
+                        BrandIcon(.sprig).foregroundStyle(Palette.ink).frame(width: 28)
                     }
                 }
                 .buttonStyle(.plain)
@@ -343,7 +343,7 @@ struct StuckSheet: View {
     private func reasonRow(_ reason: StuckReason, _ title: String.LocalizationValue) -> some View {
         Button { ask(reason) } label: {
             QuietRow(String(localized: title)) {
-                BrandIcon(reason == .start ? .feather : .twig, system: reason == .start ? "pencil" : "arrow.triangle.branch")
+                BrandIcon(reason == .start ? .feather : .twig)
                     .foregroundStyle(Palette.ink)
                     .frame(width: 28)
             }

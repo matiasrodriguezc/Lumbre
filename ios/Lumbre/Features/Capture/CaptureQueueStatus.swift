@@ -16,7 +16,6 @@ struct CaptureQueueMonitor: ViewModifier {
     func body(content: Content) -> some View {
         content
             .task {
-                guard FeatureFlag.offlineQueue.isEnabled else { return }
                 await CaptureQueue.shared.startMonitoring(api: api)
                 for await update in await CaptureQueue.shared.updates() {
                     switch update {
@@ -32,7 +31,7 @@ struct CaptureQueueMonitor: ViewModifier {
                 }
             }
             .onChange(of: scenePhase) { _, phase in
-                guard phase == .active, FeatureFlag.offlineQueue.isEnabled else { return }
+                guard phase == .active else { return }
                 Task { await CaptureQueue.shared.startMonitoring(api: api) }
             }
             .alert("No pudimos guardar una captura", isPresented: Binding(get: { discardedMessage != nil }, set: { if !$0 { discardedMessage = nil } })) {

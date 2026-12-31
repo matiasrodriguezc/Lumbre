@@ -39,9 +39,7 @@ struct ExtensionsBridge: ViewModifier {
                 guard phase == .active else { return }
                 consumeInbox()
                 consumeImportInbox()
-                if FeatureFlag.offlineQueue.isEnabled {
-                    Task { await CaptureQueue.shared.startMonitoring(api: api) }
-                }
+                Task { await CaptureQueue.shared.startMonitoring(api: api) }
             }
             .task {
                 consumeInbox()
@@ -140,7 +138,6 @@ struct ExtensionsBridge: ViewModifier {
 
     /// Lo que mandó la cola (por ejemplo, lo compartido desde Safari) aparece en Hoy y en la Red sin recargar a mano.
     private func watchQueue() async {
-        guard FeatureFlag.offlineQueue.isEnabled else { return }
         await CaptureQueue.shared.startMonitoring(api: api)
         for await update in await CaptureQueue.shared.updates() {
             if case .flushed = update { appModel.dataChanged() }

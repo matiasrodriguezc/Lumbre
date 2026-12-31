@@ -16,7 +16,7 @@ struct WeeklySummaryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
-                BrandIcon(.leaf, system: "calendar")
+                BrandIcon(.leaf)
                     .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)
                 Text("Tu semana")
@@ -40,7 +40,7 @@ struct WeeklySummaryCard: View {
                             .foregroundStyle(Palette.ink)
                             .multilineTextAlignment(.leading)
                         Spacer(minLength: 0)
-                        BrandIcon(.forward, system: "chevron.right", scale: 0.8)
+                        BrandIcon(.forward, scale: 0.8)
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(Palette.inkMuted)
                             .accessibilityHidden(true)
@@ -147,7 +147,7 @@ struct WeeklySummaryView: View {
                         .foregroundStyle(Palette.ink)
                         .multilineTextAlignment(.leading)
                     Spacer(minLength: 0)
-                    BrandIcon(.forward, system: "chevron.right", scale: 0.8)
+                    BrandIcon(.forward, scale: 0.8)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(Palette.inkMuted)
                         .accessibilityHidden(true)
@@ -193,12 +193,11 @@ struct FollowupCard: View {
     @State private var answered: FollowupAnswer?
     @State private var errorText: String?
     @State private var tracked = false
-    @Environment(\.crowMotion) private var crowMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
-                BrandIcon(.hook, system: "checkmark.circle")
+                BrandIcon(.hook)
                     .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)
                 Text("Una pregunta rápida")
@@ -211,7 +210,7 @@ struct FollowupCard: View {
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if answered == .done && crowMotion {
+            if answered == .done {
                 // ¡Picó!: el gancho sale del tronco con un tirón (paso 95e; Bluff et al. 2010).
                 HStack(spacing: Space.s3) {
                     HookPull().frame(width: 120)

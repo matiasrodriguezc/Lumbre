@@ -96,12 +96,8 @@ struct WelcomeStepView: View {
             model.trackStartIfNeeded()
         }
         .sheet(isPresented: $isShowingAccount) {
-            if FeatureFlag.emailAccount.isEnabled {
-                AccountSheet(purpose: .signIn, continueAsGuestTitle: "Seguir como invitado", onContinueAsGuest: continueAsGuest) { profile, purpose in
-                    afterSheetCloses { signedIn(profile, purpose: purpose) }
-                }
-            } else {
-                AccountComingSoonSheet(onContinue: continueAsGuest)
+            AccountSheet(purpose: .signIn, continueAsGuestTitle: "Seguir como invitado", onContinueAsGuest: continueAsGuest) { profile, purpose in
+                afterSheetCloses { signedIn(profile, purpose: purpose) }
             }
         }
         .sheet(isPresented: $isAskingConsent) {
@@ -156,53 +152,36 @@ struct WelcomeStepView: View {
     }
 }
 
-/// Lo que hace Lumbre, contado una vez con la misma sinapsis de la chispa: dos neuronas de mundos distintos se
-/// tantean, se conectan, salta la chispa y aparece la idea; después queda conectada. Con Reducir movimiento, ya
-/// conectada desde el principio.
-/// Sin la identidad neuronal, las dos tarjetas con una "×".
+/// La bienvenida sin plumas (flag `welcome_feathers` apagado): lo que hace Lumbre, contado una vez con el mismo armado
+/// de "Hacé gancho". El cuervo trae una ramita de cada mundo, talla el gancho y aparece la idea. Con Reducir
+/// movimiento, ya tallado desde el principio.
 private struct CollisionIllustration: View {
     /// Cuando terminó (aparece la idea): ahí entran los botones.
     var onFinished: () -> Void = {}
 
-    @Environment(\.neuralIdentity) private var neuralIdentity
-    @Environment(\.crowWorld) private var crowWorld
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var start = Date.now
 
-    /// Con el cuervo: trae una ramita de cada lado, talla el gancho (hasta 3,0 s) y aparece la idea (2,6 – 3,2).
-    /// Sin el cuervo: se tantean, se tocan, salta la chispa y aparece la idea (2,2 – 2,7).
-    private var end: Double { crowWorld ? 3.2 : 2.7 }
+    /// Trae una ramita de cada lado, talla el gancho (hasta 3,0 s) y aparece la idea (2,6 – 3,2).
+    private static let end = 3.2
     private static let shift = -0.2
 
     var body: some View {
-        Group {
-            if neuralIdentity {
-                TimelineView(.animation(paused: reduceMotion)) { context in
-                    let elapsed = context.date.timeIntervalSince(start) - Self.shift
-                    demo(t: reduceMotion ? 4 : elapsed)
-                }
-                .task {
-                    guard !reduceMotion else { return onFinished() }
-                    try? await Task.sleep(for: .seconds(end + Self.shift))
-                    onFinished()
-                }
-            } else {
-                cardsFallback
-            }
+        TimelineView(.animation(paused: reduceMotion)) { context in
+            let elapsed = context.date.timeIntervalSince(start) - Self.shift
+            demo(t: reduceMotion ? 4 : elapsed)
+        }
+        .task {
+            guard !reduceMotion else { return onFinished() }
+            try? await Task.sleep(for: .seconds(Self.end + Self.shift))
+            onFinished()
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Ejemplo: onda verde de semáforos por code review"))
     }
 
     private func demo(t: Double) -> some View {
-        let approach = ease(progress(t, 1.6, 2.2))
-        let grip = ease(progress(t, 2.15, 2.6))
-        let starOpacity = progress(t, 2.15, 2.25)
-        // Rebote corto de la estrella: pasa un 15 % y vuelve.
-        let pop = progress(t, 2.15, 2.5)
-        let star = pop < 1 ? 0.2 + 0.95 * sin(pop * .pi * 0.62) / sin(.pi * 0.62) : 1
-        let idea = crowWorld ? ease(progress(t, 2.6, 3.1)) : ease(progress(t, 2.4, 2.9))
+        let idea = ease(progress(t, 2.6, 3.1))
         return VStack(alignment: .leading, spacing: Space.s4) {
             SparkPairHeader(
                 a: SparkSide(category: String(localized: "Urbanismo"), categorySymbol: "building.2",
@@ -210,15 +189,9 @@ private struct CollisionIllustration: View {
                 b: SparkSide(category: String(localized: "Software"), categorySymbol: "chevron.left.forwardslash.chevron.right",
                              title: String(localized: "Code review"))
             )
-            Group {
-                if crowWorld {
-                    // El mismo armado que "Hacé gancho": el cuervo trae una ramita de cada mundo y talla el gancho.
-                    CrowCarving(t: reduceMotion || t >= CrowCarving.settled ? nil : max(t, 0), stays: true)
-                        .padding(.top, Space.s8)
-                } else {
-                    GrowthConeSynapse(approach: 0.12 + 0.88 * approach, grip: grip, star: star, starOpacity: starOpacity, live: !reduceMotion)
-                }
-            }
+            // El mismo armado que "Hacé gancho": el cuervo trae una ramita de cada mundo y talla el gancho.
+            CrowCarving(t: reduceMotion || t >= CrowCarving.settled ? nil : max(t, 0), stays: true)
+                .padding(.top, Space.s8)
                 .frame(maxWidth: 340)
                 .frame(maxWidth: .infinity)
             VStack(alignment: .leading, spacing: Space.s2) {
@@ -241,36 +214,6 @@ private struct CollisionIllustration: View {
     private func progress(_ t: Double, _ a: Double, _ b: Double) -> Double { min(max((t - a) / (b - a), 0), 1) }
     private func ease(_ u: Double) -> Double { u < 0.5 ? 4 * u * u * u : 1 - pow(-2 * u + 2, 3) / 2 }
 
-    private var cardsFallback: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Space.s2) { cards }
-            VStack(alignment: .leading, spacing: Space.s2) { cards }
-        }
-    }
-
-    @ViewBuilder
-    private var cards: some View {
-        miniCard(category: "Urbanismo", symbol: "building.2", title: "Onda verde de semáforos")
-        Text(verbatim: "×")
-            .font(.title2.weight(.semibold))
-            .foregroundStyle(Palette.inkMuted)
-        miniCard(category: "Software", symbol: "chevron.left.forwardslash.chevron.right", title: "Code review")
-    }
-
-    private func miniCard(category: LocalizedStringKey, symbol: String, title: LocalizedStringKey) -> some View {
-        VStack(alignment: .leading, spacing: Space.s2) {
-            Label(category, systemImage: symbol)
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Palette.inkMuted)
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(Space.s4)
-        .frame(minWidth: 140, maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : 220, alignment: .leading)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-    }
 }
 
 /// Consentimiento explícito antes de mandar datos a una IA de terceros (plan.md §10, App Store 5.1.2).

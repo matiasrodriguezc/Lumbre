@@ -10,7 +10,6 @@ struct ProfileView: View {
     @Environment(\.api) private var api
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.crowMotion) private var crowMotion
     @AppStorage("theme") private var theme: ThemePreference = .light
 
     @State private var sparkTime = Date.now
@@ -21,27 +20,17 @@ struct ProfileView: View {
     @State private var isConfirmingSignOut = false
     @State private var isManagingSubscription = false
     @State private var path: [ProfileDestination] = []
-    @Environment(\.brandButtons) private var brandButtons
     @State private var isWorking = false
     @State private var errorMessage: String?
-    @Environment(\.crowWorld) private var crowWorld
     /// Pantallas más simples (paso 95h): arriba el cuervo, Pro en una fila, los ajustes del gancho y lo demás
     /// (cuenta, cupos, apariencia, privacidad y sesión) en la subpantalla "Cuenta y privacidad".
-    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
-    private var rowBackground: Color { quiet ? .clear : Palette.surface }
 
     var body: some View {
         NavigationStack(path: $path) {
-            Group {
-                if quiet {
-                    // Agrupada y sin fondo: se ve igual que la lisa, pero los títulos de sección no quedan pegados
-                    // arriba encimados sobre las filas al scrollear.
-                    List { quietContent }
-                        .listStyle(.grouped)
-                } else {
-                    List { classicContent }
-                }
-            }
+            // Agrupada y sin fondo: se ve igual que la lisa, pero los títulos de sección no quedan pegados arriba
+            // encimados sobre las filas al scrollear.
+            List { quietContent }
+                .listStyle(.grouped)
             .scrollContentBackground(.hidden)
             .neuralBackground()
             .navigationTitle("Perfil")
@@ -94,23 +83,19 @@ struct ProfileView: View {
     /// chevron de las listas del sistema.
     @ViewBuilder
     private func profileLink(_ destination: ProfileDestination, @ViewBuilder label: () -> some View) -> some View {
-        if brandButtons {
-            Button {
-                path.append(destination)
-            } label: {
-                HStack(spacing: Space.s3) {
-                    label()
-                    Spacer(minLength: 0)
-                    QuietChevron()
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
+        Button {
+            path.append(destination)
+        } label: {
+            HStack(spacing: Space.s3) {
+                label()
+                Spacer(minLength: 0)
+                QuietChevron()
             }
-            .buttonStyle(.plain)
-            .foregroundStyle(Palette.ink)
-        } else {
-            NavigationLink(value: destination, label: label)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .foregroundStyle(Palette.ink)
     }
 
     // MARK: Pantallas más simples (paso 95h)
@@ -119,7 +104,7 @@ struct ProfileView: View {
     private var quietContent: some View {
         if let profile = appModel.profile {
             quietHeader(profile)
-            if !profile.isPro && FeatureFlag.paywall.isEnabled {
+            if !profile.isPro {
                 Section {
                     Button {
                         appModel.presentPaywall(trigger: "settings")
@@ -136,18 +121,16 @@ struct ProfileView: View {
                 profileLink(.account) {
                     Text("Cuenta y privacidad").foregroundStyle(Palette.ink)
                 }
-                if FeatureFlag.howItWorks.isEnabled {
-                    Button { isShowingHowItWorks = true } label: {
-                        HStack(spacing: Space.s3) {
-                            Text("Cómo funciona")
-                            Spacer(minLength: 0)
-                            if brandButtons { QuietChevron() }
-                        }
-                        .contentShape(Rectangle())
+                Button { isShowingHowItWorks = true } label: {
+                    HStack(spacing: Space.s3) {
+                        Text("Cómo funciona")
+                        Spacer(minLength: 0)
+                        QuietChevron()
                     }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Palette.ink)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .foregroundStyle(Palette.ink)
             } header: {
                 quietSectionTitle("Lumbre")
             }
@@ -155,32 +138,6 @@ struct ProfileView: View {
             #if DEBUG
             DevelopmentSection(onPlanChanged: { await loadCredits() })
             #endif
-        }
-    }
-
-    @ViewBuilder
-    private var classicContent: some View {
-        if let profile = appModel.profile {
-            if profile.isGuest {
-                guestAccountSection
-            } else if let email = profile.email {
-                Section {
-                    LabeledContent("Email", value: email)
-                } header: {
-            sectionHeader("Cuenta")
-        }
-                .listRowBackground(accountRowBackground)
-            }
-            subscriptionSection(profile)
-            creativeSection(profile)
-            creditsSection
-            appearanceSection
-            privacySection
-            sessionSection(profile)
-            #if DEBUG
-            DevelopmentSection(onPlanChanged: { await loadCredits() })
-            #endif
-            versionFooter
         }
     }
 
@@ -208,15 +165,6 @@ struct ProfileView: View {
         .listRowSeparator(.hidden)
     }
 
-    /// Con los botones de la marca (paso 95l), "Cuenta y privacidad" deja de ser la lista de Ajustes: sin tarjetas,
-    /// con filetes finos y los títulos de sección en versalitas, como la raíz de Perfil.
-    private var accountRowBackground: Color { brandButtons ? .clear : Palette.surface }
-
-    @ViewBuilder
-    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
-        if brandButtons { quietSectionTitle(title) } else { Text(title) }
-    }
-
     private func quietSectionTitle(_ title: LocalizedStringKey) -> some View {
         Text(title)
             .lumbreSectionTitle()
@@ -234,9 +182,9 @@ struct ProfileView: View {
                     Section {
                         LabeledContent("Email", value: email)
                     } header: {
-            sectionHeader("Cuenta")
-        }
-                    .listRowBackground(accountRowBackground)
+                        quietSectionTitle("Cuenta")
+                    }
+                    .listRowBackground(Color.clear)
                 }
                 subscriptionSection(profile)
                 creditsSection
@@ -246,7 +194,9 @@ struct ProfileView: View {
                 versionFooter
             }
         }
-        .modifier(BrandListStyleModifier(isOn: brandButtons))
+        // Con los botones de la marca (paso 95l), "Cuenta y privacidad" deja de ser la lista de Ajustes: sin
+        // tarjetas, con filetes finos y los títulos de sección en versalitas, como la raíz de Perfil.
+        .listStyle(.grouped)
         .scrollContentBackground(.hidden)
         .neuralBackground()
         .navigationTitle("Cuenta y privacidad")
@@ -272,7 +222,7 @@ struct ProfileView: View {
             .padding(.vertical, Space.s2)
             .onAppear { Analytics.track(.accountPromptShown(trigger: "profile")) }
         }
-        .listRowBackground(accountRowBackground)
+        .listRowBackground(Color.clear)
     }
 
     // MARK: Suscripción
@@ -284,24 +234,20 @@ struct ProfileView: View {
                 PlanBadge(plan: profile.plan)
             }
             if profile.isPro {
-                if crowMotion {
-                    // El logo Pro, fijo: el cuervo con el ala abierta (paso 95e).
-                    HStack(spacing: Space.s3) {
-                        CrowProMark().frame(width: 40)
-                        Text("Lumbre Pro")
-                            .font(.headline)
-                            .foregroundStyle(Palette.ink)
-                    }
-                    .accessibilityElement(children: .combine)
+                // El logo Pro, fijo: el cuervo con el ala abierta (paso 95e).
+                HStack(spacing: Space.s3) {
+                    CrowProMark().frame(width: 40)
+                    Text("Lumbre Pro")
+                        .font(.headline)
+                        .foregroundStyle(Palette.ink)
                 }
+                .accessibilityElement(children: .combine)
                 Button("Administrar suscripción") { isManagingSubscription = true }
                     .foregroundStyle(Palette.ink)
-            } else if FeatureFlag.paywall.isEnabled {
+            } else {
                 HStack(alignment: .center, spacing: Space.s3) {
                     // El logo Pro también acá: el cuervo con el ala abierta es lo que te espera (paso 95e).
-                    if crowMotion {
-                        CrowProMark().frame(width: 44)
-                    }
+                    CrowProMark().frame(width: 44)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Lumbre Pro")
                             .font(.headline)
@@ -315,19 +261,14 @@ struct ProfileView: View {
                 Button {
                     appModel.presentPaywall(trigger: "settings")
                 } label: {
-                    if crowMotion {
-                        Text("Conocer Lumbre Pro")
-                            .foregroundStyle(Palette.proText)
-                    } else {
-                        Label("Conocer Lumbre Pro", systemImage: "arrow.up.circle")
-                            .foregroundStyle(Palette.proText)
-                    }
+                    Text("Conocer Lumbre Pro")
+                        .foregroundStyle(Palette.proText)
                 }
             }
         } header: {
-            sectionHeader("Suscripción")
+            quietSectionTitle("Suscripción")
         }
-        .listRowBackground(accountRowBackground)
+        .listRowBackground(Color.clear)
     }
 
     // MARK: Perfil creativo y hora
@@ -348,21 +289,13 @@ struct ProfileView: View {
                         .lineLimit(1)
                 }
             }
-            if FeatureFlag.howItWorks.isEnabled && !quiet {
-                Button("Cómo funciona") { isShowingHowItWorks = true }
-                    .foregroundStyle(Palette.ink)
-            }
             DatePicker("Hora del gancho", selection: $sparkTime, displayedComponents: .hourAndMinute)
                 .onChange(of: sparkTime) { _, newValue in scheduleSparkTimeSave(newValue) }
             pushRow
         } header: {
-            if quiet { quietSectionTitle("Tu gancho") } else { Text("Tu gancho") }
-        } footer: {
-            if !quiet {
-                Text("El gancho del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas.")
-            }
+            quietSectionTitle("Tu gancho")
         }
-        .listRowBackground(rowBackground)
+        .listRowBackground(Color.clear)
     }
 
     @ViewBuilder
@@ -400,8 +333,8 @@ struct ProfileView: View {
     /// Los cupos en su propia vista: así la pantalla "Cuenta y privacidad", que se empuja en la navegación, se entera
     /// cuando llegan (antes se quedaba con el cuervo esperando).
     private var creditsSection: some View {
-        CreditsSection(reload: appModel.dataVersion, header: { sectionHeader("Tus cupos") })
-            .listRowBackground(accountRowBackground)
+        CreditsSection(reload: appModel.dataVersion, header: { quietSectionTitle("Tus cupos") })
+            .listRowBackground(Color.clear)
     }
 
     // MARK: Apariencia
@@ -420,11 +353,11 @@ struct ProfileView: View {
             }
             .foregroundStyle(Palette.ink)
         } header: {
-            sectionHeader("Apariencia")
+            quietSectionTitle("Apariencia")
         } footer: {
             Text("Lumbre usa el idioma del teléfono. Lo cambiás en Ajustes > Lumbre > Idioma.")
         }
-        .listRowBackground(accountRowBackground)
+        .listRowBackground(Color.clear)
     }
 
     private var currentLanguageName: String {
@@ -449,11 +382,11 @@ struct ProfileView: View {
             }
             .foregroundStyle(Palette.ink)
         } header: {
-            sectionHeader("Privacidad")
+            quietSectionTitle("Privacidad")
         }
-        // Con los botones de la marca, filas de texto solo: sin el candado y los documentos del sistema.
-        .labelStyle(BrandRowLabelStyle(isOn: brandButtons))
-        .listRowBackground(accountRowBackground)
+        // Filas de texto solo: sin el candado y los documentos del sistema.
+        .labelStyle(.titleOnly)
+        .listRowBackground(Color.clear)
     }
 
     // MARK: Sesión
@@ -472,8 +405,8 @@ struct ProfileView: View {
             .foregroundStyle(Palette.ink)
             .disabled(isWorking)
         }
-        .labelStyle(BrandRowLabelStyle(isOn: brandButtons))
-        .listRowBackground(accountRowBackground)
+        .labelStyle(.titleOnly)
+        .listRowBackground(Color.clear)
     }
 
     @ViewBuilder
@@ -481,21 +414,13 @@ struct ProfileView: View {
         let info = Bundle.main.infoDictionary
         let version = info?["CFBundleShortVersionString"] as? String ?? "–"
         let build = info?["CFBundleVersion"] as? String ?? "–"
-        if brandButtons {
-            // En la lista sin tarjetas, el pie de sección del sistema lleva fondo blanco: va como una fila más.
-            Text("Lumbre \(version) (\(build))")
-                .font(.footnote)
-                .foregroundStyle(Palette.inkMuted)
-                .frame(maxWidth: .infinity)
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
-        } else {
-            Section {
-            } footer: {
-                Text("Lumbre \(version) (\(build))")
-                    .frame(maxWidth: .infinity)
-            }
-        }
+        // En la lista sin tarjetas, el pie de sección del sistema lleva fondo blanco: va como una fila más.
+        Text("Lumbre \(version) (\(build))")
+            .font(.footnote)
+            .foregroundStyle(Palette.inkMuted)
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
     }
 
     // MARK: Acciones
@@ -561,19 +486,6 @@ struct ProfileView: View {
             appModel.reset()
         } catch {
             errorMessage = ErrorContent(error).message
-        }
-    }
-}
-
-/// La lista sin tarjetas de las pantallas de la marca, o la agrupada del sistema.
-private struct BrandListStyleModifier: ViewModifier {
-    let isOn: Bool
-
-    func body(content: Content) -> some View {
-        if isOn {
-            content.listStyle(.grouped)
-        } else {
-            content.listStyle(.insetGrouped)
         }
     }
 }
@@ -736,20 +648,6 @@ private struct CreditsSection<Header: View>: View {
             creditsError = nil
         } catch {
             creditsError = error
-        }
-    }
-}
-
-/// En las filas de la marca, solo el texto; si no, el ícono del sistema y el texto.
-private struct BrandRowLabelStyle: LabelStyle {
-    let isOn: Bool
-
-    @ViewBuilder
-    func makeBody(configuration: Configuration) -> some View {
-        if isOn {
-            configuration.title
-        } else {
-            Label(configuration)
         }
     }
 }

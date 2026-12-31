@@ -16,14 +16,8 @@ public struct ConceptCard: View {
         self.source = source
     }
 
-    @Environment(\.neuralIdentity) private var neuralIdentity
-
+    /// Colgada del axón de la lista, con una ramita como nodo; sin tarjeta.
     public var body: some View {
-        if neuralIdentity { node } else { card }
-    }
-
-    /// Una neurona colgada del axón de la lista: el nodo es la neurona chica; sin tarjeta.
-    private var node: some View {
         VStack(alignment: .leading, spacing: 2) {
             Label(category, systemImage: categorySymbol)
                 .font(.footnote)
@@ -43,30 +37,6 @@ public struct ConceptCard: View {
         .padding(.vertical, Space.s1)
         .axonRow { MiniNeuron() }
         .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-    }
-
-    private var card: some View {
-        VStack(alignment: .leading, spacing: Space.s2) {
-            LumbreChip(category, systemImage: categorySymbol)
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(Palette.ink)
-            Text(thesis)
-                .font(.callout)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            source
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Palette.inkMuted)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.s4)
-        .background {
-            RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
-                .fill(Palette.surface)
-                .lumbreShadow(.elevCard)
-        }
         .accessibilityElement(children: .combine)
     }
 }

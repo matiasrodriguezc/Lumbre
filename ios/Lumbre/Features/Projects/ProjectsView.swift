@@ -12,10 +12,7 @@ struct ProjectsView: View {
     @Environment(AppModel.self) private var appModel
     @Environment(\.dataVersion) private var dataVersion
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.crowMotion) private var crowMotion
     @State private var path = NavigationPath()
-    /// Con `crow_motion`, al crear un proyecto se corta la herramienta escalonada (paso 95e).
-    @State private var justCreated = false
     @State private var hasLoaded = false
     @State private var projects: [Project] = []
     @State private var isLoading = true
@@ -23,10 +20,6 @@ struct ProjectsView: View {
     @State private var editor: ProjectEditor?
     @State private var deleting: Project?
     @State private var actionError: String?
-    @Environment(\.crowWorld) private var crowWorld
-    /// Pantallas más simples (paso 95h): sin el botón de carpeta del sistema, filas sin tarjeta y
-    /// «+ Nuevo proyecto» al final de la lista.
-    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
     /// Proyectos en la mira (paso 99).
     private var aimOn: Bool { FeatureFlag.projectAim.isEnabled }
     /// El de la mira primero.
@@ -48,14 +41,6 @@ struct ProjectsView: View {
             .neuralBackground()
             .navigationTitle("Proyectos")
             .toolbar {
-                if !quiet {
-                    ToolbarItem(placement: .primaryAction) {
-                        Button(action: startCreating) {
-                            Label("Nuevo proyecto", systemImage: "folder.badge.plus")
-                        }
-                    }
-                    .withoutGlass()
-                }
             }
             .navigationDestination(for: ProjectRoute.self) { route in
                 Group {
@@ -86,61 +71,34 @@ struct ProjectsView: View {
         }
     }
 
-    @ViewBuilder
     private var list: some View {
-        if quiet {
-            listContent.listStyle(.plain)
-        } else {
-            listContent
-        }
+        listContent.listStyle(.plain)
     }
 
     private var listContent: some View {
         List {
-            if justCreated {
-                Section {
-                    HStack(spacing: Space.s3) {
-                        SteppedToolCut()
-                            .frame(width: 50)
-                            // Inclinada como el ícono de Proyectos: la herramienta escalonada.
-                            .rotationEffect(.degrees(-40))
-                            .frame(width: 44, height: 40)
-                        Text("Proyecto creado")
-                            .font(.footnote.weight(.medium))
-                            .foregroundStyle(Palette.ink)
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-                .listRowBackground(Palette.surface)
-            }
             Section {
                 ForEach(sortedProjects) { project in
                     Group {
-                        if quiet {
-                            // Sin la flecha del sistema: la fila entera lleva al proyecto.
-                            QuietRow(project.name, subtitle: subtitle(project)) {
-                                if aimOn && project.isAimed {
-                                    AimMark()
-                                } else {
-                                    SectionIcon(.circuit)
-                                        .foregroundStyle(Palette.ink)
-                                        .frame(width: 28)
-                                        .accessibilityHidden(true)
-                                }
-                            }
-                            .background {
-                                NavigationLink(value: ProjectRoute.detail(project)) { EmptyView() }
-                                    .opacity(0)
-                            }
-                        } else {
-                            NavigationLink(value: ProjectRoute.detail(project)) {
-                                ProjectRow(project: project)
+                        // Sin la flecha del sistema: la fila entera lleva al proyecto.
+                        QuietRow(project.name, subtitle: subtitle(project)) {
+                            if aimOn && project.isAimed {
+                                AimMark()
+                            } else {
+                                SectionIcon(.circuit)
+                                    .foregroundStyle(Palette.ink)
+                                    .frame(width: 28)
+                                    .accessibilityHidden(true)
                             }
                         }
+                        .background {
+                            NavigationLink(value: ProjectRoute.detail(project)) { EmptyView() }
+                                .opacity(0)
+                        }
                     }
-                    .listRowBackground(quiet ? Color.clear : Palette.surface)
-                    .listRowSeparator(quiet ? .hidden : .automatic)
-                    .listRowInsets(quiet ? EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4) : nil)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4))
                     .swipeActions(edge: .trailing) {
                         Button("Borrar", role: .destructive) { deleting = project }
                         Button(aimOn ? "Editar" : "Renombrar") { editor = aimOn ? .edit(project) : .rename(project) }
@@ -165,28 +123,22 @@ struct ProjectsView: View {
                         }
                     }
                 }
-                if quiet {
-                    Button(action: startCreating) {
-                        Text("+ Nuevo proyecto")
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(Palette.ink)
-                            .padding(.vertical, Space.s2)
-                    }
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                    .listRowInsets(EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4))
+                Button(action: startCreating) {
+                    Text("+ Nuevo proyecto")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Palette.ink)
+                        .padding(.vertical, Space.s2)
                 }
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4))
             } header: {
-                if aimOn && quiet {
+                if aimOn {
                     Text("El cuervo talla el gancho de cada mañana para el proyecto que tiene en la mira.")
                         .font(.footnote)
                         .foregroundStyle(Palette.inkMuted)
                         .textCase(nil)
                         .padding(.bottom, Space.s2)
-                }
-            } footer: {
-                if !quiet && !appModel.isPro && !projects.isEmpty {
-                    Text("Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.")
                 }
             }
             if let actionError {
@@ -243,7 +195,7 @@ struct ProjectsView: View {
             let before = projects.count
             projects = try await api.projects()
             loadError = nil
-            if crowMotion, hasLoaded, projects.count > before { showCreated() }
+            if hasLoaded, projects.count > before { showCreated() }
             hasLoaded = true
         } catch {
             loadError = error
@@ -252,16 +204,8 @@ struct ProjectsView: View {
     }
 
     private func showCreated() {
-        // Con `toast_after_close` (paso 95j), el aviso de la app: sale cuando la hoja del proyecto nuevo ya se cerró.
-        if FeatureFlag.toastAfterClose.isEnabled {
-            appModel.showToast(String(localized: "Proyecto creado"), art: .projectTool, after: .milliseconds(150))
-            return
-        }
-        withAnimation { justCreated = true }
-        Task {
-            try? await Task.sleep(for: .seconds(2.5))
-            withAnimation { justCreated = false }
-        }
+        // El aviso de la app (paso 95j): sale cuando la hoja del proyecto nuevo ya se cerró.
+        appModel.showToast(String(localized: "Proyecto creado"), art: .projectTool, after: .milliseconds(150))
     }
 
     private func delete(_ project: Project) {
@@ -275,29 +219,6 @@ struct ProjectsView: View {
                 actionError = error.localizedDescription
             }
         }
-    }
-}
-
-private struct ProjectRow: View {
-    let project: Project
-
-    var body: some View {
-        HStack(spacing: Space.s3) {
-            SectionIcon(.circuit)
-                .foregroundStyle(Palette.inkMuted)
-                .frame(width: 28)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(project.name)
-                    .font(.headline)
-                    .foregroundStyle(Palette.ink)
-                Text(project.sparkCount == 1 ? String(localized: "1 gancho") : String(localized: "\(project.sparkCount) ganchos"))
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(Palette.inkMuted)
-            }
-        }
-        .padding(.vertical, Space.s1)
-        .accessibilityElement(children: .combine)
     }
 }
 

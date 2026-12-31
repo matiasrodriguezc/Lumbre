@@ -38,7 +38,7 @@ struct ErrorContent {
     let message: String
     let symbol: String
     let code: String
-    /// Ilustración de la identidad neuronal; solo para la falta de conexión.
+    /// Ilustración del cuervo; solo para la falta de conexión.
     var illustration: NeuralIllustration.Kind? { symbol == "wifi.exclamationmark" ? .offline : nil }
 
     init(_ error: Error) {
@@ -92,15 +92,11 @@ struct EmptyStateView<Actions: View>: View {
     }
 }
 
-/// Título de un estado vacío: con la identidad neuronal, la ilustración reemplaza al símbolo.
+/// Título de un estado vacío: la escena del cuervo reemplaza al símbolo; un error es la ramita que se parte.
 struct EmptyStateLabel: View {
     let title: LocalizedStringKey
     let systemImage: String
     var illustration: NeuralIllustration.Kind?
-
-    @Environment(\.neuralIdentity) private var neuralIdentity
-    @Environment(\.crowMotion) private var crowMotion
-    @Environment(\.brandButtons) private var brandButtons
 
     init(_ title: LocalizedStringKey, systemImage: String, illustration: NeuralIllustration.Kind? = nil) {
         self.title = title
@@ -109,13 +105,13 @@ struct EmptyStateLabel: View {
     }
 
     var body: some View {
-        if crowMotion, illustration == nil, systemImage == "exclamationmark.triangle" {
-            // Con `crow_motion`, un error se ve como la ramita que se parte (paso 95f).
+        if illustration == nil, systemImage == "exclamationmark.triangle" {
+            // Un error se ve como la ramita que se parte (paso 95f).
             VStack(spacing: Space.s3) {
                 SnappedTwig().frame(width: 72, height: 72)
                 titleText
             }
-        } else if neuralIdentity, let illustration {
+        } else if let illustration {
             VStack(spacing: Space.s3) {
                 NeuralIllustration(illustration).frame(width: 180)
                 titleText
@@ -125,14 +121,9 @@ struct EmptyStateLabel: View {
         }
     }
 
-    /// Con los botones de la marca (paso 95l), el título va en serif, como los títulos de las pantallas.
-    @ViewBuilder
+    /// El título va en serif, como los títulos de las pantallas (paso 95l).
     private var titleText: some View {
-        if brandButtons {
-            Text(title).lumbreDisplay(.title2).foregroundStyle(Palette.ink)
-        } else {
-            Text(title)
-        }
+        Text(title).lumbreDisplay(.title2).foregroundStyle(Palette.ink)
     }
 }
 

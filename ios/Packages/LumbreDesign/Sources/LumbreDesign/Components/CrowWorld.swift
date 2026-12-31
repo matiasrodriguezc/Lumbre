@@ -3,19 +3,12 @@ import SwiftUI
 // Mundo del cuervo (plan.md §3, "Universo del cuervo", decidido el 2026-12-30; paso 95c).
 // La propuesta está en design/exploraciones/universo-cuervo/. Las formas salen de design/system/identidad/generar.py.
 // El cuervo de Nueva Caledonia hace herramientas con ramitas: cada hallazgo es una ramita y, cuando dos de mundos
-// distintos se juntan en una horquilla, del nudo se talla el gancho del día (paso 95d; antes, el roce y la chispa). Los componentes neuronales (Synapse, MiniNeuron, ImpulseLoader…) dibujan este mundo cuando
-// `crowWorld` está prendido, así que las pantallas no cambian de código.
+// distintos se juntan en una horquilla, del nudo se talla el gancho del día (paso 95d). Los componentes con nombres de
+// la identidad anterior (Synapse, MiniNeuron, ImpulseLoader…, en BrandArt.swift) dibujan este mundo.
 
 extension EnvironmentValues {
-    /// Dibuja el mundo del cuervo en vez del neuronal. La app lo ata al flag `crow_world`.
-    @Entry public var crowWorld: Bool = true
     /// El color del cuervo: tinta, o claro cuando espera sobre un botón negro.
     @Entry public var crowInk: Color = Palette.ink
-    /// Dibuja la horquilla y el gancho en vez del roce (paso 95d). La app lo ata al flag `fork_hook`.
-    @Entry public var forkHook: Bool = true
-    /// El cuervo talla el gancho (paso 95i): el mango es una rama con corteza y el gancho, madera pelada; el reveal
-    /// muestra al cuervo tallándolo. La app lo ata al flag `crow_craft`.
-    @Entry public var crowCraft: Bool = false
 }
 
 // MARK: El cuervo
@@ -167,17 +160,18 @@ public struct Twig: View {
     }
 }
 
-// MARK: El roce
+// MARK: La horquilla y el gancho (paso 95d)
 
-/// El roce (paso 95c): dos ramitas que entran desde los costados y se cruzan. Con `forkHook` dibuja la horquilla (el reveal, el gancho,
-/// compartir y el widget). `approach` las trae (0 lejos, 1 cruzadas); `enter` es la opacidad de entrada.
-/// Mismo lienzo de 240 × 80 que la sinapsis completa, así que ocupa el mismo lugar.
+/// La horquilla: dos ramitas de mundos distintos se juntan en un nudo y del nudo se talla el gancho, como hace el
+/// cuervo real con una horquilla (Hunt y Gray 2004; Klump et al. 2015). Un hallazgo es el mango; el otro se vuelve
+/// el gancho (el reveal, compartir y el widget). Lienzo de 240 × 80. `approach` junta las ramitas (0 lejos, 1 juntas);
+/// `enter` es la opacidad de entrada; `starOpacity` talla el gancho y prende el rosa del nudo (sobre negro); `star`
+/// es la escala del rosa, con su rebote.
 public struct TwigCross: View {
     let approach: Double
     let enter: Double
     let star: Double
     let starOpacity: Double
-    @Environment(\.forkHook) private var forkHook
 
     public init(approach: Double, enter: Double = 1, star: Double = 1, starOpacity: Double = 1) {
         self.approach = approach
@@ -187,127 +181,9 @@ public struct TwigCross: View {
     }
 
     public var body: some View {
-        if forkHook {
-            // Paso 95d: la horquilla reemplaza al roce con los mismos parámetros.
-            ForkHook(approach: approach, enter: enter, carve: star, knotOpacity: starOpacity)
-        } else {
-            roce
-        }
-    }
-
-    @ViewBuilder private var roce: some View {
-        let left = NeuralArt.roceLeft, right = NeuralArt.roceRight
-        let canvas = left.size
-        let away = 1 - min(max(approach, 0), 1)
-        GeometryReader { proxy in
-            let frame = NeuralFrame(canvas: canvas, in: CGRect(origin: .zero, size: proxy.size))
-            // Lejos, cada ramita queda en su mitad, cortada por el borde; se deslizan hasta cruzarse en el centro.
-            let shift = 80 * away * frame.scale
-            ZStack {
-                NeuralShape(rings: left.layers[0].rings, canvas: canvas)
-                    .fill(Palette.ink)
-                    .rotationEffect(.degrees(-6 * away), anchor: .center)
-                    .offset(x: -shift)
-                NeuralShape(rings: right.layers[0].rings, canvas: canvas)
-                    .fill(Palette.ink)
-                    .rotationEffect(.degrees(6 * away), anchor: .center)
-                    .offset(x: shift)
-                SparkStar()
-                    .fill(Palette.spark)
-                    .frame(width: 26 * frame.scale, height: 26 * frame.scale)
-                    .scaleEffect(star)
-                    .position(frame.point(NeuralAnchors.roceCross.x, NeuralAnchors.roceCross.y))
-                    .opacity(starOpacity)
-            }
-            .clipped()
-            .opacity(enter)
-        }
-        .aspectRatio(canvas, contentMode: .fit)
-        .accessibilityHidden(true)
-    }
-}
-
-// MARK: La horquilla y el gancho (paso 95d)
-
-/// La horquilla: dos ramitas de mundos distintos se juntan en un nudo y del nudo se talla el gancho, como hace el
-/// cuervo real con una horquilla (Hunt y Gray 2004; Klump et al. 2015). Un hallazgo es el mango; el otro se vuelve
-/// el gancho. Mismo lienzo de 3:1 que el roce. `approach` junta las ramitas; `knotOpacity` talla el gancho y prende
-/// el rosa del nudo (sobre negro); `carve` es la escala del rosa, con su rebote.
-public struct ForkHook: View {
-    let approach: Double
-    let enter: Double
-    let carve: Double
-    let knotOpacity: Double
-    /// Cuánto del gancho ya está tallado (0 a 1). Sin él, va con `knotOpacity`.
-    let cut: Double?
-    @Environment(\.crowCraft) private var crowCraft
-
-    public init(approach: Double, enter: Double = 1, carve: Double = 1, knotOpacity: Double = 1, cut: Double? = nil) {
-        self.approach = approach
-        self.enter = enter
-        self.carve = carve
-        self.knotOpacity = knotOpacity
-        self.cut = cut
-    }
-
-    public var body: some View {
-        if crowCraft {
-            // Paso 95j: la forma real del gancho del cuervo.
-            let done = min(max(cut ?? knotOpacity, 0), 1)
-            CraftedHook(approach: approach, enter: enter, broken: done, crafted: done, carve: carve, knotOpacity: knotOpacity)
-        } else {
-            fork
-        }
-    }
-
-    @ViewBuilder private var fork: some View {
-        let stem = NeuralArt.forkStem, twig = NeuralArt.forkTwig, hook = NeuralArt.forkHook
-        let canvas = stem.size
-        let away = 1 - min(max(approach, 0), 1)
-        let cut = min(max(self.cut ?? knotOpacity, 0), 1)
-        GeometryReader { proxy in
-            let frame = NeuralFrame(canvas: canvas, in: CGRect(origin: .zero, size: proxy.size))
-            let knot = frame.point(NeuralAnchors.forkKnot.x, NeuralAnchors.forkKnot.y)
-            let knotAnchor = UnitPoint(x: knot.x / max(proxy.size.width, 1), y: knot.y / max(proxy.size.height, 1))
-            // Lejos, cada ramita queda en su lado, cortada por el borde; se deslizan hasta juntarse en el nudo.
-            let shift = 60 * away * frame.scale
-            let dot = NeuralAnchors.forkKnotRadius * 2 * frame.scale
-            ZStack {
-                ZStack {
-                    NeuralShape(rings: stem.layers[0].rings, canvas: canvas)
-                        .fill(Palette.ink)
-                    if crowCraft { BarkStubs(frame: frame) }
-                }
-                .offset(x: -shift)
-                wood(NeuralShape(rings: twig.layers[0].rings, canvas: canvas), scale: frame.scale)
-                    .offset(x: shift)
-                    .opacity(1 - cut)
-                wood(NeuralShape(rings: hook.layers[0].rings, canvas: canvas), scale: frame.scale)
-                    .scaleEffect(0.3 + 0.7 * cut, anchor: knotAnchor)
-                    .opacity(cut)
-                Circle()
-                    .fill(Palette.spark)
-                    .frame(width: dot, height: dot)
-                    .scaleEffect(carve)
-                    .position(knot)
-                    .opacity(knotOpacity)
-            }
-            .clipped()
-            .opacity(enter)
-        }
-        .aspectRatio(canvas, contentMode: .fit)
-        .accessibilityHidden(true)
-    }
-
-    /// Con `crowCraft`, el otro hallazgo es de otra madera: pelada, clara y con el borde en tinta, como queda la
-    /// ramita cuando el cuervo le saca la corteza. Sin él, tinta como el mango.
-    @ViewBuilder private func wood(_ shape: NeuralShape, scale: CGFloat) -> some View {
-        if crowCraft {
-            shape.fill(Palette.bone)
-                .overlay(shape.stroke(Palette.ink, style: StrokeStyle(lineWidth: max(1.4, 2.2 * scale), lineJoin: .round)))
-        } else {
-            shape.fill(Palette.ink)
-        }
+        // Paso 95j: la forma real del gancho del cuervo.
+        let done = min(max(starOpacity, 0), 1)
+        CraftedHook(approach: approach, enter: enter, broken: done, crafted: done, carve: star, knotOpacity: starOpacity)
     }
 }
 
@@ -426,21 +302,6 @@ public struct CraftedHook: View {
             path.stroke(Palette.ink, style: StrokeStyle(lineWidth: 6.4 * scale, lineCap: .round, lineJoin: .round))
             path.stroke(Palette.bone, style: StrokeStyle(lineWidth: 3.4 * scale, lineCap: .round, lineJoin: .round))
         }
-    }
-}
-
-/// La corteza del mango: dos muñones donde había hojas, que salen de la rama hacia la punta.
-private struct BarkStubs: View {
-    let frame: NeuralFrame
-
-    var body: some View {
-        Path { path in
-            for (base, tip) in [((62.0, 52.0), (70.0, 43.0)), ((108.0, 46.0), (115.0, 37.5))] {
-                path.move(to: frame.point(base.0, base.1))
-                path.addLine(to: frame.point(tip.0, tip.1))
-            }
-        }
-        .stroke(Palette.ink, style: StrokeStyle(lineWidth: 3.2 * frame.scale, lineCap: .round))
     }
 }
 

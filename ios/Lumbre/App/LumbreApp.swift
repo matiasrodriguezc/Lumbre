@@ -9,10 +9,8 @@ struct LumbreApp: App {
 
     init() {
         LumbreAppearance.configure()
-        if FeatureFlag.crowWorld.isEnabled && FeatureFlag.crowMotion.isEnabled {
-            // Tirar para actualizar muestra la pluma (`crowRefreshable`): el indicador del sistema queda transparente.
-            UIRefreshControl.appearance().tintColor = .clear
-        }
+        // Tirar para actualizar muestra la pluma (`crowRefreshable`): el indicador del sistema queda transparente.
+        UIRefreshControl.appearance().tintColor = .clear
     }
 
     var body: some Scene {
@@ -22,14 +20,6 @@ struct LumbreApp: App {
                 .environment(\.api, appDelegate.api)
                 .environment(\.purchases, appDelegate.purchases)
                 .environment(appDelegate.appModel)
-                .environment(\.neuralIdentity, FeatureFlag.neuralIdentity.isEnabled)
-                .environment(\.growthCones, FeatureFlag.growthCones.isEnabled)
-                .environment(\.crowWorld, FeatureFlag.crowWorld.isEnabled)
-                .environment(\.forkHook, FeatureFlag.forkHook.isEnabled)
-                .environment(\.crowMotion, FeatureFlag.crowMotion.isEnabled)
-                .environment(\.quietScreens, FeatureFlag.quietScreens.isEnabled)
-                .environment(\.crowCraft, FeatureFlag.crowWorld.isEnabled && FeatureFlag.crowCraft.isEnabled)
-                .environment(\.brandButtons, FeatureFlag.crowWorld.isEnabled && FeatureFlag.brandButtons.isEnabled)
                 .preferredColorScheme(theme.colorScheme)
                 .tint(Palette.ink)
                 // Sin rebote cuando el contenido entra en la pantalla: no hay nada que scrollear.

@@ -95,7 +95,7 @@ struct CategoryManagerView: View {
                 renameButton(category)
                 deleteButton(category)
             } label: {
-                BrandIcon(.sprig, system: "ellipsis.circle")
+                BrandIcon(.sprig)
                     .foregroundStyle(Palette.inkMuted)
                     .frame(minWidth: 44, minHeight: 44)
             }

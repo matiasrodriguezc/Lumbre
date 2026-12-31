@@ -26,7 +26,6 @@ struct ProfileStepView: View {
 struct SeedsStepView: View {
     @Environment(OnboardingModel.self) private var model
     @Environment(\.api) private var api
-    @Environment(\.crowMotion) private var crowMotion
     @State private var saveError: String?
 
     var body: some View {
@@ -35,11 +34,9 @@ struct SeedsStepView: View {
                 Label("Mejor si son de temas distintos: así se conectan mundos lejanos. Podés dictarlas con el micrófono del teclado.", systemImage: "lightbulb")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
-                if crowMotion {
-                    // Cada hallazgo suma una ramita a la pila (paso 95e).
-                    TwigPile(count: model.filledSeedCount)
-                        .frame(maxWidth: .infinity)
-                }
+                // Cada hallazgo suma una ramita a la pila (paso 95e).
+                TwigPile(count: model.filledSeedCount)
+                    .frame(maxWidth: .infinity)
                 ForEach(model.seeds.indices, id: \.self) { index in
                     SeedCard(index: index)
                 }
@@ -115,7 +112,7 @@ private struct SeedCard: View {
                     .foregroundStyle(Palette.ink)
                 Spacer()
                 if seed.isSaved {
-                    Label { Text("Guardada") } icon: { BrandIcon(.hook, system: "checkmark.circle.fill") }
+                    Label { Text("Guardada") } icon: { BrandIcon(.hook) }
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(Palette.success)
                 }
@@ -125,7 +122,7 @@ private struct SeedCard: View {
                 Text(seed.trimmedText)
                     .font(.body)
                     .foregroundStyle(Palette.ink)
-                LumbreChip(seed.trimmedCategory, systemImage: "tag")
+                LumbreChip(seed.trimmedCategory)
             } else {
                 // Con tamaños de accesibilidad, el ejemplo va arriba y más chico: como placeholder no pasaba de las
                 // líneas mínimas y terminaba en "autoorgani-zan sin un je…".
@@ -189,21 +186,18 @@ private struct SeedCard: View {
 struct SparkHourStepView: View {
     @Environment(OnboardingModel.self) private var model
     @Environment(AppModel.self) private var appModel
-    @Environment(\.crowMotion) private var crowMotion
     @Environment(\.api) private var api
     @State private var finishError: String?
 
     var body: some View {
         @Bindable var model = model
         OnboardingScaffold(step: .sparkHour, title: "¿A qué hora te avisamos?", subtitle: "Todos los días, a esta hora, te llega el aviso de tu gancho.") {
-            if crowMotion {
-                // El contador se despierta a la hora que elegís: parpadea cada vez que la cambiás (paso 95e).
-                CrowCounter(isAwake: true, blinks: true,
-                            trigger: Calendar.current.component(.hour, from: model.sparkTime) * 60
-                                + Calendar.current.component(.minute, from: model.sparkTime))
-                    .frame(width: 44)
-                    .frame(maxWidth: .infinity)
-            }
+            // El contador se despierta a la hora que elegís: parpadea cada vez que la cambiás (paso 95e).
+            CrowCounter(isAwake: true, blinks: true,
+                        trigger: Calendar.current.component(.hour, from: model.sparkTime) * 60
+                            + Calendar.current.component(.minute, from: model.sparkTime))
+                .frame(width: 44)
+                .frame(maxWidth: .infinity)
             DatePicker("Hora del gancho", selection: $model.sparkTime, displayedComponents: .hourAndMinute)
                 .datePickerStyle(.wheel)
                 .labelsHidden()

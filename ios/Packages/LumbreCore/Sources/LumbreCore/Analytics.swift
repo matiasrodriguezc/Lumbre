@@ -364,48 +364,13 @@ public enum Analytics {
 /// Feature flags (plan.md §11: todo lo nuevo detrás de un flag de PostHog).
 /// Mientras no haya PostHog, valen los defaults de acá; en Debug se pueden pisar con `-flag.<nombre> YES|NO`.
 public enum FeatureFlag: String, Sendable, CaseIterable {
-    case distillation = "distillation"
-    case planner = "planner"
-    case extraSparks = "extra_sparks"
-    case pickMode = "pick_mode"
-    case shareCard = "share_card"
-    case offlineQueue = "offline_queue"
-    case ocr = "ocr"
-    case voiceCapture = "voice_capture"
-    case projects = "projects"
-    case paywall = "paywall"
-    /// Identidad neuronal en la app: sinapsis, pulso de carga, ilustraciones y red de fondo.
-    case neuralIdentity = "neural_identity"
-    /// Planificador con el método de los tres cuartos de Walt Disney (planner.v2).
-    case disneyPlanner = "planner_disney"
     /// Lentes del planificador: modelo de negocio, trama y post (planner_lens.v1).
     case plannerLenses = "planner_lenses"
-    /// Crear la cuenta o entrar con un código por email (en vez del aviso de "las cuentas llegan pronto").
-    case emailAccount = "account_email"
-    /// Share Extension: compartir texto, links, imágenes y PDFs desde otras apps.
-    case shareExtension = "share_extension"
-    /// Widgets de la chispa de hoy y de captura rápida (y el control de captura).
-    case widgets = "widgets"
-    /// App Intents y atajos de Siri: guardar una idea y ver la chispa de hoy.
-    case appIntents = "app_intents"
-    /// Reveal de 900 ms con la coreografía de design/reveal: la sinapsis entra, cruza el impulso y salta la chispa;
-    /// cierre con fundido. Apagado, queda el reveal anterior (~1.200 ms).
-    case revealSynapse = "reveal_synapse"
-    /// La sinapsis con conos de crecimiento que se tantean y se agarran, en vez de terminales fijas.
-    case growthCones = "growth_cones"
-    /// En el reveal, la tarjeta limpia y abajo los botones redondos: descartar, compartir y guardar.
-    case revealButtons = "reveal_buttons"
-    /// El splash animado: el punto rosa sale del núcleo de la neurona y escribe "Lumbre".
-    case splashDot = "splash_dot"
     /// La chispa guardada se vuelve neurona (paso 88): `save_spark` con `p_as_neuron`, "Nació de un gancho" en la Red
     /// y el camino a la chispa original. El servidor también lo apaga con `app_config.spark_neuron_enabled`.
     case sparkNeuron = "spark_neuron"
-    /// Tarjeta para compartir con las zonas seguras de design/compartir: margen de abajo de 340 y categoría en una línea.
-    case shareCardSafeZones = "share_card_safe_zones"
-    /// Formato feed (1080 × 1350) como segunda opción en la hoja de compartir; historias sigue siendo el de siempre.
-    case shareCardFeed = "share_card_feed"
     /// Swipe en el modal del reveal (design/reveal §12): a la derecha guarda, a la izquierda "No me sirve",
-    /// con acciones de VoiceOver equivalentes. Necesita `reveal_synapse`.
+    /// con acciones de VoiceOver equivalentes.
     case revealSwipe = "reveal_swipe"
     /// Importar notas (paso 89): Markdown y carpetas de Obsidian desde Archivos, y Apple Notes con un atajo.
     case importNotes = "import_notes"
@@ -417,7 +382,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// "No me sirve" más fino (paso 97): el motivo "Está demasiado lejos", que acerca la banda de distancia.
     case tooFarReason = "too_far_reason"
     /// Planificador v3 (paso 100): núcleo de la idea, versiones opuestas, "Tu opinión" antes del Crítico, un Crítico
-    /// que pregunta y las lentes "Probarla en 3 lugares" y "Presentarla". Necesita `planner_disney` para el método.
+    /// que pregunta y las lentes "Probarla en 3 lugares" y "Presentarla". Apagado, queda el método de los tres cuartos
+    /// de Walt Disney (planner.v2), que ya no tiene flag propio (`planner_disney`).
     case plannerV3 = "planner_v3"
     /// Principios propios (paso 101): se piden después de 3 ideas con plan, se editan en el perfil y van al planificador.
     case ownPrinciples = "own_principles"
@@ -425,34 +391,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case weeklySummary = "weekly_summary"
     /// Prueba del planificador en free (paso 103): un hilo de unos 10 mensajes, una sola vez; el segundo lleva a Pro.
     case freePlannerTrial = "free_planner_trial"
-    /// Mundo del cuervo (paso 95c): el roce de dos ramitas en el reveal, la cabeza del cuervo en el contador, la ramita
-    /// como hallazgo, el picoteo al cargar, las escenas del cuervo en los estados vacíos, la rama de fondo y las pestañas.
-    case crowWorld = "crow_world"
-    /// La horquilla y el gancho (paso 95d): la horquilla en vez del roce, la hoja de pandano en Anteriores y la
-    /// herramienta escalonada en la pestaña Proyectos. Necesita `crow_world`.
-    case forkHook = "fork_hook"
-    /// El movimiento del cuervo (paso 95e): el logo Pro con el ala, el splash en vuelo, la pluma, ¡Picó! y el resto del
-    /// catálogo de design/exploraciones/movimiento/. Necesita `crow_world`.
-    case crowMotion = "crow_motion"
-    /// "Cómo funciona" (paso 95g): las 4 tarjetas que explican el cuervo, las ramitas y el gancho, en el onboarding y
-    /// en Perfil.
-    case howItWorks = "how_it_works"
-    /// Pantallas más simples (paso 95h): Hoy, Colección, Proyectos, Perfil y Capturar con la misma estructura y sin íconos
-    /// del sistema, y la pluma y la ramita en las pestañas Perfil y Capturar.
-    case quietScreens = "quiet_screens"
     /// Segunda chance (paso 104): si el primer gancho no sirve, Hoy ofrece hasta 2 más sin gastar cupo.
     case onboardingRetry = "onboarding_retry"
-    /// Paso 95i: el cuervo talla el gancho en el reveal, el gancho tiene dos maderas, "¿Por qué no te sirve?" va con el
-    /// cuervo y las listas de Hoy usan plumas.
-    case crowCraft = "crow_craft"
-    /// Paso 95j: los avisos ("Hallazgo guardado") salen después de que se cierra la hoja, no adentro.
-    case toastAfterClose = "toast_after_close"
-    /// Paso 95k: los botones del gancho en clave editorial (la acción principal como un titular entre dos filetes y lo
-    /// demás en versalitas chicas), con la ramita que se pasa y la ramita con brotes en vez de los símbolos del sistema.
-    case editorialActions = "editorial_actions"
-    /// El chat del planificador en clave editorial: la pregunta en serif cursiva con un filete, la respuesta como texto
-    /// suelto firmado por el cuervo, sin globos ni bordes.
-    case editorialPlanner = "editorial_planner"
     /// El ícono de la app pasa solo al cuervo con el ala abierta (AppIcon-Pro) al ser Pro, y vuelve al de siempre si el plan se termina.
     case proAppIcon = "pro_app_icon"
     /// Para quien es Pro, el cuervo del splash se posa con el ala abierta (el logo Pro) en vez de plegarla.
@@ -461,17 +401,6 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case vaultDateFilter = "vault_date_filter"
     /// La bienvenida sin la tarjeta de ejemplo: plumas de cuervo cayendo, el título y los botones.
     case welcomeFeathers = "welcome_feathers"
-    /// Paso 95l: los botones de la marca en toda la app (esquinas casi rectas, versalitas espaciadas, filete en tinta en
-    /// los secundarios) y las acciones del gancho vuelven a ser botones con esa estética.
-    case brandButtons = "brand_buttons"
-    /// Paso 95m: la barra de pestañas es un bloque con Hoy, Colección, Proyectos y Perfil, y Capturar queda aparte, en
-    /// su propio círculo a la derecha, con la pluma.
-    case separateCapture = "separate_capture"
-    /// Paso 95n: antes de hacer gancho, Hoy y el widget no dicen qué dos hallazgos se van a unir; se ven en el reveal.
-    case hiddenPair = "hidden_pair"
-    /// Paso 95o: antes de hacer gancho, el cuervo llega a una rama viva y se inclina sobre la horquilla, cada vez que
-    /// se entra a Hoy, con "Tenés un gancho para hacer".
-    case forkArrival = "fork_arrival"
     /// Paso 99: un proyecto es un problema; el que está en la mira orienta el gancho de cada mañana.
     case projectAim = "project_aim"
     /// Paso 99: "Estoy trabado" adentro del proyecto.

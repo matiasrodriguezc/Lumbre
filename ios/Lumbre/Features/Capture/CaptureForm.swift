@@ -19,11 +19,6 @@ final class CaptureForm {
             case .photo: String(localized: "Foto")
             }
         }
-
-        /// Las que están prendidas por feature flag.
-        static var available: [Kind] {
-            allCases.filter { $0 != .voice || FeatureFlag.voiceCapture.isEnabled }
-        }
     }
 
     /// Foto de la fototeca, páginas escaneadas o un PDF de Archivos.
@@ -146,7 +141,7 @@ enum DistillAccess: Equatable {
     case pro
     case trials(remaining: Int, max: Int)
     case guest
-    /// Feature flag apagado.
+    /// Sin el consentimiento de IA.
     case off
 
     var canDistill: Bool {
@@ -160,7 +155,7 @@ enum DistillAccess: Equatable {
     /// - Parameter aiConsent: lo que respondió en "Tus ideas y la IA". Sin un "Acepto", no se ofrece conceptualizar
     ///   (el contenido no sale hacia la IA desde la captura).
     static func resolve(isPro: Bool, isGuest: Bool, credits: [Credit]?, aiConsent: Bool?) -> DistillAccess {
-        guard FeatureFlag.distillation.isEnabled, aiConsent == true else { return .off }
+        guard aiConsent == true else { return .off }
         if isGuest { return .guest }
         if isPro { return .pro }
         guard let credits else { return .loading }

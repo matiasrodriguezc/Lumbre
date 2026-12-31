@@ -8,7 +8,6 @@ struct ConceptDetailView: View {
     /// `concept_opened`: `vault`, `search` o `spark_detail`.
     let entry: String
 
-    @Environment(\.brandButtons) private var brandButtons
     @Environment(\.api) private var api
     @Environment(AppModel.self) private var appModel
     @Environment(\.dismiss) private var dismiss
@@ -91,7 +90,7 @@ struct ConceptDetailView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 // Editar es escribir: la pluma, sola, al lado de la ramita con brotes (paso 95l).
                 Button { isEditing = true } label: {
-                    BrandIcon(.feather, system: "pencil")
+                    BrandIcon(.feather)
                         .accessibilityLabel(Text("Editar"))
                 }
                 .disabled(isWorking)
@@ -110,7 +109,7 @@ struct ConceptDetailView: View {
                         Label("Borrar hallazgo", systemImage: "trash")
                     }
                 } label: {
-                    BrandIcon(.sprig, system: "ellipsis")
+                    BrandIcon(.sprig)
                         .accessibilityLabel(Text("Más"))
                 }
                 .disabled(isWorking)
@@ -137,9 +136,7 @@ struct ConceptDetailView: View {
                 }
                 sourceSection(concept)
                 sparksSection
-                if FeatureFlag.pickMode.isEnabled {
-                    combineButton
-                }
+                combineButton
             }
             .foregroundStyle(Palette.ink)
             .padding(.horizontal, Space.s4)
@@ -157,8 +154,8 @@ struct ConceptDetailView: View {
                 isChangingCategory = true
             } label: {
                 HStack(spacing: Space.s1) {
-                    LumbreChip(concept.categoryName, systemImage: concept.categorySymbol)
-                    BrandIcon(.down, system: "chevron.down", scale: 0.75)
+                    LumbreChip(concept.categoryName)
+                    BrandIcon(.down, scale: 0.75)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Palette.inkMuted)
                 }
@@ -185,10 +182,10 @@ struct ConceptDetailView: View {
         VStack(alignment: .leading, spacing: Space.s1) {
             Text("Guardado el \(concept.createdAt.formatted(date: .long, time: .omitted))")
             if concept.distilled {
-                Label { Text("Conceptualizado por Lumbre") } icon: { BrandIcon(.crow, system: "wand.and.sparkles") }
+                Label { Text("Conceptualizado por Lumbre") } icon: { BrandIcon(.crow) }
             }
             if concept.fromLibrary {
-                Label { Text("De la biblioteca de Lumbre") } icon: { BrandIcon(.twig, system: "books.vertical") }
+                Label { Text("De la biblioteca de Lumbre") } icon: { BrandIcon(.twig) }
             }
         }
         .font(.footnote)
@@ -280,7 +277,7 @@ struct ConceptDetailView: View {
             Analytics.track(.sparkOriginOpened)
             appModel.open(.spark(sparkID))
         } label: {
-            Label { Text("Ver el gancho original") } icon: { BrandIcon(.hook, system: "arrow.up.forward.circle") }
+            Label { Text("Ver el gancho original") } icon: { BrandIcon(.hook) }
                 .font(.callout.weight(.medium))
                 .foregroundStyle(Palette.infoText)
                 .frame(minHeight: 44)
@@ -328,7 +325,7 @@ struct ConceptDetailView: View {
                         .foregroundStyle(Palette.inkMuted)
                 }
                 Spacer(minLength: 0)
-                BrandIcon(.forward, system: "chevron.right", scale: 0.8)
+                BrandIcon(.forward, scale: 0.8)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
                     .accessibilityHidden(true)
@@ -350,7 +347,7 @@ struct ConceptDetailView: View {
                     appModel.presentPaywall(trigger: "extra_sparks")
                 }
             } label: {
-                Label { Text("Combinar con…") } icon: { BrandIcon(.twig, system: "plus.circle") }
+                Label { Text("Combinar con…") } icon: { BrandIcon(.twig) }
             }
             .buttonStyle(.lumbre(.pro, fullWidth: true))
             Text(appModel.isPro
@@ -363,11 +360,11 @@ struct ConceptDetailView: View {
 
     private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Space.s2) {
-            // Con los botones de la marca (paso 95l), en versalitas como los títulos de sección de Perfil y de la hoja de guardar.
+            // Paso 95l: en versalitas como los títulos de sección de Perfil y de la hoja de guardar.
             Text(title)
-                .font(brandButtons ? .caption.weight(.semibold) : .footnote.weight(.semibold))
-                .textCase(brandButtons ? .uppercase : nil)
-                .tracking(brandButtons ? 1.2 : 0)
+                .font(.caption.weight(.semibold))
+                .textCase(.uppercase)
+                .tracking(1.2)
                 .foregroundStyle(Palette.inkMuted)
                 .accessibilityAddTraits(.isHeader)
             content()

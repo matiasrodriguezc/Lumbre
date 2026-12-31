@@ -61,9 +61,9 @@ Esquema → Run → Arguments, o `xcrun simctl launch booted com.matiasrodriguez
 | `-remote` | Solo Debug: `lumbre-dev` en vez del Supabase local |
 | `-seedUser` | Solo Debug y local: entra como Ana, la usuaria de `backend/supabase/seed.sql` |
 | `-resetSession` | Solo Debug: cierra la sesión guardada y prueba el primer login |
-| `-flag.<nombre> YES\|NO` | Solo Debug: pisa un feature flag (`-flag.account_email NO`) |
+| `-flag.<nombre> YES\|NO` | Solo Debug: pisa un feature flag (`-flag.reveal_swipe NO`) |
 | `-open <pantalla>` | Solo Debug, con `-mock` o `-mockPro`: abre `vault` (la Red), `revealed` (Hoy con la chispa del día ya encendida), `spark` (detalle), `planner`, `concept`, `draft` (neurona en borrador), `paywall`, `share` (tarjeta para compartir) `consent` o `import` (importar notas); con `-mockGuest`, un paso del onboarding (`profile`, `seeds`, `spark_hour`, `push`) |
-| `-revealAt <ms>` | Solo Debug: congela el reveal (flag `reveal_synapse`) en ese instante desde el toque (`-revealAt 450`) |
+| `-revealAt <ms>` | Solo Debug: congela el reveal en ese instante desde el toque (`-revealAt 450`) |
 | `-importPath <ruta>` | Solo Debug: abre la vista previa de importar con una carpeta (como bóveda de Obsidian) o un `.md`, sin pasar por Archivos |
 | `-importAutoSubmit YES` | Solo Debug: la vista previa importa sola lo elegido y vuelve a la Red |
 | `-checkImportIntent <n>` | Solo Debug: corre `ImportNotesIntent` con n notas de prueba, como si llegaran del atajo de Apple Notes |
@@ -99,7 +99,6 @@ Cómo se conectan (todo por el App Group `group.com.matiasrodriguezc.lumbre`, en
 - **Snapshot del widget:** `CachedLumbreAPI` escribe la chispa de hoy y la próxima hora al cargar Hoy, y los nombres de las categorías al cargarlas (`LumbreShared`). El widget no habla con el servidor. Con `-mock` también se escribe.
 - **Capturas desde afuera** (`ExternalCapture`): si la app dejó backend y sesión vigente, la extensión manda directo con la sesión **prestada** (la lee del Keychain, que usa el App Group como access group, y nunca la renueva: la app es la única dueña del refresh token). Si no hay sesión, falta red o el servidor falla, queda en la cola offline compartida y la manda la app al volver a primer plano. La cola relee el disco y escribe con `NSFileCoordinator`, así dos procesos no se pisan.
 - **Links profundos:** `lumbre://today`, `lumbre://spark/<id>` y `lumbre://capture?entry=widget`. Los abre `ExtensionsBridge` (único enganche en `LumbreApp`), que también recibe los App Intents que abren la app y copia el tema al widget.
-- **Flags:** `share_extension`, `widgets` y `app_intents`. Las extensiones leen los últimos valores remotos que la app guarda en el App Group.
 
 Probar en el simulador:
 

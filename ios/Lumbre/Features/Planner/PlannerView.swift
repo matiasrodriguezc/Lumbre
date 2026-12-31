@@ -4,10 +4,10 @@ import SwiftUI
 
 /// Planificador Pro: chat anclado a una chispa. Conoce el perfil, los dos hallazgos y el proyecto.
 /// Con el flag `free_planner_trial`, free tiene una prueba de un solo hilo (unos 10 mensajes); el segundo lleva a Pro.
-/// Con el flag `planner_disney`, guía con el método de los tres cuartos de Walt Disney: Soñador, Realista, Crítico y síntesis.
+/// Guía con el método de los tres cuartos de Walt Disney: Soñador, Realista, Crítico y síntesis (con `planner_v3`,
+/// también "Tu opinión" antes del Crítico).
 /// Con el flag `planner_lenses`, suma tres lentes: la chispa como modelo de negocio, trama o post (planner_lens.v1).
 struct PlannerView: View {
-    @Environment(\.crowMotion) private var crowMotion
     let sparkID: Spark.ID
     /// `planner_opened.entry`: `spark_detail` o `project`.
     let entry: String
@@ -41,9 +41,6 @@ struct PlannerView: View {
 
     private static let bottomID = "bottom"
 
-    /// El chat en clave editorial (flag `editorial_planner`).
-    private var editorial: Bool { FeatureFlag.editorialPlanner.isEnabled }
-
     var body: some View {
         Group {
             if !appModel.isPro && !offersTrial {
@@ -63,7 +60,6 @@ struct PlannerView: View {
             }
         }
         .neuralBackground()
-        .environment(\.editorialChat, editorial)
         .navigationTitle("Planificar")
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -103,17 +99,16 @@ struct PlannerView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: Space.s3) {
-                    header
-                    if usesDisney && (!messages.isEmpty || pending != nil) {
+                    editorialHeader
+                    if !messages.isEmpty || pending != nil {
                         RoomStepper(current: currentRoom, rooms: PlannerRoom.steps(for: method))
                             .padding(.bottom, Space.s2)
                     }
                     if isLoading {
                         CrowLoader().frame(maxWidth: .infinity).padding(.top, Space.s8)
                     } else if messages.isEmpty && pending == nil {
-                        if inTrial, let trial, trial.isUnused, !editorial { PlannerTrialNotice(total: trial.total) }
-                        if usesDisney { disneyIntro } else { emptyHint }
-                        if usesDisney && usesLenses { lensIntro }
+                        disneyIntro
+                        if usesLenses { lensIntro }
                     }
                     ForEach(messages) { message in
                         bubble(for: message)
@@ -121,7 +116,7 @@ struct PlannerView: View {
                     if let pending {
                         ChatBubble(role: .user, text: pending.question)
                         let visible = PlannerRoom.split(pending.answer).text
-                        if visible.isEmpty && crowMotion {
+                        if visible.isEmpty {
                             // Mientras piensa, el cuervo picotea (paso 95e).
                             CrowLoader(width: 44)
                                 .padding(.vertical, Space.s2)
@@ -176,11 +171,6 @@ struct PlannerView: View {
         }
     }
 
-    @ViewBuilder
-    private var header: some View {
-        if editorial { editorialHeader } else { cardHeader }
-    }
-
     /// Lo que se planifica: "Planificando" (o el proyecto) en versalitas y el gancho en serif, sobre un filete.
     /// Título de relleno mientras carga la chispa (va tapado con `.redacted`, no se ve).
     private static let placeholderTitle = "Un hallazgo × otro hallazgo"
@@ -208,39 +198,6 @@ struct PlannerView: View {
         .redacted(reason: spark == nil ? .placeholder : [])
         .accessibilityElement(children: .combine)
         .padding(.bottom, Space.s2)
-    }
-
-    private var cardHeader: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(spark?.title ?? Self.placeholderTitle)
-                .font(.headline)
-                .foregroundStyle(Palette.ink)
-            Group {
-                if let projectName = spark?.projectName {
-                    Text("Proyecto: \(projectName)")
-                } else {
-                    Text("\(spark?.conceptA.title ?? "") × \(spark?.conceptB.title ?? "")")
-                }
-            }
-            .font(.footnote.weight(.medium))
-            .foregroundStyle(Palette.inkMuted)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.s3)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        // Solo carga el texto del encabezado: esqueleto. El cuervo queda para las pantallas enteras.
-        .redacted(reason: spark == nil ? .placeholder : [])
-        .accessibilityElement(children: .combine)
-        .padding(.bottom, Space.s2)
-    }
-
-    private var emptyHint: some View {
-        Text(usesLenses
-             ? "Preguntá lo que quieras sobre esta idea o elegí un atajo: un backlog para arrancar, un abogado del diablo, el stack que usarías o una lente para verla como modelo de negocio, trama o post."
-             : "Preguntá lo que quieras sobre esta idea o elegí un atajo: un backlog para arrancar, un abogado del diablo o el stack que usarías.")
-            .font(.callout)
-            .foregroundStyle(Palette.inkMuted)
-            .padding(.vertical, Space.s2)
     }
 
     @ViewBuilder
@@ -320,17 +277,12 @@ struct PlannerView: View {
                         send(draft)
                     } label: {
                         Group {
-                            if editorial {
-                                // La pluma: lo que escribís sale con ella.
-                                Image("tab-pluma")
-                                    .renderingMode(.template)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 20, height: 20)
-                            } else {
-                                Image(systemName: "arrow.up")
-                                    .font(.body.weight(.bold))
-                            }
+                            // La pluma: lo que escribís sale con ella.
+                            Image("tab-pluma")
+                                .renderingMode(.template)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 20, height: 20)
                         }
                         .foregroundStyle(Palette.onAccent)
                         .frame(width: 44, height: 44)
@@ -347,8 +299,7 @@ struct PlannerView: View {
         .padding(.bottom, Space.s2)
         // Opaco: el mensaje que llega no se ve a través de los atajos y el campo.
         .background(Palette.bg.ignoresSafeArea(edges: .bottom))
-        .overlay(alignment: .top) { if !editorial { Divider().overlay(Palette.border) } }
-    }
+            }
 
     private var quickReplyButtons: some View {
         Group {
@@ -365,7 +316,7 @@ struct PlannerView: View {
                 Button {
                     send(lens.prompt, lens: lens)
                 } label: {
-                    LumbreChip(lens.title, systemImage: "eyeglasses", variant: .select)
+                    LumbreChip(lens.title, variant: .select)
                 }
                 .buttonStyle(.plain)
                 .disabled(isStreaming || isLoading)
@@ -465,12 +416,10 @@ struct PlannerView: View {
 
     // MARK: Método de los tres cuartos
 
-    private var usesDisney: Bool { FeatureFlag.disneyPlanner.isEnabled }
-
     /// Método v3 (paso 100): núcleo de la idea, versiones opuestas, "Tu opinión" y un Crítico que pregunta.
-    private var usesV3: Bool { usesDisney && FeatureFlag.plannerV3.isEnabled }
+    private var usesV3: Bool { FeatureFlag.plannerV3.isEnabled }
 
-    private var method: PlannerMethod { usesDisney ? (usesV3 ? .disneyV3 : .disney) : .free }
+    private var method: PlannerMethod { usesV3 ? .disneyV3 : .disney }
 
     /// Cuarto de la última respuesta con marca (o de la que está llegando).
     private var currentRoom: PlannerRoom? {
@@ -483,7 +432,6 @@ struct PlannerView: View {
     /// los de siempre.
     private var quickReplies: [(label: String, prompt: String)] {
         let presets = PlannerPreset.allCases.map { (label: $0.label, prompt: $0.prompt) }
-        guard usesDisney else { return presets }
         switch currentRoom {
         case nil:
             // Un hilo que empezó sin el método (o con una lente) puede entrar al Soñador desde acá.
@@ -539,7 +487,6 @@ struct PlannerView: View {
     /// Con el método y el hilo vacío, están en la intro (`lensIntro`).
     private var composerLenses: [PlannerLens] {
         guard usesLenses else { return [] }
-        guard usesDisney else { return PlannerLens.offered }
         switch currentRoom {
         case nil: return messages.isEmpty ? [] : PlannerLens.offered
         case .plan: return PlannerLens.offered
@@ -571,7 +518,7 @@ struct PlannerView: View {
             Button {
                 send(lens.prompt, lens: lens)
             } label: {
-                LumbreChip(lens.title, systemImage: "eyeglasses", variant: .select)
+                LumbreChip(lens.title, variant: .select)
             }
             .buttonStyle(.plain)
             .disabled(isStreaming || isLoading)
@@ -636,9 +583,9 @@ struct PlannerView: View {
 
     private var lockedState: some View {
         ContentUnavailableView {
-            Label { Text("El planificador es parte de Lumbre Pro") } icon: { BrandIcon(.feather, system: "text.bubble") }
+            Label { Text("El planificador es parte de Lumbre Pro") } icon: { BrandIcon(.feather) }
         } description: {
-            Text(usesDisney
+            Text(true
                  ? "Bajá cada idea a un plan con el método de los tres cuartos de Walt Disney: soñarla en grande, hacerla real y buscarle los agujeros."
                  : "Bajá cada idea a un plan: un backlog para arrancar, un abogado del diablo y el stack que usarías.")
         } actions: {
@@ -854,7 +801,6 @@ extension PlannerPreset {
 private struct RoomStepper: View {
     let current: PlannerRoom?
     let rooms: [PlannerRoom]
-    @Environment(\.crowMotion) private var crowMotion
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -863,14 +809,14 @@ private struct RoomStepper: View {
             ForEach(Array(rooms.enumerated()), id: \.offset) { i, room in
                 VStack(spacing: Space.s1) {
                     ZStack {
-                        if i == index && crowMotion {
+                        if i == index {
                             // El contador parpadea cuando llega la síntesis: el plan está listo (paso 95f).
                             CrowCounter(isAwake: true, blinks: i == rooms.count - 1, trigger: i)
                                 .frame(width: 30, height: 30)
                         } else if i == index {
                             MiniNeuron(isLit: true).frame(width: 30, height: 30)
-                        } else if crowMotion && (index ?? -1) > i {
-                            // Con `crow_motion`, los pasos hechos suben como escalones de la herramienta.
+                        } else if (index ?? -1) > i {
+                            // Los pasos hechos suben como escalones de la herramienta.
                             RoundedRectangle(cornerRadius: 2)
                                 .fill(Palette.ink)
                                 .frame(width: 16, height: 6 + CGFloat(i) * 5)
@@ -881,7 +827,7 @@ private struct RoomStepper: View {
                                 .frame(width: 12, height: 12)
                         }
                     }
-                    .frame(height: 30, alignment: crowMotion ? .bottom : .center)
+                    .frame(height: 30, alignment: .bottom)
                     Text(room.title)
                         .font(.caption.weight(i == index ? .semibold : .regular))
                         .foregroundStyle(i == index ? Palette.ink : Palette.inkMuted)
@@ -895,9 +841,9 @@ private struct RoomStepper: View {
                 .frame(height: 2)
                 .padding(.horizontal, Space.s10)
                 // Con escalones, la línea es el piso donde se apoyan.
-                .padding(.top, crowMotion ? 27 : 14)
+                .padding(.top, 27)
         }
-        .animation(crowMotion && !reduceMotion ? .spring(duration: 0.45, bounce: 0.3) : nil, value: index)
+        .animation(!reduceMotion ? .spring(duration: 0.45, bounce: 0.3) : nil, value: index)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(current.map { Text("Cuarto actual: \($0.title)") } ?? Text("El método todavía no arrancó"))
     }

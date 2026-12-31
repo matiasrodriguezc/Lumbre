@@ -228,7 +228,7 @@ struct ImportNotesView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
-                BrandIcon(.forward, system: "chevron.right", scale: 0.8)
+                BrandIcon(.forward, scale: 0.8)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
                     .accessibilityHidden(true)
@@ -365,7 +365,7 @@ struct ImportNotesView: View {
                         Label("No importar ninguna", systemImage: "circle")
                     }
                 } label: {
-                    BrandIcon(.sprig, system: "ellipsis.circle")
+                    BrandIcon(.sprig)
                         .frame(minWidth: 44, minHeight: 44)
                 }
                 .accessibilityLabel(Text("Opciones de \(group.category)"))
@@ -453,7 +453,7 @@ struct ImportNotesView: View {
                             }
                             .buttonStyle(.lumbre(.ghost))
                         }
-                        if !appModel.isPro && FeatureFlag.paywall.isEnabled {
+                        if !appModel.isPro {
                             Button("Ver Pro") { appModel.presentPaywall(trigger: "import_notes") }
                                 .buttonStyle(.lumbre(.ghost))
                         }
@@ -494,7 +494,7 @@ struct ImportNotesView: View {
         VStack(spacing: Space.s4) {
             Spacer()
             if progress.remaining == 0 {
-                BrandIcon(.hook, system: "checkmark.circle", scale: 2.4)
+                BrandIcon(.hook, scale: 2.4)
                     .font(.system(size: 44))
                     .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)

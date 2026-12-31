@@ -1,12 +1,6 @@
 import SwiftUI
 
-/// Burbuja del planificador Pro. El usuario va a la derecha sobre `surface-alt`;
-/// el planificador a la izquierda sobre `surface`, identificado en `pro-text`.
-public extension EnvironmentValues {
-    /// El chat en clave editorial (flag `editorial_planner`): sin globos, como una entrevista impresa.
-    @Entry var editorialChat: Bool = false
-}
-
+/// Un mensaje del planificador Pro en clave editorial: sin globos, como una entrevista impresa.
 public struct ChatBubble: View {
     public enum Role: Sendable {
         case user
@@ -26,15 +20,9 @@ public struct ChatBubble: View {
         self.isStreaming = isStreaming
     }
 
-    @Environment(\.editorialChat) private var editorial
-
-    public var body: some View {
-        if editorial { editorialBody } else { bubbleBody }
-    }
-
     /// Tu pregunta, en serif cursiva con un filete negro; la respuesta, texto suelto firmado por el cuervo.
     @ViewBuilder
-    private var editorialBody: some View {
+    public var body: some View {
         switch role {
         case .user:
             HStack(alignment: .top, spacing: Space.s3) {
@@ -70,30 +58,6 @@ public struct ChatBubble: View {
             }
             .accessibilityElement(children: .combine)
         }
-    }
-
-    private var bubbleBody: some View {
-        HStack {
-            if role == .user { Spacer(minLength: Space.s10) }
-            VStack(alignment: .leading, spacing: 2) {
-                if role == .planner {
-                    Text("Planificador", bundle: .module)
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Palette.proText)
-                }
-                content
-                    .frame(maxWidth: role == .planner ? .infinity : nil, alignment: .leading)
-                    .font(.body)
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .textSelection(.enabled)
-            }
-            .padding(.horizontal, Space.s4)
-            .padding(.vertical, Space.s3)
-            .background(background)
-            if role == .planner { Spacer(minLength: Space.s10) }
-        }
-        .accessibilityElement(children: .combine)
     }
 
     /// Mientras llega, un `**` o un `` ` `` sin cerrar se cierra al final: si no, el markdown se ve crudo hasta que
@@ -134,18 +98,6 @@ public struct ChatBubble: View {
             styled[start..<styled.endIndex].foregroundColor = Palette.inkMuted
         }
         return Text(styled)
-    }
-
-    private var shape: UnevenRoundedRectangle {
-        let big: CGFloat = 18
-        let small: CGFloat = 6
-        return role == .user
-            ? UnevenRoundedRectangle(topLeadingRadius: big, bottomLeadingRadius: big, bottomTrailingRadius: small, topTrailingRadius: big, style: .continuous)
-            : UnevenRoundedRectangle(topLeadingRadius: big, bottomLeadingRadius: small, bottomTrailingRadius: big, topTrailingRadius: big, style: .continuous)
-    }
-
-    private var background: some View {
-        shape.fill(role == .user ? Palette.surfaceAlt : Palette.surface)
     }
 }
 

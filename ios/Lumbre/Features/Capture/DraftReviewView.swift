@@ -72,8 +72,8 @@ private struct DraftCard: View {
                 changeCategory = true
             } label: {
                 HStack(spacing: Space.s1) {
-                    LumbreChip(current.categoryName, systemImage: current.categorySymbol)
-                    BrandIcon(.down, system: "chevron.down", scale: 0.75)
+                    LumbreChip(current.categoryName)
+                    BrandIcon(.down, scale: 0.75)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Palette.inkMuted)
                 }
@@ -256,7 +256,7 @@ struct SavedWithoutDistillView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            Label { Text("Hallazgo guardado") } icon: { BrandIcon(.twig, system: "checkmark.circle") }
+            Label { Text("Hallazgo guardado") } icon: { BrandIcon(.twig) }
                 .font(.headline)
                 .foregroundStyle(Palette.ink)
             Text("Lo guardamos sin conceptualizar")

@@ -5,8 +5,7 @@ import SwiftUI
 /// Crear la cuenta o entrar a una que ya existe, con un código de 6 dígitos por email (plan.md §4, onboarding).
 /// - `.createAccount` (invitado): el mismo usuario pasa a tener email y conserva su red.
 /// - `.signIn` ("Ya tengo cuenta"): entra a la cuenta de ese email; lo del invitado de esta sesión no pasa.
-/// Apple y Google se suman cuando estén sus credenciales (H1). Con el flag `account_email` apagado se muestra
-/// el aviso de antes (`AccountComingSoonSheet`).
+/// Apple y Google se suman cuando estén sus credenciales (H1).
 struct AccountSheet: View {
     let initialPurpose: EmailCodePurpose
     /// Texto del botón para seguir sin cuenta; nil lo oculta.
@@ -260,17 +259,12 @@ struct AccountSheet: View {
 }
 
 /// La sheet de crear cuenta para un invitado, desde Perfil o cuando algo la pide (`appModel.presentAccount`).
-/// Con el flag `account_email` apagado, el aviso de que las cuentas llegan pronto.
 struct CreateAccountSheet: View {
     @Environment(AppModel.self) private var appModel
 
     var body: some View {
-        if FeatureFlag.emailAccount.isEnabled {
-            AccountSheet(purpose: .createAccount) { profile, purpose in
-                appModel.accountChanged(to: profile, purpose: purpose)
-            }
-        } else {
-            AccountComingSoonSheet(continueTitle: "Entendido")
+        AccountSheet(purpose: .createAccount) { profile, purpose in
+            appModel.accountChanged(to: profile, purpose: purpose)
         }
     }
 }

@@ -89,9 +89,8 @@ final class AppModel {
         dataVersion += 1
     }
 
-    /// Abre el paywall. Con el flag `paywall` apagado no se muestra.
+    /// Abre el paywall.
     func presentPaywall(trigger: String) {
-        guard FeatureFlag.paywall.isEnabled else { return }
         paywallTrigger = trigger
     }
 
@@ -130,8 +129,8 @@ final class AppModel {
         captureEntry = entry
     }
 
-    /// Un aviso corto ("Hallazgo guardado") sobre la pantalla de abajo. Con el flag `toast_after_close`, las hojas
-    /// se cierran primero y el aviso sale recién cuando terminó de bajar la hoja (paso 95j), así se entiende.
+    /// Un aviso corto ("Hallazgo guardado") sobre la pantalla de abajo. Las hojas se cierran primero y el aviso sale
+    /// recién cuando terminó de bajar la hoja (paso 95j), así se entiende.
     private(set) var toast: AppToast?
 
     func showToast(_ message: String, art: AppToast.Art = .twig, after delay: Duration = .milliseconds(400),

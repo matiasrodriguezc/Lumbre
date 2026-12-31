@@ -25,56 +25,29 @@ struct Wordmark: View {
     @ScaledMetric(relativeTo: .largeTitle) private var dotSize: CGFloat = 8
 }
 
-/// Ícono de sección. Con el mundo del cuervo (`crow_world`): Hoy es la cabeza del cuervo, Colección tres ramitas
-/// (tus hallazgos) y Proyectos la herramienta con gancho. Si no, la identidad neuronal; sin `neural_identity`,
-/// el símbolo del sistema de antes.
+/// Ícono de sección (las pestañas y las secciones): Hoy es la cabeza del cuervo, Colección tres ramitas (tus
+/// hallazgos) y Proyectos la herramienta escalonada (paso 95d: "gancho" nombra a la idea del día).
 struct SectionIcon: View {
     enum Kind {
         case today, network, circuit
 
         var asset: String {
             switch self {
-            case .today: "tab-hoy"
-            case .network: "tab-red"
-            case .circuit: "tab-circuitos"
-            }
-        }
-
-        /// Con `forkHook` (paso 95d), Proyectos pasa a la herramienta escalonada: "gancho" nombra a la idea del día.
-        func crowAsset(forkHook: Bool) -> String {
-            switch self {
             case .today: "tab-cuervo"
             case .network: "tab-ramitas"
-            case .circuit: forkHook ? "tab-escalonada" : "tab-gancho"
-            }
-        }
-
-        var symbol: String {
-            switch self {
-            case .today: "sparkles"
-            case .network: "square.stack.3d.up"
-            case .circuit: "square.grid.2x2"
+            case .circuit: "tab-escalonada"
             }
         }
     }
 
     let kind: Kind
-    @Environment(\.neuralIdentity) private var neuralIdentity
-    @Environment(\.crowWorld) private var crowWorld
-    @Environment(\.forkHook) private var forkHook
 
     init(_ kind: Kind) {
         self.kind = kind
     }
 
     var body: some View {
-        if crowWorld {
-            Image(kind.crowAsset(forkHook: forkHook))
-        } else if neuralIdentity {
-            Image(kind.asset)
-        } else {
-            Image(systemName: kind.symbol)
-        }
+        Image(kind.asset)
     }
 }
 
@@ -84,69 +57,11 @@ enum LegalLinks {
     static let terms = URL(string: "https://lumbre.app/terminos")!
 }
 
-/// La cuenta real (Apple, Google, email) llega en la etapa siguiente. Mientras, se explica y se sigue como invitado.
-struct AccountComingSoonSheet: View {
-    /// Texto del botón principal: "Seguir como invitado" en el onboarding, "Entendido" en Perfil.
-    var continueTitle: LocalizedStringKey = "Seguir como invitado"
-    var onContinue: () -> Void = {}
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Space.s4) {
-                    Image(systemName: "person.crop.circle.badge.clock")
-                        .font(.largeTitle)
-                        .foregroundStyle(Palette.infoText)
-                        .accessibilityHidden(true)
-                    Text("Las cuentas llegan pronto")
-                        .lumbreDisplay(.title2)
-                        .foregroundStyle(Palette.ink)
-                    Text("Muy pronto vas a poder entrar con Apple, Google o tu email y tener tus ideas en todos tus dispositivos.")
-                        .font(.body)
-                        .foregroundStyle(Palette.ink)
-                    Text("Mientras tanto, usás Lumbre como invitado. Todo lo que guardes queda en esta sesión y pasa a tu cuenta cuando la crees.")
-                        .font(.callout)
-                        .foregroundStyle(Palette.inkMuted)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(Space.s4)
-            }
-            .safeAreaInset(edge: .bottom) {
-                Button {
-                    dismiss()
-                    onContinue()
-                } label: {
-                    Text(continueTitle)
-                }
-                .buttonStyle(.lumbre(.secondary, fullWidth: true))
-                .padding(.horizontal, Space.s4)
-                .padding(.bottom, Space.s2)
-            }
-            .background(Palette.surface)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar", systemImage: "xmark") { dismiss() }
-                        .labelStyle(.iconOnly)
-                }
-                .withoutGlass()
-            }
-        }
-        .presentationDetents([.medium, .large])
-        .presentationCornerRadius(Radius.lg)
-    }
-}
-
 #if DEBUG
 #Preview("Wordmark") {
     Wordmark()
         .padding()
         .background(Palette.bg)
-        .preferredColorScheme(.light)
-}
-
-#Preview("Cuenta") {
-    Color.clear.sheet(isPresented: .constant(true)) { AccountComingSoonSheet() }
         .preferredColorScheme(.light)
 }
 #endif

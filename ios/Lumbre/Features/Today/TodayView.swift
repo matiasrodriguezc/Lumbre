@@ -7,10 +7,6 @@ struct TodayView: View {
     @Environment(\.api) private var api
     @Environment(AppModel.self) private var appModel
     @Environment(\.dataVersion) private var dataVersion
-    @Environment(\.neuralIdentity) private var neuralIdentity
-    @Environment(\.crowWorld) private var crowWorld
-    @Environment(\.forkHook) private var forkHook
-    @Environment(\.crowMotion) private var crowMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Sin un "Acepto" no se pide `/today`: generaría la chispa con IA.
     @AppStorage(AIConsent.storageKey) private var aiConsent: Bool?
@@ -38,11 +34,6 @@ struct TodayView: View {
     /// Volver sin culpa: las chispas del repaso quedan fijas desde que aparece, para que al dejar pasar una no entre
     /// otra más vieja y el repaso termine. Las que no entraron siguen en Anteriores.
     @State private var catchUpIDs: [Spark.ID]?
-    /// Pantallas más simples (paso 95h): el cuervo en vez del contador mientras espera el gancho y Anteriores en su
-    /// propia pantalla.
-    private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
-    /// Antes de hacer gancho, la escena del cuervo que llega a la horquilla reemplaza al cuervo de arriba (paso 95o).
-    private var forkArrival: Bool { quiet && FeatureFlag.forkArrival.isEnabled }
     @State private var visits = 0
 
     var body: some View {
@@ -98,11 +89,7 @@ struct TodayView: View {
         // Con la segunda chance a la vista (paso 104) el contador no dice nada: el gancho nuevo no gasta cupo.
         let offersRetry = FeatureFlag.onboardingRetry.isEnabled && today.firstRetries > 0 && hero(in: today)?.status == .discarded
         if (today.spark != nil || !today.extras.isEmpty) && !offersRetry {
-            if quiet {
-                quietMeter(today)
-            } else {
-                meter(today)
-            }
+            quietMeter(today)
         }
 
         if let hero = hero(in: today) {
@@ -122,12 +109,8 @@ struct TodayView: View {
                     bridgeCard
                 }
                 // En "Probemos con otro" el botón ya pide otro gancho: la fila de extras repetiría lo mismo.
-                if FeatureFlag.extraSparks.isEnabled && !offersRetry {
-                    if quiet {
-                        quietExtra(today.quota)
-                    } else {
-                        extraSection(today.quota)
-                    }
+                if !offersRetry {
+                    quietExtra(today.quota)
                 }
             }
         } else {
@@ -165,14 +148,10 @@ struct TodayView: View {
         let missedIDs = Set(missed.map(\.id))
         let previous = previousSparks(excluding: today).filter { !missedIDs.contains($0.id) }
         if !previous.isEmpty {
-            if quiet {
-                // Pocos se ven acá mismo; la pantalla Anteriores queda para cuando hay más de los que entran.
-                sparkList(title: "Anteriores", sparks: Array(previous.prefix(Self.inlinePrevious)))
-                if previous.count > Self.inlinePrevious {
-                    previousLink(previous)
-                }
-            } else {
-                sparkList(title: "Anteriores", sparks: previous, leaf: true)
+            // Pocos se ven acá mismo; la pantalla Anteriores queda para cuando hay más de los que entran.
+            sparkList(title: "Anteriores", sparks: Array(previous.prefix(Self.inlinePrevious)))
+            if previous.count > Self.inlinePrevious {
+                previousLink(previous)
             }
         }
     }
@@ -185,12 +164,6 @@ struct TodayView: View {
     private func quietMeter(_ today: TodayState) -> some View {
         let available = today.sparksToIgnite
         if hero(in: today)?.isPending == true {
-            if !forkArrival {
-                Crow(.blink)
-                .frame(width: 92)
-                .frame(maxWidth: .infinity)
-                .padding(.top, Space.s4)
-            }
         } else {
             Group {
                 if available > 1 {
@@ -273,55 +246,6 @@ struct TodayView: View {
 
     // MARK: Contador
 
-    @ViewBuilder
-    private func meter(_ today: TodayState) -> some View {
-        let quota = today.quota
-        let available = today.sparksToIgnite
-        let showsEarn = earnsExtras(quota)
-        VStack(alignment: .leading, spacing: Space.s2) {
-            SparkMeter(
-                available: available,
-                total: quota.total,
-                status: available > 1
-                    ? Text("\(available) ganchos por hacer")
-                    : available == 1 ? Text("1 gancho por hacer") : Text("Usaste los ganchos de hoy"),
-                detail: available == 0 && showsEarn
-                    ? earnText(quota.conceptsUntilExtra)
-                    : refillText(quota.refillsAt),
-                earned: showsEarn ? max(0, Self.neuronsPerExtra - quota.conceptsUntilExtra) : nil,
-                goal: Self.neuronsPerExtra
-            )
-            if showsEarn {
-                // Con tamaños de accesibilidad, el botón va abajo: al lado, "Capturar" se corta por sílabas.
-                let layout = dynamicTypeSize.isAccessibilitySize
-                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.s3))
-                    : AnyLayout(HStackLayout(spacing: Space.s3))
-                layout {
-                    Group {
-                        if available > 0 {
-                            earnText(quota.conceptsUntilExtra)
-                        } else {
-                            refillText(quota.refillsAt)
-                        }
-                    }
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(Palette.inkMuted)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    Button {
-                        appModel.presentCapture(entry: "earn_extra")
-                    } label: {
-                        Label("Capturar", systemImage: "plus")
-                    }
-                    .buttonStyle(.lumbre(.secondary))
-                }
-                .padding(.horizontal, Space.s1)
-            }
-        }
-    }
-
-    /// Neuronas que hay que guardar en el día para ganar una chispa extra (free).
-    static let neuronsPerExtra = 3
-
     /// Free: guardar conceptos hoy da chispas extra.
     private func earnsExtras(_ quota: SparkQuota) -> Bool {
         !appModel.isPro && !appModel.isGuest && quota.conceptsUntilExtra > 0
@@ -332,75 +256,6 @@ struct TodayView: View {
     }
 
     // MARK: Extras
-
-    @ViewBuilder
-    private func extraSection(_ quota: SparkQuota) -> some View {
-        VStack(alignment: .leading, spacing: Space.s3) {
-            Text("Otro gancho")
-                .lumbreSectionTitle()
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            if quota.extraRemaining > 0 {
-                Button(action: requestExtra) {
-                    HStack(spacing: Space.s2) {
-                        if isRequestingExtra {
-                            CrowLoader(width: 24)
-                        } else {
-                            Image(systemName: "sparkles")
-                        }
-                        Text(isRequestingExtra ? "Haciendo gancho…" : "Pedir otro gancho")
-                    }
-                }
-                .buttonStyle(.lumbre(.secondary, fullWidth: true))
-                .disabled(isRequestingExtra)
-                Group {
-                    if quota.extraRemaining == 1 {
-                        Text("Te queda 1 gancho extra hoy.")
-                    } else {
-                        Text("Te quedan \(quota.extraRemaining) ganchos extra hoy.")
-                    }
-                }
-                    .font(.footnote)
-                    .foregroundStyle(Palette.inkMuted)
-            } else if appModel.isPro {
-                Text("Ya usaste los ganchos extra de hoy. Mañana tenés más.")
-                    .font(.callout)
-                    .foregroundStyle(Palette.inkMuted)
-            } else if !appModel.isGuest {
-                // Sin neuronas por guardar para la próxima: ya ganó (y usó) el máximo de hoy.
-                if quota.conceptsUntilExtra == 0 {
-                    Text("Ya ganaste y usaste tus 2 ganchos extra de hoy. Mañana podés ganar más.")
-                        .font(.callout)
-                        .foregroundStyle(Palette.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                } else {
-                    Text("Cada 3 hallazgos que guardás hoy ganás un gancho extra, hasta 2 por día.")
-                        .font(.callout)
-                        .foregroundStyle(Palette.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                if FeatureFlag.paywall.isEnabled {
-                    Button {
-                        appModel.presentPaywall(trigger: "extra_sparks")
-                    } label: {
-                        Text("Con Pro, hasta 10 por día")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Palette.proText)
-                    }
-                    .buttonStyle(.plain)
-                    .frame(minHeight: 44)
-                }
-            } else {
-                Text("Creá tu cuenta para ganar ganchos extra guardando hallazgos.")
-                    .font(.callout)
-                    .foregroundStyle(Palette.inkMuted)
-            }
-            if let extraError {
-                ActionNotice(text: "\(extraError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
 
     private func requestExtra() {
         guard !isRequestingExtra else { return }
@@ -476,7 +331,7 @@ struct TodayView: View {
 
     private func needsMoreNotice(showsCapture: Bool) -> some View {
         HStack(alignment: .top, spacing: Space.s3) {
-            BrandIcon(.twig, system: "tray.and.arrow.down")
+            BrandIcon(.twig)
                 .foregroundStyle(Palette.infoText)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Space.s2) {
@@ -573,12 +428,6 @@ struct TodayView: View {
             Text("Ya usaste el gancho de hoy")
                 .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
-            if !quiet {
-                Text("Marcaste que este no te sirve. Con eso elegimos mejor el de mañana.")
-                    .font(.callout)
-                    .foregroundStyle(Palette.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
             NavigationLink(value: SparkRoute.detail(spark.id)) {
                 SparkRow(spark: spark)
             }
@@ -617,17 +466,13 @@ struct TodayView: View {
 
     // MARK: Listas
 
-    /// `leaf`: para Anteriores, la hoja de pandano con un negativo por cada gancho ya hecho (paso 95d, `fork_hook`).
+    /// `leaf`: para Anteriores, la hoja de pandano con un negativo por cada gancho ya hecho (paso 95d).
     private func sparkList(title: LocalizedStringKey, sparks: [Spark], leaf: Bool = false) -> some View {
-        VStack(alignment: .leading, spacing: neuralIdentity ? 0 : Space.s3) {
-            if leaf && crowWorld && forkHook {
+        VStack(alignment: .leading, spacing: 0) {
+            if leaf {
                 Group {
-                    if crowMotion {
-                        // Los negativos aparecen uno por uno (paso 95e).
-                        PandanusLeafReveal(cuts: min(sparks.filter { !$0.isPending }.count, 7))
-                    } else {
-                        PandanusLeaf(cuts: min(sparks.filter { !$0.isPending }.count, 7))
-                    }
+                    // Los negativos aparecen uno por uno (paso 95e).
+                    PandanusLeafReveal(cuts: min(sparks.filter { !$0.isPending }.count, 7))
                 }
                 .frame(maxWidth: 240)
                     .padding(.bottom, Space.s2)
@@ -636,7 +481,7 @@ struct TodayView: View {
                 .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-                .padding(.bottom, neuralIdentity ? Space.s2 : 0)
+                .padding(.bottom, Space.s2)
             ForEach(sparks) { spark in
                 NavigationLink(value: SparkRoute.detail(spark.id)) {
                     SparkRow(spark: spark)
@@ -748,15 +593,8 @@ struct SparkRow: View {
     /// Dentro de un proyecto no repite dónde está guardada: muestra la fecha.
     var showsProject = true
 
-    @Environment(\.neuralIdentity) private var neuralIdentity
-    @Environment(\.crowCraft) private var crowCraft
-
+    /// Un nodo de la rama: el gancho por hacer es el contador del cuervo; los hechos, plumas (grises si no sirvieron).
     var body: some View {
-        if neuralIdentity { node } else { card }
-    }
-
-    /// Un nodo del axón: la chispa por encender es una neurona con el núcleo rosa; las que no sirvieron quedan grises.
-    private var node: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(spark.isPending ? String(localized: "Gancho por hacer") : spark.title)
                 .font(.headline)
@@ -770,16 +608,12 @@ struct SparkRow: View {
         .axonRow(spacing: 0) {
             if spark.isPending {
                 MiniNeuron(isLit: true)
-            } else if crowCraft {
+            } else {
                 // Paso 95i: cada gancho de la lista es una pluma; la que no sirvió queda gris.
                 Feather(color: spark.status == .discarded ? Palette.borderStrong : Palette.ink)
                     .frame(width: 30)
                     .rotationEffect(.degrees(-62))
                     .background(Circle().fill(Palette.bg).frame(width: 14, height: 14))
-            } else {
-                Circle()
-                    .fill(spark.status == .discarded ? Palette.border : Palette.ink)
-                    .frame(width: 12, height: 12)
             }
         }
         .contentShape(Rectangle())
@@ -794,39 +628,6 @@ struct SparkRow: View {
                 Text(spark.scheduledFor ?? spark.createdAt, format: .relative(presentation: .named))
             }
         }
-    }
-
-    private var card: some View {
-        HStack(spacing: Space.s3) {
-            Image(systemName: spark.statusSymbol)
-                .foregroundStyle(Palette.inkMuted)
-                .frame(width: 28)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(spark.isPending ? String(localized: "Gancho por hacer") : spark.title)
-                    .font(.headline)
-                    .foregroundStyle(Palette.ink)
-                    .multilineTextAlignment(.leading)
-                Group {
-                    if showsProject || spark.status != .saved {
-                        spark.statusLine
-                    } else {
-                        Text(spark.scheduledFor ?? spark.createdAt, format: .relative(presentation: .named))
-                    }
-                }
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(Palette.inkMuted)
-            }
-            Spacer(minLength: 0)
-            BrandIcon(.forward, system: "chevron.right", scale: 0.8)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Palette.inkMuted)
-                .accessibilityHidden(true)
-        }
-        .padding(Space.s4)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .accessibilityElement(children: .combine)
     }
 }
 

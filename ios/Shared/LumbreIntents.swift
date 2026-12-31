@@ -26,7 +26,6 @@ struct SaveIdeaIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        guard FeatureFlag.appIntents.isEnabled else { throw IntentMessage.unavailable }
         let thesis = idea.trimmingCharacters(in: .whitespacesAndNewlines)
         let categoryName = category.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !thesis.isEmpty else { throw IntentMessage.emptyIdea }

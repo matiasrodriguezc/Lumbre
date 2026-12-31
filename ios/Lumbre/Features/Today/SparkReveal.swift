@@ -16,20 +16,17 @@ struct SparkHero: View {
 
     @Environment(\.api) private var api
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.neuralIdentity) private var neuralIdentity
-    @Environment(\.crowWorld) private var crowWorld
     @Environment(\.todayVisits) private var todayVisits
-    private var forkArrival: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled && FeatureFlag.forkArrival.isEnabled }
     @AppStorage("hasSeenSpark") private var hasSeenSpark = false
     @State private var phase: Phase
     @State private var collisions = 0
-    /// Identidad neuronal: el reveal pasa en un modal sobre el fondo desenfocado.
+    /// El reveal pasa en un modal sobre el fondo desenfocado.
     @State private var isShowingReveal = false
-    /// El toque en "Hacé gancho" con el flag `reveal_synapse`: el reloj de la coreografía del modal.
+    /// El toque en "Hacé gancho": el reloj de la coreografía del modal.
     @State private var revealStart: Date?
 
     enum Phase: Int, Comparable {
-        case idle, approaching, collided, revealed
+        case idle, approaching, revealed
         static func < (lhs: Phase, rhs: Phase) -> Bool { lhs.rawValue < rhs.rawValue }
     }
 
@@ -46,10 +43,8 @@ struct SparkHero: View {
     var body: some View {
         ZStack(alignment: .top) {
             if phase < .revealed {
-                Group {
-                    if neuralIdentity { neuralStage } else { stage }
-                }
-                .transition(.opacity)
+                neuralStage
+                    .transition(.opacity)
             } else {
                 SparkCard(a: SparkSide(spark.conceptA), b: SparkSide(spark.conceptB), title: spark.title, explanation: spark.body) {
                     SparkActions(spark: spark, onChange: onChange)
@@ -69,73 +64,37 @@ struct SparkHero: View {
                     }
                 }) { dismissRevealWithoutSliding() }
                     .presentationBackground(.clear)
-            } else {
-                SparkRevealModal(spark: spark, phase: phase, onChange: onChange, onPlan: {
-                    isShowingReveal = false
-                    // Deja que se cierre el modal antes de empujar el planificador.
-                    Task {
-                        try? await Task.sleep(for: .milliseconds(350))
-                        onPlan(spark.id)
-                    }
-                }) { isShowingReveal = false }
-                    .presentationBackground(.ultraThinMaterial)
             }
         }
     }
 
-    // MARK: Estado previo y choque
+    // MARK: Estado previo
 
-    /// Identidad neuronal: sin tarjeta. Las dos neuronas con sus nombres, la sinapsis que se conecta al encender
-    /// y el botón negro con el punto rosa (el rosa siempre sobre negro).
+    /// Sin tarjeta: el cuervo que llega a la horquilla, el aviso y el botón negro (el rosa siempre sobre negro).
     private var neuralStage: some View {
         VStack(spacing: Space.s4) {
             // Sin adelantar el par (paso 95n): qué dos hallazgos se unen se ve recién en el reveal.
-            if !(crowWorld && FeatureFlag.hiddenPair.isEnabled) {
-                SparkPairHeader(a: SparkSide(spark.conceptA), b: SparkSide(spark.conceptB))
-            }
-            if forkArrival {
-                // El cuervo llega a la horquilla cada vez que se entra a Hoy y queda con el pico en el nudo (paso 95o).
-                CrowArrivesAtFork()
-                    .frame(maxWidth: 360)
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, Space.s6)
-                    .id(todayVisits)
-            } else {
-                // Mientras espera, los conos de crecimiento se tantean de lejos.
-                Synapse(phase >= .collided ? .lit : phase >= .approaching ? .reaching : .apart, full: true, live: phase == .idle)
-                    .frame(maxWidth: 320)
-                    .frame(maxWidth: .infinity)
-                    .scaleEffect(phase >= .collided ? 1.08 : 1)
-                    .padding(.vertical, Space.s2)
-            }
+            // El cuervo llega a la horquilla cada vez que se entra a Hoy y queda con el pico en el nudo (paso 95o).
+            CrowArrivesAtFork()
+                .frame(maxWidth: 360)
+                .frame(maxWidth: .infinity)
+                .padding(.top, Space.s6)
+                .id(todayVisits)
             VStack(spacing: Space.s1) {
                 if FeatureFlag.projectAim.isEnabled, spark.mode == .daily, let aimed = spark.aimedProject {
                     AimLine(project: aimed, onChanged: onAimChanged)
                         .padding(.bottom, Space.s1)
                 }
-                Text(forkArrival ? (spark.mode == .daily ? "Tenés un gancho disponible" : "Tenés un gancho extra disponible")
-                     : spark.mode == .daily ? "Tu gancho de hoy está listo" : "Tu gancho extra está listo")
+                Text(spark.mode == .daily ? "Tenés un gancho disponible" : "Tenés un gancho extra disponible")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
-                // Pantallas más simples (paso 95h): el par de hallazgos ya lo dice.
-                if !(crowWorld && FeatureFlag.quietScreens.isEnabled) {
-                    Text("Dos hallazgos tuyos de mundos distintos están por conectarse.")
-                        .font(.callout)
-                        .foregroundStyle(Palette.inkMuted)
-                        .multilineTextAlignment(.center)
-                }
             }
-            .opacity(phase >= .collided ? 0 : 1)
             Button(action: ignite) {
                 Label {
                     Text("Hacé gancho")
                 } icon: {
                     // Con el cuervo, el ganchito del color del texto: el rosa de Hoy es el ojo del contador.
-                    if crowWorld {
-                        HookGlyph().frame(width: 34).rotationEffect(.degrees(-30))
-                    } else {
-                        Circle().fill(Palette.spark).frame(width: 10, height: 10)
-                    }
+                    HookGlyph().frame(width: 34).rotationEffect(.degrees(-30))
                 }
             }
             .buttonStyle(.lumbre(.primary, fullWidth: true))
@@ -143,137 +102,19 @@ struct SparkHero: View {
             .opacity(phase > .idle ? 0 : 1)
             .accessibilityHint("Revela el gancho")
             // Con el cuervo en la horquilla, el botón respira un poco más debajo del texto (paso 95o).
-            .padding(.top, forkArrival ? Space.s4 : 0)
+            .padding(.top, Space.s4)
         }
         .padding(.vertical, Space.s2)
     }
 
-    private var stage: some View {
-        VStack(spacing: Space.s6) {
-            VStack(spacing: Space.s1) {
-                Text(spark.mode == .daily ? "Tu gancho de hoy está listo" : "Tu gancho extra está listo")
-                    .font(.headline)
-                    .foregroundStyle(Palette.ink)
-                Text("Dos hallazgos tuyos de mundos distintos están por conectarse.")
-                    .font(.callout)
-                    .foregroundStyle(Palette.inkMuted)
-                    .multilineTextAlignment(.center)
-            }
-            .opacity(phase >= .collided ? 0 : 1)
-
-            collision
-
-            Button(action: ignite) {
-                Label {
-                    Text("Hacé gancho")
-                } icon: {
-                    SparkStar().frame(width: 16, height: 16)
-                }
-            }
-            .buttonStyle(.lumbre(.primary, fullWidth: true))
-            .lumbreShadow(.glowSpark)
-            .disabled(phase > .idle)
-            .opacity(phase > .idle ? 0 : 1)
-            .accessibilityHint("Revela el gancho")
-        }
-        .padding(Space.s5)
-        .frame(maxWidth: .infinity)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
-    }
-
-    /// Las dos tarjetas separadas; al encender se acercan, chocan y aparece la estrella.
-    private var collision: some View {
-        let gap: CGFloat = 36
-        let travel = gap / 2 + 6
-        return ZStack {
-            HStack(spacing: gap) {
-                tile(spark.conceptA)
-                    .rotationEffect(.degrees(phase >= .approaching ? 3 : -2))
-                    .offset(x: phase >= .approaching ? travel : 0)
-                tile(spark.conceptB)
-                    .rotationEffect(.degrees(phase >= .approaching ? -3 : 2))
-                    .offset(x: phase >= .approaching ? -travel : 0)
-            }
-            .scaleEffect(phase >= .collided ? 0.9 : 1)
-            .opacity(phase >= .collided ? 0 : 1)
-
-            Text("×")
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(Palette.inkMuted)
-                .opacity(phase >= .approaching ? 0 : 1)
-                .accessibilityHidden(true)
-
-            SparkStar()
-                .fill(Palette.spark)
-                .frame(width: 56, height: 56)
-                .lumbreShadow(.glowSpark)
-                .scaleEffect(phase >= .collided ? 1 : 0.1)
-                .opacity(phase >= .collided ? 1 : 0)
-                .accessibilityHidden(true)
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    private func tile(_ concept: Concept) -> some View {
-        VStack(alignment: .leading, spacing: Space.s2) {
-            Label(concept.categoryName, systemImage: concept.categorySymbol)
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Palette.inkMuted)
-            Text(concept.title)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
-        .padding(Space.s3)
-        .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
-    }
-
     // MARK: Coreografía
 
-    /// ~900 ms: acercamiento (340), choque con estrella y háptico (220), despliegue (340).
-    /// Con Reducir movimiento: un fundido de 200 ms, sin escala ni rebote.
+    /// La coreografía de design/reveal (900 ms desde el toque, más lo que tarda el cuervo en tallar). El modal
+    /// aparece en el mismo toque, sin espera, y anima solo con `SynapseRevealTimeline`; acá queda lo que no es
+    /// animación: el háptico al prender el nudo y, al final, el cierre habilitado, el anuncio, `spark_revealed` y
+    /// `revealSpark`. Con Reducir movimiento: fundido de 200 ms y todo eso al final del fundido.
     private func ignite() {
         guard phase == .idle else { return }
-        if neuralIdentity && FeatureFlag.revealSynapse.isEnabled {
-            igniteSynapse()
-            return
-        }
-        let motionReduced = reduceMotion
-        let inModal = neuralIdentity
-        if inModal {
-            // Sin el deslizamiento de la hoja: el fondo se desenfoca y el panel aparece en el lugar.
-            var transaction = Transaction()
-            transaction.disablesAnimations = true
-            withTransaction(transaction) { isShowingReveal = true }
-        }
-        Task { @MainActor in
-            if inModal {
-                try? await Task.sleep(for: .milliseconds(motionReduced ? 50 : 300))
-            }
-            if motionReduced {
-                collisions += 1
-                withAnimation(.easeInOut(duration: 0.2)) { phase = .revealed }
-                try? await Task.sleep(for: .milliseconds(200))
-            } else {
-                withAnimation(.easeIn(duration: 0.34)) { phase = .approaching }
-                try? await Task.sleep(for: .milliseconds(340))
-                collisions += 1
-                withAnimation(.spring(duration: 0.3, bounce: 0.4)) { phase = .collided }
-                try? await Task.sleep(for: .milliseconds(220))
-                withAnimation(.easeOut(duration: 0.34)) { phase = .revealed }
-                try? await Task.sleep(for: .milliseconds(340))
-            }
-            AccessibilityNotification.Announcement(spark.accessibilitySummary).post()
-            await finishReveal(motionReduced: motionReduced)
-        }
-    }
-
-    /// La coreografía de design/reveal (900 ms desde el toque). El modal aparece en el mismo toque, sin espera,
-    /// y anima solo con `SynapseRevealTimeline`; acá queda lo que no es animación: el háptico a los 650
-    /// y, a los 900, el cierre habilitado, el anuncio, `spark_revealed` y `revealSpark`.
-    /// Con Reducir movimiento: fundido de 200 ms y todo eso al final del fundido.
-    private func igniteSynapse() {
         let motionReduced = reduceMotion
         revealStart = .now
         // Sin el deslizamiento de la hoja. Detrás del velo, el botón de Hoy se apaga y no se puede volver a tocar.
@@ -332,111 +173,22 @@ struct SparkHero: View {
 }
 #endif
 
-/// El reveal como lo único visible: un panel centrado sobre el fondo desenfocado. Las dos neuronas se conectan,
-/// salta la chispa y aparecen la idea y sus acciones. Se cierra con la cruz o tocando afuera, ya revelada.
-private struct SparkRevealModal: View {
-    let spark: Spark
-    let phase: SparkHero.Phase
-    var onChange: (Spark) -> Void
-    var onPlan: () -> Void
-    var onClose: () -> Void
-
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isVisible = false
-
-    var body: some View {
-        GeometryReader { proxy in
-            ScrollView {
-                panel
-                    .frame(maxWidth: 440)
-                    .padding(.horizontal, Space.s4)
-                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
-            }
-            .scrollBounceBehavior(.basedOnSize)
-        }
-        .background {
-            // Tocar afuera cierra, pero solo cuando la chispa ya está a la vista.
-            Palette.neuron.opacity(0.22)
-                .ignoresSafeArea()
-                .onTapGesture { if phase == .revealed { onClose() } }
-                .accessibilityHidden(true)
-        }
-        .opacity(isVisible ? 1 : 0)
-        .onAppear {
-            withAnimation(.easeOut(duration: reduceMotion ? 0.2 : 0.25)) { isVisible = true }
-        }
-    }
-
-    private var panel: some View {
-        VStack(alignment: .leading, spacing: Space.s4) {
-            HStack(alignment: .top) {
-                Text(spark.revealTitle)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Palette.inkMuted)
-                Spacer()
-                Button(action: onClose) {
-                    BrandIcon(.cross, system: "xmark", scale: 0.7)
-                        .font(.footnote.weight(.bold))
-                        .foregroundStyle(Palette.ink)
-                        .frame(width: 32, height: 32)
-                        .background(Palette.surfaceAlt, in: Circle())
-                }
-                .accessibilityLabel(Text("Cerrar"))
-                .opacity(phase == .revealed ? 1 : 0)
-                .disabled(phase != .revealed)
-            }
-            SparkPairHeader(a: SparkSide(spark.conceptA), b: SparkSide(spark.conceptB))
-            Synapse(phase >= .collided ? .lit : phase >= .approaching ? .reaching : .apart, full: true)
-                .frame(maxWidth: 320)
-                .frame(maxWidth: .infinity)
-                .scaleEffect(phase == .collided ? 1.1 : 1)
-                .padding(.vertical, Space.s2)
-            if phase == .revealed {
-                VStack(alignment: .leading, spacing: Space.s3) {
-                    Text(spark.title)
-                        .lumbreDisplay(.sparkHero)
-                        .foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(spark.body)
-                        .font(.body)
-                        .foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
-                SparkActions(spark: spark, onChange: onChange, onPlan: onPlan)
-                    .transition(.opacity)
-            }
-        }
-        .padding(Space.s5)
-        .background {
-            RoundedRectangle(cornerRadius: Radius.lg, style: .continuous)
-                .fill(Palette.surface)
-                .lumbreShadow(.glowSpark)
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityAddTraits(.isModal)
-    }
-}
-
-// MARK: Coreografía de la sinapsis (flag `reveal_synapse`)
+// MARK: Coreografía del reveal
 
 /// La línea de tiempo del reveal (design/reveal/README.md, §2 y §3), en segundos desde el toque.
-/// Todo sale de un solo reloj, con las curvas exactas de la especificación.
+/// Todo sale de un solo reloj, con las curvas exactas de la especificación. Son constantes: nada se lee por cuadro.
 enum SynapseRevealTimeline {
-    /// El cuervo talla el gancho (paso 95i, flag `crow_craft`): lo que tarda de más antes de prender el nudo.
-    static var lead: Double {
-        FeatureFlag.crowWorld.isEnabled && FeatureFlag.crowCraft.isEnabled ? CrowCarving.ignition - baseIgnition : 0
-    }
     static let baseIgnition = 0.65
+    /// El cuervo talla el gancho (paso 95i): lo que tarda de más antes de prender el nudo.
+    static let lead = CrowCarving.ignition - baseIgnition
     /// Fin de la coreografía: cruz, toque afuera, escape, anuncio y `spark_revealed`.
-    static var duration: Double { 0.9 + lead }
+    static let duration = 0.9 + lead
     /// La estrella, el `glow-spark`, el háptico y el título.
-    static var ignition: Double { baseIgnition + lead }
+    static let ignition = baseIgnition + lead
     /// Con Reducir movimiento: el fundido del modal entero.
     static let reducedDuration = 0.2
     /// Después de esto la estrella ya quedó quieta y el reloj se puede parar.
-    static var settled: Double { lead > 0 ? CrowCarving.settled : 1.0 }
+    static let settled = CrowCarving.settled
 
     enum Curve {
         case fade, enter, reach, impulse, calm
@@ -472,13 +224,11 @@ enum SynapseRevealTimeline {
         let sinceIgnition = max(t - baseIgnition, 0)
         return SynapseProgress(
             enter: track(t, from: 0, length: 0.25, .enter),
-            // Con los conos de crecimiento, `reach` es el avance: se tocan justo antes de la estrella.
             reach: track(t, from: 0.15, length: 0.45, .reach),
             impulse: track(t, from: 0.45, length: 0.2, .impulse),
             impulseOpacity: impulseOpacity,
             star: 0.1 + ignite.value(target: 0.9, time: sinceIgnition),
-            starOpacity: linear(t, from: baseIgnition, length: 0.07),
-            grip: track(t, from: baseIgnition - 0.05, length: 0.3, .calm)
+            starOpacity: linear(t, from: baseIgnition, length: 0.07)
         )
     }
 }
@@ -502,8 +252,6 @@ private struct SynapseRevealModal: View {
 
     // Swipe (flag `reveal_swipe`, design/reveal §12): a la derecha guarda, a la izquierda "No me sirve".
     private let isSwipeOn = FeatureFlag.revealSwipe.isEnabled
-    /// Flag `reveal_buttons`: la tarjeta queda limpia y abajo van los botones redondos (descartar, compartir, guardar).
-    private let usesButtons = FeatureFlag.revealButtons.isEnabled
     @State private var dragX: CGFloat = 0
     /// Hacia arriba es compartir (solo hacia arriba; hacia abajo se resiste).
     @State private var dragY: CGFloat = 0
@@ -553,7 +301,7 @@ private struct SynapseRevealModal: View {
                 VStack(spacing: Space.s6) {
                     withSwipeGesture(
                         // La tarjeta ocupa casi todo el alto: deja lugar solo para los botones de abajo.
-                        panel(at: t, motion: motion, minHeight: usesButtons ? max(proxy.size.height - 250, 0) : 0)
+                        panel(at: t, motion: motion, minHeight: max(proxy.size.height - 250, 0))
                             .frame(maxWidth: 440)
                             .onGeometryChange(for: CGFloat.self, of: \.size.width) { panelWidth = $0 }
                             .offset(x: dragX, y: dragY)
@@ -561,12 +309,10 @@ private struct SynapseRevealModal: View {
                         screenSize: proxy.size
                     )
                     .opacity(cardOpacity)
-                    if usesButtons {
-                        revealButtons(screenWidth: proxy.size.width)
-                            .opacity(actions)
-                            .allowsHitTesting(actions > 0)
-                            .accessibilityHidden(!isRevealed)
-                    }
+                    revealButtons(screenWidth: proxy.size.width)
+                        .opacity(actions)
+                        .allowsHitTesting(actions > 0)
+                        .accessibilityHidden(!isRevealed)
                 }
                 .padding(.horizontal, Space.s4)
                 .frame(maxWidth: .infinity, minHeight: proxy.size.height)
@@ -599,7 +345,6 @@ private struct SynapseRevealModal: View {
         let glow = motion ? T.track(t, from: T.ignition, length: 0.25, .fade) : 1
         let title = motion ? T.track(t, from: T.ignition, length: 0.25, .enter) : 1
         let bodyText = motion ? T.track(t, from: 0.7 + T.lead, length: 0.2, .enter) : 1
-        let actions = motion ? T.track(t, from: 0.75 + T.lead, length: 0.15, .fade) : 1
         let cross = motion ? T.track(t, from: T.duration, length: 0.1, .fade) : 1
         return VStack(alignment: .leading, spacing: Space.s4) {
             HStack(alignment: .top) {
@@ -608,7 +353,7 @@ private struct SynapseRevealModal: View {
                     .foregroundStyle(Palette.inkMuted)
                 Spacer()
                 Button { close(then: onClose) } label: {
-                    BrandIcon(.cross, system: "xmark", scale: 0.7)
+                    BrandIcon(.cross, scale: 0.7)
                         .font(.footnote.weight(.bold))
                         // El círculo es fijo: con texto de accesibilidad la cruz no puede crecer más que él.
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
@@ -665,14 +410,6 @@ private struct SynapseRevealModal: View {
                     .opacity(bodyText)
             }
             .accessibilityHidden(!isRevealed)
-            if !usesButtons {
-                SparkActions(spark: spark, onChange: onChange, onPlan: { close(then: onPlan) }, request: swipeRequest,
-                             onRequestFinished: swipeFinished)
-                    .opacity(actions)
-                    // Se pueden tocar desde que se ven (750 ms); VoiceOver las encuentra a los 900.
-                    .allowsHitTesting(actions > 0)
-                    .accessibilityHidden(!isRevealed)
-            }
         }
         .padding(Space.s5)
         .frame(minHeight: minHeight, alignment: .top)
@@ -694,7 +431,7 @@ private struct SynapseRevealModal: View {
         .accessibilityAction(.escape) { if isRevealed { close(then: onClose) } }
         // Reportar (lo exige Play para el contenido de IA) sin ensuciar la tarjeta: con un toque largo.
         .contextMenu {
-            if usesButtons && isRevealed {
+            if isRevealed {
                 Button("Reportar", systemImage: "flag") { swipeRequest = SparkActionRequest(action: .report) }
             }
         }
@@ -716,16 +453,14 @@ private struct SynapseRevealModal: View {
 
     private func roundButtons(screenWidth: CGFloat) -> some View {
         HStack(spacing: Space.s6) {
-            RevealRoundButton(symbol: "xmark", brand: .cross, size: 64, isFilled: false) { buttonSwipe(.dismiss, screenWidth: screenWidth) }
+            RevealRoundButton(brand: .cross, size: 64, isFilled: false) { buttonSwipe(.dismiss, screenWidth: screenWidth) }
                 .accessibilityLabel(Text("No me sirve"))
                 .disabled(!allows(.dismiss))
-            if FeatureFlag.shareCard.isEnabled {
-                RevealRoundButton(symbol: "square.and.arrow.up", brand: .pass, size: 52, isFilled: false) { share() }
-                    .accessibilityLabel(Text("Compartir"))
-            }
+            RevealRoundButton(brand: .pass, size: 52, isFilled: false) { share() }
+                .accessibilityLabel(Text("Compartir"))
             // El tick va en rosa: es el único botón negro, y el rosa siempre va apoyado en negro. Con los botones de la
             // marca (paso 95l) va el gancho en blanco: el rosa de la pantalla queda solo en el nudo del gancho.
-            RevealRoundButton(symbol: "checkmark", brand: .hook, size: 64, isFilled: true) {
+            RevealRoundButton(brand: .hook, size: 64, isFilled: true) {
                 buttonSwipe(.save, screenWidth: screenWidth)
             }
             .accessibilityLabel(Text("Guardar idea"))
@@ -773,7 +508,7 @@ private struct SynapseRevealModal: View {
         content.background {
             ScrollSwipeRecognizer(
                 isEnabled: canSwipe,
-                allowsUp: FeatureFlag.shareCard.isEnabled,
+                allowsUp: true,
                 onChanged: swipeChanged,
                 onEnded: { swipeEnded(velocity: $0, isCancelled: $1, screenSize: screenSize) }
             )
@@ -886,7 +621,7 @@ private struct SynapseRevealModal: View {
                 Button("No me sirve") { accessibilitySwipe(.dismiss) }
             }
         }
-        if usesButtons && isRevealed {
+        if isRevealed {
             Button("Compartir") { share() }
             Button("Reportar") { swipeRequest = SparkActionRequest(action: .report) }
         }
@@ -929,7 +664,7 @@ private struct SynapseRevealModal: View {
     private var swipeHints: some View {
         HStack {
             if dragX > 0, allows(.save) {
-                swipeHint(Label { Text("Guardar idea") } icon: { BrandIcon(.hook, system: "bookmark") })
+                swipeHint(Label { Text("Guardar idea") } icon: { BrandIcon(.hook) })
             }
             Spacer(minLength: 0)
             if dragX < 0, allows(.dismiss) {
@@ -940,7 +675,7 @@ private struct SynapseRevealModal: View {
         // Hacia arriba, lo que la tarjeta deja al descubierto abajo.
         .overlay(alignment: .bottom) {
             if dragY < 0 {
-                swipeHint(Label { Text("Compartir") } icon: { BrandIcon(.pass, system: "square.and.arrow.up") })
+                swipeHint(Label { Text("Compartir") } icon: { BrandIcon(.pass) })
                     .padding(.bottom, Space.s8)
             }
         }
@@ -1072,15 +807,13 @@ private struct ScrollSwipeRecognizer: UIViewRepresentable {
 /// Botón redondo de abajo del reveal. Guardar va lleno (negro con el tick rosa, como el botón principal con su punto);
 /// los otros, de contorno.
 private struct RevealRoundButton: View {
-    let symbol: String
-    /// La pieza del cuervo que reemplaza al símbolo con los botones de la marca.
+    /// La pieza del cuervo del botón.
     let brand: BrandIcon.Kind
     let size: CGFloat
     let isFilled: Bool
     let action: () -> Void
 
     @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.brandButtons) private var brandButtons
 
     var body: some View {
         Button(action: action) {
@@ -1099,15 +832,9 @@ private struct RevealRoundButton: View {
 
     @ViewBuilder
     private var icon: some View {
-        if brandButtons {
-            BrandIcon(brand, system: symbol, scale: size * 0.36 / 18)
-                // En el botón negro, el gancho en rosa: el rosa siempre sobre negro.
-                .foregroundStyle(isFilled ? Palette.spark : Palette.ink)
-        } else {
-            Image(systemName: symbol)
-                .font(.system(size: size * 0.36, weight: .semibold))
-                .foregroundStyle(isFilled ? Palette.spark : Palette.ink)
-        }
+        BrandIcon(brand, scale: size * 0.36 / 18)
+            // En el botón negro, el gancho en rosa: el rosa siempre sobre negro.
+            .foregroundStyle(isFilled ? Palette.spark : Palette.ink)
     }
 }
 
@@ -1141,7 +868,7 @@ private struct AimLine: View {
             HStack(spacing: Space.s1) {
                 Text("Para \(project.name)")
                     .lineLimit(1)
-                BrandIcon(.down, system: "chevron.down", scale: 0.7)
+                BrandIcon(.down, scale: 0.7)
                     .accessibilityHidden(true)
             }
             .font(.caption.weight(.semibold))

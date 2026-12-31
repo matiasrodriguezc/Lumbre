@@ -108,9 +108,9 @@ struct SparkConceptCard: View {
     private var summary: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
             HStack(alignment: .top) {
-                LumbreChip(concept.categoryName, systemImage: concept.categorySymbol)
+                LumbreChip(concept.categoryName)
                 Spacer(minLength: 0)
-                BrandIcon(.forward, system: "chevron.right", scale: 0.8)
+                BrandIcon(.forward, scale: 0.8)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
                     .accessibilityHidden(true)
