@@ -552,21 +552,6 @@ def write_swift(art, extras):
 
 def tab_icons():
     """Íconos de pestaña en el mismo facetado, más gruesos para leerse a 25pt. Lienzo de 100."""
-    hoy = organic([
-        soma((40, 40), [13, 11.5, 13.5, 11.5, 12.5, 12, 11, 12.5], rot=0.3),
-        taper([(35, 31), (18, 10)], 12, 8), taper([(29, 42), (4, 38)], 12, 8),
-        taper([(34, 51), (18, 74)], 12, 8), taper([(46, 29), (52, 4)], 11, 8),
-        taper([(48, 48), (64, 62), (74, 82)], 11, 9),
-        taper([(74, 82), (70, 97)], 9, 8), taper([(74, 82), (94, 92)], 9, 8),
-    ], 3.5, 0.8)
-    nodes = [(20, 30, 11), (72, 18, 10), (84, 64, 12), (38, 82, 11), (52, 48, 9)]
-    edges = [(0, 4), (4, 1), (4, 2), (4, 3), (0, 3), (1, 2)]
-    red = organic([Point(x, y).buffer(r, 10) for x, y, r in nodes]
-                  + [taper([nodes[a][:2], nodes[b][:2]], 8, 6) for a, b in edges], 2.5, 0.8)
-    ring = [(28, 26, 12), (76, 30, 10), (72, 76, 12), (24, 72, 10)]
-    circuito = organic([Point(x, y).buffer(r, 10) for x, y, r in ring]
-                       + [taper([ring[i][:2], ring[(i + 1) % 4][:2]], 8, 7) for i in range(4)]
-                       + [taper([(72, 76), (92, 94)], 7, 6), Point(94, 96).buffer(5, 8)], 2.5, 0.8)
     # Mundo del cuervo (paso 95c): Hoy es la cabeza del cuervo, Colección tres ramitas, Proyectos la herramienta con gancho.
     cabeza = crow_head(True)
     cabeza = organic([cabeza], 0.6, 0.1)
@@ -579,14 +564,8 @@ def tab_icons():
     escalonada = place(stepped_tool(), -45, 0, 0)
     # Paso 95h (pantallas más simples): la pluma para Capturar; Hoy pasa a ser el gancho y Perfil la cabeza del cuervo.
     pluma = place(organic([feather()], 0.3, 0.05), -45, 0, 0)
-    # Capturar en su propio círculo: un disco lleno con la pluma calada, para que se note que es el de escribir.
-    minx, miny, maxx, maxy = pluma.bounds
-    k = 60 / max(maxx - minx, maxy - miny)
-    pluma_chica = affine_transform(pluma, [k, 0, 0, k, 50 - k * (minx + maxx) / 2, 50 - k * (miny + maxy) / 2])
-    pluma_circulo = Point(50, 50).buffer(50, 64).difference(pluma_chica.buffer(1.5, 8))
-    return {"tab-hoy": hoy, "tab-red": red, "tab-circuitos": circuito,
-            "tab-cuervo": cabeza, "tab-ramitas": ramitas, "tab-gancho": gancho, "tab-escalonada": escalonada,
-            "tab-pluma": pluma, "tab-pluma-circulo": pluma_circulo}
+    return {"tab-cuervo": cabeza, "tab-ramitas": ramitas, "tab-gancho": gancho, "tab-escalonada": escalonada,
+            "tab-pluma": pluma}
 
 
 def export_tab_icons():

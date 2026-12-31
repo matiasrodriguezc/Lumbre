@@ -104,7 +104,7 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | Evento | Fuente | Propiedades | Cuándo |
 |---|---|---|---|
 | `onboarding_started` | A | — | Se muestra la bienvenida |
-| `onboarding_step_completed` | A | `step`: `welcome`, `story` (solo con el flag `how_it_works`, desde el 2026-12-31), `profile`, `seeds`, `push`, `spark_hour` (este último solo si quiso el aviso; desde el 2026-10-18); `step_index` (con `story`, los pasos siguientes suben uno) | Se avanza de paso |
+| `onboarding_step_completed` | A | `step`: `welcome`, `story`, `profile`, `seeds`, `push`, `spark_hour` (este último solo si quiso el aviso; desde el 2026-10-18); `step_index` (con `story`, los pasos siguientes suben uno) | Se avanza de paso |
 | `seed_idea_added` | A | `index` (1–3), `input`: `text`, `voice` | Se carga una idea semilla |
 | `spark_hour_set` | A | `hour`, `is_default`, `context`: `onboarding`, `settings` | Se elige o cambia la hora |
 | `push_permission_prompted` | A | `context`: `onboarding`, `settings`, `today` | Se muestra el pedido previo con contexto |
@@ -164,7 +164,7 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | Evento | Fuente | Propiedades | Cuándo |
 |---|---|---|---|
 | `vault_searched` | A | `query_length_bucket`: `1-2`, `3-5`, `6+` palabras; `results_bucket`: `0`, `1-5`, `6+` | Ejecuta una búsqueda semántica (una vez por búsqueda, no por tecla) |
-| `vault_filtered` | A | `domain` | Aplica un filtro de dominio |
+| `vault_filtered` | A | `domain` | **Ya no se manda** (se sacaron los chips de la Colección). Queda en el catálogo solo por los datos históricos |
 | `concept_opened` | A | `entry`: `vault`, `search`, `spark_detail` | Abre el detalle de un concepto |
 | `concept_deleted` | S | `source_type`, `age_days_bucket` | Borra un concepto |
 | `spark_neuron_created` | S | `mode` (el del gancho), `parent_is_spark_neuron` | Al guardar un gancho nace su hallazgo (`save_spark`, flag `spark_neuron`). No cuenta como `concept_saved`: no es información nueva que agregó la persona |
@@ -184,6 +184,8 @@ Fuente: **A** = app (iOS y Android), **S** = servidor (Edge Functions o webhook)
 | `principles_dismissed` | A | `planned_ideas` | Toca "Ahora no" en el pedido de principios |
 | `weekly_summary_generated` | S | `sparks` | Se generó el resumen de la semana (una vez por semana como mucho, flag `weekly_summary`) |
 | `weekly_summary_notification_sent` | S | — | Se mandó la push del resumen (domingo, a la hora del gancho) |
+| `comeback_notification_sent` | S | `copy` (id del texto usado) | Se mandó la push de vuelta a quien dejó de abrir la app |
+| `weekly_nudge_notification_sent` | S | `copy` (id del texto usado) | Se mandó el empujón semanal |
 | `weekly_summary_shown` | A | `sparks` | La tarjeta del resumen se vio en Hoy |
 | `planner_trial_started` | S | `method`, `mode` | Un usuario free manda el primer mensaje de su prueba del planificador (paso 103) |
 | `planner_trial_notice_shown` | A | — | Se vio el aviso «Una prueba, un gancho» antes de usar la prueba |
@@ -262,6 +264,7 @@ Con feature flags de PostHog, recién cuando haya volumen (F9):
 
 - **Catálogo tipado:** en el paso 44 este catálogo pasa a un archivo de definición del que se generan los tipos de Swift y Kotlin, igual que con `tokens.json`. Así ninguna app puede mandar un evento o una propiedad mal escrita.
 - **Backend:** un módulo compartido de las Edge Functions manda los eventos de servidor a la API de PostHog en lote. No debe frenar la respuesta al usuario: si PostHog falla, se registra en Sentry y se sigue.
+- **Flags del backend (`app_config`):** `spark_prompt_version` (versión del prompt del gancho), `push_rotation_enabled` (rota los textos de las push), `push_quiet_after` (5: tras cuántas push seguidas sin abrir se calla) y `weekly_nudge_enabled` (empujón semanal). Se leen del servidor, no de PostHog.
 - **Cambios:** un evento nuevo o cambiado se agrega primero a este documento y después al código.
 
 ## 10. Decisiones tomadas
