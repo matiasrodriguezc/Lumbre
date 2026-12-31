@@ -553,7 +553,8 @@ private struct SynapseRevealModal: View {
             ScrollView {
                 VStack(spacing: Space.s6) {
                     withSwipeGesture(
-                        panel(at: t, motion: motion)
+                        // La tarjeta ocupa casi todo el alto: deja lugar solo para los botones de abajo.
+                        panel(at: t, motion: motion, minHeight: usesButtons ? max(proxy.size.height - 150, 0) : 0)
                             .frame(maxWidth: 440)
                             .onGeometryChange(for: CGFloat.self, of: \.size.width) { panelWidth = $0 }
                             .offset(x: dragX, y: dragY)
@@ -593,7 +594,7 @@ private struct SynapseRevealModal: View {
         .opacity(modal)
     }
 
-    private func panel(at t: Double, motion: Bool) -> some View {
+    private func panel(at t: Double, motion: Bool, minHeight: CGFloat = 0) -> some View {
         typealias T = SynapseRevealTimeline
         let enter = motion ? T.track(t, from: 0, length: 0.25, .enter) : 1
         let glow = motion ? T.track(t, from: T.ignition, length: 0.25, .fade) : 1
@@ -629,6 +630,8 @@ private struct SynapseRevealModal: View {
             .frame(minHeight: 32, alignment: .top)
             SparkPairHeader(a: SparkSide(spark.conceptA), b: SparkSide(spark.conceptB), enter: enter)
                 .accessibilityHidden(!isRevealed)
+            // Con la tarjeta más alta, el gancho queda en el medio del aire que sobra.
+            Spacer(minLength: 0)
             Group {
                 if T.lead > 0 {
                     CrowCarving(t: motion ? t : nil)
@@ -641,6 +644,7 @@ private struct SynapseRevealModal: View {
                 // Con el cuervo, un poco más abajo, hacia el medio de la tarjeta (paso 95q).
                 .padding(.top, T.lead > 0 ? Space.s8 : Space.s2)
                 .padding(.bottom, T.lead > 0 ? Space.s4 : Space.s2)
+            Spacer(minLength: 0)
             VStack(alignment: .leading, spacing: Space.s3) {
                 Text(spark.title)
                     .lumbreDisplay(.sparkHero)
@@ -670,6 +674,7 @@ private struct SynapseRevealModal: View {
             }
         }
         .padding(Space.s5)
+        .frame(minHeight: minHeight, alignment: .top)
         .background {
             ZStack {
                 // El `glow-spark` en su propia capa: se enciende con la estrella, de 650 a 900.
