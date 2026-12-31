@@ -17,26 +17,29 @@ struct WelcomeStepView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
 
+    private var feathers: Bool { FeatureFlag.welcomeFeathers.isEnabled }
+
     var body: some View {
         GeometryReader { proxy in
         ScrollView {
-            VStack(alignment: .leading, spacing: Space.s8) {
+            VStack(alignment: .leading, spacing: feathers ? Space.s5 : Space.s8) {
                 Wordmark(style: .title2, showsSpark: false)
                     .padding(.top, Space.s4)
 
-                // La demo y la propuesta van centradas en lo que queda (en pantallas altas sobraba abajo).
-                Spacer(minLength: 0)
-
-                if FeatureFlag.welcomeFeathers.isEnabled {
-                    // Sin la tarjeta de ejemplo: plumas que caen y la propuesta en una línea. Lo demás se descubre al entrar.
+                if feathers {
+                    // Sin la tarjeta de ejemplo ni el fondo de ramitas: las plumas caen por todo el alto que queda entre
+                    // la marca y la propuesta, y la propuesta queda pegada a los botones.
                     FallingFeathers()
-                        .frame(height: min(proxy.size.height * 0.5, 440))
+                        .frame(maxWidth: .infinity, minHeight: 200, maxHeight: .infinity)
+                        .padding(.horizontal, -Space.s4)
                         .task {
                             guard !(reduceMotion || voiceOverEnabled) else { return }
                             try? await Task.sleep(for: .seconds(0.9))
                             withAnimation(.easeOut(duration: 0.35)) { showsButtons = true }
                         }
                 } else {
+                    // La demo y la propuesta van centradas en lo que queda (en pantallas altas sobraba abajo).
+                    Spacer(minLength: 0)
                     CollisionIllustration {
                         withAnimation(.easeOut(duration: 0.35)) { showsButtons = true }
                     }
@@ -54,12 +57,12 @@ struct WelcomeStepView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                Spacer(minLength: 0)
+                if !feathers { Spacer(minLength: 0) }
             }
             // El alto mínimo descuenta el margen de abajo: si no, sobraba ese margen y la pantalla scrolleaba.
-            .frame(maxWidth: .infinity, minHeight: max(proxy.size.height - Space.s6, 0), alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: max(proxy.size.height - (feathers ? Space.s2 : Space.s6), 0), alignment: .leading)
             .padding(.horizontal, Space.s4)
-            .padding(.bottom, Space.s6)
+            .padding(.bottom, feathers ? Space.s2 : Space.s6)
         }
         }
         .safeAreaInset(edge: .bottom) {
@@ -82,7 +85,10 @@ struct WelcomeStepView: View {
             .allowsHitTesting(showsButtons)
             .accessibilityHidden(!showsButtons)
         }
-        .neuralBackground()
+        .background {
+            if feathers { Palette.bg.ignoresSafeArea() }
+        }
+        .modifier(WelcomeBackground(plain: feathers))
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             if reduceMotion || voiceOverEnabled { showsButtons = true }
@@ -344,4 +350,12 @@ struct AIConsentSheet: View {
 #Preview("Consentimiento") {
     AIConsentSheet { _ in }
         .preferredColorScheme(.light)
+}
+
+/// Con las plumas, fondo liso: ellas se llevan todo el protagonismo. Si no, el fondo de ramitas de siempre.
+private struct WelcomeBackground: ViewModifier {
+    let plain: Bool
+    func body(content: Content) -> some View {
+        if plain { content } else { content.neuralBackground() }
+    }
 }
