@@ -315,15 +315,16 @@ private struct MainTabsView: View {
 
     @ViewBuilder
     private var tabs: some View {
-        if #available(iOS 18, *), separatedCapture {
-            TabView(selection: selectionBinding) {
-                Tab(value: .today) { TodayView().modifier(BrandTabBarClearance()) } label: { tabLabel(.today) }
-                Tab(value: .vault) { VaultView().modifier(BrandTabBarClearance()) } label: { tabLabel(.vault) }
-                Tab(value: .projects) { ProjectsView().modifier(BrandTabBarClearance()) } label: { tabLabel(.projects) }
-                Tab(value: .profile) { ProfileView().modifier(BrandTabBarClearance()) } label: { tabLabel(.profile) }
-            }
-            .overlay(alignment: .bottom) {
-                BrandTabBar(selection: selectionBinding) { appModel.presentCapture(entry: "fab") }
+        if separatedCapture {
+            BrandTabContainer(selection: selectionBinding) {
+                appModel.presentCapture(entry: "fab")
+            } content: { tab in
+                switch tab {
+                case .today: TodayView()
+                case .vault: VaultView()
+                case .projects: ProjectsView()
+                default: ProfileView()
+                }
             }
         } else if #available(iOS 18, *) {
             TabView(selection: selectionBinding) {
@@ -458,15 +459,38 @@ private struct BrandTabBar: View {
     }
 }
 
-/// Esconde la barra del sistema y le deja a cada pestaña el lugar de la barra propia, para que lo último de una lista
-/// no quede debajo del vidrio.
-private struct BrandTabBarClearance: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .toolbar(.hidden, for: .tabBar)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                Color.clear.frame(height: BrandTabBar.height + Space.s1)
+/// Las cuatro pestañas con la barra de la marca (paso 95m). No usa el `TabView` del sistema: su controlador ignora el
+/// lugar que se le reserva abajo y lo último de las listas quedaba debajo del vidrio. Cada pestaña se arma la primera
+/// vez que se abre y después queda viva, con su navegación, como en la barra del sistema.
+private struct BrandTabContainer<Content: View>: View {
+    @Binding var selection: AppTab
+    let onCapture: () -> Void
+    @ViewBuilder let content: (AppTab) -> Content
+    @State private var opened: Set<AppTab> = []
+
+    private let tabs: [AppTab] = [.today, .vault, .projects, .profile]
+
+    var body: some View {
+        ZStack {
+            ForEach(tabs, id: \.self) { tab in
+                if opened.contains(tab) || tab == selection {
+                    let isShown = tab == selection
+                    content(tab)
+                        .opacity(isShown ? 1 : 0)
+                        .allowsHitTesting(isShown)
+                        .accessibilityHidden(!isShown)
+                }
             }
+        }
+        // El contenido termina arriba de la barra: el lugar que se reserva con `safeAreaInset` no llega a las listas
+        // que están dentro de cada `NavigationStack`, y lo último quedaba debajo del vidrio.
+        .padding(.bottom, BrandTabBar.height + Space.s1)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.bg.ignoresSafeArea())
+        .overlay(alignment: .bottom) {
+            BrandTabBar(selection: $selection, onCapture: onCapture)
+        }
+        .onChange(of: selection, initial: true) { _, tab in opened.insert(tab) }
     }
 }
 
