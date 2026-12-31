@@ -144,7 +144,7 @@ struct EmptyStateLabel: View {
 
 #Preview("Vacío") {
     EmptyStateView("Todavía no hay hallazgos", message: "Guardá una frase, un link o una nota de voz para tener material que conectar.", systemImage: "square.stack.3d.up") {
-        Button("Capturar una idea") {}
+        Button("Capturar un hallazgo") {}
             .buttonStyle(.lumbre(.primary))
     }
     .background(Palette.bg)

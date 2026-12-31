@@ -5,7 +5,7 @@ Privacy manifest de la app (paso 65, plan.md §10). Tiene que coincidir con las 
 y con la política de privacidad. Si se suma un SDK o un dato nuevo (PostHog y Sentry en el paso 44), se actualiza acá.
 - Sin tracking ni dominios de tracking.
 - API de razón requerida: solo UserDefaults (CA92.1, preferencias propias de la app: tema, consentimiento, última categoría,
-  id de la clave de App Attest). La caché y la cola offline son archivos propios; no se leen fechas de archivos ni del sistema.
+  id de la clave de App Attest; 1C8F.1, los defaults del App Group que comparten la app, el widget y la extensión de compartir). La caché y la cola offline son archivos propios; no se leen fechas de archivos ni del sistema.
 - Datos que salen del teléfono y quedan en el servidor, todos vinculados a la cuenta y solo para que la app funcione:
   email (cuenta), las ideas guardadas (contenido del usuario), las fotos y PDFs que se mandan a conceptualizar (se borran apenas
   se extrae la neurona, pero se declaran por prudencia), el id de usuario, las compras (plan Pro) y la interacción con la app
@@ -25,6 +25,7 @@ y con la política de privacidad. Si se suma un SDK o un dato nuevo (PostHog y S
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 	</array>

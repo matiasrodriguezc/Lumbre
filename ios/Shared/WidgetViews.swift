@@ -51,7 +51,7 @@ struct TodaySparkWidgetView: View {
             smallStatus
             Spacer(minLength: Space.s2)
             Button(intent: OpenCaptureFromWidgetIntent()) {
-                Label(extensionsText("Guardar idea"), systemImage: "plus")
+                Label(extensionsText("Capturar"), systemImage: "plus")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Palette.onAccent)
                     .lineLimit(1)
@@ -243,7 +243,7 @@ struct TodaySparkWidgetView: View {
             case .spark, .pending: Text(extensionsText("Tocá para hacerlo"))
             case .ready: Text(extensionsText("Abrí Lumbre para hacerlo"))
             case .waiting(let date): Text(extensionsText("Llega a las")) + Text(" ") + Text(date, style: .time)
-            case .noSpark(true): Text(extensionsText("Guardá ideas de temas distintos"))
+            case .noSpark(true): Text(extensionsText("Guardá hallazgos de temas distintos"))
             case .noSpark(false): Text(extensionsText("Guardá hallazgos de otros temas"))
             case .empty: Text(extensionsText("Abrí Lumbre para ver el gancho del día"))
             }

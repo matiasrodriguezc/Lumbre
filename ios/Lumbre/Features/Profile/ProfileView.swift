@@ -34,8 +34,10 @@ struct ProfileView: View {
         NavigationStack(path: $path) {
             Group {
                 if quiet {
+                    // Agrupada y sin fondo: se ve igual que la lisa, pero los títulos de sección no quedan pegados
+                    // arriba encimados sobre las filas al scrollear.
                     List { quietContent }
-                        .listStyle(.plain)
+                        .listStyle(.grouped)
                 } else {
                     List { classicContent }
                 }
@@ -569,7 +571,7 @@ private struct BrandListStyleModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         if isOn {
-            content.listStyle(.plain)
+            content.listStyle(.grouped)
         } else {
             content.listStyle(.insetGrouped)
         }

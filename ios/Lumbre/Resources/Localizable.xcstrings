@@ -232,47 +232,6 @@
         }
       }
     },
-    "%lld ideas" : {
-      "comment" : "Ideas (ganchos guardados) en un proyecto. [comun.ideas_count]",
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld idea"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld ideas"
-                }
-              }
-            }
-          }
-        },
-        "es" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld idea"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld ideas"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "%lld notas no se pudieron importar." : {
       "comment" : "[importar.sending.discarded]",
       "localizations" : {
@@ -966,7 +925,17 @@
         }
       }
     },
-    "Atrás" : {},
+    "Atrás" : {
+      "comment" : "Botón de volver de la barra (sin vidrio). [comun.back]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
     "Audio" : {
       "comment" : "[red.source.audio]",
       "localizations" : {
@@ -1143,13 +1112,13 @@
         }
       }
     },
-    "Borrar la cuenta no cancela tu suscripción a Pro. Cancelala en Ajustes > tu nombre > Suscripciones." : {
-      "comment" : "[perfil.delete.subscription]",
+    "Borrar la cuenta no cancela tu suscripción a Pro. Cancelala antes para que no se renueve." : {
+      "comment" : "[perfil.delete.pro_note]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deleting your account doesn't cancel your Pro subscription. Cancel it in Settings > your name > Subscriptions."
+            "value" : "Deleting your account doesn't cancel your Pro subscription. Cancel it first so it doesn't renew."
           }
         }
       }
@@ -1385,13 +1354,13 @@
         }
       }
     },
-    "Capturar una idea" : {
-      "comment" : "Botón de captura del widget grande. [widget.capture_long]",
+    "Capturar un hallazgo" : {
+      "comment" : "Botón de la vista de error de carga. [errores.capture_cta]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capture an idea"
+            "value" : "Capture a discovery"
           }
         }
       }
@@ -2705,7 +2674,17 @@
         }
       }
     },
-    "El cuervo vuelve a la rama por otra horquilla" : {},
+    "El cuervo vuelve a la rama por otra horquilla" : {
+      "comment" : "Escena de Probemos con otro (paso 104). [hoy.retry.crow_a11y]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The crow goes back to the branch for another fork"
+          }
+        }
+      }
+    },
     "El dictado no está disponible" : {
       "comment" : "[capturar.dictate.unavailable]",
       "localizations" : {
@@ -3498,6 +3477,17 @@
         }
       }
     },
+    "Gancho guardado" : {
+      "comment" : "[comun.idea_saved]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hook saved"
+          }
+        }
+      }
+    },
     "Gancho por hacer" : {
       "comment" : "[hoy.pending_a11y]",
       "localizations" : {
@@ -3669,13 +3659,13 @@
         }
       }
     },
-    "Guardado sin conexión: lo mandamos cuando vuelva" : {
+    "Guardado sin conexión: se manda cuando vuelvas a tener señal" : {
       "comment" : "[capturar.offline_queued]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saved offline: we'll send it when you're back online"
+            "value" : "Saved offline: it'll go through once you're back online"
           }
         }
       }
@@ -3914,13 +3904,13 @@
         }
       }
     },
-    "Guardá ideas de temas distintos" : {
+    "Guardá hallazgos de temas distintos" : {
       "comment" : "Sin material: detalle. [widget.material_detail]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save ideas on different topics"
+            "value" : "Save discoveries on different topics"
           }
         }
       }
@@ -4246,17 +4236,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Idea"
-          }
-        }
-      }
-    },
-    "Idea guardada" : {
-      "comment" : "[comun.idea_saved]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Idea saved"
           }
         }
       }
@@ -5164,13 +5143,13 @@
         }
       }
     },
-    "Mover idea" : {
+    "Mover gancho" : {
       "comment" : "[chispa.save.move_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move idea"
+            "value" : "Move hook"
           }
         }
       }
@@ -6732,17 +6711,6 @@
         }
       }
     },
-    "Pronto también con Apple y Google." : {
-      "comment" : "[cuenta.soon_providers]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple and Google sign-in coming soon."
-          }
-        }
-      }
-    },
     "Proyecto creado" : {
       "comment" : "[circuitos.created]",
       "localizations" : {
@@ -6853,13 +6821,13 @@
         }
       }
     },
-    "Queda en tus ideas guardadas" : {
+    "Queda guardado, sin proyecto" : {
       "comment" : "[chispa.save.no_circuit_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It stays in your saved ideas"
+            "value" : "It stays saved, without a project"
           }
         }
       }
@@ -7398,7 +7366,7 @@
         }
       }
     },
-    "Sin conexión. Probá de nuevo cuando vuelva la red." : {
+    "Sin conexión. Probá de nuevo cuando tengas señal." : {
       "comment" : "[capturar.offline_retry]",
       "localizations" : {
         "en" : {
@@ -7530,13 +7498,13 @@
         }
       }
     },
-    "Sus ideas quedan guardadas, sin proyecto." : {
+    "Sus ganchos quedan guardados, sin proyecto." : {
       "comment" : "[comun.delete_circuit_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its ideas stay saved, without a project."
+            "value" : "Its hooks stay saved, without a project."
           }
         }
       }
@@ -8137,6 +8105,17 @@
         }
       }
     },
+    "Todavía no hay ganchos en este proyecto" : {
+      "comment" : "[circuitos.detail.empty_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hooks in this project yet"
+          }
+        }
+      }
+    },
     "Todavía no hay hallazgos" : {
       "comment" : "[comun.no_neurons_title]",
       "localizations" : {
@@ -8144,17 +8123,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No discoveries yet"
-          }
-        }
-      }
-    },
-    "Todavía no hay ideas en este proyecto" : {
-      "comment" : "[circuitos.detail.empty_title]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No ideas in this project yet"
           }
         }
       }
@@ -8236,7 +8204,7 @@
         }
       }
     },
-    "Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu Colección están todas juntas." : {
+    "Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu colección están todas juntas." : {
       "comment" : "[onboarding.story.twigs_body]",
       "localizations" : {
         "en" : {
@@ -8951,13 +8919,13 @@
         }
       }
     },
-    "Ya planificaste tres ideas" : {
+    "Ya planificaste tres ganchos" : {
       "comment" : "Principios propios (paso 101), flag own_principles. [planificador.principles.title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You've planned three ideas"
+            "value" : "You've planned three hooks"
           }
         }
       }
@@ -9221,17 +9189,6 @@
         }
       }
     },
-    "¿Hay insight o es una observación?" : {
-      "comment" : "[hoy.weekly.q_insight]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Is there an insight, or is it an observation?"
-          }
-        }
-      }
-    },
     "¿Hiciste algo con «%@»?" : {
       "comment" : "%@ es el título del gancho. [hoy.followup.question]",
       "localizations" : {
@@ -9338,6 +9295,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What did you like?"
+          }
+        }
+      }
+    },
+    "¿Revela algo nuevo o es solo una observación?" : {
+      "comment" : "[hoy.weekly.q_insight]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does it reveal something new, or is it just an observation?"
           }
         }
       }

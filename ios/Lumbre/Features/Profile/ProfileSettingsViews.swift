@@ -1,5 +1,6 @@
 import LumbreCore
 import LumbreDesign
+import StoreKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -93,7 +94,7 @@ struct PrivacyView: View {
             } footer: {
                 Text("Para conceptualizar tus ideas y hacer los ganchos, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se hacen ganchos, y el planificador no responde.")
             }
-            .listRowBackground(Palette.surface)
+            .listRowBackground(Color.clear)
 
             Section {
                 Button {
@@ -110,7 +111,7 @@ struct PrivacyView: View {
             } footer: {
                 Text("Un archivo JSON con tu perfil, categorías, hallazgos, ganchos, proyectos y conversaciones del planificador.")
             }
-            .listRowBackground(Palette.surface)
+            .listRowBackground(Color.clear)
 
             Section {
                 Button(role: .destructive) {
@@ -122,8 +123,10 @@ struct PrivacyView: View {
             } footer: {
                 Text("Borra tu cuenta y todo lo que guardaste. No se puede deshacer.")
             }
-            .listRowBackground(Palette.surface)
+            .listRowBackground(Color.clear)
         }
+        // Como el resto de Perfil: filas sobre el fondo, sin tarjetas.
+        .listStyle(.grouped)
         .scrollContentBackground(.hidden)
         .neuralBackground()
         .navigationTitle("Privacidad y datos")
@@ -188,6 +191,7 @@ struct DeleteAccountSheet: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("aiConsent") private var aiConsent: Bool?
     @State private var confirmation = ""
+    @State private var showsManageSubscription = false
     @State private var isDeleting = false
     @State private var errorMessage: String?
     @FocusState private var isFocused: Bool
@@ -216,11 +220,16 @@ struct DeleteAccountSheet: View {
                         .fixedSize(horizontal: false, vertical: true)
 
                     if appModel.isPro {
-                        Label("Borrar la cuenta no cancela tu suscripción a Pro. Cancelala en Ajustes > tu nombre > Suscripciones.", systemImage: "creditcard")
-                            .font(.callout)
-                            .foregroundStyle(Palette.ink)
-                            .padding(Space.s3)
-                            .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
+                        VStack(alignment: .leading, spacing: Space.s3) {
+                            Text("Borrar la cuenta no cancela tu suscripción a Pro. Cancelala antes para que no se renueve.")
+                                .font(.callout)
+                                .foregroundStyle(Palette.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button("Administrar suscripción") { showsManageSubscription = true }
+                                .buttonStyle(.lumbre(.secondary))
+                        }
+                        .padding(Space.s3)
+                        .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
                     }
 
                     Text("Si querés quedarte con una copia, exportá tus datos antes.")
@@ -272,6 +281,7 @@ struct DeleteAccountSheet: View {
             }
             .background(Palette.surface)
             .navigationTitle("Borrar cuenta")
+            .manageSubscriptionsSheet(isPresented: $showsManageSubscription)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

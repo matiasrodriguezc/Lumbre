@@ -40,12 +40,12 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Hasta 10 chispas por día, conceptualización automática y el planificador.",
+              "description" : "Hasta 10 ganchos por día, conceptualización automática y el planificador.",
               "displayName" : "Lumbre Pro mensual",
               "locale" : "es_MX"
             },
             {
-              "description" : "Up to 10 sparks a day, automatic distillation and the planner.",
+              "description" : "Up to 10 hooks a day, automatic conceptualization and the planner.",
               "displayName" : "Lumbre Pro monthly",
               "locale" : "en_US"
             }
@@ -77,12 +77,12 @@
           },
           "localizations" : [
             {
-              "description" : "Hasta 10 chispas por día, conceptualización automática y el planificador. 7 días gratis.",
+              "description" : "Hasta 10 ganchos por día, conceptualización automática y el planificador. 7 días gratis.",
               "displayName" : "Lumbre Pro anual",
               "locale" : "es_MX"
             },
             {
-              "description" : "Up to 10 sparks a day, automatic distillation and the planner. 7-day free trial.",
+              "description" : "Up to 10 hooks a day, automatic conceptualization and the planner. 7-day free trial.",
               "displayName" : "Lumbre Pro annual",
               "locale" : "en_US"
             }

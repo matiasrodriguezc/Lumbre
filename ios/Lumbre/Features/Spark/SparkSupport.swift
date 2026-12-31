@@ -130,7 +130,7 @@ struct MarkdownDocument: Transferable {
 
 // MARK: - Avisos
 
-/// Confirmación breve debajo de una acción ("Idea guardada"). Siempre con ícono y palabra.
+/// Confirmación breve debajo de una acción ("Gancho guardado"). Siempre con ícono y palabra.
 /// Aviso con una animación del mundo del cuervo en lugar del ícono (paso 95e, flag `crow_motion`).
 struct MotionNotice<Art: View>: View {
     let text: LocalizedStringKey

@@ -175,7 +175,7 @@ public enum LumbreAPIError: LocalizedError, Equatable {
         switch self {
         case .quotaExceeded: String(localized: "Llegaste al límite de hoy. Mañana podés seguir.", bundle: .module)
         case .tooManyCategories: String(localized: "Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Colección › Categorías.", bundle: .module)
-        case .invalidThesis: String(localized: "La idea tiene que tener entre 1 y 600 caracteres.", bundle: .module)
+        case .invalidThesis: String(localized: "El hallazgo puede tener entre 1 y 600 caracteres.", bundle: .module)
         case .invalidCategory: String(localized: "La categoría tiene que tener entre 1 y 40 caracteres.", bundle: .module)
         case .invalidSource: String(localized: "Revisá el link: no parece válido.", bundle: .module)
         case .needsThesis: String(localized: "No pudimos sacar una idea de esto. ¿Qué idea te deja?", bundle: .module)
@@ -187,7 +187,7 @@ public enum LumbreAPIError: LocalizedError, Equatable {
         case .invalidCode: String(localized: "El código no es correcto o ya venció. Revisalo o pedí otro.", bundle: .module)
         case .emailInUse: String(localized: "Ya hay una cuenta con ese email. Entrá con esa cuenta.", bundle: .module)
         case .importLimitReached: String(localized: "Ya importaste las 50 notas del plan gratis. Con Pro importás todas las que quieras.", bundle: .module)
-        case .offline: String(localized: "Sin conexión. Lo guardamos y lo mandamos cuando vuelva.", bundle: .module)
+        case .offline: String(localized: "Sin conexión. Revisá tu señal y probá de nuevo.", bundle: .module)
         case .unexpected: String(localized: "Algo salió mal. Probá de nuevo.", bundle: .module)
         }
     }

@@ -47,7 +47,7 @@ struct ProjectDetailView: View {
                         CrowLoadingScreen()
                     }
                 } else if !isLoading && sparks.isEmpty {
-                    EmptyStateView("Todavía no hay ideas en este proyecto",
+                    EmptyStateView("Todavía no hay ganchos en este proyecto",
                                    message: "Cuando guardes un gancho, elegí este proyecto para sumarlo.",
                                    systemImage: "bookmark", illustration: .emptyCircuits) {
                         Button("Ir a Hoy") { appModel.open(.today) }
@@ -55,7 +55,7 @@ struct ProjectDetailView: View {
                     }
                     .padding(.top, Space.s8)
                 } else {
-                    Text(aimOn ? (sparks.count == 1 ? String(localized: "1 gancho") : String(localized: "\(sparks.count) ganchos")) : String(localized: "\(sparks.count) ideas"))
+                    Text(sparks.count == 1 ? String(localized: "1 gancho") : String(localized: "\(sparks.count) ganchos"))
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(Palette.inkMuted)
                     ForEach(sparks) { spark in
@@ -136,7 +136,7 @@ struct ProjectDetailView: View {
         .confirmationDialog("¿Borrar este proyecto?", isPresented: $isDeleting, titleVisibility: .visible) {
             Button("Borrar proyecto", role: .destructive, action: delete)
         } message: {
-            Text("Sus ideas quedan guardadas, sin proyecto.")
+            Text("Sus ganchos quedan guardados, sin proyecto.")
         }
     }
 

@@ -1,0 +1,96 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "comment": "Texto del permiso de iOS (Info.plist).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre uses the camera to scan pages and save what they say as a discovery."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre usa la cámara para escanear páginas y guardar lo que dicen como hallazgo."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "comment": "Texto del permiso de iOS (Info.plist).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre uses the microphone so you can dictate your ideas. The audio is transcribed and not stored."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre usa el micrófono para que dictes tus ideas. El audio se transcribe y no se guarda."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "comment": "Texto del permiso de iOS (Info.plist).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre reads the photo you pick to pull out its text. If you ask to conceptualize it, it's processed on our server and deleted right after."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre lee la foto que elegís para sacar su texto. Si pedís conceptualizarla, se procesa en el servidor y se borra enseguida."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "comment": "Texto del permiso de iOS (Info.plist).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre saves the card you choose to share to your photo library."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre guarda en tu fototeca la tarjeta que elegís compartir."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "comment": "Texto del permiso de iOS (Info.plist).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre transcribes what you dictate to save it as text. When possible, it does so on your phone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumbre transcribe lo que dictás para guardarlo como texto. Cuando se puede, lo hace en el teléfono."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

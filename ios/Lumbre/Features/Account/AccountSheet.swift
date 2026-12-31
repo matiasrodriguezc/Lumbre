@@ -112,9 +112,6 @@ struct AccountSheet: View {
                 .focused($focusedField, equals: .email)
                 .onSubmit { Task { await sendCode() } }
                 .accessibilityLabel(Text("Email"))
-            Text("Pronto también con Apple y Google.")
-                .font(.footnote)
-                .foregroundStyle(Palette.inkMuted)
         }
     }
 

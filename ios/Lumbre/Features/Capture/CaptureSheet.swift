@@ -446,7 +446,7 @@ struct CaptureSheet: View {
             await CaptureQueue.shared.startMonitoring(api: api)
             submitted(request, offline: true)
             lastCategory = request.category
-            finish(String(localized: "Guardado sin conexión: lo mandamos cuando vuelva"), delay: .milliseconds(1800))
+            finish(String(localized: "Guardado sin conexión: se manda cuando vuelvas a tener señal"), delay: .milliseconds(1800))
         } catch {
             Analytics.track(.captureFailed(reason: "network"))
             errorMessage = String(localized: "No hay conexión y no pudimos guardarlo en el teléfono. Lo que escribiste sigue acá: probá de nuevo en un rato.")
@@ -473,7 +473,7 @@ struct CaptureSheet: View {
             errorMessage = apiError.errorDescription
         case .none:
             errorMessage = CaptureQueue.isConnectivityError(error)
-                ? String(localized: "Sin conexión. Probá de nuevo cuando vuelva la red.")
+                ? String(localized: "Sin conexión. Probá de nuevo cuando tengas señal.")
                 : String(localized: "Algo salió mal. Probá de nuevo.")
         }
     }

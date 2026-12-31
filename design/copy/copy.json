@@ -76,20 +76,19 @@
         {"id": "comun.export_markdown", "es": "Exportar a Markdown", "en": "Export to Markdown"},
         {"id": "comun.plan_action", "es": "Planificar", "en": "Plan it", "note": "Abre el planificador de un gancho. Verbo."},
         {"id": "comun.save_idea", "es": "Guardar idea", "en": "Save idea", "note": "Guarda un gancho (la idea que salió)."},
-        {"id": "comun.idea_saved", "es": "Idea guardada", "en": "Idea saved"},
+        {"id": "comun.idea_saved", "es": "Gancho guardado", "en": "Hook saved"},
         {"id": "comun.not_useful", "es": "No me sirve", "en": "Not useful"},
         {"id": "comun.report", "es": "Reportar", "en": "Report"},
         {"id": "comun.report_thanks", "es": "Reporte enviado", "en": "Report sent"},
         {"id": "comun.report_detail", "es": "Lo revisamos y ajustamos lo que genera Lumbre.", "en": "We review it and adjust what Lumbre generates."},
-        {"id": "comun.ideas_count", "es": "%lld ideas", "en": "%lld ideas", "note": "Ideas (ganchos guardados) en un proyecto.", "plural": {"es": {"one": "%d idea", "other": "%d ideas"}, "en": {"one": "%d idea", "other": "%d ideas"}}},
         {"id": "comun.no_neurons_title", "es": "Todavía no hay hallazgos", "en": "No discoveries yet"},
         {"id": "comun.no_neurons_body", "es": "Guardá una frase, un link o una nota de voz para tener material que conectar.", "en": "Save a quote, a link or a voice note so there's something to connect."},
-        {"id": "comun.nothing_here", "es": "Nada por acá", "en": "Nothing here", "propuesta": {"es": "Ninguna neurona coincide", "en": "No neurons match", "origen": "design/estados (empty.combinar)"}},
+        {"id": "comun.nothing_here", "es": "Nada por acá", "en": "Nothing here", "propuesta": {"es": "Ningún hallazgo coincide", "en": "No discoveries match", "origen": "design/estados (empty.combinar)"}},
         {"id": "comun.new_circuit", "es": "Nuevo proyecto", "en": "New project"},
         {"id": "comun.circuit_name", "es": "Nombre del proyecto", "en": "Project name"},
         {"id": "comun.delete_circuit", "es": "Borrar proyecto", "en": "Delete project"},
         {"id": "comun.delete_circuit_q", "es": "¿Borrar este proyecto?", "en": "Delete this project?"},
-        {"id": "comun.delete_circuit_body", "es": "Sus ideas quedan guardadas, sin proyecto.", "en": "Its ideas stay saved, without a project."},
+        {"id": "comun.delete_circuit_body", "es": "Sus ganchos quedan guardados, sin proyecto.", "en": "Its hooks stay saved, without a project."},
         {"id": "comun.free_one_circuit", "es": "Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.", "en": "The free plan has one project. With Pro, as many as you want."},
         {"id": "comun.spark_ready_daily", "es": "Tu gancho de hoy está listo", "en": "Today's hook is ready", "note": "Hoy, el reveal y el aviso push."},
         {"id": "comun.spark_ready_body", "es": "Dos hallazgos de tu colección se conectaron. Entrá a ver qué gancho salió.", "en": "Two discoveries in your collection just connected. Come see what hook came out."},
@@ -97,7 +96,8 @@
         {"id": "comun.meet_pro", "es": "Conocé Lumbre Pro", "en": "Meet Lumbre Pro"},
         {"id": "comun.spark_hour", "es": "Hora del gancho", "en": "Hook time", "note": "Onboarding y Perfil."},
         {"id": "comun.refreshing", "es": "Actualizando", "en": "Refreshing"},
-        {"id": "comun.loading", "es": "Cargando", "en": "Loading", "note": "Etiqueta de accesibilidad del cuervo que picotea mientras carga una pantalla."}
+        {"id": "comun.loading", "es": "Cargando", "en": "Loading", "note": "Etiqueta de accesibilidad del cuervo que picotea mientras carga una pantalla."},
+        {"id": "comun.back", "es": "Atrás", "en": "Back", "note": "Botón de volver de la barra (sin vidrio)."}
       ]
     },
     {
@@ -139,7 +139,7 @@
         {"id": "onboarding.story.crow_title", "es": "Conocé al cuervo", "en": "Meet the crow", "note": "Cómo funciona (paso 95g). Lo que se dice del cuervo sale de design/exploraciones/universo-cuervo/investigacion.md."},
         {"id": "onboarding.story.crow_body", "es": "En una isla del Pacífico, Nueva Caledonia, vive un cuervo que fabrica sus propias herramientas. Junta ramitas y les talla un gancho para sacar comida de los troncos.", "en": "On a Pacific island, New Caledonia, lives a crow that makes its own tools. It gathers twigs and carves a hook into them to pull food out of tree trunks."},
         {"id": "onboarding.story.twigs_title", "es": "Tus hallazgos son ramitas", "en": "Your discoveries are twigs"},
-        {"id": "onboarding.story.twigs_body", "es": "Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu Colección están todas juntas.", "en": "Everything you save in Lumbre is a discovery: a sentence, a link, a photo, something you saw. Each discovery is a twig, and your Collection keeps them all together."},
+        {"id": "onboarding.story.twigs_body", "es": "Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu colección están todas juntas.", "en": "Everything you save in Lumbre is a discovery: a sentence, a link, a photo, something you saw. Each discovery is a twig, and your Collection keeps them all together."},
         {"id": "onboarding.story.fork_title", "es": "Dos ramitas, un gancho", "en": "Two twigs, one hook"},
         {"id": "onboarding.story.fork_body", "es": "El cuervo no talla el gancho de cualquier lado: lo saca del nudo donde se juntan dos ramitas. Lumbre hace lo mismo. Cada mañana junta dos hallazgos de mundos distintos y te muestra la idea que sale del cruce: tu gancho del día.", "en": "The crow doesn't carve its hook just anywhere: it takes it from the knot where two twigs meet. Lumbre does the same. Every morning it brings together two discoveries from different worlds and shows you the idea that comes out of the cross: your hook of the day.", "note": "Hunt y Gray 2004."},
         {"id": "onboarding.story.keep_title", "es": "Tu gancho, tu herramienta", "en": "Your hook, your tool"},
@@ -312,7 +312,7 @@
         {"id": "hoy.weekly.compare", "es": "Comparar los %lld ganchos", "en": "Compare the %lld hooks", "note": "Botón que abre las cuatro preguntas para cada gancho. Siempre son 2 o más."},
         {"id": "hoy.weekly.detail_intro", "es": "Cuatro preguntas del oficio para cada gancho que guardaste. Sin puntajes: la decisión es tuya.", "en": "Four craft questions for each hook you saved. No scores: the call is yours."},
         {"id": "hoy.weekly.recommended", "es": "El que conviene seguir", "en": "The one worth following", "note": "Etiqueta sobre el gancho recomendado en el detalle."},
-        {"id": "hoy.weekly.q_insight", "es": "¿Hay insight o es una observación?", "en": "Is there an insight, or is it an observation?"},
+        {"id": "hoy.weekly.q_insight", "es": "¿Revela algo nuevo o es solo una observación?", "en": "Does it reveal something new, or is it just an observation?"},
         {"id": "hoy.weekly.q_idea", "es": "¿Es una idea o una ejecución?", "en": "Is it an idea or an execution?"},
         {"id": "hoy.weekly.q_pieces", "es": "¿Da para muchas piezas?", "en": "Does it give you many pieces?"},
         {"id": "hoy.weekly.q_distinct", "es": "¿Se distingue de lo que ya existe?", "en": "Does it stand out from what already exists?"},
@@ -332,7 +332,8 @@
         {"id": "hoy.retry.first", "es": "Tu primer gancho no te sirvió. Te hacemos otro, sin gastar el del día.", "en": "Your first hook didn't work for you. We'll make another one, without using up today's.", "note": "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."},
         {"id": "hoy.retry.again", "es": "Este tampoco. Va uno más, también sin gastar el del día.", "en": "Not this one either. Here's one more, also without using up today's.", "note": "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."},
         {"id": "hoy.retry.button", "es": "Hacé otro gancho", "en": "Make another hook", "note": "Segunda chance del primer gancho (paso 104, flag onboarding_retry). Sin culpa: el gancho no sirvió, no la persona."},
-        {"id": "hoy.previous.see_all", "es": "Ver los %lld", "en": "See all %lld", "note": "Fila al pie de Anteriores en Hoy cuando hay más de 3 ganchos anteriores. Siempre son 4 o más."}
+        {"id": "hoy.previous.see_all", "es": "Ver los %lld", "en": "See all %lld", "note": "Fila al pie de Anteriores en Hoy cuando hay más de 3 ganchos anteriores. Siempre son 4 o más."},
+        {"id": "hoy.retry.crow_a11y", "es": "El cuervo vuelve a la rama por otra horquilla", "en": "The crow goes back to the branch for another fork", "note": "Escena de Probemos con otro (paso 104)."}
       ]
     },
     {
@@ -378,10 +379,10 @@
         {"id": "chispa.the_two", "es": "Los dos hallazgos", "en": "The two discoveries"},
         {"id": "chispa.open_neuron_hint", "es": "Abre el hallazgo en tu colección", "en": "Opens the discovery in your collection"},
         {"id": "chispa.save.no_circuit", "es": "Sin proyecto", "en": "No project"},
-        {"id": "chispa.save.no_circuit_body", "es": "Queda en tus ideas guardadas", "en": "It stays in your saved ideas"},
+        {"id": "chispa.save.no_circuit_body", "es": "Queda guardado, sin proyecto", "en": "It stays saved, without a project"},
         {"id": "chispa.save.where", "es": "Dónde lo guardás", "en": "Where to save it"},
         {"id": "chispa.save.another", "es": "Crear otro proyecto", "en": "Create another project"},
-        {"id": "chispa.save.move_title", "es": "Mover idea", "en": "Move idea"},
+        {"id": "chispa.save.move_title", "es": "Mover gancho", "en": "Move hook"},
         {"id": "chispa.share.title", "es": "Tarjeta para compartir", "en": "Share card"},
         {"id": "chispa.share.image", "es": "Compartir imagen", "en": "Share image"},
         {"id": "chispa.share.format", "es": "Formato", "en": "Format", "note": "Etiqueta del selector historias / publicaciones (la lee VoiceOver)."},
@@ -469,7 +470,7 @@
         {"id": "planificador.room.instinct_desc", "es": "En una línea, qué te parece tu idea, antes de cualquier crítica.", "en": "In one line, what you think of your idea, before any critique.", "note": "Planificador v3 (paso 100), flag planner_v3."},
         {"id": "planificador.room.critic_desc_v3", "es": "Tres preguntas, de a una. Pregunta, no dictamina.", "en": "Three questions, one at a time. It asks; it doesn't rule.", "note": "Planificador v3 (paso 100), flag planner_v3."},
         {"id": "planificador.room.plan_desc_v3", "es": "El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás.", "en": "The dream, the plan in five steps, the three holes, your instinct and the room you skip.", "note": "Planificador v3 (paso 100), flag planner_v3."},
-        {"id": "planificador.principles.title", "es": "Ya planificaste tres ideas", "en": "You've planned three ideas", "note": "Principios propios (paso 101), flag own_principles."},
+        {"id": "planificador.principles.title", "es": "Ya planificaste tres ganchos", "en": "You've planned three hooks", "note": "Principios propios (paso 101), flag own_principles."},
         {"id": "planificador.principles.body", "es": "¿Con qué criterio decidís si una idea vale la pena? Escribí dos o tres principios y el planificador los va a usar para preguntarte.", "en": "How do you decide whether an idea is worth it? Write two or three principles and the planner will use them to ask you questions.", "note": "Principios propios (paso 101), flag own_principles."},
         {"id": "planificador.principles.write", "es": "Escribirlos", "en": "Write them", "note": "Principios propios (paso 101), flag own_principles."},
         {"id": "planificador.trial.notice_title", "es": "Una prueba, un gancho", "en": "One trial, one hook", "note": "Paso 103: prueba del planificador en free."},
@@ -515,9 +516,9 @@
         {"id": "capturar.distilling_body", "es": "Lumbre lee el contenido y saca los hallazgos. Puede tardar unos segundos.", "en": "Lumbre reads the content and pulls out the discoveries. It may take a few seconds."},
         {"id": "capturar.no_idea_found", "es": "No pudimos sacar una idea de esto. Escribí qué idea te deja y lo guardamos con tus palabras.", "en": "We couldn't get an idea out of this. Write what idea it leaves you with and we'll save it in your words."},
         {"id": "capturar.no_idea_found_short", "es": "No pudimos sacar una idea de esto. Escribí qué idea te deja.", "en": "We couldn't get an idea out of this. Write what idea it leaves you with."},
-        {"id": "capturar.offline_queued", "es": "Guardado sin conexión: lo mandamos cuando vuelva", "en": "Saved offline: we'll send it when you're back online"},
+        {"id": "capturar.offline_queued", "es": "Guardado sin conexión: se manda cuando vuelvas a tener señal", "en": "Saved offline: it'll go through once you're back online"},
         {"id": "capturar.offline_failed", "es": "No hay conexión y no pudimos guardarlo en el teléfono. Lo que escribiste sigue acá: probá de nuevo en un rato.", "en": "There's no connection and we couldn't save it on your phone. What you wrote is still here: try again in a bit."},
-        {"id": "capturar.offline_retry", "es": "Sin conexión. Probá de nuevo cuando vuelva la red.", "en": "You're offline. Try again when you're back online."},
+        {"id": "capturar.offline_retry", "es": "Sin conexión. Probá de nuevo cuando tengas señal.", "en": "You're offline. Try again when you're back online."},
         {"id": "capturar.dictate.stop", "es": "Parar el dictado", "en": "Stop dictation"},
         {"id": "capturar.dictate.start", "es": "Dictar", "en": "Dictate"},
         {"id": "capturar.dictate.on_device", "es": "Lo que digas se transcribe en el teléfono", "en": "What you say is transcribed on your phone"},
@@ -691,10 +692,10 @@
         {"id": "circuitos.create", "es": "Crear proyecto", "en": "Create project"},
         {"id": "circuitos.save_failed", "es": "No pudimos guardar el proyecto", "en": "We couldn't save the project", "propuesta": {"es": "No se pudo crear el proyecto", "en": "Couldn't create the project", "origen": "design/estados (error.quota_circuits)"}},
         {"id": "circuitos.rename_title", "es": "Renombrar proyecto", "en": "Rename project"},
-        {"id": "circuitos.detail.empty_title", "es": "Todavía no hay ideas en este proyecto", "en": "No ideas in this project yet"},
+        {"id": "circuitos.detail.empty_title", "es": "Todavía no hay ganchos en este proyecto", "en": "No hooks in this project yet"},
         {"id": "circuitos.detail.empty_body", "es": "Cuando guardes un gancho, elegí este proyecto para sumarlo.", "en": "When you save a hook, pick this project to add it."},
         {"id": "circuitos.detail.go_today", "es": "Ir a Hoy", "en": "Go to Today"},
-        {"id": "circuitos.export_empty", "es": "Todavía no hay ideas en este proyecto.", "en": "There are no ideas in this project yet.", "note": "Va dentro del Markdown exportado."},
+        {"id": "circuitos.export_empty", "es": "Todavía no hay ganchos en este proyecto.", "en": "There are no hooks in this project yet.", "note": "Va dentro del Markdown exportado."},
         {"id": "circuitos.created", "es": "Proyecto creado", "en": "Project created"},
         {"id": "circuitos.quiet.new", "es": "+ Nuevo proyecto", "en": "+ New project", "note": "Pantallas más simples (paso 95h)."},
         {"id": "circuitos.aim_header", "es": "El cuervo talla el gancho de cada mañana para el proyecto que tiene en la mira.", "en": "The crow carves each morning's hook for the project it has in its sights.", "note": "Encabezado de la lista de Proyectos con proyectos en la mira (paso 99)."},
@@ -798,7 +799,8 @@
         {"id": "perfil.quiet.free", "es": "Plan gratis", "en": "Free plan", "note": "Pantallas más simples (paso 95h)."},
         {"id": "perfil.quiet.discover", "es": "Conocer", "en": "Learn more", "note": "Pantallas más simples (paso 95h)."},
         {"id": "perfil.quiet.account", "es": "Cuenta y privacidad", "en": "Account and privacy", "note": "Pantallas más simples (paso 95h)."},
-        {"id": "perfil.quiet.lumbre", "es": "Lumbre", "en": "Lumbre", "note": "Pantallas más simples (paso 95h)."}
+        {"id": "perfil.quiet.lumbre", "es": "Lumbre", "en": "Lumbre", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "perfil.delete.pro_note", "es": "Borrar la cuenta no cancela tu suscripción a Pro. Cancelala antes para que no se renueve.", "en": "Deleting your account doesn't cancel your Pro subscription. Cancel it first so it doesn't renew."}
       ]
     },
     {
@@ -852,21 +854,22 @@
       "files": ["ios/Lumbre/Features/Shared/LoadErrorView.swift", "ios/Packages/LumbreCore/Sources/LumbreCore/LumbreAPI.swift"],
       "strings": [
         {"id": "errores.offline", "es": "Sin conexión", "en": "You're offline", "propuesta": {"es": "La búsqueda necesita conexión", "en": "Search needs a connection", "origen": "design/estados (offline.search)"}},
-        {"id": "errores.offline_body", "es": "Revisá tu conexión y probá de nuevo.", "en": "Check your connection and try again.", "propuesta": {"es": "Mientras tanto, mirá tus neuronas por categoría.", "en": "Meanwhile, browse your neurons by category.", "origen": "design/estados (offline.search)"}},
+        {"id": "errores.offline_body", "es": "Revisá tu conexión y probá de nuevo.", "en": "Check your connection and try again.", "propuesta": {"es": "Mientras tanto, mirá tus hallazgos por categoría.", "en": "Meanwhile, browse your discoveries by category.", "origen": "design/estados (offline.search)"}},
         {"id": "errores.load_failed", "es": "No se pudo cargar", "en": "Couldn't load"},
         {"id": "errores.later", "es": "Algo salió mal. Probá de nuevo en un rato.", "en": "Something went wrong. Try again in a bit."},
         {"id": "errores.api.quota", "es": "Llegaste al límite de hoy. Mañana podés seguir.", "en": "You've hit today's limit. You can keep going tomorrow.", "propuesta": {"es": "Mañana podés seguir guardando. Lo que escribiste sigue acá, por si querés copiarlo.", "en": "You can keep saving tomorrow. What you wrote is still here if you want to copy it.", "origen": "design/estados (error.quota_capture)"}},
         {"id": "errores.api.too_many_categories", "es": "Ya tenés 50 categorías, el máximo. Elegí una de las que tenés o borrá alguna desde Colección › Categorías.", "en": "You already have 50 categories, the maximum. Pick one you have or delete one from Collection › Categories."},
-        {"id": "errores.api.invalid_thesis", "es": "La idea tiene que tener entre 1 y 600 caracteres.", "en": "The idea has to be between 1 and 600 characters."},
+        {"id": "errores.api.invalid_thesis", "es": "El hallazgo puede tener entre 1 y 600 caracteres.", "en": "A discovery can be 1 to 600 characters long."},
         {"id": "errores.api.invalid_category", "es": "La categoría tiene que tener entre 1 y 40 caracteres.", "en": "The category has to be between 1 and 40 characters."},
         {"id": "errores.api.no_idea", "es": "No pudimos sacar una idea de esto. ¿Qué idea te deja?", "en": "We couldn't get an idea out of this. What idea does it leave you with?"},
         {"id": "errores.api.pro_only", "es": "Esto es parte de Lumbre Pro.", "en": "This is part of Lumbre Pro."},
         {"id": "errores.api.need_more", "es": "Guardá un par de hallazgos más para tener material que conectar.", "en": "Save a couple more discoveries so there's something to connect."},
-        {"id": "errores.api.account_required", "es": "Creá tu cuenta para usar esto.", "en": "Create your account to use this.", "propuesta": {"es": "Uno por función (copy.json `cuenta.gate.*`). Ganchos extra: Los ganchos extra se ganan guardando neuronas, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.", "en": "Extra hooks are earned by saving neurons, and they're kept in your account. Create one for free: what you've saved comes with you.", "origen": "design/estados (error.account_required)"}},
-        {"id": "errores.api.offline", "es": "Sin conexión. Lo guardamos y lo mandamos cuando vuelva.", "en": "You're offline. We saved it and we'll send it when you're back.", "propuesta": {"es": "No hay conexión. Lo que escribiste sigue acá: probá de nuevo cuando vuelva.", "en": "There's no connection. What you wrote is still here: try again when you're back online.", "origen": "design/estados (offline.write_failed)"}},
+        {"id": "errores.api.account_required", "es": "Creá tu cuenta para usar esto.", "en": "Create your account to use this.", "propuesta": {"es": "Uno por función (copy.json `cuenta.gate.*`). Ganchos extra: Los ganchos extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.", "en": "Extra hooks are earned by saving discoveries, and they're kept in your account. Create one for free: what you've saved comes with you.", "origen": "design/estados (error.account_required)"}},
+        {"id": "errores.api.offline", "es": "Sin conexión. Revisá tu señal y probá de nuevo.", "en": "You're offline. Check your connection and try again.", "propuesta": {"es": "No hay conexión. Lo que escribiste sigue acá: probá de nuevo cuando vuelva.", "en": "There's no connection. What you wrote is still here: try again when you're back online.", "origen": "design/estados (offline.write_failed)"}},
         {"id": "errores.api.invalid_email", "es": "Revisá el email: no parece válido.", "en": "Check the email: it doesn't look valid."},
         {"id": "errores.api.invalid_code", "es": "El código no es correcto o ya venció. Revisalo o pedí otro.", "en": "The code is wrong or has expired. Check it or ask for a new one."},
-        {"id": "errores.api.email_in_use", "es": "Ya hay una cuenta con ese email. Entrá con esa cuenta.", "en": "There's already an account with that email. Sign in to that account."}
+        {"id": "errores.api.email_in_use", "es": "Ya hay una cuenta con ese email. Entrá con esa cuenta.", "en": "There's already an account with that email. Sign in to that account."},
+        {"id": "errores.capture_cta", "es": "Capturar un hallazgo", "en": "Capture a discovery", "note": "Botón de la vista de error de carga."}
       ]
     },
     {
@@ -955,7 +958,7 @@
         {"id": "widget.nopair_detail", "es": "Guardá hallazgos de otros temas", "en": "Save discoveries on other topics", "note": "Sin buen par: detalle."},
         {"id": "widget.nopair_title", "es": "Hoy no salió gancho", "en": "No hook today", "note": "Hoy no hubo un buen par: título."},
         {"id": "widget.nopair_short", "es": "Hoy no salió", "en": "None today", "note": "Pantalla bloqueada, sin buen par."},
-        {"id": "widget.material_detail", "es": "Guardá ideas de temas distintos", "en": "Save ideas on different topics", "note": "Sin material: detalle."}
+        {"id": "widget.material_detail", "es": "Guardá hallazgos de temas distintos", "en": "Save discoveries on different topics", "note": "Sin material: detalle."}
       ]
     },
     {

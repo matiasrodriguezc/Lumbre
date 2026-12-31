@@ -158,7 +158,7 @@ struct WeeklySummaryView: View {
             .buttonStyle(.plain)
             .accessibilityHint(Text("Abre el gancho"))
 
-            answer("¿Hay insight o es una observación?", item.insight)
+            answer("¿Revela algo nuevo o es solo una observación?", item.insight)
             answer("¿Es una idea o una ejecución?", item.idea)
             answer("¿Da para muchas piezas?", item.pieces)
             answer("¿Se distingue de lo que ya existe?", item.distinct)

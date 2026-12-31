@@ -239,9 +239,9 @@ extension CreativeProfile {
 }
 
 extension [CreativeProfile] {
-    /// "Software y apps y Negocios", o "Sin elegir".
+    /// "Software y apps · Negocios", o "Sin elegir". Con punto medio y no con "y": varios títulos ya llevan "y" adentro.
     var summary: String {
-        isEmpty ? String(localized: "Sin elegir") : map(\.titleString).formatted(.list(type: .and))
+        isEmpty ? String(localized: "Sin elegir") : map(\.titleString).joined(separator: " · ")
     }
 }
 

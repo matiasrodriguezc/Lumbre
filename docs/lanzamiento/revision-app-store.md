@@ -23,7 +23,7 @@ SUBSCRIPTIONS
 Lumbre Pro: monthly and yearly auto-renewable subscriptions (the yearly one has a 7-day free trial). The paywall appears only when tapping a Pro feature (e.g. the planner in a hook's detail, or Profile > Lumbre Pro). It shows price, period, how to cancel, Restore Purchases, and links to the Terms and Privacy Policy. Purchases can be tested with a sandbox account.
 
 ACCOUNT DELETION
-Profile > Privacidad y datos (Privacy and data) > Borrar cuenta (Delete account). It deletes the account and all data immediately. Data export is in the same screen.
+Profile > Cuenta y privacidad (Account and privacy) > Privacidad y datos (Privacy and data) > Borrar cuenta (Delete account). It deletes the account and all data immediately. Data export is in the same screen.
 
 AI-GENERATED CONTENT
 Every hook and planner reply can be reported from its action menu ("Reportar"). Reports are stored and reviewed. External content (web pages, files) is treated as data, never as instructions to the model.
@@ -89,7 +89,7 @@ Implementarlo es un cambio de backend e iOS (fuera de `docs/`); conviene sumarlo
 | Términos y privacidad enlazados en el paywall | **Hecho en UI, URLs mal** | Apuntan a `lumbre.app/terminos` y `/privacidad`, dominio de un tercero (`docs/tramites/disponibilidad.md`). Cambiar en `Brand.swift` cuando haya dominio |
 | Consentimiento explícito antes de mandar datos a una IA de terceros | **Hecho, con mejoras propuestas** | `AIConsentSheet` en el onboarding e interruptor en Privacidad y datos. Texto mejorado en `docs/legal/consentimiento-ia.md`. Se guarda en la cuenta (`profiles.ai_consent_at`) y el backend respeta el "No acepto" (desde el 2026-10-16); falta guardar la versión del texto |
 | IA nombrada en la política de privacidad | **Borrador listo** | `docs/legal/privacidad.es.md` §4 nombra a Claude y Anthropic. Falta la revisión del abogado (H3) y publicarla en el dominio |
-| Borrado de cuenta en la app | **Hecho** | Perfil › Privacidad y datos › Borrar cuenta (`DeleteAccountSheet`), con `delete_my_account()` en el backend. Falta borrar la persona en PostHog al borrar (paso 37/44) |
+| Borrado de cuenta en la app | **Hecho** | Perfil › Cuenta y privacidad › Privacidad y datos › Borrar cuenta (`DeleteAccountSheet`), con `delete_my_account()` en el backend. Falta borrar la persona en PostHog al borrar (paso 37/44) |
 | Privacy manifest | **Hecho en parte** | `ios/Lumbre/Resources/PrivacyInfo.xcprivacy` existe. Le faltan Name, Device ID y los diagnósticos cuando entren Apple/Google y Sentry (ver `docs/tiendas/privacidad-app-store.md`) |
 | Etiquetas de privacidad | **Respuestas listas** | `docs/tiendas/privacidad-app-store.md`. Se cargan en App Store Connect (H1) |
 | Cuenta de prueba con Pro para el revisor | **Procedimiento listo** | Sección 2. Requiere prod (paso 41), RevenueCat (H1) y la función de entrada de revisión (decisión provisoria) |
@@ -119,6 +119,26 @@ Fuera del checklist pero que suelen frenar una revisión:
 | Permisos justificados | Pendiente (bloque H) |
 | Borrado de cuenta en la app y **por web** | En la app, sí (iOS). **Falta la página web** `[DOMINIO]/borrar-cuenta` |
 | App Bundle con Play App Signing; rollout escalonado | Pendiente (pasos 86 y 87) |
+
+## Revisión de punta a punta (2026-12-31)
+
+Corregido en el código:
+
+- `NSPhotoLibraryAddUsageDescription`: "Guardar imagen" desde la tarjeta para compartir cerraba la app sin ese texto.
+- Textos de permisos más precisos (la foto puede ir al servidor si se conceptualiza) y en inglés, con `InfoPlist.xcstrings`.
+- Privacy manifest: razón `1C8F.1` por los defaults del App Group, y manifest propio en el widget y en la extensión de compartir.
+- Borrar cuenta: si sos Pro, la hoja tiene el botón "Administrar suscripción" en lugar de solo indicar la ruta en Ajustes.
+- Sale "Pronto también con Apple y Google" del inicio de sesión (texto de "próximamente").
+- Ruta del borrado actualizada en las notas para el revisor.
+
+Sigue pendiente:
+
+- La compra no activa Pro en Release (paso 54, RevenueCat). Es lo que más riesgo de rechazo tiene.
+- Dominio propio: los links de política y términos apuntan a `lumbre.app`, que no es nuestro. Hacen falta las páginas publicadas de política, términos, soporte y borrado de cuenta (esta última la pide Google Play).
+- Contacto de soporte dentro de la app: falta el email o la página.
+- Reportar contenido IA desde "Temas puente" y el resumen semanal (hoy solo desde ganchos y el planificador).
+- El consentimiento de IA nombra solo a Anthropic; también se mandan textos al proveedor de embeddings, sin chequear el consentimiento.
+- Borrar la cuenta no borra a la persona en PostHog ni al cliente en RevenueCat.
 
 ## 4. Antes de tocar "Enviar a revisión"
 

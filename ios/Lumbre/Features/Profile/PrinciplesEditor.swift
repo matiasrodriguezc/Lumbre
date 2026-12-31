@@ -135,7 +135,7 @@ struct PrinciplesPromptCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            Text("Ya planificaste tres ideas")
+            Text("Ya planificaste tres ganchos")
                 .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
             Text("¿Con qué criterio decidís si una idea vale la pena? Escribí dos o tres principios y el planificador los va a usar para preguntarte.")

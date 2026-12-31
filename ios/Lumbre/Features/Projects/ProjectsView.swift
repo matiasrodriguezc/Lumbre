@@ -81,7 +81,7 @@ struct ProjectsView: View {
             ) { project in
                 Button("Borrar proyecto", role: .destructive) { delete(project) }
             } message: { _ in
-                Text("Sus ideas quedan guardadas, sin proyecto.")
+                Text("Sus ganchos quedan guardados, sin proyecto.")
             }
         }
     }
@@ -291,7 +291,7 @@ private struct ProjectRow: View {
                 Text(project.name)
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
-                Text("\(project.sparkCount) ideas")
+                Text(project.sparkCount == 1 ? String(localized: "1 gancho") : String(localized: "\(project.sparkCount) ganchos"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(Palette.inkMuted)
             }

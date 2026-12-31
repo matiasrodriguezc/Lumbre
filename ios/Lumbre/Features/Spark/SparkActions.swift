@@ -313,16 +313,16 @@ struct SparkActions: View {
         case .saved:
             if crowMotion {
                 // El cuervo baja y queda parado sobre el gancho (paso 95e).
-                MotionNotice(text: "Idea guardada") { CrowKeepsHook().frame(width: 40) }
+                MotionNotice(text: "Gancho guardado") { CrowKeepsHook().frame(width: 40) }
             } else {
-                ActionNotice(text: "Idea guardada")
+                ActionNotice(text: "Gancho guardado")
             }
         case .savedInProject:
             if crowMotion {
                 // El gancho entra en un hueco del tronco (paso 95e).
-                MotionNotice(text: "Idea guardada") { HookStash().frame(width: 84) }
+                MotionNotice(text: "Gancho guardado") { HookStash().frame(width: 84) }
             } else {
-                ActionNotice(text: "Idea guardada")
+                ActionNotice(text: "Gancho guardado")
             }
         case .feedback:
             if crowMotion {
@@ -370,8 +370,8 @@ struct SparkActions: View {
         }
         let message: String, art: AppToast.Art
         switch notice {
-        case .saved: (message, art) = (String(localized: "Idea guardada"), .hookKept)
-        case .savedInProject: (message, art) = (String(localized: "Idea guardada"), .hookStashed)
+        case .saved: (message, art) = (String(localized: "Gancho guardado"), .hookKept)
+        case .savedInProject: (message, art) = (String(localized: "Gancho guardado"), .hookStashed)
         case .feedback: (message, art) = (String(localized: "Anotado"), .twigDrop)
         case .reported: (message, art) = (String(localized: "Reporte enviado"), .twig)
         case .failed: self.notice = notice; return

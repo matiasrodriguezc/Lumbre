@@ -42,15 +42,15 @@ struct SaveSparkSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.s6) {
-                    Text(spark.status == .saved ? "Mover idea" : "Guardar idea")
+                    Text(spark.status == .saved ? "Mover gancho" : "Guardar idea")
                         .lumbreDisplay(.title1)
                         .foregroundStyle(Palette.ink)
                     VStack(alignment: .leading, spacing: 0) {
                         sectionTitle("Dónde lo guardás")
-                        brandRow(name: String(localized: "Sin proyecto"), detail: String(localized: "Queda en tus ideas guardadas"),
+                        brandRow(name: String(localized: "Sin proyecto"), detail: String(localized: "Queda guardado, sin proyecto"),
                                  isProject: false, projectID: nil, projectName: nil)
                         ForEach(projects) { project in
-                            brandRow(name: project.name, detail: String(localized: "\(project.sparkCount) ideas"),
+                            brandRow(name: project.name, detail: (project.sparkCount == 1 ? String(localized: "1 gancho") : String(localized: "\(project.sparkCount) ganchos")),
                                      isProject: true, projectID: project.id, projectName: project.name)
                         }
                         if isLoading && showsLoader {
@@ -136,11 +136,11 @@ struct SaveSparkSheet: View {
         NavigationStack {
             List {
                 Section {
-                    destinationRow(name: Text("Sin proyecto"), detail: Text("Queda en tus ideas guardadas"), systemImage: "bookmark", projectID: nil, projectName: nil)
+                    destinationRow(name: Text("Sin proyecto"), detail: Text("Queda guardado, sin proyecto"), systemImage: "bookmark", projectID: nil, projectName: nil)
                     ForEach(projects) { project in
                         destinationRow(
                             name: Text(project.name),
-                            detail: Text("\(project.sparkCount) ideas"),
+                            detail: Text(project.sparkCount == 1 ? String(localized: "1 gancho") : String(localized: "\(project.sparkCount) ganchos")),
                             systemImage: nil,
                             projectID: project.id,
                             projectName: project.name
@@ -194,7 +194,7 @@ struct SaveSparkSheet: View {
             }
             .scrollContentBackground(.hidden)
             .background(Palette.surface)
-            .navigationTitle(spark.status == .saved ? "Mover idea" : "Guardar idea")
+            .navigationTitle(spark.status == .saved ? "Mover gancho" : "Guardar idea")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

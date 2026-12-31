@@ -20,7 +20,7 @@ struct HowItWorksCard: Identifiable {
         HowItWorksCard(
             id: 1,
             title: "Tus hallazgos son ramitas",
-            text: "Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu Colección están todas juntas.",
+            text: "Todo lo que guardás en Lumbre es un hallazgo: una frase, un link, una foto, algo que viste. Cada hallazgo es una ramita, y en tu colección están todas juntas.",
             scene: .twigs
         ),
         HowItWorksCard(

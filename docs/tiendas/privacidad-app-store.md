@@ -57,7 +57,7 @@ Para cada uno: **Linked to the user** = Yes (todo se asocia al id de la cuenta).
 |---|---|
 | Privacy Policy URL | `https://[DOMINIO]/privacidad` (hoy la app apunta a `lumbre.app`, que no es nuestro: ver `docs/tramites/disponibilidad.md`) |
 | User Privacy Choices URL (opcional) | `https://[DOMINIO]/privacidad#tus-derechos` |
-| Account deletion | En la app: Perfil › Privacidad y datos › Borrar cuenta |
+| Account deletion | En la app: Perfil › Cuenta y privacidad › Privacidad y datos › Borrar cuenta |
 
 ## Coherencia con `PrivacyInfo.xcprivacy`
 
