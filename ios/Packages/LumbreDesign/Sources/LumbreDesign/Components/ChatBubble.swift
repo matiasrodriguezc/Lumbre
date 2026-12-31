@@ -49,14 +49,26 @@ public struct ChatBubble: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// Mientras llega, un `**` o un `` ` `` sin cerrar se cierra al final: si no, el markdown se ve crudo hasta que
+    /// termina la frase y después salta a negrita.
+    static func closingOpenMarks(_ text: String) -> String {
+        var closed = text
+        if text.components(separatedBy: "**").count % 2 == 0 { closed += "**" }
+        if text.filter({ $0 == "`" }).count % 2 == 1 { closed += "`" }
+        // Un `*` suelto al final es el comienzo de un `**` que todavía no llegó.
+        if closed.hasSuffix("*") && !closed.hasSuffix("**") { closed.removeLast() }
+        return closed
+    }
+
     private var content: Text {
+        let source = isStreaming ? Self.closingOpenMarks(text) : text
         let markdown = (try? AttributedString(
-            markdown: text,
+            markdown: source,
             options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace, failurePolicy: .returnPartiallyParsedIfPossible)
         )) ?? AttributedString(text)
         let body = Text(markdown)
         guard isStreaming else { return body }
-        return body + Text(" ▍").foregroundStyle(Palette.proText)
+        return body + Text(" ▍").foregroundStyle(Palette.inkMuted)
     }
 
     private var shape: UnevenRoundedRectangle {

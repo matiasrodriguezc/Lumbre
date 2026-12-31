@@ -14,7 +14,10 @@ struct TodayView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Sin un "Acepto" no se pide `/today`: generaría la chispa con IA.
     @AppStorage(AIConsent.storageKey) private var aiConsent: Bool?
-    @State private var path: [SparkRoute] = []
+    @State private var path = NavigationPath()
+    /// Anteriores va en el camino como un valor más: si fuera un link con vista, al abrir un gancho desde ahí el
+    /// camino se rearmaba sin esa pantalla y el gancho no se abría.
+    private enum TodayScreen: Hashable { case previous }
     @State private var today: TodayState?
     @State private var recent: [Spark] = []
     @State private var loadError: Error?
@@ -62,6 +65,16 @@ struct TodayView: View {
             .neuralBackground()
             .navigationTitle("Hoy")
             .sparkDestinations()
+            .navigationDestination(for: TodayScreen.self) { _ in
+                ScrollView {
+                    sparkList(title: "Anteriores", sparks: today.map { previousSparks(excluding: $0) } ?? recent, leaf: true)
+                        .padding(.horizontal, Space.s4)
+                        .padding(.bottom, Space.s8)
+                }
+                .neuralBackground()
+                .navigationTitle("Anteriores")
+                .navigationBarTitleDisplayMode(.inline)
+            }
             .task(id: "\(dataVersion)-\(aiConsent.map { String($0) } ?? "nil")") { await load() }
             .crowRefreshable { await load() }
             // Con "tirar para actualizar" el rebote hace falta aunque el contenido entre.
@@ -95,7 +108,7 @@ struct TodayView: View {
             } else if hero.status == .discarded {
                 usedState(hero, quota: today.quota)
             } else {
-                SparkHero(spark: hero, entry: revealEntries[hero.id] ?? "app", onPlan: { id in path.append(.planner(id, entry: "spark_detail")) },
+                SparkHero(spark: hero, entry: revealEntries[hero.id] ?? "app", onPlan: { id in path.append(SparkRoute.planner(id, entry: "spark_detail")) },
                           onChange: { updated in replace(updated) }, onAimChanged: { state in self.today = state })
                     .id(hero.id)
             }
@@ -132,7 +145,7 @@ struct TodayView: View {
             .id(followup.id)
         }
         if let weekly {
-            WeeklySummaryCard(summary: weekly) { id in path.append(.detail(id)) }
+            WeeklySummaryCard(summary: weekly) { id in path.append(SparkRoute.detail(id)) }
                 .id(weekly.id)
         }
 
@@ -219,16 +232,7 @@ struct TodayView: View {
 
     /// Anteriores pasa a su propia pantalla, con la hoja de pandano.
     private func previousLink(_ previous: [Spark]) -> some View {
-        NavigationLink {
-            ScrollView {
-                sparkList(title: "Anteriores", sparks: previous, leaf: true)
-                    .padding(.horizontal, Space.s4)
-                    .padding(.bottom, Space.s8)
-            }
-            .neuralBackground()
-            .navigationTitle("Anteriores")
-            .navigationBarTitleDisplayMode(.inline)
-        } label: {
+        NavigationLink(value: TodayScreen.previous) {
             HStack {
                 Text("Anteriores")
                     .foregroundStyle(Palette.ink)
@@ -716,7 +720,7 @@ struct TodayView: View {
         switch appModel.pendingRoute {
         case .today:
             appModel.pendingRoute = nil
-            path = []
+            path = NavigationPath()
         case .spark(let id, let entry):
             guard let today else { return }
             appModel.pendingRoute = nil
@@ -724,13 +728,13 @@ struct TodayView: View {
             if todayIDs.contains(id), (today.spark?.id == id ? today.spark : today.extras.first { $0.id == id })?.isPending == true {
                 heroID = today.spark?.id == id ? nil : id
                 revealEntries[id] = entry
-                path = []
+                path = NavigationPath()
             } else {
-                path = [.detail(id)]
+                path = NavigationPath([SparkRoute.detail(id)])
             }
         case .planner(let id):
             appModel.pendingRoute = nil
-            path = [.detail(id), .planner(id, entry: "spark_detail")]
+            path = NavigationPath([SparkRoute.detail(id), SparkRoute.planner(id, entry: "spark_detail")])
         default:
             break
         }

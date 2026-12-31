@@ -467,6 +467,8 @@ private struct BrandTabContainer<Content: View>: View {
     let onCapture: () -> Void
     @ViewBuilder let content: (AppTab) -> Content
     @State private var opened: Set<AppTab> = []
+    /// Con el teclado arriba la barra se esconde: si no, sube con el teclado y tapa lo que se escribe (el planificador).
+    @State private var isKeyboardUp = false
 
     private let tabs: [AppTab] = [.today, .vault, .projects, .profile]
 
@@ -484,13 +486,23 @@ private struct BrandTabContainer<Content: View>: View {
         }
         // El contenido termina arriba de la barra: el lugar que se reserva con `safeAreaInset` no llega a las listas
         // que están dentro de cada `NavigationStack`, y lo último quedaba debajo del vidrio.
-        .padding(.bottom, BrandTabBar.height + Space.s1)
+        .padding(.bottom, isKeyboardUp ? 0 : BrandTabBar.height + Space.s1)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Palette.bg.ignoresSafeArea())
         .overlay(alignment: .bottom) {
-            BrandTabBar(selection: $selection, onCapture: onCapture)
+            if !isKeyboardUp {
+                BrandTabBar(selection: $selection, onCapture: onCapture)
+                    .ignoresSafeArea(.keyboard)
+                    .transition(.opacity)
+            }
         }
         .onChange(of: selection, initial: true) { _, tab in opened.insert(tab) }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            withAnimation(.easeOut(duration: 0.2)) { isKeyboardUp = true }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            withAnimation(.easeOut(duration: 0.2)) { isKeyboardUp = false }
+        }
     }
 }
 

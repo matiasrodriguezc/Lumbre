@@ -298,7 +298,8 @@ struct PlannerView: View {
         .padding(.horizontal, Space.s4)
         .padding(.top, Space.s3)
         .padding(.bottom, Space.s2)
-        .background(Palette.bg.opacity(0.96))
+        // Opaco: el mensaje que llega no se ve a través de los atajos y el campo.
+        .background(Palette.bg.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) { Divider().overlay(Palette.border) }
     }
 
