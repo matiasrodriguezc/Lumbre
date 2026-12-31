@@ -307,9 +307,25 @@ private struct MainTabsView: View {
         )
     }
 
+    /// Capturar fuera del bloque de pestañas (paso 95m). La barra del sistema no separa una pestaña mientras está
+    /// expandida, así que en ese modo la barra es propia: el bloque de cuatro y el círculo de Capturar.
+    private var separatedCapture: Bool {
+        crowWorld && FeatureFlag.quietScreens.isEnabled && FeatureFlag.separateCapture.isEnabled
+    }
+
     @ViewBuilder
     private var tabs: some View {
-        if #available(iOS 18, *) {
+        if #available(iOS 18, *), separatedCapture {
+            TabView(selection: selectionBinding) {
+                Tab(value: .today) { TodayView().modifier(BrandTabBarClearance()) } label: { tabLabel(.today) }
+                Tab(value: .vault) { VaultView().modifier(BrandTabBarClearance()) } label: { tabLabel(.vault) }
+                Tab(value: .projects) { ProjectsView().modifier(BrandTabBarClearance()) } label: { tabLabel(.projects) }
+                Tab(value: .profile) { ProfileView().modifier(BrandTabBarClearance()) } label: { tabLabel(.profile) }
+            }
+            .overlay(alignment: .bottom) {
+                BrandTabBar(selection: selectionBinding) { appModel.presentCapture(entry: "fab") }
+            }
+        } else if #available(iOS 18, *) {
             TabView(selection: selectionBinding) {
                 Tab(value: .today) { TodayView() } label: { tabLabel(.today) }
                 Tab(value: .vault) { VaultView() } label: { tabLabel(.vault) }
@@ -365,6 +381,106 @@ extension MainTabsView {
             } else {
                 Label("Capturar", systemImage: "plus")
             }
+        }
+    }
+}
+
+/// La barra de pestañas de la marca (paso 95m): un bloque de vidrio con las cuatro pestañas y, aparte, el círculo de
+/// Capturar con la pluma. Mismos íconos que la barra del sistema.
+private struct BrandTabBar: View {
+    @Binding var selection: AppTab
+    let onCapture: () -> Void
+
+    static let height: CGFloat = 62
+
+    private let items: [(tab: AppTab, title: LocalizedStringKey, image: String)] = [
+        (.today, "Hoy", "tab-gancho"),
+        (.vault, "Colección", "tab-ramitas"),
+        (.projects, "Proyectos", "tab-escalonada"),
+        (.profile, "Perfil", "tab-cuervo"),
+    ]
+
+    var body: some View {
+        HStack(spacing: Space.s3) {
+            HStack(spacing: 0) {
+                ForEach(items, id: \.tab) { item in
+                    tabButton(item.tab, title: item.title, image: item.image)
+                }
+            }
+            .padding(Space.s1)
+            .frame(height: Self.height)
+            .modifier(BrandGlass(shape: Capsule()))
+
+            Button(action: onCapture) {
+                Image("tab-pluma")
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 26, height: 26)
+                    .foregroundStyle(Palette.ink)
+                    .frame(width: Self.height, height: Self.height)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .modifier(BrandGlass(shape: Circle()))
+            .accessibilityLabel(Text("Capturar"))
+        }
+        .padding(.horizontal, Space.s5)
+        .padding(.bottom, Space.s1)
+        .sensoryFeedback(.selection, trigger: selection)
+    }
+
+    private func tabButton(_ tab: AppTab, title: LocalizedStringKey, image: String) -> some View {
+        let isSelected = selection == tab
+        return Button { selection = tab } label: {
+            VStack(spacing: 2) {
+                Image(image)
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 24, height: 24)
+                Text(title)
+                    .font(.system(size: 10, weight: .semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .foregroundStyle(isSelected ? Palette.ink : Palette.inkMuted)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                if isSelected {
+                    Capsule().fill(Palette.ink.opacity(0.08))
+                }
+            }
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// Esconde la barra del sistema y le deja a cada pestaña el lugar de la barra propia, para que lo último de una lista
+/// no quede debajo del vidrio.
+private struct BrandTabBarClearance: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .toolbar(.hidden, for: .tabBar)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                Color.clear.frame(height: BrandTabBar.height + Space.s1)
+            }
+    }
+}
+
+/// Vidrio del sistema donde existe (iOS 26 en adelante); antes, el material fino.
+private struct BrandGlass<S: Shape>: ViewModifier {
+    let shape: S
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.glassEffect(.regular.interactive(), in: shape)
+        } else {
+            content
+                .background(.ultraThinMaterial, in: shape)
+                .overlay(shape.stroke(Palette.ink.opacity(0.08), lineWidth: 0.5))
         }
     }
 }

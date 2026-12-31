@@ -443,6 +443,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Paso 95l: los botones de la marca en toda la app (esquinas casi rectas, versalitas espaciadas, filete en tinta en
     /// los secundarios) y las acciones del gancho vuelven a ser botones con esa estética.
     case brandButtons = "brand_buttons"
+    /// Paso 95m: la barra de pestañas es un bloque con Hoy, Colección, Proyectos y Perfil, y Capturar queda aparte, en
+    /// su propio círculo a la derecha, con la pluma.
+    case separateCapture = "separate_capture"
 
     public var defaultValue: Bool { true }
 
