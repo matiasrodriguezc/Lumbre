@@ -18,6 +18,12 @@ struct RootView: View {
         content
             .animation(.default, value: phase)
             .task(id: appModel.sessionVersion) { await load() }
+            // El ícono Pro se cambia cuando ya cerró el paywall, para que el cartel de iOS no tape el ala que se abre.
+            .onChange(of: ProIconState(isPro: appModel.profile.map(\.isPro), paywallOpen: appModel.paywallTrigger != nil),
+                      initial: true) { _, state in
+                guard let isPro = state.isPro, !state.paywallOpen else { return }
+                ProAppIcon.sync(isPro: isPro)
+            }
             .onChange(of: scenePhase) { _, newPhase in
                 // Al volver a primer plano el plan o la hora pueden haber cambiado (compra, otro dispositivo).
                 guard newPhase == .active, hasLoadedOnce else { return }
@@ -603,4 +609,10 @@ private struct AppToastView: View {
             Image(systemName: "checkmark.circle.fill")
         }
     }
+}
+
+private struct ProIconState: Equatable {
+    /// nil mientras carga el perfil: así no se vuelve al ícono de siempre antes de saber el plan.
+    var isPro: Bool?
+    var paywallOpen: Bool
 }

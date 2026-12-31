@@ -453,6 +453,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// El chat del planificador en clave editorial: la pregunta en serif cursiva con un filete, la respuesta como texto
     /// suelto firmado por el cuervo, sin globos ni bordes.
     case editorialPlanner = "editorial_planner"
+    /// El ícono de la app pasa solo al cuervo con el ala abierta (AppIcon-Pro) al ser Pro, y vuelve al de siempre si el plan se termina.
+    case proAppIcon = "pro_app_icon"
     /// Paso 95l: los botones de la marca en toda la app (esquinas casi rectas, versalitas espaciadas, filete en tinta en
     /// los secundarios) y las acciones del gancho vuelven a ser botones con esa estética.
     case brandButtons = "brand_buttons"

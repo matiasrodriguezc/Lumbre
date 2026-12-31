@@ -214,14 +214,17 @@ def _finger(a, b, w0, w1, n=14):
                         for t in [i / (n - 1) for i in range(n)]])
 
 
-def crow_wing():
+def crow_wing(hull=False):
     """El ala levantada, en coordenadas del cuervo, con el hombro en WING_SHOULDER: ancha, con las primarias
     unidas casi hasta la punta y separadas al final, como las de los córvidos. Es el logo Pro y el vuelo."""
     arm = Polygon([(56, 58), (58, 44), (64, 32), (74, 22), (84, 16), (92, 20), (96, 34), (90, 46), (80, 54), (68, 61)])
     base = [(80, 22), (84, 26), (88, 30), (90, 35), (90, 40)]
     tips = [(100, -4), (112, -8), (121, 0), (125, 12), (122, 24)]
     secs = Polygon([(70, 60), (86, 50), (96, 42), (112, 34), (108, 42), (96, 52), (82, 60)])
-    return organic([arm, secs] + [_finger(a, b, 6.0, 3.0) for a, b in zip(base, tips)], 1.2, 0.05)
+    # hull: cada primaria como cápsula afinada lisa (para el ícono a 1024 px, donde se verían los discos).
+    finger = (lambda a, b: Point(a).buffer(6.0, 24).union(Point(b).buffer(3.0, 24)).convex_hull) if hull else \
+        (lambda a, b: _finger(a, b, 6.0, 3.0))
+    return organic([arm, secs] + [finger(a, b) for a, b in zip(base, tips)], 1.2, 0.05)
 
 
 WING_SHOULDER = (64, 56)
@@ -477,6 +480,40 @@ def export_icons(comp_g, comp_c, eye_r, fill=0.78):
     k = 512 * fill / max(maxx - minx, maxy - miny)
     neuron, nucleus = placed(k, 256 - cx * k, 256 - cy * k)
     save_png(raster(512, [(neuron, rgba(NEURON)), (nucleus, rgba(SPARK))], rgba(GRAY)), EXPORTS / "android/playstore-512.png", True)
+
+
+def export_pro_icons(fill=0.80):
+    """Ícono Pro de iOS (AppIcon-Pro): el cuervo con el ala abierta, el mismo logo Pro de la app.
+    La app lo pone sola al pasar a Pro y vuelve al de siempre si el plan se termina."""
+    import json
+
+    from shapely.affinity import affine_transform
+
+    # Cuerpo y ala se unen con un redondeo más ancho que el de la app, para que el lomo no haga un corte a 1024 px;
+    # las patas se suman después, así no se pegan entre sí.
+    legs = [taper([(59.5, 97.5), (59.5, 108.5)], 3, 3), taper([(66.5, 97), (66.5, 108.5)], 3, 3)]
+    wing_body = organic([Polygon(sample_path(CROW_OPEN)).buffer(0), crow_wing(hull=True)], 2.5, 0.02)
+    g = organic([wing_body, *legs], 1.0, 0.02)
+    minx, miny, maxx, maxy = g.bounds
+    k = 1024 * fill / max(maxx - minx, maxy - miny)
+    m = [k, 0, 0, k, 512 - (minx + maxx) / 2 * k, 512 - (miny + maxy) / 2 * k]
+    eye = affine_transform(Point(CROW_EYE).buffer(CROW_EYE_R, 16), m)
+    body = affine_transform(g, m).difference(eye)
+    out = REPO / "ios/Lumbre/Resources/Assets.xcassets/AppIcon-Pro.appiconset"
+    out.mkdir(parents=True, exist_ok=True)
+    icons = {
+        "AppIcon-Pro-light.png": (raster(1024, [(body, rgba(NEURON)), (eye, rgba(SPARK))], rgba(GRAY)), True),
+        "AppIcon-Pro-dark.png": (raster(1024, [(body, rgba(BONE)), (eye, rgba(SPARK))]), False),
+        "AppIcon-Pro-tinted.png": (raster(1024, [(body, rgba("#FFFFFF"))], rgba("#000000")), True),
+    }
+    for name, (img, opaque) in icons.items():
+        save_png(img, EXPORTS / "ios" / name, opaque)
+        save_png(img, out / name, opaque)
+    images = [{"filename": "AppIcon-Pro-light.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}]
+    for look in ("dark", "tinted"):
+        images.append({"appearances": [{"appearance": "luminosity", "value": look}],
+                       "filename": f"AppIcon-Pro-{look}.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"})
+    (out / "Contents.json").write_text(json.dumps({"images": images, "info": {"author": "xcode", "version": 1}}, indent=2) + "\n")
 
 
 # ---------- Swift ----------
@@ -970,6 +1007,7 @@ def main():
     solo, width = wordmark("Lumbre.", 100, 8, 100)
     write(LOGO / "lumbre-wordmark.svg", svg(round(width + 16), 128, wordmark_svg(solo, NEURON)))
     export_icons(crow_g, crow_eye, CROW_EYE_R, fill=0.80)
+    export_pro_icons()
     write(LOGO / "lumbre-logo-dark.svg", lockup(GRAPHITE, BONE))
     write(LOGO / "lumbre-logo-light.svg", lockup(GRAY, NEURON))
     frag["lockup-dark"], frag["lockup-light"] = lockup(GRAPHITE, BONE), lockup(GRAY, NEURON)
