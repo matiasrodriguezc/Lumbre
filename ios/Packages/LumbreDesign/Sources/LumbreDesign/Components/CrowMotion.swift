@@ -167,18 +167,36 @@ public struct CrowProMark: View {
 }
 
 /// El logo Pro que llega volando (panel de Lumbre Pro): entra desde fuera de la pantalla por la derecha, aletea, frena
-/// con el ala y se posa dejándola abierta, como el logo Pro. Con Reducir movimiento, ya posado.
+/// con el ala y se posa dejándola abierta, como el logo Pro. Posado, sigue aleteando lento para llamar la atención.
+/// Con Reducir movimiento, ya posado y quieto.
 public struct CrowProArrival: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var start = Date.now
+
     public init() {}
 
+    /// Espera a que suba el panel para empezar el vuelo.
+    static let delay = 0.35
+    /// Un aleteo lento cada 2 s, una vez posado.
+    static let beat = 2.0
+
     public var body: some View {
-        // Espera a que suba el panel para empezar el vuelo.
-        MotionClock(duration: CrowFlight.flightDuration + 0.1, delay: 0.35) { t in
-            // El vuelo del splash recorre poco más de un ancho del cuervo; este tramo extra lo trae desde el borde.
-            let lead = pow(1 - min(t / 0.75, 1), 2)
-            CrowFlight(t: t, pro: true)
-                .offset(x: 300 * lead)
+        TimelineView(.animation(paused: reduceMotion)) { context in
+            let t = reduceMotion ? 99 : context.date.timeIntervalSince(start) - Self.delay
+            if t < CrowFlight.flightDuration + 0.1 {
+                // El vuelo del splash recorre poco más de un ancho del cuervo; este tramo extra lo trae desde el borde.
+                let lead = pow(1 - min(max(t, 0) / 0.75, 1), 2)
+                CrowFlight(t: max(t, 0), pro: true)
+                    .offset(x: 300 * lead)
+            } else {
+                // Recoge el ala un poco y la vuelve a estirar, despacio.
+                let idle = t - CrowFlight.flightDuration - 0.1
+                let s = reduceMotion ? 0 : (1 - cos(idle * 2 * .pi / Self.beat)) / 2
+                WingedCrow(wing: 1 - 0.2 * s, flap: 1 - 0.3 * s)
+                    .aspectRatio(NeuralArt.crowBody.size, contentMode: .fit)
+            }
         }
+        .onAppear { start = .now }
         .accessibilityHidden(true)
     }
 }
