@@ -2253,6 +2253,17 @@
         }
       }
     },
+    "Cuándo" : {
+      "comment" : "[red.period.label]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When"
+          }
+        }
+      }
+    },
     "Código" : {
       "comment" : "[cuenta.code]",
       "localizations" : {
@@ -3045,6 +3056,17 @@
         }
       }
     },
+    "Elegí otro período o mirá todos los hallazgos." : {
+      "comment" : "[red.period.empty_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick another period or see all discoveries."
+          }
+        }
+      }
+    },
     "Elegí una categoría" : {
       "comment" : "Pantallas más simples (paso 95h). [capturar.quiet.pick_category]",
       "localizations" : {
@@ -3419,6 +3441,28 @@
         }
       }
     },
+    "Esta semana" : {
+      "comment" : "[red.period.week]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This week"
+          }
+        }
+      }
+    },
+    "Esta semana no guardaste hallazgos" : {
+      "comment" : "[red.period.empty_week]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't saved discoveries this week"
+          }
+        }
+      }
+    },
     "Este PDF no tiene texto seleccionable. Escaneá las páginas que te importan con Escanear página, o escribí qué idea te deja." : {
       "comment" : "Estado inaccessible.pdf_no_text (Aviso). Ver design/estados/README.md. [estados.pdf_no_text_aviso]",
       "localizations" : {
@@ -3441,6 +3485,28 @@
         }
       }
     },
+    "Este año" : {
+      "comment" : "[red.period.year]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This year"
+          }
+        }
+      }
+    },
+    "Este año no guardaste hallazgos" : {
+      "comment" : "[red.period.empty_year]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't saved discoveries this year"
+          }
+        }
+      }
+    },
     "Este documento es privado: Lumbre no puede abrirlo. Escribí qué idea te deja, o compartilo como PDF." : {
       "comment" : "Estado inaccessible.private_doc (Aviso). Ver design/estados/README.md. [estados.private_doc_aviso]",
       "localizations" : {
@@ -3448,6 +3514,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This document is private: Lumbre can't open it. Write what idea it leaves you with, or share it as a PDF."
+          }
+        }
+      }
+    },
+    "Este mes" : {
+      "comment" : "[red.period.month]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month"
+          }
+        }
+      }
+    },
+    "Este mes no guardaste hallazgos" : {
+      "comment" : "[red.period.empty_month]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't saved discoveries this month"
           }
         }
       }
@@ -4435,6 +4523,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "We couldn't find a good pair today"
+          }
+        }
+      }
+    },
+    "Hoy no guardaste hallazgos" : {
+      "comment" : "[red.period.empty_today]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't saved discoveries today"
           }
         }
       }
@@ -8736,6 +8835,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No categories yet: they're created as you save discoveries."
+          }
+        }
+      }
+    },
+    "Todo" : {
+      "comment" : "[red.period.all]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All time"
           }
         }
       }

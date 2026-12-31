@@ -19,6 +19,8 @@ struct VaultView: View {
     @State private var concepts: [Concept] = []
     @State private var categories: [LumbreCore.Category] = []
     @State private var selectedCategoryID: LumbreCore.Category.ID?
+    /// Cuándo se guardó (flag `vault_date_filter`).
+    @State private var period: VaultPeriod = .all
     @State private var query = ""
     @State private var searchResults: [Concept]?
     @State private var isSearching = false
@@ -42,12 +44,20 @@ struct VaultView: View {
         NavigationStack(path: $path) {
             content
                 .neuralBackground()
-                .navigationTitle("Colección")
+                // Con un período elegido, el título pasa a ser el período ("Esta semana").
+                .navigationTitle(period == .all ? String(localized: "Colección") : period.title)
                 // Como siempre en iOS: debajo del título, oculto hasta que se baja la lista (no fijo abajo).
                 .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Buscar ideas, no palabras")
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Menu {
+                            if FeatureFlag.vaultDateFilter.isEnabled {
+                                Picker("Cuándo", selection: $period) {
+                                    ForEach(VaultPeriod.allCases) { option in
+                                        Text(option.title).tag(option)
+                                    }
+                                }
+                            }
                             if quiet && !categories.isEmpty {
                                 Picker("Categoría", selection: $selectedCategoryID) {
                                     Text("Todas").tag(LumbreCore.Category.ID?.none)
@@ -154,7 +164,7 @@ struct VaultView: View {
         } else if concepts.isEmpty && loadError == nil {
             emptyVault
         } else {
-            if let bridge, selectedCategoryID == nil {
+            if let bridge, selectedCategoryID == nil, period == .all {
                 BridgeTopicsCard(bridge: bridge, screen: "vault")
                     .onAppear { BridgeTopicsCard.trackShown(bridge, screen: "vault", alreadyTracked: &trackedBridge) }
             }
@@ -179,9 +189,15 @@ struct VaultView: View {
                 conceptLink(concept, entry: "vault")
             }
             if filtered.isEmpty {
-                EmptyStateView("Esta categoría no tiene hallazgos", message: "Elegí otra o mirá todos los hallazgos.",
-                               systemImage: "tag", illustration: .emptyVault)
-                .padding(.top, Space.s8)
+                if period != .all {
+                    EmptyStateView(LocalizedStringKey(period.emptyTitle), message: "Elegí otro período o mirá todos los hallazgos.",
+                                   systemImage: "calendar", illustration: .emptyVault)
+                    .padding(.top, Space.s8)
+                } else {
+                    EmptyStateView("Esta categoría no tiene hallazgos", message: "Elegí otra o mirá todos los hallazgos.",
+                                   systemImage: "tag", illustration: .emptyVault)
+                    .padding(.top, Space.s8)
+                }
             }
         }
     }
@@ -235,11 +251,14 @@ struct VaultView: View {
     /// Cuántos hallazgos hay y, si hay filtro, cuál.
     private var quietHeader: some View {
         Group {
-            if let selectedCategoryID, let category = categories.first(where: { $0.id == selectedCategoryID }) {
+            if let filterLabel {
                 Button {
-                    withAnimation(reduceMotion ? nil : .snappy) { self.selectedCategoryID = nil }
+                    withAnimation(reduceMotion ? nil : .snappy) {
+                        self.selectedCategoryID = nil
+                        self.period = .all
+                    }
                 } label: {
-                    Text("\(category.name) · Ver todos")
+                    Text("\(filterLabel) · Ver todos")
                 }
                 .foregroundStyle(Palette.ink)
             } else {
@@ -348,8 +367,18 @@ struct VaultView: View {
     }
 
     private func filter(_ list: [Concept]) -> [Concept] {
-        guard let selectedCategoryID else { return list }
-        return list.filter { $0.category?.id == selectedCategoryID }
+        let byPeriod = period == .all ? list : list.filter { period.contains($0.createdAt) }
+        guard let selectedCategoryID else { return byPeriod }
+        return byPeriod.filter { $0.category?.id == selectedCategoryID }
+    }
+
+    /// Lo que está filtrado, para el encabezado: la categoría o, si solo hay período (que ya está en el título),
+    /// cuántos hallazgos entran.
+    private var filterLabel: String? {
+        if let name = selectedCategoryID.flatMap({ id in categories.first(where: { $0.id == id })?.name }) { return name }
+        guard period != .all else { return nil }
+        let count = filter(concepts).count
+        return count == 1 ? String(localized: "1 hallazgo") : String(localized: "\(count) hallazgos")
     }
 
     private func load() async {
@@ -447,4 +476,41 @@ struct VaultView: View {
         .environment(AppModel())
         .preferredColorScheme(.light)
         .tint(Palette.ink)
+}
+
+/// Cuándo se guardó un hallazgo, para filtrar Colección.
+enum VaultPeriod: String, CaseIterable, Identifiable {
+    case all, today, week, month, year
+
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .all: String(localized: "Todo")
+        case .today: String(localized: "Hoy")
+        case .week: String(localized: "Esta semana")
+        case .month: String(localized: "Este mes")
+        case .year: String(localized: "Este año")
+        }
+    }
+
+    var emptyTitle: String {
+        switch self {
+        case .all: String(localized: "Todavía no hay hallazgos")
+        case .today: String(localized: "Hoy no guardaste hallazgos")
+        case .week: String(localized: "Esta semana no guardaste hallazgos")
+        case .month: String(localized: "Este mes no guardaste hallazgos")
+        case .year: String(localized: "Este año no guardaste hallazgos")
+        }
+    }
+
+    func contains(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> Bool {
+        switch self {
+        case .all: true
+        case .today: calendar.isDate(date, inSameDayAs: now)
+        case .week: calendar.isDate(date, equalTo: now, toGranularity: .weekOfYear)
+        case .month: calendar.isDate(date, equalTo: now, toGranularity: .month)
+        case .year: calendar.isDate(date, equalTo: now, toGranularity: .year)
+        }
+    }
 }

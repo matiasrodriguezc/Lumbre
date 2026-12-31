@@ -638,6 +638,16 @@
     <string name="red_bridge_hint">Buscar el tema en la web o copiarlo</string>
     <string name="red_empty_category">Esta categoría no tiene hallazgos</string>
     <string name="red_empty_category_body">Elegí otra o mirá todos los hallazgos.</string>
+    <string name="red_period_label">Cuándo</string>
+    <string name="red_period_all">Todo</string>
+    <string name="red_period_week">Esta semana</string>
+    <string name="red_period_month">Este mes</string>
+    <string name="red_period_year">Este año</string>
+    <string name="red_period_empty_today">Hoy no guardaste hallazgos</string>
+    <string name="red_period_empty_week">Esta semana no guardaste hallazgos</string>
+    <string name="red_period_empty_month">Este mes no guardaste hallazgos</string>
+    <string name="red_period_empty_year">Este año no guardaste hallazgos</string>
+    <string name="red_period_empty_body">Elegí otro período o mirá todos los hallazgos.</string>
     <string name="red_no_results_semantic">Probá con otras palabras: la búsqueda entiende ideas, no solo coincidencias.</string>
     <string name="red_no_results_filtered">Probá con otras palabras o sacá el filtro de categoría.</string>
     <string name="red_searching">Buscando ideas parecidas…</string>

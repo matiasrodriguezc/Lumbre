@@ -457,6 +457,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case proAppIcon = "pro_app_icon"
     /// Para quien es Pro, el cuervo del splash se posa con el ala abierta (el logo Pro) en vez de plegarla.
     case proSplash = "pro_splash"
+    /// Colección se puede filtrar por cuándo se guardó cada hallazgo: hoy, esta semana, este mes o este año.
+    case vaultDateFilter = "vault_date_filter"
     /// Paso 95l: los botones de la marca en toda la app (esquinas casi rectas, versalitas espaciadas, filete en tinta en
     /// los secundarios) y las acciones del gancho vuelven a ser botones con esa estética.
     case brandButtons = "brand_buttons"

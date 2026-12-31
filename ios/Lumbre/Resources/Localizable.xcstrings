@@ -2166,6 +2166,17 @@
         }
       }
     },
+    "Cuándo" : {
+      "comment" : "[red.period.label]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When"
+          }
+        }
+      }
+    },
     "Código" : {
       "comment" : "[cuenta.code]",
       "localizations" : {
@@ -2915,6 +2926,17 @@
         }
       }
     },
+    "Elegí otro período o mirá todos los hallazgos." : {
+      "comment" : "[red.period.empty_body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick another period or see all discoveries."
+          }
+        }
+      }
+    },
     "Elegí una categoría" : {
       "comment" : "Pantallas más simples (paso 95h). [capturar.quiet.pick_category]",
       "localizations" : {
@@ -3208,6 +3230,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This category has no discoveries"
+          }
+        }
+      }
+    },
+    "Esta semana" : {
+      "comment" : "[red.period.week]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This week"
+          }
+        }
+      }
+    },
+    "Esta semana no guardaste hallazgos" : {
+      "comment" : "[red.period.empty_week]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't saved discoveries this week"
+          }
+        }
+      }
+    },
+    "Este año" : {
+      "comment" : "[red.period.year]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This year"
+          }
+        }
+      }
+    },
+    "Este año no guardaste hallazgos" : {
+      "comment" : "[red.period.empty_year]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't saved discoveries this year"
+          }
+        }
+      }
+    },
+    "Este mes" : {
+      "comment" : "[red.period.month]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month"
+          }
+        }
+      }
+    },
+    "Este mes no guardaste hallazgos" : {
+      "comment" : "[red.period.empty_month]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't saved discoveries this month"
           }
         }
       }
@@ -4042,6 +4130,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "We couldn't find a good pair today"
+          }
+        }
+      }
+    },
+    "Hoy no guardaste hallazgos" : {
+      "comment" : "[red.period.empty_today]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't saved discoveries today"
           }
         }
       }
@@ -8122,6 +8221,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No categories yet: they're created as you save discoveries."
+          }
+        }
+      }
+    },
+    "Todo" : {
+      "comment" : "[red.period.all]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All time"
           }
         }
       }

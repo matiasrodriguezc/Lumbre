@@ -527,6 +527,16 @@
     <string name="red_bridge_hint">Search the topic on the web or copy it</string>
     <string name="red_empty_category">This category has no discoveries</string>
     <string name="red_empty_category_body">Pick another one or see all discoveries.</string>
+    <string name="red_period_label">When</string>
+    <string name="red_period_all">All time</string>
+    <string name="red_period_week">This week</string>
+    <string name="red_period_month">This month</string>
+    <string name="red_period_year">This year</string>
+    <string name="red_period_empty_today">You haven\'t saved discoveries today</string>
+    <string name="red_period_empty_week">You haven\'t saved discoveries this week</string>
+    <string name="red_period_empty_month">You haven\'t saved discoveries this month</string>
+    <string name="red_period_empty_year">You haven\'t saved discoveries this year</string>
+    <string name="red_period_empty_body">Pick another period or see all discoveries.</string>
     <string name="red_no_results_semantic">Try other words: search understands ideas, not just matches.</string>
     <string name="red_no_results_filtered">Try other words or remove the category filter.</string>
     <string name="red_searching">Looking for similar ideas…</string>
