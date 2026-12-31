@@ -288,6 +288,7 @@ private struct MainTabsView: View {
     var body: some View {
         tabs
             .environment(\.dataVersion, appModel.dataVersion)
+            .overlay(alignment: .bottom) { AppToastView(toast: appModel.toast) }
             .sheet(item: Binding(get: { appModel.captureEntry.map(CaptureEntry.init) }, set: { appModel.captureEntry = $0?.id })) { _ in
                 CaptureSheet { appModel.dataChanged() }
             }
@@ -389,4 +390,39 @@ private struct CaptureEntry: Identifiable {
         .environment(AppModel())
         .preferredColorScheme(.light)
         .tint(Palette.ink)
+}
+
+/// El aviso corto de `AppModel.showToast`, arriba de la barra de pestañas: el cuervo pisa la ramita y el texto.
+private struct AppToastView: View {
+    let toast: AppToast?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.crowWorld) private var crowWorld
+
+    var body: some View {
+        ZStack {
+            if let toast {
+                Label {
+                    Text(toast.message)
+                } icon: {
+                    if crowWorld {
+                        CrowKeepsTwig().frame(width: 22, height: 22)
+                    } else {
+                        Image(systemName: "checkmark.circle.fill")
+                    }
+                }
+                .font(.callout.weight(.semibold))
+                .foregroundStyle(Palette.ink)
+                .padding(.horizontal, Space.s5)
+                .padding(.vertical, Space.s3)
+                .background(Palette.surfaceAlt, in: Capsule())
+                .overlay(Capsule().strokeBorder(Palette.border, lineWidth: 1))
+                .padding(.bottom, Space.s10 + Space.s10 + Space.s4)
+                .id(toast.id)
+                .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                .accessibilityAddTraits(.isStaticText)
+            }
+        }
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .snappy, value: toast)
+        .allowsHitTesting(false)
+    }
 }

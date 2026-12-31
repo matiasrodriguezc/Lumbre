@@ -356,11 +356,11 @@
     <string name="chispa_share">Compartir</string>
     <string name="chispa_why_not">¿Por qué no te sirve?</string>
     <string name="chispa_why_not_body">Con esto elegimos mejor los próximos ganchos.</string>
-    <string name="chispa_feedback_obvious">Es obvio</string>
-    <!-- Motivo de "No me sirve" (paso 97, flag too_far_reason): acerca la banda de distancia. -->
-    <string name="chispa_feedback_too_far">Está demasiado lejos</string>
-    <string name="chispa_feedback_irrelevant">No tiene que ver conmigo</string>
-    <string name="chispa_feedback_already_had">Ya lo había tenido</string>
+    <string name="chispa_feedback_obvious">Es demasiado obvio</string>
+    <!-- Motivo de "No me sirve" (paso 97, flag too_far_reason): los dos hallazgos están demasiado lejos; acerca la banda de distancia. Texto más claro desde el paso 95j. -->
+    <string name="chispa_feedback_too_far">No tienen nada que ver entre sí</string>
+    <string name="chispa_feedback_irrelevant">No es lo que busco</string>
+    <string name="chispa_feedback_already_had">Ya se me había ocurrido</string>
     <string name="chispa_feedback_thanks">Gracias. Con esto elegimos mejor los próximos.</string>
     <string name="chispa_report_title">Reportar este gancho</string>
     <string name="chispa_report_offensive">Es ofensivo</string>

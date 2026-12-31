@@ -31,10 +31,10 @@ extension SparkSide {
 extension SparkFeedback {
     var label: LocalizedStringKey {
         switch self {
-        case .obvious: "Es obvio"
-        case .tooFar: "Está demasiado lejos"
-        case .irrelevant: "No tiene que ver conmigo"
-        case .alreadyHad: "Ya lo había tenido"
+        case .obvious: "Es demasiado obvio"
+        case .tooFar: "No tienen nada que ver entre sí"
+        case .irrelevant: "No es lo que busco"
+        case .alreadyHad: "Ya se me había ocurrido"
         }
     }
 }

@@ -3056,13 +3056,13 @@
         }
       }
     },
-    "Es obvio" : {
+    "Es demasiado obvio" : {
       "comment" : "[chispa.feedback.obvious]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It's obvious"
+            "value" : "It's too obvious"
           }
         }
       }
@@ -3305,17 +3305,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This is no longer in your collection"
-          }
-        }
-      }
-    },
-    "Está demasiado lejos" : {
-      "comment" : "Motivo de \"No me sirve\" (paso 97, flag too_far_reason): acerca la banda de distancia. [chispa.feedback.too_far]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It's too far-fetched"
           }
         }
       }
@@ -5572,6 +5561,17 @@
         }
       }
     },
+    "No es lo que busco" : {
+      "comment" : "[chispa.feedback.irrelevant]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's not what I'm looking for"
+          }
+        }
+      }
+    },
     "No hay compras para restaurar" : {
       "comment" : "[paywall.nothing_to_restore]",
       "localizations" : {
@@ -5968,13 +5968,13 @@
         }
       }
     },
-    "No tiene que ver conmigo" : {
-      "comment" : "[chispa.feedback.irrelevant]",
+    "No tienen nada que ver entre sí" : {
+      "comment" : "Motivo de \"No me sirve\" (paso 97, flag too_far_reason): los dos hallazgos están demasiado lejos; acerca la banda de distancia. Texto más claro desde el paso 95j. [chispa.feedback.too_far]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It's not relevant to me"
+            "value" : "They have nothing to do with each other"
           }
         }
       }
@@ -9026,17 +9026,6 @@
         }
       }
     },
-    "Ya lo había tenido" : {
-      "comment" : "[chispa.feedback.already_had]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I already had it"
-          }
-        }
-      }
-    },
     "Ya pediste todos los ganchos de hoy. Mañana podés seguir." : {
       "comment" : "[neurona.all_sparks_used]",
       "localizations" : {
@@ -9055,6 +9044,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You've planned three ideas"
+          }
+        }
+      }
+    },
+    "Ya se me había ocurrido" : {
+      "comment" : "[chispa.feedback.already_had]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I'd already thought of it"
           }
         }
       }

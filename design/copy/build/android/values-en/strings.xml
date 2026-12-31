@@ -295,10 +295,10 @@
     <string name="chispa_share">Share</string>
     <string name="chispa_why_not">Why isn\'t it useful?</string>
     <string name="chispa_why_not_body">This helps us pick better hooks next time.</string>
-    <string name="chispa_feedback_obvious">It\'s obvious</string>
-    <string name="chispa_feedback_too_far">It\'s too far-fetched</string>
-    <string name="chispa_feedback_irrelevant">It\'s not relevant to me</string>
-    <string name="chispa_feedback_already_had">I already had it</string>
+    <string name="chispa_feedback_obvious">It\'s too obvious</string>
+    <string name="chispa_feedback_too_far">They have nothing to do with each other</string>
+    <string name="chispa_feedback_irrelevant">It\'s not what I\'m looking for</string>
+    <string name="chispa_feedback_already_had">I\'d already thought of it</string>
     <string name="chispa_feedback_thanks">Thanks. This helps us pick better ones.</string>
     <string name="chispa_report_title">Report this hook</string>
     <string name="chispa_report_offensive">It\'s offensive</string>

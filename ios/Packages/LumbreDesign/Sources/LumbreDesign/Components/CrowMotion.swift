@@ -676,11 +676,14 @@ public struct CrowPose: View {
     let headAngle: Double
     let eyeLit: Bool
     let open: Bool
+    let eyeOpen: Double
 
-    public init(headAngle: Double = 0, eyeLit: Bool = true, open: Bool = false) {
+    /// `eyeOpen`: 1 abierto; menos, el párpado baja (para el cuervo triste).
+    public init(headAngle: Double = 0, eyeLit: Bool = true, open: Bool = false, eyeOpen: Double = 1) {
         self.headAngle = headAngle
         self.eyeLit = eyeLit
         self.open = open
+        self.eyeOpen = eyeOpen
     }
 
     public var body: some View {
@@ -694,6 +697,8 @@ public struct CrowPose: View {
                     .fill(Palette.ink, style: FillStyle(eoFill: true))
                 NeuralDot(center: NeuralAnchors.crowEye, radius: NeuralAnchors.crowEyeRadius, canvas: canvas)
                     .fill(eyeLit ? Palette.spark : Palette.ink)
+                    .scaleEffect(x: 1, y: max(eyeOpen, 0.12),
+                                 anchor: UnitPoint(x: NeuralAnchors.crowEye.x / canvas.width, y: NeuralAnchors.crowEye.y / canvas.height))
             }
             .rotationEffect(.degrees(headAngle), anchor: neck)
         }
@@ -723,32 +728,35 @@ public struct CrowCarving: View {
     }
 
     public var body: some View {
-        let canvas = NeuralArt.forkStem.size
+        let canvas = CGSize(width: 240, height: 80)
         let time = t ?? .infinity
         let ignition = Self.ignition
         let enter = t == nil ? 1 : Self.ease(Self.lin(time, 0, 0.25))
         let approach = t == nil ? 1 : Self.ease(Self.lin(time, 0.15, 0.45))
         let pecks = [0.55, 0.71, 0.87]
-        // Cada picotazo talla un poco; el resto aparece mientras el cuervo se va, así no tapa el gancho.
-        let cut = t == nil ? 1 : pecks.reduce(0) { $0 + Self.ease(Self.lin(time, $1 + 0.06, 0.08)) * 0.12 }
-            + 0.64 * Self.ease(Self.lin(time, Self.takeoff + 0.05, 0.18))
+        // El primer picotazo corta la ramita larga; cada uno talla un poco más el ganchito y pela la punta.
+        let broken = t == nil ? 1 : Self.ease(Self.lin(time, 0.6, 0.35))
+        let crafted = t == nil ? 1 : pecks.reduce(0) { $0 + Self.ease(Self.lin(time, $1 + 0.05, 0.1)) / 3 }
         let lit = Self.lin(time, ignition, 0.07)
         let carve = time < ignition ? 0.1 : 1 + 0.14 * sin(min(time - ignition, 0.4) / 0.4 * .pi) * (1 - Self.lin(time, ignition, 0.4))
         ZStack {
-            ForkHook(approach: approach, enter: enter, carve: carve, knotOpacity: lit, cut: cut)
+            CraftedHook(approach: approach, enter: enter, broken: broken, crafted: crafted, carve: carve, knotOpacity: lit)
             if let t, t < Self.settled {
                 GeometryReader { proxy in
                     let frame = NeuralFrame(canvas: canvas, in: CGRect(origin: .zero, size: proxy.size))
-                    // Escala 0,55 del cuervo: la punta del pico queda justo arriba del nudo.
-                    let scale = 0.55
+                    // Parado sobre la vara, con la pata encima (así la sostiene mientras talla), mirando a la unión.
+                    let scale = 0.62
                     let size = CGSize(width: 120 * scale * frame.scale, height: 112 * scale * frame.scale)
                     let arrive = Self.ease(Self.lin(t, 0.05, 0.35))
                     let leave = Self.ease(Self.lin(t, Self.takeoff, 0.3))
                     let peck = pecks.map { Self.bump(Self.lin(t, $0, 0.16)) }.max() ?? 0
-                    let dx = 40 * (1 - arrive) + 130 * leave, dy = -30 * (1 - arrive) - 45 * leave
-                    CrowPose(headAngle: -28 * peck, eyeLit: t < Self.takeoff, open: arrive < 1 || leave > 0)
+                    let dx = 40 * (1 - arrive) + 110 * leave, dy = -30 * (1 - arrive) - 60 * leave
+                    let feet = frame.point(Self.feet.x + dx, Self.feet.y + dy)
+                    CrowPose(headAngle: -38 * peck, eyeLit: t < Self.takeoff, open: arrive < 1 || leave > 0)
+                        .scaleEffect(x: -1, y: 1)
                         .frame(width: size.width, height: size.height)
-                        .position(frame.point(181 + dx, 38.3 + dy))
+                        .rotationEffect(.degrees(30 * peck), anchor: UnitPoint(x: 0.58, y: 0.96))
+                        .position(x: feet.x - 0.08 * size.width, y: feet.y - 0.46 * size.height)
                         .opacity(min(arrive * 1.6, 1) * (1 - leave))
                 }
             }
@@ -756,6 +764,9 @@ public struct CrowCarving: View {
         .aspectRatio(canvas, contentMode: .fit)
         .accessibilityHidden(true)
     }
+
+    /// Dónde apoya las patas, sobre la vara, en el lienzo de 240 × 80.
+    static let feet = CGPoint(x: 172, y: 44)
 
     static func lin(_ t: Double, _ start: Double, _ length: Double) -> Double {
         min(max((t - start) / length, 0), 1)

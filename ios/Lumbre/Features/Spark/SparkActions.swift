@@ -407,7 +407,7 @@ private struct FeedbackSheet: View {
                     .frame(width: 34)
                     .rotationEffect(.degrees(62))
                     .offset(y: 4)
-                Crow(.tilt, asleep: true)
+                SadCrow()
                     .frame(height: 58)
             }
             .padding(.top, Space.s2)
@@ -446,5 +446,25 @@ private struct FeedbackSheet: View {
         .presentationDragIndicator(.visible)
         .presentationBackground(Palette.surface)
         .presentationCornerRadius(Radius.lg)
+    }
+}
+
+/// El cuervo triste de "No me sirve": al aparecer agacha la cabeza hacia la ramita que se le cayó y baja el párpado.
+/// Es un gesto nuestro, no una conducta del cuervo real. Sin rosa en el ojo. Con Reducir movimiento, ya agachado.
+private struct SadCrow: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var droop = 0.0
+
+    var body: some View {
+        CrowPose(headAngle: -24 * droop, eyeLit: false, eyeOpen: 1 - 0.6 * droop)
+            .offset(y: 2 * droop)
+            .task {
+                if reduceMotion {
+                    droop = 1
+                } else {
+                    try? await Task.sleep(for: .milliseconds(250))
+                    withAnimation(.easeInOut(duration: 0.7)) { droop = 1 }
+                }
+            }
     }
 }

@@ -248,6 +248,16 @@ public struct ForkHook: View {
     }
 
     public var body: some View {
+        if crowCraft {
+            // Paso 95j: la forma real del gancho del cuervo.
+            let done = min(max(cut ?? knotOpacity, 0), 1)
+            CraftedHook(approach: approach, enter: enter, broken: done, crafted: done, carve: carve, knotOpacity: knotOpacity)
+        } else {
+            fork
+        }
+    }
+
+    @ViewBuilder private var fork: some View {
         let stem = NeuralArt.forkStem, twig = NeuralArt.forkTwig, hook = NeuralArt.forkHook
         let canvas = stem.size
         let away = 1 - min(max(approach, 0), 1)
@@ -294,6 +304,118 @@ public struct ForkHook: View {
                 .overlay(shape.stroke(Palette.ink, style: StrokeStyle(lineWidth: max(1.4, 2.2 * scale), lineJoin: .round)))
         } else {
             shape.fill(Palette.ink)
+        }
+    }
+}
+
+/// El gancho como lo hace el cuervo (paso 95j). En una horquilla, una ramita es la vara y la otra se corta cerca de
+/// la unión: de ese muñón se talla un ganchito corto que mira hacia la vara, y la punta queda pelada (Hunt y Gray
+/// 2004; Klump et al. 2015, fig. 1h: "el gancho tallado, la corteza pelada en la punta y la vara apenas curva").
+/// La vara es un hallazgo (rama oscura, con corteza) y el ganchito, el otro (madera clara). Lienzo de 240 × 80.
+/// `approach` junta las dos ramitas en la horquilla; `broken` corta la ramita larga y la deja caer; `crafted` talla el
+/// ganchito y pela la punta; `knotOpacity` y `carve` prenden el rosa de la unión, sobre negro.
+public struct CraftedHook: View {
+    let approach: Double
+    let enter: Double
+    let broken: Double
+    let crafted: Double
+    let carve: Double
+    let knotOpacity: Double
+
+    /// La unión de la horquilla, donde nace el gancho.
+    public static let joint = CGPoint(x: 200, y: 40)
+    /// Hacia dónde sale la otra ramita desde la unión (y el ganchito, más corto).
+    static let branchDirection = CGVector(dx: -110, dy: -54)
+
+    public init(approach: Double, enter: Double = 1, broken: Double = 1, crafted: Double = 1, carve: Double = 1,
+                knotOpacity: Double = 1) {
+        self.approach = approach
+        self.enter = enter
+        self.broken = broken
+        self.crafted = crafted
+        self.carve = carve
+        self.knotOpacity = knotOpacity
+    }
+
+    public var body: some View {
+        let canvas = CGSize(width: 240, height: 80)
+        let away = 1 - min(max(approach, 0), 1)
+        let broken = min(max(self.broken, 0), 1)
+        let crafted = min(max(self.crafted, 0), 1)
+        GeometryReader { proxy in
+            let frame = NeuralFrame(canvas: canvas, in: CGRect(origin: .zero, size: proxy.size))
+            let s = frame.scale
+            let joint = Self.joint, dir = Self.branchDirection
+            // Antes de juntarse, cada ramita queda en su lado, entera a la vista: la vara abajo a la izquierda y la
+            // otra arriba, más acostada; al acercarse, la otra gira hasta formar la horquilla.
+            let shaftShift = CGSize(width: -12 * away * s, height: 8 * away * s)
+            let branchShift = CGSize(width: 20 * away * s, height: -6 * away * s)
+            let jointUnit = UnitPoint(x: frame.point(joint.x, joint.y).x / max(proxy.size.width, 1),
+                                      y: frame.point(joint.x, joint.y).y / max(proxy.size.height, 1))
+            let stub = CGPoint(x: joint.x + dir.dx * 0.22, y: joint.y + dir.dy * 0.22)
+            let shaft = Path { path in
+                path.move(to: frame.point(14, 63))
+                path.addQuadCurve(to: frame.point(joint.x, joint.y), control: frame.point(104, 56))
+            }
+            let hook = Path { path in
+                path.move(to: frame.point(joint.x, joint.y))
+                path.addLine(to: frame.point(stub.x, stub.y))
+                // Con el tallado, la punta se dobla hacia la vara: el gancho.
+                path.addQuadCurve(to: frame.point(stub.x - 3 - 2 * crafted, stub.y + 1 + 4 * crafted),
+                                  control: frame.point(stub.x - 4, stub.y - 1.5))
+            }
+            let rest = Path { path in
+                path.move(to: frame.point(stub.x, stub.y))
+                path.addLine(to: frame.point(joint.x + dir.dx * 1.4, joint.y + dir.dy * 1.4))
+            }
+            ZStack {
+                // La vara: rama con corteza y dos muñones; con el tallado, la punta queda pelada.
+                ZStack {
+                    shaft.stroke(Palette.ink, style: StrokeStyle(lineWidth: 7.5 * s, lineCap: .round))
+                    Path { path in
+                        for (base, tip) in [((60.0, 58.5), (67.0, 50.0)), ((120.0, 51.0), (126.0, 42.5))] {
+                            path.move(to: frame.point(base.0, base.1))
+                            path.addLine(to: frame.point(tip.0, tip.1))
+                        }
+                    }
+                    .stroke(Palette.ink, style: StrokeStyle(lineWidth: 3.2 * s, lineCap: .round))
+                    shaft.trimmedPath(from: 1 - 0.16 * crafted, to: 1)
+                        .stroke(Palette.bone, style: StrokeStyle(lineWidth: 4.2 * s, lineCap: .round))
+                        .opacity(crafted > 0.02 ? 1 : 0)
+                }
+                .offset(shaftShift)
+                // La otra ramita, de madera clara: el muñón queda y el resto se corta y cae.
+                ZStack {
+                    pale(hook, scale: s)
+                    pale(rest, scale: s)
+                        .rotationEffect(.degrees(-35 * broken), anchor: UnitPoint(x: frame.point(stub.x, stub.y).x / max(proxy.size.width, 1),
+                                                                                    y: frame.point(stub.x, stub.y).y / max(proxy.size.height, 1)))
+                        .offset(y: 40 * broken * broken * s)
+                        .opacity(1 - broken)
+                }
+                .rotationEffect(.degrees(-20 * away), anchor: jointUnit)
+                .offset(branchShift)
+                ZStack {
+                    Circle().fill(Palette.ink).frame(width: 11 * s, height: 11 * s)
+                    Circle().fill(Palette.spark).frame(width: 5.6 * s, height: 5.6 * s).scaleEffect(carve)
+                        .opacity(knotOpacity)
+                }
+                .position(frame.point(joint.x, joint.y))
+                // La unión existe recién cuando las dos ramitas se tocan.
+                .opacity(max(0, 1 - away * 5))
+            }
+            .clipped()
+            .opacity(enter)
+        }
+        .aspectRatio(canvas, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+
+    /// Madera clara con el borde en tinta.
+    private func pale(_ path: Path, scale: CGFloat) -> some View {
+        ZStack {
+            path.stroke(Palette.ink, style: StrokeStyle(lineWidth: 6.4 * scale, lineCap: .round, lineJoin: .round))
+            path.stroke(Palette.bone, style: StrokeStyle(lineWidth: 3.4 * scale, lineCap: .round, lineJoin: .round))
         }
     }
 }

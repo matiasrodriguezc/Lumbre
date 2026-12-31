@@ -435,6 +435,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Paso 95i: el cuervo talla el gancho en el reveal, el gancho tiene dos maderas, "¿Por qué no te sirve?" va con el
     /// cuervo y las listas de Hoy usan plumas.
     case crowCraft = "crow_craft"
+    /// Paso 95j: los avisos ("Hallazgo guardado") salen después de que se cierra la hoja, no adentro.
+    case toastAfterClose = "toast_after_close"
 
     public var defaultValue: Bool { true }
 

@@ -478,6 +478,12 @@ struct CaptureSheet: View {
 
     /// Muestra el aviso y cierra.
     private func finish(_ message: String, delay: Duration = .milliseconds(1000)) {
+        if FeatureFlag.toastAfterClose.isEnabled {
+            // Paso 95j: primero se cierra la hoja y después, sobre la pantalla de abajo, sale el aviso.
+            close()
+            appModel.showToast(message, for: delay + .milliseconds(800))
+            return
+        }
         withAnimation(reduceMotion ? nil : .snappy) { confirmation = message }
         AccessibilityNotification.Announcement(message).post()
         Task {

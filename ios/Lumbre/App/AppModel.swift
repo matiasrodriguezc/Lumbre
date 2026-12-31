@@ -130,6 +130,21 @@ final class AppModel {
         captureEntry = entry
     }
 
+    /// Un aviso corto ("Hallazgo guardado") sobre la pantalla de abajo. Con el flag `toast_after_close`, las hojas
+    /// se cierran primero y el aviso sale recién cuando terminó de bajar la hoja (paso 95j), así se entiende.
+    private(set) var toast: AppToast?
+
+    func showToast(_ message: String, after delay: Duration = .milliseconds(400), for duration: Duration = .milliseconds(1800)) {
+        let toast = AppToast(message: message)
+        Task { @MainActor in
+            try? await Task.sleep(for: delay)
+            self.toast = toast
+            AccessibilityNotification.Announcement(message).post()
+            try? await Task.sleep(for: duration)
+            if self.toast?.id == toast.id { self.toast = nil }
+        }
+    }
+
     func open(_ route: AppRoute) {
         switch route {
         case .today, .spark, .planner:
@@ -162,4 +177,9 @@ final class AppModel {
         dataVersion += 1
         sessionVersion += 1
     }
+}
+
+struct AppToast: Identifiable, Equatable {
+    let id = UUID()
+    let message: String
 }
