@@ -364,17 +364,6 @@
         }
       }
     },
-    "Pronto en Lumbre" : {
-      "comment" : "Con el feature flag apagado. [widget.unavailable]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coming soon to Lumbre"
-          }
-        }
-      }
-    },
     "Próximo gancho" : {
       "comment" : "Inline de pantalla bloqueada, seguido de la hora. [widget.next_lock_title]",
       "localizations" : {

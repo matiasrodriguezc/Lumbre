@@ -88,17 +88,6 @@
         }
       }
     },
-    "%@ × %@" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ × %2$@"
-          }
-        }
-      },
-      "shouldTranslate" : false
-    },
     "%lld archivos vacíos o muy grandes no se importan." : {
       "comment" : "[importar.preview.skipped]",
       "localizations" : {
@@ -156,23 +145,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld de %2$lld"
-          }
-        }
-      }
-    },
-    "%lld de %lld hallazgos para el próximo gancho extra" : {
-      "comment" : "[hoy.meter.earn_a11y]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld of %lld discoveries toward your next extra hook"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld de %2$lld hallazgos para el próximo gancho extra"
           }
         }
       }
@@ -286,17 +258,6 @@
           }
         }
       }
-    },
-    "%lld/%lld" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld/%2$lld"
-          }
-        }
-      },
-      "shouldTranslate" : false
     },
     "+ Contá qué querés resolver" : {
       "comment" : "[circuitos.add_problem]",
@@ -1002,17 +963,6 @@
         }
       }
     },
-    "Bajá cada idea a un plan: un backlog para arrancar, un abogado del diablo y el stack que usarías." : {
-      "comment" : "[planificador.pro.body]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn each idea into a plan: a backlog to get started, a devil's advocate and the stack you'd use."
-          }
-        }
-      }
-    },
     "Borra tu cuenta y todo lo que guardaste. No se puede deshacer." : {
       "comment" : "[perfil.delete_body]",
       "localizations" : {
@@ -1053,17 +1003,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drafts"
-          }
-        }
-      }
-    },
-    "Borradores para confirmar" : {
-      "comment" : "[red.drafts.title]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drafts to confirm"
           }
         }
       }
@@ -1196,17 +1135,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Find someone who solved something similar in another field and borrow just one thing."
-          }
-        }
-      }
-    },
-    "Cada 3 hallazgos que guardás hoy ganás un gancho extra, hasta 2 por día." : {
-      "comment" : "[hoy.extra.how_free]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every 3 discoveries you save today earn you an extra hook, up to 2 a day."
           }
         }
       }
@@ -1618,24 +1546,13 @@
         }
       }
     },
-    "Con Pro, hasta 10 por día" : {
-      "comment" : "[hoy.extra.pro_upsell]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "With Pro, up to 10 a day"
-          }
-        }
-      }
-    },
     "Con el plan gratis te queda 1 nota para importar. Sacá las otras o elegí la primera." : {
-      "comment" : "[importar.limite.uno]",
+      "comment" : "[importar.preview.free_limit_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The free plan lets you import 1 more note. Remove the others or pick the first one."
+            "value" : "On the free plan you have 1 note left to import. Leave the others out or pick the first one."
           }
         }
       }
@@ -1806,12 +1723,12 @@
       }
     },
     "Conocer Lumbre Pro" : {
-      "comment" : "[perfil.suscripcion.cta]",
+      "comment" : "[perfil.pro_discover]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Explore Lumbre Pro"
+            "value" : "Discover Lumbre Pro"
           }
         }
       }
@@ -1894,7 +1811,7 @@
       }
     },
     "Contá tu rol con tus palabras" : {
-      "comment" : "[profile.role.option_detail]",
+      "comment" : "[perfiles.role_custom.desc]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1981,17 +1898,6 @@
         }
       }
     },
-    "Crear otro proyecto" : {
-      "comment" : "[chispa.save.another]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create another project"
-          }
-        }
-      }
-    },
     "Crear otro proyecto con Pro" : {
       "comment" : "[chispa.save.create_pro]",
       "localizations" : {
@@ -2032,17 +1938,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create your account"
-          }
-        }
-      }
-    },
-    "Creá tu cuenta para ganar ganchos extra guardando hallazgos." : {
-      "comment" : "[hoy.extra.guest]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create your account to earn extra hooks by saving discoveries."
           }
         }
       }
@@ -2333,17 +2228,6 @@
         }
       }
     },
-    "Dos hallazgos tuyos de mundos distintos están por conectarse." : {
-      "comment" : "[reveal.about_to_connect]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Two of your discoveries from different worlds are about to connect."
-          }
-        }
-      }
-    },
     "Dos o tres frases con las que decidís si una idea vale la pena. El planificador las usa para preguntarte, nunca para decidir por vos." : {
       "comment" : "Principios propios (paso 101), flag own_principles. [perfil.principles.intro]",
       "localizations" : {
@@ -2521,12 +2405,12 @@
       }
     },
     "Ej.: Soy diseñadora de producto en una fintech y me interesan los servicios para gente que nunca tuvo una cuenta bancaria." : {
-      "comment" : "[profile.role.editor_placeholder]",
+      "comment" : "[perfiles.role_placeholder]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E.g.: I’m a product designer at a fintech and I care about services for people who never had a bank account."
+            "value" : "E.g.: I'm a product designer at a fintech and I care about services for people who never had a bank account."
           }
         }
       }
@@ -2630,17 +2514,6 @@
         }
       }
     },
-    "El cuervo de Nueva Caledonia prueba una ramita antes de hacerla herramienta. Acá tenés %lld mensajes para llevar este gancho a un plan, una sola vez." : {
-      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.notice_body]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A New Caledonian crow tests a twig before it turns it into a tool. Here you get %lld messages to take this hook to a plan, just once."
-          }
-        }
-      }
-    },
     "El cuervo no talla el gancho de cualquier lado: lo saca del nudo donde se juntan dos ramitas. Lumbre hace lo mismo. Cada mañana junta dos hallazgos de mundos distintos y te muestra la idea que sale del cruce: tu gancho del día." : {
       "comment" : "Hunt y Gray 2004. [onboarding.story.fork_body]",
       "localizations" : {
@@ -2692,17 +2565,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dictation isn't available"
-          }
-        }
-      }
-    },
-    "El gancho del día te espera a esta hora. El perfil creativo es la lente con la que se eligen las ideas." : {
-      "comment" : "[perfil.your_spark_body]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your daily hook waits for you at this time. Your creative profile is the lens used to pick the ideas."
           }
         }
       }
@@ -2807,7 +2669,7 @@
       }
     },
     "Elegir la primera" : {
-      "comment" : "[importar.limite.elegir_una]",
+      "comment" : "[importar.preview.pick_first_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3389,17 +3251,6 @@
         }
       }
     },
-    "Filtrar por categoría" : {
-      "comment" : "[red.filter_category]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filter by category"
-          }
-        }
-      }
-    },
     "Formato" : {
       "comment" : "Etiqueta del selector historias / publicaciones (la lee VoiceOver). [chispa.share.format]",
       "localizations" : {
@@ -3462,17 +3313,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Today's hook"
-          }
-        }
-      }
-    },
-    "Gancho de hoy hecho" : {
-      "comment" : "Contador cuando el gancho de hoy ya se hizo (widget y Hoy). Hoy solo está en el preview del componente. [hoy.meter.lit]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today's hook is made"
           }
         }
       }
@@ -4025,17 +3865,6 @@
         }
       }
     },
-    "Hallazgos" : {
-      "comment" : "[red.neurons]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discoveries"
-          }
-        }
-      }
-    },
     "Hasta %lld caracteres." : {
       "comment" : "Principios propios (paso 101), flag own_principles. [perfil.principles.limit]",
       "localizations" : {
@@ -4158,34 +3987,34 @@
       }
     },
     "Hoy te queda 1 captura: entra 1 nota y la otra sigue mañana." : {
-      "comment" : "[importar.capturas.uno_uno]",
+      "comment" : "[importar.preview.today_split_one_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have 1 capture left today: 1 note comes in and the other one follows tomorrow."
+            "value" : "You have 1 capture left today: 1 note goes in now and the other one tomorrow."
           }
         }
       }
     },
     "Hoy te queda 1 captura: entra 1 nota y las otras %lld siguen mañana." : {
-      "comment" : "[importar.capturas.uno_varias]",
+      "comment" : "[importar.preview.today_split_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have 1 capture left today: 1 note comes in and the other %lld follow tomorrow."
+            "value" : "You have 1 capture left today: 1 note goes in now and the other %lld tomorrow."
           }
         }
       }
     },
     "Hoy te quedan %lld capturas: entran %lld notas y la otra sigue mañana." : {
-      "comment" : "[importar.capturas.varias_uno]",
+      "comment" : "[importar.preview.today_split_last_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have %lld captures left today: %lld notes come in and the other one follows tomorrow."
+            "value" : "You have %1$lld captures left today: %2$lld notes go in now and the other one tomorrow."
           }
         }
       }
@@ -4499,17 +4328,6 @@
         }
       }
     },
-    "La prueba queda con el primer gancho que planifiques." : {
-      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.notice_note]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The trial stays with the first hook you plan."
-          }
-        }
-      }
-    },
     "La revista del barrio" : {
       "comment" : "Ejemplo en el campo vacío. [circuitos.name_placeholder]",
       "localizations" : {
@@ -4572,17 +4390,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The %lld remaining notes stay on your phone and join your collection tomorrow."
-          }
-        }
-      }
-    },
-    "Las cuentas llegan pronto" : {
-      "comment" : "Aviso provisorio mientras no hay login real. [cuenta.soon.title]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Accounts are coming soon"
           }
         }
       }
@@ -5022,17 +4829,6 @@
         }
       }
     },
-    "Marcaste que este no te sirve. Con eso elegimos mejor el de mañana." : {
-      "comment" : "[hoy.used.discarded]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You marked this one as not useful. That helps us pick tomorrow's better."
-          }
-        }
-      }
-    },
     "Marcaste que no te sirve" : {
       "comment" : "[hoy.status.discarded]",
       "localizations" : {
@@ -5088,17 +4884,6 @@
         }
       }
     },
-    "Mientras tanto, usás Lumbre como invitado. Todo lo que guardes queda en esta sesión y pasa a tu cuenta cuando la crees." : {
-      "comment" : "[cuenta.soon.guest]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meanwhile, you're using Lumbre as a guest. Everything you save stays in this session and moves to your account when you create it."
-          }
-        }
-      }
-    },
     "Modelo de negocio" : {
       "comment" : "[planificador.lens.business_model]",
       "localizations" : {
@@ -5150,17 +4935,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move hook"
-          }
-        }
-      }
-    },
-    "Muy pronto vas a poder entrar con Apple, Google o tu email y tener tus ideas en todos tus dispositivos." : {
-      "comment" : "[cuenta.soon.body]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Soon you'll be able to sign in with Apple, Google or your email and have your ideas on all your devices."
           }
         }
       }
@@ -5661,7 +5435,7 @@
       }
     },
     "No te quedan este mes" : {
-      "comment" : "[planificador.cupo.cero]",
+      "comment" : "[planificador.quota.quick_none]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5672,7 +5446,7 @@
       }
     },
     "No te quedan profundos" : {
-      "comment" : "[planificador.cupo.profundo_cero]",
+      "comment" : "[planificador.quota.deep_none]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6205,17 +5979,6 @@
         }
       }
     },
-    "Pedir otro gancho" : {
-      "comment" : "[hoy.extra.request]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get another hook"
-          }
-        }
-      }
-    },
     "Pedir un gancho" : {
       "comment" : "[circuitos.stuck_ask]",
       "localizations" : {
@@ -6261,7 +6024,7 @@
       }
     },
     "Personalizado" : {
-      "comment" : "[profile.role.option]",
+      "comment" : "[perfiles.role_custom]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6480,28 +6243,6 @@
         }
       }
     },
-    "Preguntá lo que quieras sobre esta idea o elegí un atajo: un backlog para arrancar, un abogado del diablo o el stack que usarías." : {
-      "comment" : "[planificador.intro]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask anything about this idea or pick a shortcut: a backlog to get started, a devil's advocate or the stack you'd use."
-          }
-        }
-      }
-    },
-    "Preguntá lo que quieras sobre esta idea o elegí un atajo: un backlog para arrancar, un abogado del diablo, el stack que usarías o una lente para verla como modelo de negocio, trama o post." : {
-      "comment" : "Con el flag planner_lenses. [planificador.intro_lenses]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask anything about this idea or pick a shortcut: a backlog to get started, a devil's advocate, the stack you'd use or a lens to see it as a business model, a plot or a post."
-          }
-        }
-      }
-    },
     "Preguntá…" : {
       "comment" : "Versión corta del campo con texto de accesibilidad, para que entre en una línea. [planificador.input_short]",
       "localizations" : {
@@ -6700,17 +6441,6 @@
         }
       }
     },
-    "Pronto en Lumbre" : {
-      "comment" : "Con el feature flag apagado. [widget.unavailable]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coming soon to Lumbre"
-          }
-        }
-      }
-    },
     "Proyecto creado" : {
       "comment" : "[circuitos.created]",
       "localizations" : {
@@ -6718,17 +6448,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Project created"
-          }
-        }
-      }
-    },
-    "Proyecto: %@" : {
-      "comment" : "[planificador.circuit]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Project: %@"
           }
         }
       }
@@ -6844,7 +6563,7 @@
       }
     },
     "Quitar mi rol" : {
-      "comment" : "[profile.role.remove]",
+      "comment" : "[perfiles.role_remove]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7235,7 +6954,7 @@
       }
     },
     "Semáforos × code review" : {
-      "comment" : "[onboarding.welcome.example_spark]",
+      "comment" : "La bienvenida sin plumas (flag welcome_feathers apagado): la idea de ejemplo debajo del cuervo que talla el gancho. [onboarding.welcome.example_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7301,12 +7020,12 @@
       }
     },
     "Si un PR se aprueba rápido, los siguientes del mismo autor entran en una “onda verde”." : {
-      "comment" : "[onboarding.welcome.example_idea]",
+      "comment" : "[onboarding.welcome.example_body]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When a PR gets approved fast, the same author’s next ones ride a “green wave”."
+            "value" : "If a PR gets approved fast, the same author's next ones ride a “green wave”."
           }
         }
       }
@@ -7510,7 +7229,7 @@
       }
     },
     "Suscribirme" : {
-      "comment" : "[paywall.cta.loading]",
+      "comment" : "Mientras carga la tienda, antes de saber el precio y si hay prueba gratis. [paywall.subscribe]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7670,34 +7389,34 @@
       }
     },
     "Te pasaste por 1 carácter. Dejá solo la idea (hasta 600)." : {
-      "comment" : "[captura.tesis.excedida_uno]",
+      "comment" : "[capturar.over_limit_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You went over by 1 character. Keep just the idea (up to 600)."
+            "value" : "You're 1 character over. Keep just the idea (up to 600)."
           }
         }
       }
     },
     "Te queda 1 conceptualización este mes: %lld notas largas entran con su primera línea." : {
-      "comment" : "[importar.largas.uno_varias]",
+      "comment" : "[importar.preview.distill_one_short]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 conceptualization left this month: %lld long notes come in with their first line."
+            "value" : "You have 1 conceptualization left this month: %lld long notes go in with their first line."
           }
         }
       }
     },
     "Te queda 1 conceptualización este mes: 1 nota larga entra con su primera línea." : {
-      "comment" : "[importar.largas.uno_uno]",
+      "comment" : "[importar.preview.distill_one_short_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 conceptualization left this month: 1 long note comes in with its first line."
+            "value" : "You have 1 conceptualization left this month: 1 long note goes in with its first line."
           }
         }
       }
@@ -7714,7 +7433,7 @@
       }
     },
     "Te queda 1 este mes" : {
-      "comment" : "[planificador.cupo.uno]",
+      "comment" : "[planificador.quota.quick_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7724,19 +7443,8 @@
         }
       }
     },
-    "Te queda 1 gancho extra hoy." : {
-      "comment" : "[hoy.extra.one_left]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You have 1 extra hook left today."
-          }
-        }
-      }
-    },
     "Te queda 1 profundo" : {
-      "comment" : "[planificador.cupo.profundo_uno]",
+      "comment" : "[planificador.quota.deep_one]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7826,17 +7534,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld left this month"
-          }
-        }
-      }
-    },
-    "Te quedan %lld ganchos extra hoy." : {
-      "comment" : "[hoy.extra.many_left]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You have %lld extra hooks left today."
           }
         }
       }
@@ -8215,17 +7912,6 @@
         }
       }
     },
-    "Todos" : {
-      "comment" : "Chip de filtro: todas las categorías. [red.all]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All"
-          }
-        }
-      }
-    },
     "Todos los días, a esta hora, te llega el aviso de tu gancho." : {
       "comment" : "[onboarding.hour.subtitle]",
       "localizations" : {
@@ -8369,17 +8055,6 @@
         }
       }
     },
-    "Tu gancho extra está listo" : {
-      "comment" : "También el aviso push si una extra se genera en segundo plano. [reveal.ready_extra]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your extra hook is ready"
-          }
-        }
-      }
-    },
     "Tu gancho para %@" : {
       "comment" : "Encabezado del reveal con un proyecto en la mira. [reveal.panel_project]",
       "localizations" : {
@@ -8436,7 +8111,7 @@
       }
     },
     "Tu rol" : {
-      "comment" : "[profile.role.a11y]",
+      "comment" : "[perfiles.role_title]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8655,17 +8330,6 @@
         }
       }
     },
-    "Una prueba, un gancho" : {
-      "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.notice_title]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One trial, one hook"
-          }
-        }
-      }
-    },
     "Uno o varios archivos .md desde Archivos." : {
       "comment" : "[importar.source.markdown_detail]",
       "localizations" : {
@@ -8706,17 +8370,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You've used this month's trials. Write what idea it leaves you with and we'll save it anyway."
-          }
-        }
-      }
-    },
-    "Usaste los ganchos de hoy" : {
-      "comment" : "[hoy.meter.used]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You've used today's hooks"
           }
         }
       }
@@ -8875,17 +8528,6 @@
         }
       }
     },
-    "Ya ganaste y usaste tus 2 ganchos extra de hoy. Mañana podés ganar más." : {
-      "comment" : "[hoy.extra.used_free]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You've earned and used your 2 extra hooks today. You can earn more tomorrow."
-          }
-        }
-      }
-    },
     "Ya importada" : {
       "comment" : "[importar.preview.already_badge]",
       "localizations" : {
@@ -8898,7 +8540,7 @@
       }
     },
     "Ya importaste todas las notas del plan gratis." : {
-      "comment" : "[importar.limite.cero]",
+      "comment" : "[importar.preview.free_none]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8992,17 +8634,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You've used today's hook"
-          }
-        }
-      }
-    },
-    "Ya usaste los ganchos extra de hoy. Mañana tenés más." : {
-      "comment" : "[hoy.extra.used_pro]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You've used today's extra hooks. More tomorrow."
           }
         }
       }
@@ -9331,12 +8962,6 @@
           }
         }
       }
-    },
-    "×" : {
-      "shouldTranslate" : false
-    },
-    "→" : {
-      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

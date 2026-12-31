@@ -23,17 +23,6 @@
         }
       }
     },
-    "Compartir con Lumbre todavía no está disponible." : {
-      "comment" : "Con el feature flag apagado. [compartir.unavailable]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sharing to Lumbre isn't available yet."
-          }
-        }
-      }
-    },
     "Dejala en %lld caracteres o menos" : {
       "comment" : "[compartir.limit]",
       "localizations" : {
