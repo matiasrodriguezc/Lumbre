@@ -27,6 +27,7 @@ struct SparkActions: View {
     @Environment(\.crowWorld) private var crowWorld
     @Environment(\.quietScreens) private var quietScreens
     @Environment(\.crowCraft) private var crowCraft
+    @Environment(\.brandButtons) private var brandButtons
     @State private var isChoosingProject = false
     @State private var isAskingFeedback = false
     @State private var isAskingReport = false
@@ -44,7 +45,9 @@ struct SparkActions: View {
     var body: some View {
         VStack(spacing: Space.s2) {
             if showsButtons {
-                if crowWorld && quietScreens && FeatureFlag.editorialActions.isEnabled {
+                // Paso 95l: con los botones de la marca, las acciones vuelven a ser botones (se entienden mejor que el
+                // titular editorial del 95k), con la misma estética que el resto de la app.
+                if crowWorld && quietScreens && FeatureFlag.editorialActions.isEnabled && !brandButtons {
                     editorialButtons
                 } else {
                     buttons
@@ -122,7 +125,7 @@ struct SparkActions: View {
                     Button {
                         isSharing = true
                     } label: {
-                        Label("Compartir", systemImage: "square.and.arrow.up")
+                        Label { Text("Compartir") } icon: { BrandIcon(.pass, system: "square.and.arrow.up") }
                     }
                     .buttonStyle(.lumbre(.secondary, fullWidth: true))
                     .labelStyle(ActionLabelStyle())
@@ -154,9 +157,12 @@ struct SparkActions: View {
             if FeatureFlag.projects.isEnabled {
                 Text("·").foregroundStyle(Palette.inkMuted).accessibilityHidden(true)
                 Button("Cambiar") { isChoosingProject = true }
-                    .font(.subheadline.weight(.semibold))
+                    .font(brandButtons ? .caption.weight(.semibold) : .subheadline.weight(.semibold))
+                    // Con los botones de la marca, en versalitas como los pies editoriales, sin el subrayado del sistema.
+                    .textCase(brandButtons ? .uppercase : nil)
+                    .tracking(brandButtons ? 1.1 : 0)
                     .foregroundStyle(Palette.ink)
-                    .underline()
+                    .underline(!brandButtons)
                     .accessibilityLabel("Mover a otro proyecto")
             }
             Spacer(minLength: 0)
@@ -270,11 +276,24 @@ struct SparkActions: View {
         Menu {
             moreItems
         } label: {
-            Image(systemName: "ellipsis")
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Palette.ink)
-                .frame(width: 48, height: 48)
-                .contentShape(Rectangle())
+            if brandButtons {
+                // La ramita con brotes en un botón cuadrado con filete, del mismo alto que los otros.
+                BrandIcon(.sprig, system: "ellipsis")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Palette.ink)
+                    .frame(width: 48, height: 48)
+                    .background {
+                        RoundedRectangle(cornerRadius: LumbreButtonStyle.brandRadius, style: .continuous)
+                            .strokeBorder(Palette.ink, lineWidth: 1)
+                    }
+                    .contentShape(Rectangle())
+            } else {
+                Image(systemName: "ellipsis")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Palette.ink)
+                    .frame(width: 48, height: 48)
+                    .contentShape(Rectangle())
+            }
         }
         .accessibilityLabel("Más acciones")
     }

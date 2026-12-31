@@ -58,6 +58,9 @@ struct CategoryPicker<Focus: Hashable>: View {
 
 /// Campo de texto con el estilo de los inputs del sistema de diseño (`surface-alt` y borde `border-strong`).
 struct LumbreTextField: View {
+    @Environment(\.brandButtons) private var brandButtons
+    /// Con los botones de la marca (paso 95l), el campo tiene las mismas esquinas casi rectas que los botones.
+    private var radius: CGFloat { brandButtons ? LumbreButtonStyle.brandRadius : Radius.sm }
     let prompt: LocalizedStringKey
     @Binding var text: String
     var axis: Axis = .horizontal
@@ -75,8 +78,8 @@ struct LumbreTextField: View {
             .lineLimit(lines)
             .padding(Space.s3)
             .frame(minHeight: 44)
-            .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(Palette.borderStrong, lineWidth: 1))
+            .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Palette.borderStrong, lineWidth: 1))
     }
 }
 

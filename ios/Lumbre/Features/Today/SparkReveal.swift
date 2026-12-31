@@ -350,7 +350,7 @@ private struct SparkRevealModal: View {
                     .foregroundStyle(Palette.inkMuted)
                 Spacer()
                 Button(action: onClose) {
-                    Image(systemName: "xmark")
+                    BrandIcon(.cross, system: "xmark", scale: 0.7)
                         .font(.footnote.weight(.bold))
                         .foregroundStyle(Palette.ink)
                         .frame(width: 32, height: 32)
@@ -583,7 +583,7 @@ private struct SynapseRevealModal: View {
                     .foregroundStyle(Palette.inkMuted)
                 Spacer()
                 Button { close(then: onClose) } label: {
-                    Image(systemName: "xmark")
+                    BrandIcon(.cross, system: "xmark", scale: 0.7)
                         .font(.footnote.weight(.bold))
                         // El círculo es fijo: con texto de accesibilidad la cruz no puede crecer más que él.
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
@@ -682,15 +682,16 @@ private struct SynapseRevealModal: View {
 
     private func roundButtons(screenWidth: CGFloat) -> some View {
         HStack(spacing: Space.s6) {
-            RevealRoundButton(symbol: "xmark", size: 64, isFilled: false) { buttonSwipe(.dismiss, screenWidth: screenWidth) }
+            RevealRoundButton(symbol: "xmark", brand: .cross, size: 64, isFilled: false) { buttonSwipe(.dismiss, screenWidth: screenWidth) }
                 .accessibilityLabel(Text("No me sirve"))
                 .disabled(!allows(.dismiss))
             if FeatureFlag.shareCard.isEnabled {
-                RevealRoundButton(symbol: "square.and.arrow.up", size: 52, isFilled: false) { share() }
+                RevealRoundButton(symbol: "square.and.arrow.up", brand: .pass, size: 52, isFilled: false) { share() }
                     .accessibilityLabel(Text("Compartir"))
             }
-            // El tick va en rosa: es el único botón negro, y el rosa siempre va apoyado en negro.
-            RevealRoundButton(symbol: "checkmark", size: 64, isFilled: true) {
+            // El tick va en rosa: es el único botón negro, y el rosa siempre va apoyado en negro. Con los botones de la
+            // marca (paso 95l) va el gancho en blanco: el rosa de la pantalla queda solo en el nudo del gancho.
+            RevealRoundButton(symbol: "checkmark", brand: .hook, size: 64, isFilled: true) {
                 buttonSwipe(.save, screenWidth: screenWidth)
             }
             .accessibilityLabel(Text("Guardar idea"))
@@ -905,7 +906,7 @@ private struct SynapseRevealModal: View {
         // Hacia arriba, lo que la tarjeta deja al descubierto abajo.
         .overlay(alignment: .bottom) {
             if dragY < 0 {
-                swipeHint(Label("Compartir", systemImage: "square.and.arrow.up"))
+                swipeHint(Label { Text("Compartir") } icon: { BrandIcon(.pass, system: "square.and.arrow.up") })
                     .padding(.bottom, Space.s8)
             }
         }
@@ -1039,27 +1040,44 @@ private struct ScrollSwipeRecognizer: UIViewRepresentable {
 /// los otros, de contorno.
 private struct RevealRoundButton: View {
     let symbol: String
+    /// La pieza del cuervo que reemplaza al símbolo con los botones de la marca.
+    let brand: BrandIcon.Kind
     let size: CGFloat
     let isFilled: Bool
     let action: () -> Void
 
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.brandButtons) private var brandButtons
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol)
-                .font(.system(size: size * 0.36, weight: .semibold))
-                .foregroundStyle(isFilled ? Palette.spark : Palette.ink)
+            icon
                 .frame(width: size, height: size)
                 .background {
                     Circle().fill(isFilled ? Palette.ink : Palette.surface)
                         .shadow(color: Palette.neuron.opacity(0.14), radius: 10, y: 4)
                 }
-                .overlay { if !isFilled { Circle().strokeBorder(Palette.border, lineWidth: 1.5) } }
+                .overlay {
+                    if !isFilled {
+                        Circle().strokeBorder(brandButtons ? Palette.ink : Palette.border, lineWidth: brandButtons ? 1 : 1.5)
+                    }
+                }
                 .opacity(isEnabled ? 1 : 0.4)
                 .contentShape(Circle())
         }
         .buttonStyle(RevealRoundButtonStyle())
+    }
+
+    @ViewBuilder
+    private var icon: some View {
+        if brandButtons {
+            BrandIcon(brand, system: symbol, scale: size * 0.36 / 18)
+                .foregroundStyle(isFilled ? Palette.onAccent : Palette.ink)
+        } else {
+            Image(systemName: symbol)
+                .font(.system(size: size * 0.36, weight: .semibold))
+                .foregroundStyle(isFilled ? Palette.spark : Palette.ink)
+        }
     }
 }
 

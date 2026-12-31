@@ -44,6 +44,7 @@ struct HowItWorksPager: View {
     var onClose: (_ cardsSeen: Int, _ skipped: Bool) -> Void
     @State private var page = 0
     @State private var seen = 1
+    @Environment(\.brandButtons) private var brandButtons
 
     private let cards = HowItWorksCard.all
     private var isLast: Bool { page == cards.count - 1 }
@@ -70,13 +71,21 @@ struct HowItWorksPager: View {
             .tabViewStyle(.page(indexDisplayMode: .never))
             .onChange(of: page) { _, newValue in seen = max(seen, newValue + 1) }
 
-            HStack(spacing: Space.s1) {
+            HStack(spacing: brandButtons ? Space.s2 : Space.s1) {
                 ForEach(cards) { card in
-                    Capsule()
-                        .fill(card.id == page ? Palette.ink : Palette.border)
-                        .frame(width: card.id == page ? 18 : 6, height: 6)
+                    if brandButtons {
+                        // Plumas en vez de puntitos, como las listas de Hoy (paso 95l): la de la tarjeta actual, en tinta.
+                        Feather(color: card.id == page ? Palette.ink : Palette.borderStrong)
+                            .frame(width: card.id == page ? 22 : 14)
+                            .rotationEffect(.degrees(-35))
+                    } else {
+                        Capsule()
+                            .fill(card.id == page ? Palette.ink : Palette.border)
+                            .frame(width: card.id == page ? 18 : 6, height: 6)
+                    }
                 }
             }
+            .frame(height: brandButtons ? 22 : 6)
             .animation(.easeOut(duration: 0.2), value: page)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Tarjeta \(page + 1) de \(cards.count)"))

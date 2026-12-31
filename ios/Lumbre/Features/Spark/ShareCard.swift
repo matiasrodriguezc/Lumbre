@@ -210,7 +210,7 @@ struct ShareCardSheet: View {
                         item: ShareCardImage(png: png),
                         preview: SharePreview(spark.title, image: Image(uiImage: image))
                     ) {
-                        Label("Compartir imagen", systemImage: "square.and.arrow.up")
+                        Label { Text("Compartir imagen") } icon: { BrandIcon(.pass, system: "square.and.arrow.up") }
                     }
                     .buttonStyle(.lumbre(.primary, fullWidth: true))
                 } else if renderFailed {

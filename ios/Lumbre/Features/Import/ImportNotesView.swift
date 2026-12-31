@@ -224,7 +224,7 @@ struct ImportNotesView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
+                BrandIcon(.forward, system: "chevron.right", scale: 0.8)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
                     .accessibilityHidden(true)
@@ -361,7 +361,7 @@ struct ImportNotesView: View {
                         Label("No importar ninguna", systemImage: "circle")
                     }
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    BrandIcon(.sprig, system: "ellipsis.circle")
                         .frame(minWidth: 44, minHeight: 44)
                 }
                 .accessibilityLabel(Text("Opciones de \(group.category)"))
@@ -490,9 +490,9 @@ struct ImportNotesView: View {
         VStack(spacing: Space.s4) {
             Spacer()
             if progress.remaining == 0 {
-                Image(systemName: "checkmark.circle")
+                BrandIcon(.hook, system: "checkmark.circle", scale: 2.4)
                     .font(.system(size: 44))
-                    .foregroundStyle(Palette.success)
+                    .foregroundStyle(Palette.ink)
                     .accessibilityHidden(true)
                 Text("Tus notas ya están en tu colección")
                     .font(.title3.weight(.semibold))

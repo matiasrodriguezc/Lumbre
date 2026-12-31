@@ -68,7 +68,8 @@ struct VaultView: View {
                                 }
                             }
                         } label: {
-                            Label("Más", systemImage: "ellipsis")
+                            BrandIcon(.sprig, system: "ellipsis")
+                                .accessibilityLabel(Text("Más"))
                         }
                     }
                 }
@@ -177,11 +178,8 @@ struct VaultView: View {
                 conceptLink(concept, entry: "vault")
             }
             if filtered.isEmpty {
-                ContentUnavailableView(
-                    "Esta categoría no tiene hallazgos",
-                    systemImage: "tag",
-                    description: Text("Elegí otra o mirá todos los hallazgos.")
-                )
+                EmptyStateView("Esta categoría no tiene hallazgos", message: "Elegí otra o mirá todos los hallazgos.",
+                               systemImage: "tag", illustration: .emptyVault)
                 .padding(.top, Space.s8)
             }
         }
@@ -193,13 +191,11 @@ struct VaultView: View {
             LoadErrorView(error: searchError) { Task { await search(debounce: false) } }
         } else if let results = searchResults.map(filter) {
             if results.isEmpty {
-                ContentUnavailableView(
-                    "Nada por acá",
-                    systemImage: "magnifyingglass",
-                    description: Text(selectedCategoryID == nil
-                        ? "Probá con otras palabras: la búsqueda entiende ideas, no solo coincidencias."
-                        : "Probá con otras palabras o sacá el filtro de categoría.")
-                )
+                EmptyStateView("Nada por acá",
+                               message: selectedCategoryID == nil
+                                   ? "Probá con otras palabras: la búsqueda entiende ideas, no solo coincidencias."
+                                   : "Probá con otras palabras o sacá el filtro de categoría.",
+                               systemImage: "magnifyingglass", illustration: .emptyVault)
                 .padding(.top, Space.s8)
             } else {
                 ForEach(results) { concept in

@@ -320,6 +320,9 @@
     <string name="chispa_share_failed">We couldn\'t make the image. Try again.</string>
     <string name="chispa_share_filename">Lumbre-hook.png</string>
     <string name="chispa_save_change_project">Change</string>
+    <string name="chispa_save_create_and_save">Create and save</string>
+    <string name="chispa_save_create_pro">Create another project with Pro</string>
+    <string name="chispa_save_current">It\'s here</string>
     <!-- Planificador -->
     <string name="planificador_report_reply">Report this reply</string>
     <string name="planificador_typing">The planner is typing</string>

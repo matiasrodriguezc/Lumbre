@@ -49,7 +49,10 @@ struct ErrorContent {
             code = "network_\(urlError.code.rawValue)"
         } else if let apiError = error as? LumbreAPIError {
             title = apiError == .offline ? "Sin conexión" : "No se pudo cargar"
-            message = apiError.errorDescription ?? String(localized: "Algo salió mal. Probá de nuevo.")
+            // El texto de `.offline` habla de una captura que quedó guardada: en un error de carga no hay nada guardado.
+            message = apiError == .offline
+                ? String(localized: "Revisá tu conexión y probá de nuevo.")
+                : apiError.errorDescription ?? String(localized: "Algo salió mal. Probá de nuevo.")
             symbol = apiError == .offline ? "wifi.exclamationmark" : "exclamationmark.triangle"
             code = String(describing: apiError)
         } else {
@@ -97,6 +100,7 @@ struct EmptyStateLabel: View {
 
     @Environment(\.neuralIdentity) private var neuralIdentity
     @Environment(\.crowMotion) private var crowMotion
+    @Environment(\.brandButtons) private var brandButtons
 
     init(_ title: LocalizedStringKey, systemImage: String, illustration: NeuralIllustration.Kind? = nil) {
         self.title = title
@@ -109,15 +113,25 @@ struct EmptyStateLabel: View {
             // Con `crow_motion`, un error se ve como la ramita que se parte (paso 95f).
             VStack(spacing: Space.s3) {
                 SnappedTwig().frame(width: 72, height: 72)
-                Text(title)
+                titleText
             }
         } else if neuralIdentity, let illustration {
             VStack(spacing: Space.s3) {
                 NeuralIllustration(illustration).frame(width: 180)
-                Text(title)
+                titleText
             }
         } else {
             Label(title, systemImage: systemImage)
+        }
+    }
+
+    /// Con los botones de la marca (paso 95l), el título va en serif, como los títulos de las pantallas.
+    @ViewBuilder
+    private var titleText: some View {
+        if brandButtons {
+            Text(title).lumbreDisplay(.title2).foregroundStyle(Palette.ink)
+        } else {
+            Text(title)
         }
     }
 }

@@ -29,6 +29,7 @@ struct LumbreApp: App {
                 .environment(\.crowMotion, FeatureFlag.crowMotion.isEnabled)
                 .environment(\.quietScreens, FeatureFlag.quietScreens.isEnabled)
                 .environment(\.crowCraft, FeatureFlag.crowWorld.isEnabled && FeatureFlag.crowCraft.isEnabled)
+                .environment(\.brandButtons, FeatureFlag.crowWorld.isEnabled && FeatureFlag.brandButtons.isEnabled)
                 .preferredColorScheme(theme.colorScheme)
                 .tint(Palette.ink)
                 // Sin rebote cuando el contenido entra en la pantalla: no hay nada que scrollear.

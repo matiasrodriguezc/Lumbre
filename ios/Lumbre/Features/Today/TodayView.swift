@@ -796,7 +796,7 @@ struct SparkRow: View {
                     .foregroundStyle(Palette.inkMuted)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
+            BrandIcon(.forward, system: "chevron.right", scale: 0.8)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Palette.inkMuted)
                 .accessibilityHidden(true)

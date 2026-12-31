@@ -79,14 +79,22 @@ public struct QuietLinkLabel: View {
     }
 }
 
-/// La flecha de las filas que llevan a otra pantalla, igual a la de las listas del sistema.
+/// La flecha de las filas que llevan a otra pantalla. Con los botones de la marca (paso 95l), la flecha fina de los
+/// pies editoriales; si no, la de las listas del sistema.
 public struct QuietChevron: View {
+    @Environment(\.brandButtons) private var brandButtons
     public init() {}
 
     public var body: some View {
-        Image(systemName: "chevron.forward")
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(.tertiary)
-            .accessibilityHidden(true)
+        if brandButtons {
+            BrandIcon(.forward, system: "chevron.forward", scale: 0.8)
+                .foregroundStyle(Palette.inkMuted)
+                .accessibilityHidden(true)
+        } else {
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
     }
 }

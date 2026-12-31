@@ -379,7 +379,10 @@
         {"id": "chispa.share.format", "es": "Formato", "en": "Format", "note": "Etiqueta del selector historias / publicaciones (la lee VoiceOver)."},
         {"id": "chispa.share.failed", "es": "No pudimos armar la imagen. Probá de nuevo.", "en": "We couldn't make the image. Try again."},
         {"id": "chispa.share.filename", "es": "Lumbre-gancho.png", "en": "Lumbre-hook.png", "note": "Nombre del archivo que se comparte."},
-        {"id": "chispa.save.change_project", "es": "Cambiar", "en": "Change", "note": "Cambia el proyecto elegido al guardar el gancho."}
+        {"id": "chispa.save.change_project", "es": "Cambiar", "en": "Change", "note": "Cambia el proyecto elegido al guardar el gancho."},
+        {"id": "chispa.save.create_and_save", "es": "Crear y guardar", "en": "Create and save"},
+        {"id": "chispa.save.create_pro", "es": "Crear otro proyecto con Pro", "en": "Create another project with Pro"},
+        {"id": "chispa.save.current", "es": "Acá está", "en": "It's here", "note": "Etiqueta del proyecto donde ya está guardada la idea."}
       ]
     },
     {

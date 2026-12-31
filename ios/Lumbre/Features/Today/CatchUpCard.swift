@@ -95,7 +95,7 @@ struct CatchUpCard: View {
             side(spark.conceptB)
             HStack(spacing: Space.s1) {
                 Text("Ver el gancho entero")
-                Image(systemName: "chevron.right")
+                BrandIcon(.forward, system: "chevron.right", scale: 0.8)
                     .accessibilityHidden(true)
             }
             .font(.footnote.weight(.semibold))

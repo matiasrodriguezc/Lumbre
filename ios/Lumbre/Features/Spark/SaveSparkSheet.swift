@@ -15,9 +15,123 @@ struct SaveSparkSheet: View {
     @State private var newName = ""
     @State private var isWorking = false
     @State private var errorMessage: String?
+    /// El cuervo que picotea solo aparece si la carga tarda: si no, se ve un instante y no se entiende (paso 95l).
+    @State private var showsLoader = false
     @FocusState private var isNaming: Bool
+    @Environment(\.brandButtons) private var brandButtons
 
     var body: some View {
+        Group {
+            if brandButtons {
+                brandBody
+            } else {
+                classicBody
+            }
+        }
+        .task {
+            try? await Task.sleep(for: .milliseconds(500))
+            showsLoader = true
+        }
+    }
+
+    // MARK: Con los botones de la marca (paso 95l)
+
+    /// La misma hoja sin la lista del sistema: título en serif, filas con filete fino, el gancho para "sin proyecto" y
+    /// la herramienta escalonada para cada proyecto, y el proyecto nuevo con un campo subrayado y un botón de la marca.
+    private var brandBody: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Space.s6) {
+                    Text(spark.status == .saved ? "Mover idea" : "Guardar idea")
+                        .lumbreDisplay(.title1)
+                        .foregroundStyle(Palette.ink)
+                    VStack(alignment: .leading, spacing: 0) {
+                        sectionTitle("Dónde lo guardás")
+                        brandRow(name: String(localized: "Sin proyecto"), detail: String(localized: "Queda en tus ideas guardadas"),
+                                 isProject: false, projectID: nil, projectName: nil)
+                        ForEach(projects) { project in
+                            brandRow(name: project.name, detail: String(localized: "\(project.sparkCount) ideas"),
+                                     isProject: true, projectID: project.id, projectName: project.name)
+                        }
+                        if isLoading && showsLoader {
+                            CrowLoader(width: 40).frame(maxWidth: .infinity).padding(.vertical, Space.s3)
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: Space.s3) {
+                        sectionTitle("Nuevo proyecto")
+                        if canCreateProject {
+                            TextField("Nombre del proyecto", text: $newName)
+                                .focused($isNaming)
+                                .submitLabel(.done)
+                                .onSubmit(createAndSave)
+                                .padding(.vertical, Space.s2)
+                                .overlay(alignment: .bottom) { Rectangle().fill(Palette.ink).frame(height: 1) }
+                            Button("Crear y guardar", action: createAndSave)
+                                .buttonStyle(.lumbre(.secondary, fullWidth: true))
+                                .disabled(trimmedName.isEmpty || isWorking)
+                        } else {
+                            Text("Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.")
+                                .font(.footnote)
+                                .foregroundStyle(Palette.inkMuted)
+                            Button("Crear otro proyecto con Pro") { dismissThenPaywall() }
+                                .buttonStyle(.lumbre(.pro, fullWidth: true))
+                        }
+                    }
+                    if let errorMessage {
+                        Text(errorMessage)
+                            .font(.footnote)
+                            .foregroundStyle(Palette.danger)
+                    }
+                }
+                .padding(.horizontal, Space.s5)
+                .padding(.top, Space.s2)
+                .padding(.bottom, Space.s8)
+            }
+            .background(Palette.surface)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: {
+                        BrandIcon(.cross, system: "xmark")
+                            .accessibilityLabel(Text("Cancelar"))
+                    }
+                }
+            }
+            .disabled(isWorking)
+            .task { await load() }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationCornerRadius(Radius.lg)
+    }
+
+    private func sectionTitle(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.caption.weight(.semibold))
+            .textCase(.uppercase)
+            .tracking(1.2)
+            .foregroundStyle(Palette.inkMuted)
+            .padding(.bottom, Space.s1)
+    }
+
+    private func brandRow(name: String, detail: String, isProject: Bool, projectID: Project.ID?, projectName: String?) -> some View {
+        let isCurrent = spark.status == .saved && spark.projectID == projectID
+        return Button {
+            save(projectID: projectID, projectName: projectName)
+        } label: {
+            QuietRow(name, subtitle: detail, trailing: isCurrent ? String(localized: "Acá está") : nil) {
+                Group {
+                    if isProject { SectionIcon(.circuit) } else { BrandIcon(.hook, system: "bookmark") }
+                }
+                .foregroundStyle(Palette.ink)
+                .frame(width: 28)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isCurrent ? .isSelected : [])
+    }
+
+    // MARK: Antes del paso 95l
+
+    private var classicBody: some View {
         NavigationStack {
             List {
                 Section {
@@ -31,7 +145,7 @@ struct SaveSparkSheet: View {
                             projectName: project.name
                         )
                     }
-                    if isLoading {
+                    if isLoading && showsLoader {
                         CrowLoader(width: 48).frame(maxWidth: .infinity)
                     }
                 } header: {
@@ -118,7 +232,7 @@ struct SaveSparkSheet: View {
                 }
                 Spacer(minLength: 0)
                 if isCurrent {
-                    Image(systemName: "checkmark")
+                    BrandIcon(.hook, system: "checkmark")
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Palette.ink)
                 }

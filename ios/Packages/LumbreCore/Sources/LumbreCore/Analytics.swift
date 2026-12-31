@@ -440,6 +440,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Paso 95k: los botones del gancho en clave editorial (la acción principal como un titular entre dos filetes y lo
     /// demás en versalitas chicas), con la ramita que se pasa y la ramita con brotes en vez de los símbolos del sistema.
     case editorialActions = "editorial_actions"
+    /// Paso 95l: los botones de la marca en toda la app (esquinas casi rectas, versalitas espaciadas, filete en tinta en
+    /// los secundarios) y las acciones del gancho vuelven a ser botones con esa estética.
+    case brandButtons = "brand_buttons"
 
     public var defaultValue: Bool { true }
 

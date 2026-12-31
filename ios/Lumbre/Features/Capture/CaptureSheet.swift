@@ -24,6 +24,7 @@ struct CaptureSheet: View {
     @Environment(\.api) private var api
     @Environment(AppModel.self) private var appModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.brandButtons) private var brandButtons
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.neuralIdentity) private var neuralIdentity
     @Environment(\.crowWorld) private var crowWorld
@@ -128,8 +129,15 @@ struct CaptureSheet: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancelar") { close() }
-                    .disabled(isSaving)
+                Button { close() } label: {
+                    if brandButtons {
+                        // La cruz fina de la marca, como en el reveal y en la hoja de guardar (paso 95l).
+                        BrandIcon(.cross, system: "xmark").accessibilityLabel(Text("Cancelar"))
+                    } else {
+                        Text("Cancelar")
+                    }
+                }
+                .disabled(isSaving)
             }
         }
         .onChange(of: form.kind) { _, kind in

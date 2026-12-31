@@ -305,6 +305,9 @@ chispa.share.format,"Gancho (chispa en las claves): acciones, detalle, guardar y
 chispa.share.failed,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",No pudimos armar la imagen. Probá de nuevo.,We couldn't make the image. Try again.,,,ambas,app,
 chispa.share.filename,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Lumbre-gancho.png,Lumbre-hook.png,,,ambas,app,Nombre del archivo que se comparte.
 chispa.save.change_project,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Cambiar,Change,,,ambas,app,Cambia el proyecto elegido al guardar el gancho.
+chispa.save.create_and_save,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Crear y guardar,Create and save,,,ambas,app,
+chispa.save.create_pro,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Crear otro proyecto con Pro,Create another project with Pro,,,ambas,app,
+chispa.save.current,"Gancho (chispa en las claves): acciones, detalle, guardar y compartir",Acá está,It's here,,,ambas,app,Etiqueta del proyecto donde ya está guardada la idea.
 planificador.report_reply,Planificador,Reportar esta respuesta,Report this reply,,,ambas,app,
 planificador.typing,Planificador,El planificador está escribiendo,The planner is typing,,,ambas,app,
 planificador.circuit,Planificador,Proyecto: %@,Project: %@,,,ambas,app,

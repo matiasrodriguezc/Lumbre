@@ -8,6 +8,7 @@ struct ConceptDetailView: View {
     /// `concept_opened`: `vault`, `search` o `spark_detail`.
     let entry: String
 
+    @Environment(\.brandButtons) private var brandButtons
     @Environment(\.api) private var api
     @Environment(AppModel.self) private var appModel
     @Environment(\.dismiss) private var dismiss
@@ -88,8 +89,12 @@ struct ConceptDetailView: View {
     private var toolbar: some ToolbarContent {
         if concept != nil {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("Editar") { isEditing = true }
-                    .disabled(isWorking)
+                // Editar es escribir: la pluma, sola, al lado de la ramita con brotes (paso 95l).
+                Button { isEditing = true } label: {
+                    BrandIcon(.feather, system: "pencil")
+                        .accessibilityLabel(Text("Editar"))
+                }
+                .disabled(isWorking)
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -104,7 +109,8 @@ struct ConceptDetailView: View {
                         Label("Borrar hallazgo", systemImage: "trash")
                     }
                 } label: {
-                    Label("Más", systemImage: "ellipsis")
+                    BrandIcon(.sprig, system: "ellipsis")
+                        .accessibilityLabel(Text("Más"))
                 }
                 .disabled(isWorking)
             }
@@ -150,7 +156,7 @@ struct ConceptDetailView: View {
             } label: {
                 HStack(spacing: Space.s1) {
                     LumbreChip(concept.categoryName, systemImage: concept.categorySymbol)
-                    Image(systemName: "chevron.down")
+                    BrandIcon(.down, system: "chevron.down", scale: 0.75)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Palette.inkMuted)
                 }
@@ -299,7 +305,8 @@ struct ConceptDetailView: View {
                     }
                 }
             } else {
-                ProgressView()
+                // El cuervo picotea mientras carga, como en el resto de las esperas (paso 95l).
+                CrowLoader(width: 40)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
@@ -320,7 +327,7 @@ struct ConceptDetailView: View {
                         .foregroundStyle(Palette.inkMuted)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
+                BrandIcon(.forward, system: "chevron.right", scale: 0.8)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.inkMuted)
                     .accessibilityHidden(true)
@@ -356,8 +363,11 @@ struct ConceptDetailView: View {
 
     private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Space.s2) {
+            // Con los botones de la marca (paso 95l), en versalitas como los títulos de sección de Perfil y de la hoja de guardar.
             Text(title)
-                .font(.footnote.weight(.semibold))
+                .font(brandButtons ? .caption.weight(.semibold) : .footnote.weight(.semibold))
+                .textCase(brandButtons ? .uppercase : nil)
+                .tracking(brandButtons ? 1.2 : 0)
                 .foregroundStyle(Palette.inkMuted)
                 .accessibilityAddTraits(.isHeader)
             content()

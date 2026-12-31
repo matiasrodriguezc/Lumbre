@@ -385,6 +385,10 @@
     <string name="chispa_share_filename">Lumbre-gancho.png</string>
     <!-- Cambia el proyecto elegido al guardar el gancho. -->
     <string name="chispa_save_change_project">Cambiar</string>
+    <string name="chispa_save_create_and_save">Crear y guardar</string>
+    <string name="chispa_save_create_pro">Crear otro proyecto con Pro</string>
+    <!-- Etiqueta del proyecto donde ya está guardada la idea. -->
+    <string name="chispa_save_current">Acá está</string>
     <!-- Planificador -->
     <string name="planificador_report_reply">Reportar esta respuesta</string>
     <string name="planificador_typing">El planificador está escribiendo</string>

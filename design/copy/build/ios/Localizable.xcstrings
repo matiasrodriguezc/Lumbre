@@ -724,6 +724,17 @@
         }
       }
     },
+    "Acá está" : {
+      "comment" : "Etiqueta del proyecto donde ya está guardada la idea. [chispa.save.current]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's here"
+          }
+        }
+      }
+    },
     "Adjuntar un PDF" : {
       "comment" : "[capturar.pdf.attach]",
       "localizations" : {
@@ -1967,6 +1978,17 @@
         }
       }
     },
+    "Crear otro proyecto con Pro" : {
+      "comment" : "[chispa.save.create_pro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create another project with Pro"
+          }
+        }
+      }
+    },
     "Crear proyecto" : {
       "comment" : "[circuitos.create]",
       "localizations" : {
@@ -1974,6 +1996,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create project"
+          }
+        }
+      }
+    },
+    "Crear y guardar" : {
+      "comment" : "[chispa.save.create_and_save]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create and save"
           }
         }
       }

@@ -326,7 +326,7 @@ struct DistillToggle: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
             Toggle(isOn: $isOn) {
-                Label(title, systemImage: "wand.and.sparkles")
+                Label { Text(title) } icon: { BrandIcon(.crow, system: "wand.and.sparkles") }
                     .font(.body.weight(.medium))
             }
             .tint(Palette.pro)

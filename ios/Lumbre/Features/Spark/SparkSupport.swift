@@ -149,12 +149,21 @@ struct ActionNotice: View {
     let text: LocalizedStringKey
     var symbol = "checkmark.circle.fill"
     var color = Palette.success
+    @Environment(\.brandButtons) private var brandButtons
 
     var body: some View {
-        Label(text, systemImage: symbol)
-            .font(.footnote.weight(.medium))
-            .foregroundStyle(color)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .transition(.opacity)
+        Group {
+            // Con los botones de la marca (paso 95l), lo que salió bien lleva el gancho en tinta, no el tilde verde.
+            if brandButtons && symbol == "checkmark.circle.fill" {
+                Label { Text(text) } icon: { BrandIcon(.hook, system: symbol) }
+                    .foregroundStyle(Palette.ink)
+            } else {
+                Label(text, systemImage: symbol)
+                    .foregroundStyle(color)
+            }
+        }
+        .font(.footnote.weight(.medium))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .transition(.opacity)
     }
 }

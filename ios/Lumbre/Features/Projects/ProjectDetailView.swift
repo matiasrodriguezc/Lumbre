@@ -29,11 +29,9 @@ struct ProjectDetailView: View {
                 if let loadError {
                     LoadErrorView(error: loadError) { Task { await load() } }
                 } else if !isLoading && sparks.isEmpty {
-                    ContentUnavailableView {
-                        Label("Todavía no hay ideas en este proyecto", systemImage: "bookmark")
-                    } description: {
-                        Text("Cuando guardes un gancho, elegí este proyecto para sumarlo.")
-                    } actions: {
+                    EmptyStateView("Todavía no hay ideas en este proyecto",
+                                   message: "Cuando guardes un gancho, elegí este proyecto para sumarlo.",
+                                   systemImage: "bookmark", illustration: .emptyCircuits) {
                         Button("Ir a Hoy") { appModel.open(.today) }
                             .buttonStyle(.lumbre(.secondary))
                     }
@@ -82,7 +80,8 @@ struct ProjectDetailView: View {
                         Label("Borrar proyecto", systemImage: "trash")
                     }
                 } label: {
-                    Label("Más acciones", systemImage: "ellipsis")
+                    BrandIcon(.sprig, system: "ellipsis")
+                        .accessibilityLabel(Text("Más acciones"))
                 }
             }
         }
