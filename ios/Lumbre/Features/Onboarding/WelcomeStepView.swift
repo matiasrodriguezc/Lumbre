@@ -148,6 +148,7 @@ private struct CollisionIllustration: View {
     var onFinished: () -> Void = {}
 
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowWorld) private var crowWorld
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var start = Date.now
@@ -192,7 +193,14 @@ private struct CollisionIllustration: View {
                 b: SparkSide(category: String(localized: "Software"), categorySymbol: "chevron.left.forwardslash.chevron.right",
                              title: String(localized: "Code review"))
             )
-            GrowthConeSynapse(approach: 0.12 + 0.88 * approach, grip: grip, star: star, starOpacity: starOpacity, live: !reduceMotion)
+            Group {
+                if crowWorld {
+                    // El roce: dos ramitas de mundos distintos se cruzan y salta la chispa.
+                    TwigCross(approach: 0.15 + 0.85 * approach, star: star, starOpacity: starOpacity)
+                } else {
+                    GrowthConeSynapse(approach: 0.12 + 0.88 * approach, grip: grip, star: star, starOpacity: starOpacity, live: !reduceMotion)
+                }
+            }
                 .frame(maxWidth: 340)
                 .frame(maxWidth: .infinity)
             VStack(alignment: .leading, spacing: Space.s2) {

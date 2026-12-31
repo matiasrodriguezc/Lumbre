@@ -14,6 +14,7 @@ struct TodaySparkWidgetView: View {
     let state: TodayWidgetState
     let family: WidgetFamily
     var isEnabled = true
+    @Environment(\.crowWorld) private var crowWorld
 
     var body: some View {
         Group {
@@ -40,7 +41,10 @@ struct TodaySparkWidgetView: View {
     private var small: some View {
         VStack(alignment: .leading, spacing: Space.s1) {
             HStack(spacing: Space.s1) {
-                MiniNeuron(isLit: isSparkLit)
+                Group {
+                    // Con el cuervo: el ojo rosa si hay chispa (lista para encender o ya encendida); dormido si no.
+                    if crowWorld { CrowCounter(isAwake: isSparkLit || state.isPendingSpark) } else { MiniNeuron(isLit: isSparkLit) }
+                }
                     .frame(width: 16, height: 16)
                 WidgetCaption(text: extensionsText("Chispa de hoy"))
             }

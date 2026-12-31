@@ -22,7 +22,7 @@ Además, el plugin crea:
 
 Cada variable trae su descripción (el uso de tokens.json), la sintaxis de código para Web (`var(--bg)`) e iOS (`Palette.bg`, `Space.s4`, `Radius.md`) y un **alcance** que bloquea los usos que prohíbe el sistema:
 
-- `marca/spark` solo aparece para rellenos de forma y efectos. No se ofrece como color de texto ni como relleno de marco: el rosa va apoyado en negro (núcleo, punto del botón, estrella), nunca como texto ni relleno grande sobre gris.
+- `marca/spark` solo aparece para rellenos de forma y efectos. No se ofrece como color de texto ni como relleno de marco: el rosa va apoyado en negro (ojo del cuervo, punto del botón, estrella), nunca como texto ni relleno grande sobre gris.
 - Los fondos (`bg`, `surface`…) solo como relleno; las tintas (`ink`, `ink-muted`…) como texto, forma y trazo; los bordes como trazo.
 
 ## Cómo importarlo
@@ -60,4 +60,4 @@ La importación nativa de Figma es reciente y su formato puede variar entre vers
 
 - Poné el modo en el frame de cada pantalla: **Color → Gris** (default) o **Grafito**; **Tipografía → iOS** o **Android**. Así una misma pantalla se ve en los dos temas cambiando un solo control.
 - Para los colores, usá siempre las variables semánticas (`superficie/bg`, `texto/ink`, `accion/accent`…). Las de `marca/` son para el ícono, la tarjeta para compartir (que siempre va en gris) y las ilustraciones.
-- Las ilustraciones de la identidad (`design/system/identidad/*.svg`) pintan cada parte por rol: dormida `superficie/surface-alt`, conexión `borde/border`, encendida `texto/ink`, impulso `texto/info-text`, sinapsis `marca/spark`. Al pegarlas en Figma, ataná cada capa a esa variable para que sigan el tema.
+- Las ilustraciones de la identidad (`design/system/identidad/*.svg`) pintan cada parte por rol: fondos `superficie/surface-alt`, suelo y ramitas que faltan `borde/border`, cuervo y ramitas `texto/ink`, ramitas partidas `borde/border-strong`, ojo del cuervo y estrella del roce `marca/spark`. Al pegarlas en Figma, ataná cada capa a esa variable para que sigan el tema.

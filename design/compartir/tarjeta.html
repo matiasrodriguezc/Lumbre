@@ -100,12 +100,13 @@
 <aside class="panel" aria-label="Opciones de la tarjeta">
   <h1>Tarjeta para compartir</h1>
   <p>1080 × 1920 px, igual a ShareCard.swift. Para el PNG, capturá el nodo <code>#card</code>.</p>
+  <div class="aviso-cuervo" role="note" style="margin:0 0 12px;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);font:500 13px/1.4 var(--font-text,system-ui,sans-serif)"><b>Aviso.</b> Las piezas visuales de esta maqueta son del mundo neuronal anterior; las vigentes están en <code>design/exploraciones/universo-cuervo/</code> y en la app con el flag <code>crow_world</code>.</div>
   <label for="sel-v">Chispa</label>
   <select id="sel-v">
     <option value="corto">Título corto · Podcast × ruinas</option>
     <option value="largo">Título largo (límite de 4 líneas)</option>
     <option value="cuerpo">Cuerpo largo (límite de 7 líneas)</option>
-    <option value="nombres">Neuronas con nombres largos</option>
+    <option value="nombres">Hallazgos con nombres largos</option>
     <option value="en">En inglés · Podcast × ruins</option>
   </select>
   <label for="sel-g">Guías</label>
@@ -212,8 +213,8 @@
       h.push('<span class="g-lbl" style="top:' + (pt + 20) + 'px;left:110px">96 a cada lado · ancho útil 888</span>');
       var se = document.querySelector('.syn'), sx = se.offsetLeft, sy = se.offsetTop, sw = se.offsetWidth, sh = se.offsetHeight;
       h.push('<div class="g-box" style="left:' + sx + 'px;top:' + sy + 'px;width:' + sw + 'px;height:' + sh + 'px"></div>');
-      h.push('<span class="g-lbl" style="left:' + (sx + 20) + 'px;top:' + (sy + 12) + 'px">Sinapsis ' + sw + ' × ' + sh + '</span>');
-      h.push('<span class="g-lbl" style="top:' + (H - 1000 + (feed ? 300 : 0)) + 'px;right:120px;display:' + (feed ? 'none' : 'block') + '">La red se desvanece hasta y = 1000</span>');
+      h.push('<span class="g-lbl" style="left:' + (sx + 20) + 'px;top:' + (sy + 12) + 'px">Roce ' + sw + ' × ' + sh + '</span>');
+      h.push('<span class="g-lbl" style="top:' + (H - 1000 + (feed ? 300 : 0)) + 'px;right:120px;display:' + (feed ? 'none' : 'block') + '">El fondo se desvanece hasta y = 1000</span>');
       h.push('<div class="g-line" style="top:1000px;display:' + (feed ? 'none' : 'block') + '"></div>');
     }
     if (!feed && (guias === 'ig' || guias === 'todas')) {

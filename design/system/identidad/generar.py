@@ -1,4 +1,5 @@
-"""Genera la identidad de Lumbre: el cuervo (logo e ícono) y el mundo neuronal (sinapsis, red e ilustraciones).
+"""Genera la identidad de Lumbre: el cuervo (logo, ícono y el mundo del cuervo: roce, ramitas, escenas y pestañas)
+y, de respaldo con el flag `crow_world` apagado, el mundo neuronal (sinapsis, red e ilustraciones).
 
 Uso (requiere shapely 2, fonttools, uharfbuzz y pillow):
     python3 -m venv /tmp/lumbre-venv && /tmp/lumbre-venv/bin/pip install shapely fonttools uharfbuzz pillow
@@ -172,6 +173,50 @@ def crow():
     legs = [taper([(59.5, 97.5), (59.5, 108.5)], 3, 3), taper([(66.5, 97), (66.5, 108.5)], 3, 3)]
     g = organic([body, *legs], 1.0, 0.04)
     return g.difference(Point(CROW_EYE).buffer(CROW_EYE_R, 16)), CROW_EYE
+
+
+# ---------- mundo del cuervo (paso 95c; propuesta en design/exploraciones/universo-cuervo) ----------
+
+NECK = (50, 47)  # pivote del ladeo y del picoteo, en coordenadas del cuervo
+
+
+def crow_solid():
+    body = Polygon(sample_path(CROW)).buffer(0)
+    legs = [taper([(59.5, 97.5), (59.5, 108.5)], 3, 3), taper([(66.5, 97), (66.5, 108.5)], 3, 3)]
+    return organic([body, *legs], 1.0, 0.04)
+
+
+def crow_parts():
+    """El cuervo en dos piezas para animar: cabeza (con el ojo calado) y cuerpo, que se solapan en el cuello."""
+    g = crow_solid()
+    cut = Polygon([(0, 0), (76, 0), (76, 47), (0, 47)])
+    head = organic([g.intersection(cut), Point(NECK).buffer(8, 10), Point(64, 46).buffer(7.5, 10)], 1.2, 0.05)
+    rest = organic([g.difference(cut), Point(58, 50).buffer(8, 10), Point(NECK).buffer(8, 10)], 1.2, 0.05)
+    return head.difference(Point(CROW_EYE).buffer(CROW_EYE_R, 16)), rest
+
+
+def crow_head(awake=True):
+    """Cabeza y pico, para el contador de Hoy: el ojo calado si está despierto, una ranura si duerme."""
+    h = organic([crow_solid().intersection(Polygon([(0, 0), (74, 0), (74, 60), (0, 60)]))], 0.6, 0.1)
+    if awake:
+        return h.difference(Point(CROW_EYE).buffer(CROW_EYE_R, 16))
+    slit = taper([(CROW_EYE[0] - 3.6, CROW_EYE[1] + 0.6), (CROW_EYE[0] + 3.6, CROW_EYE[1] + 0.6)], 1.6, 1.6)
+    return h.difference(slit)
+
+
+def twig(length=60, bend=4, fork=True, w0=5.0, w1=2.2):
+    """Ramita: un palito que se afina, con un leve codo y, a veces, una horquilla corta. Es el hallazgo."""
+    pts = [(0, 0), (length * .38, -bend * .7), (length * .72, -bend), (length, -bend * .5)]
+    parts = [taper(pts, w0, w1)]
+    if fork:
+        a = pts[1]
+        parts.append(taper([a, (a[0] + length * .2, a[1] - length * .13)], w0 * .6, w1 * .8))
+    return organic(parts, 1.0, .3)
+
+
+def place(g, angle, tx, ty, origin=(0, 0)):
+    from shapely.affinity import rotate, translate
+    return translate(rotate(g, angle, origin=origin), tx, ty)
 
 
 def synapse():
@@ -453,7 +498,15 @@ def tab_icons():
     circuito = organic([Point(x, y).buffer(r, 10) for x, y, r in ring]
                        + [taper([ring[i][:2], ring[(i + 1) % 4][:2]], 8, 7) for i in range(4)]
                        + [taper([(72, 76), (92, 94)], 7, 6), Point(94, 96).buffer(5, 8)], 2.5, 0.8)
-    return {"tab-hoy": hoy, "tab-red": red, "tab-circuitos": circuito}
+    # Mundo del cuervo (paso 95c): Hoy es la cabeza del cuervo, Colección tres ramitas, Proyectos la herramienta con gancho.
+    cabeza = crow_head(True)
+    cabeza = organic([cabeza], 0.6, 0.1)
+    ramitas = organic([place(taper([(0, 0), (L * .5, -1.5), (L, 0)], 9, 6), -40, dx, dy)
+                       for L, dx, dy in [(64, 6, -22), (84, 0, 0), (58, 14, 22)]], 1.0, 0.4)
+    gancho = place(organic([taper([(0, 0), (60, -2), (100, 0)], 10, 7), Point(52, -1).buffer(8, 8),
+                            taper([(100, 0), (110, -1), (114, -10), (108, -19)], 7, 5)], 1.5, 0.4), -45, 0, 0)
+    return {"tab-hoy": hoy, "tab-red": red, "tab-circuitos": circuito,
+            "tab-cuervo": cabeza, "tab-ramitas": ramitas, "tab-gancho": gancho}
 
 
 def export_tab_icons():
@@ -485,9 +538,14 @@ def write_previews(frag):
     comp = ROOT / "components"
     head = ('<!doctype html><html data-theme="light"><head><link rel="stylesheet" href="../../tokens.css">'
             '<link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>{t}</title></head><body>\n')
-    syn = frag["synapse"].replace("<svg ", '<svg class="ch-syn" aria-hidden="true" ', 1)
-    syn_full = frag["synapse-full"].replace("<svg ", '<svg class="ch-syn-full" aria-hidden="true" ', 1)
-    syn_off = frag["synapse-off"].replace("<svg ", '<svg class="ch-syn" aria-hidden="true" ', 1)
+    # Mundo del cuervo (paso 95c): los componentes conservan su nombre y dibujan el roce, la ramita y el cuervo.
+    syn = frag["roce"].replace("<svg ", '<svg class="ch-syn" aria-hidden="true" ', 1)
+    syn_full = frag["roce"].replace("<svg ", '<svg class="ch-syn-full" aria-hidden="true" ', 1)
+    syn_off = frag["roce-off"].replace("<svg ", '<svg class="ch-syn" aria-hidden="true" ', 1)
+    twig_i = frag["twig-icon"].replace("<svg ", '<svg class="mini" ', 1)
+    twig_dim = frag["twig-icon"].replace("<svg ", '<svg class="mini mini-dim" ', 1)
+    head_on = frag["crow-awake"].replace("<svg ", '<svg class="mini" ', 1)
+    head_off = frag["crow-asleep"].replace("<svg ", '<svg class="mini" ', 1)
     pages = {
         "SparkCard": ('<!-- @dsCard group="Contenido" height=440 -->', (
             '<div class="ch-pad"><article class="ch-spark">\n'
@@ -500,31 +558,31 @@ def write_previews(frag):
             '</article></div>')),
         "SparkMeter": ('<!-- @dsCard group="Contenido" height=180 -->', (
             '<div class="ch-pad ch-col">'
-            f'<div class="ch-mline">{frag["mini-lit"]}<div><b>1 chispa para encender</b><span>Se recarga mañana a las 08:00</span></div>'
-            f'<div class="x" aria-label="1 de 3 neuronas para la próxima extra">{frag["mini"]}{frag["mini-dim"]}{frag["mini-dim"]}</div></div>'
-            f'<div class="ch-mline">{frag["mini-dim"]}<div><b>Usaste las chispas de hoy</b><span>Guardá 2 neuronas para ganar 1 extra</span></div></div>'
+            f'<div class="ch-mline">{head_on}<div><b>1 chispa para encender</b><span>Se recarga mañana a las 08:00</span></div>'
+            f'<div class="x" aria-label="1 de 3 hallazgos para la próxima chispa extra">{twig_i}{twig_dim}{twig_dim}</div></div>'
+            f'<div class="ch-mline">{head_off}<div><b>Usaste las chispas de hoy</b><span>Guardá 2 hallazgos para ganar 1 extra</span></div></div>'
             '</div>')),
         "ConceptCard": ('<!-- @dsCard group="Contenido" height=260 -->', (
             '<div class="ch-pad"><ol class="ch-axon">'
-            f'<li>{frag["mini"]}<div><span>Ingeniería</span><b>Separación ciclónica</b><p>Un flujo en espiral separa partículas por fuerza centrífuga, sin filtro.</p><span>De un artículo · hace 2 días</span></div></li>'
-            f'<li>{frag["mini"]}<div><span>Marketing</span><b>Escasez intencional</b><p>Limitar la oferta sube el valor percibido y la atención de quien la recibe.</p><span>Nota de voz · hoy</span></div></li>'
+            f'<li>{twig_i}<div><span>Ingeniería</span><b>Separación ciclónica</b><p>Un flujo en espiral separa partículas por fuerza centrífuga, sin filtro.</p><span>De un artículo · hace 2 días</span></div></li>'
+            f'<li>{twig_i}<div><span>Marketing</span><b>Escasez intencional</b><p>Limitar la oferta sube el valor percibido y la atención de quien la recibe.</p><span>Nota de voz · hoy</span></div></li>'
             '</ol></div>')),
         "Synapse": ('<!-- @dsCard group="Identidad" height=120 -->', (
             '<div class="ch-pad" style="align-items:center;gap:var(--space-8)">'
-            f'<div class="ch-col"><span class="ch-lbl">Encendida</span>{syn.replace("ch-syn", "ch-syn ch-syn--lg")}</div>'
+            f'<div class="ch-col"><span class="ch-lbl">Encendido</span>{syn.replace("ch-syn", "ch-syn ch-syn--lg")}</div>'
             f'<div class="ch-col"><span class="ch-lbl">En espera</span>{syn_off.replace("ch-syn", "ch-syn ch-syn--lg")}</div>'
             '</div>')),
         "ImpulseLoader": ('<!-- @dsCard group="Identidad" height=120 -->', (
-            f'<div class="ch-pad"><div class="ch-pulse" role="status">{frag["axon"]}<span>Conceptualizando…</span></div></div>')),
+            f'<div class="ch-pad"><div class="ch-pulse" role="status"><div style="width:52px">{frag["crow-full"]}</div><span>Conceptualizando…</span></div></div>')),
         "NeuralIllustration": ('<!-- @dsCard group="Identidad" height=260 -->', (
             '<div class="ch-pad">'
-            f'<div class="ch-empty">{frag["empty-vault"]}<b>Todavía no hay neuronas</b>'
+            f'<div class="ch-empty">{frag["scene-collection"]}<b>Todavía no hay hallazgos</b>'
             '<span>Guardá una frase, un link o una nota de voz para tener material que combinar.</span></div>'
-            f'<div class="ch-empty">{frag["empty-spark"]}<b>Hoy no encontramos un buen par</b>'
-            '<span>Guardá neuronas de otros temas. Las conexiones entre mundos distintos dan las mejores chispas.</span></div>'
-            f'<div class="ch-empty">{frag["empty-offline"]}<b>Sin conexión</b><span>Revisá tu conexión y probá de nuevo.</span></div>'
-            f'<div class="ch-empty">{frag["empty-circuits"]}<b>Todavía no hay circuitos</b>'
-            '<span>Un circuito junta las ideas que querés llevar adelante.</span></div>'
+            f'<div class="ch-empty">{frag["scene-before"]}<b>Hoy no encontramos un buen par</b>'
+            '<span>Guardá hallazgos de otros temas. Las conexiones entre mundos distintos dan las mejores chispas.</span></div>'
+            f'<div class="ch-empty">{frag["scene-offline"]}<b>Sin conexión</b><span>Revisá tu conexión y probá de nuevo.</span></div>'
+            f'<div class="ch-empty">{frag["scene-projects"]}<b>Todavía no hay proyectos</b>'
+            '<span>Un proyecto junta las ideas que querés llevar adelante.</span></div>'
             '</div>')),
         "LumbreMark": ('<!-- @dsCard group="Identidad" height=180 -->', (
             '<div class="ch-pad" style="align-items:center;gap:var(--space-8)">'
@@ -533,12 +591,12 @@ def write_previews(frag):
             '</div>')),
     }
     icon = lambda k: frag[k].replace('class="n-active"', 'fill="currentColor"')
-    perfil = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'
-              '<path d="M15.5 21v-3c2.4-.5 3.8-2.4 3.8-5 0-4.2-3.2-7.5-7.4-7.5C7.7 5.5 4.6 8.6 4.6 12.5c0 1.9.8 3.6 2 4.8V21"/>'
-              '<circle cx="11.8" cy="11.6" r="1.6" fill="currentColor" stroke="none"/><path d="M11.8 11.6 9 9.2M11.8 11.6l3-2M11.8 11.6l.4 3.2"/></svg>')
+    perfil = ('<svg viewBox="0 0 25 25"><circle cx="12.5" cy="12.5" r="11" fill="currentColor"/>'
+              '<circle cx="12.5" cy="9.6" r="4" fill="var(--surface)"/>'
+              '<path d="M5.2 20.2c1.6-3.2 4.2-4.6 7.3-4.6s5.7 1.4 7.3 4.6" fill="var(--surface)"/></svg>')
     plus = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>'
-    items = (f'<span class="ch-nav__i is-on">{icon("tab-hoy")}Hoy</span><span class="ch-nav__i">{icon("tab-red")}Red</span>'
-             f'<span class="ch-nav__i">{icon("tab-circuitos")}Circuitos</span><span class="ch-nav__i">{perfil}Perfil</span>')
+    items = (f'<span class="ch-nav__i is-on">{icon("tab-cuervo")}Hoy</span><span class="ch-nav__i">{icon("tab-ramitas")}Colección</span>'
+             f'<span class="ch-nav__i">{icon("tab-gancho")}Proyectos</span><span class="ch-nav__i">{perfil}Perfil</span>')
     stage = '<div class="ch-stage"><div class="ch-stage__bg"><div></div><div></div><div></div></div><div class="ch-float">'
     pages["NavBar"] = ('<!-- @dsCard group="Navegación" height=400 -->', (
         '<div class="ch-pad ch-col">\n<p class="ch-lbl">iOS: tab bar flotante de Liquid Glass + botón Capturar separado</p>\n'
@@ -565,6 +623,105 @@ def star(cx, cy, size, cls="n-spark", fill=None):
 def write(path, text):
     path.write_text(text)
     print("escrito", path.relative_to(ROOT.parent.parent))
+
+
+def crow_world(art, extras, frag):
+    """Las formas del mundo del cuervo para LumbreDesign y sus previews (paso 95c)."""
+    from shapely.affinity import rotate, translate
+    # Cuervo animable (120 × 112): cuerpo y cabeza por separado.
+    head, rest = crow_parts()
+    art["crowHead"] = (120, 112, [("active", head)])
+    art["crowBody"] = (120, 112, [("active", rest)])
+    extras["crowNeck"] = f"CGPoint(x: {NECK[0]}, y: {NECK[1]})"
+    extras["crowEye"] = f"CGPoint(x: {CROW_EYE[0]}, y: {CROW_EYE[1]})"
+    extras["crowEyeRadius"] = f"CGFloat({CROW_EYE_R + 0.2})"
+    # Cabeza del contador (40 × 40), despierta y dormida, con el ojo en el mismo lugar.
+    awake, asleep = crow_head(True), crow_head(False)
+    tx, ty, s = fit(awake, (40, 40), 3)
+    art["counterAwake"] = (40, 40, [("active", moved(awake, tx, ty, s))])
+    art["counterAsleep"] = (40, 40, [("active", moved(asleep, tx, ty, s))])
+    extras["counterEye"] = f"CGPoint(x: {(CROW_EYE[0] + tx) * s:.1f}, y: {(CROW_EYE[1] + ty) * s:.1f})"
+    extras["counterEyeRadius"] = f"CGFloat({(CROW_EYE_R + 0.2) * s:.2f})"
+    # La ramita: el hallazgo (30 × 30, en diagonal).
+    small = rotate(twig(26, 2, fork=True, w0=3.4, w1=1.6), -35, origin=(13, 0))
+    tx, ty, s = fit(small, (30, 30), 3)
+    art["twig"] = (30, 30, [("active", moved(small, tx, ty, s))])
+    # El roce (240 × 80): las dos ramitas ya cruzadas; la app las trae desde los costados. Cruce en (120, 40).
+    ta, tb = twig(130, 5, fork=True, w0=9, w1=4.6), twig(130, -5, fork=True, w0=9, w1=4.6)
+    left = translate(rotate(ta, 16, origin=(65, 0)), 55, 40)
+    right = translate(rotate(tb, 164, origin=(65, 0)), 55, 40)
+    art["roceLeft"], art["roceRight"] = (240, 80, [("active", left)]), (240, 80, [("active", right)])
+    extras["roceCross"] = "CGPoint(x: 120, y: 40)"
+    # Fondos: una rama larga (splash, onboarding y compartir) y ramitas caídas (encabezados).
+    branch = organic([taper([(-40, 1460), (380, 1400), (760, 1430), (1120, 1360)], 30, 16),
+                      taper([(380, 1400), (520, 1290), (630, 1262)], 16, 7),
+                      taper([(760, 1430), (880, 1500), (980, 1516)], 14, 7),
+                      taper([(1120, 300), (860, 330), (640, 300)], 18, 8),
+                      taper([(860, 330), (780, 250)], 9, 5)], 3, 1.0)
+    art["branchTall"] = (1080, 1920, [("dormant", branch)])
+    rng = random.Random(7)
+    items, placed = [], []
+    while len(items) < 16:
+        x, y = rng.uniform(-10, 390), rng.uniform(-10, 220)
+        if any(math.dist((x, y), p) < 64 for p in placed):
+            continue
+        placed.append((x, y))
+        t = twig(rng.uniform(34, 56), rng.uniform(-5, 5), fork=rng.random() < .6, w0=4.2, w1=1.8)
+        items.append(translate(rotate(t, rng.uniform(0, 180), origin=(0, 0)), x, y))
+    art["twigsQuiet"] = (390, 220, [("dormant", unary_union(items).simplify(0.4))])
+    # Estados vacíos (240 × 150): el suelo y las ramitas; el cuervo lo pone la app (para que pueda ladear la cabeza).
+    ground = taper([(20, 136), (220, 136)], 2, 2)
+    t1 = translate(rotate(twig(56, 3), -4, origin=(0, 0)), 18, 120)
+    t2 = translate(rotate(twig(52, -3), 184, origin=(0, 0)), 222, 112)
+    art["sceneCollection"] = (240, 150, [("link", ground)])
+    art["sceneBeforeSpark"] = (240, 150, [("link", ground), ("active", unary_union([t1, t2]))])
+    b1 = translate(twig(46, 3, fork=False), 40, 118)
+    b2 = translate(rotate(twig(40, -2, fork=False), 18, origin=(0, 0)), 100, 112)
+    art["sceneOffline"] = (240, 150, [("link", ground), ("trace", unary_union([b1, b2]))])
+    loose = unary_union([translate(rotate(twig(44, (-1) ** i * 3), a, origin=(0, 0)), x, y)
+                         for i, (x, y, a) in enumerate([(26, 126, -6), (84, 130, 4), (150, 124, -10)])])
+    art["sceneProjects"] = (240, 150, [("link", ground), ("active", loose)])
+    # Dónde va el cuervo en cada escena: x, y y escala del lienzo de 120 × 112 dentro del de 240 × 150.
+    extras["sceneCrowCollection"] = "CGRect(x: 80, y: 30, width: 114, height: 106.4)"
+    extras["sceneCrowBeforeSpark"] = "CGRect(x: 98, y: 46, width: 96, height: 89.6)"
+    extras["sceneCrowOffline"] = "CGRect(x: 140, y: 46, width: 96, height: 89.6)"
+    extras["sceneCrowProjects"] = "CGRect(x: 176, y: 66, width: 74.4, height: 69.4)"
+    frag["crow-head"] = svg(40, 40, f'<path class="n-active" fill-rule="evenodd" d="{path_d(art["counterAwake"][2][0][1])}"/>')
+
+    # Para la página de identidad: las mismas piezas que dibuja la app.
+    eye = f'<circle class="n-spark" cx="{CROW_EYE[0]}" cy="{CROW_EYE[1]}" r="{CROW_EYE_R}"/>'
+    crow_body = (f'<path class="n-active" d="{path_d(rest)}"/>'
+                 f'<path class="n-active" fill-rule="evenodd" d="{path_d(head)}"/>')
+    frag["crow-full"] = svg(120, 112, crow_body + eye)
+    frag["crow-awake"] = svg(40, 40, f'<path class="n-active" fill-rule="evenodd" d="{path_d(art["counterAwake"][2][0][1])}"/>'
+                                     + extras_circle(extras["counterEye"], extras["counterEyeRadius"]))
+    frag["crow-asleep"] = svg(40, 40, f'<path class="n-impulse" fill-rule="evenodd" d="{path_d(art["counterAsleep"][2][0][1])}"/>')
+    frag["twig-icon"] = svg(30, 30, f'<path class="n-active" d="{path_d(art["twig"][2][0][1])}"/>')
+    frag["roce"] = svg(240, 80, f'<g class="roce-l"><path class="n-active" d="{path_d(left)}"/></g>'
+                                f'<g class="roce-r"><path class="n-active" d="{path_d(right)}"/></g>'
+                                + f'<g class="roce-star">{star(120, 40, 26)}</g>')
+    frag["roce-off"] = svg(240, 80, f'<path class="n-active" d="{path_d(left, -80, 0)}"/>'
+                                    f'<path class="n-active" d="{path_d(right, 80, 0)}"/>')
+    frag["branch-tall"] = svg(1080, 1920, f'<path class="n-dormant" d="{path_d(branch)}"/>')
+    frag["twigs-quiet"] = svg(390, 220, f'<path class="n-dormant" d="{path_d(art["twigsQuiet"][2][0][1])}"/>')
+
+    def scene(key, rect, asleep=False):
+        x, y, w = [float(v) for v in re.findall(r"[\d.]+", rect)[:3]]
+        body = "".join(f'<path class="n-{role}" d="{path_d(g)}"/>' for role, g in art[key][2])
+        crow_svg = crow_body + (eye.replace("n-spark", "n-active") if asleep else eye)
+        return svg(240, 150, body + f'<g transform="translate({x:g},{y:g}) scale({w / 120:.3f})">{crow_svg}</g>')
+
+    frag["scene-collection"] = scene("sceneCollection", extras["sceneCrowCollection"])
+    frag["scene-before"] = scene("sceneBeforeSpark", extras["sceneCrowBeforeSpark"], asleep=True)
+    frag["scene-offline"] = scene("sceneOffline", extras["sceneCrowOffline"])
+    frag["scene-projects"] = scene("sceneProjects", extras["sceneCrowProjects"])
+
+
+def extras_circle(center, radius):
+    """Un círculo spark desde los textos de `extras` (CGPoint y CGFloat)."""
+    cx, cy = re.findall(r"[\d.]+", center)
+    r = re.findall(r"[\d.]+", radius)[0]
+    return f'<circle class="n-spark" cx="{cx}" cy="{cy}" r="{r}"/>'
 
 
 def main():
@@ -732,6 +889,7 @@ def main():
                       ("empty-offline", "estado-sin-conexion")]:
         write(OUT / f"{name}.svg", frag[key].replace(">", ">" + ILLU_STYLE, 1))
 
+    crow_world(art, extras, frag)
     write_swift(art, extras)
     for name, preview in export_tab_icons().items():
         frag[name] = preview

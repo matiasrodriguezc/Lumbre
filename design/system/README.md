@@ -2,10 +2,10 @@ Lumbre es una app de creatividad por recombinación: absorbés ideas, la IA las 
 
 ## Principios
 
-- **Una sola chispa por pantalla.** `spark` (#FF3EA5) es el único color de la marca y aparece apoyado en negro: el núcleo de la neurona, el punto del botón que enciende, la chispa en la sinapsis. Si el rosa compite consigo mismo, algo sobra.
-- **Gris primero.** El tema gris (`light`) es el default y el de marca. El grafito (`dark`) es la misma interfaz invertida: neurona hueso sobre fondo grafito.
+- **Una sola chispa por pantalla.** `spark` (#FF3EA5) es el único color de la marca y aparece apoyado en negro: el ojo del cuervo, el punto del botón que enciende, la estrella en el cruce de las ramitas. Si el rosa compite consigo mismo, algo sobra.
+- **Gris primero.** El tema gris (`light`) es el default y el de marca. El grafito (`dark`) es la misma interfaz invertida: tinta hueso sobre fondo grafito.
 - **Nativo antes que idéntico.** iOS y Android comparten tokens, copy, ilustraciones y la tarjeta de la chispa. La navegación, los controles del sistema, la tipografía de texto, los gestos y los sheets son los de cada plataforma.
-- **La neurona es el átomo.** La unidad visual es la tarjeta de neurona (componente ConceptCard: título, tesis, dominio, fuente). Todo lo que el usuario guarda se muestra así, nunca como texto crudo.
+- **El hallazgo es el átomo.** La unidad visual es la fila del hallazgo (componente ConceptCard: título, tesis, dominio, fuente). Todo lo que el usuario guarda se muestra así, nunca como texto crudo.
 
 ## Voz y contenido
 
@@ -22,24 +22,24 @@ Lumbre es una app de creatividad por recombinación: absorbés ideas, la IA las 
 
 ## Color
 
-Paleta "Gris neurona": casi monocroma, con un solo color. Sale del logo: una neurona negra sobre gris con un punto rosa encima.
+Paleta "Gris neurona" (el nombre quedó de la identidad anterior): casi monocroma, con un solo color. Sale del logo: un cuervo negro sobre gris con el ojo rosa.
 
-- **Marca:** `gray` #E3E3DF (fondo), `neuron` #0E0E10 (la neurona y la tinta), `spark` #FF3EA5 (el único color). Para el modo oscuro, `graphite` #2A2A2C de fondo y `bone` #EDEDE8 de tinta.
-- **El rosa va siempre apoyado en negro** (o en la neurona): el núcleo, el punto del botón principal, la chispa de la sinapsis. Sobre gris solo llega a 2,5:1 y se pierde; sobre negro, 6:1. La única excepción es el punto del wordmark.
-- Fondo: `bg`. Superficies apenas elevadas (sheets, barras): `surface`. Inputs, búsqueda y neuronas dormidas: `surface-alt`.
+- **Marca:** `gray` #E3E3DF (fondo), `neuron` #0E0E10 (el cuervo, las ramitas y la tinta), `spark` #FF3EA5 (el único color). Para el modo oscuro, `graphite` #2A2A2C de fondo y `bone` #EDEDE8 de tinta.
+- **El rosa va siempre apoyado en negro** (o en el cuervo): el ojo, el punto del botón principal, la estrella del roce. Sobre gris solo llega a 2,5:1 y se pierde; sobre negro, 6:1. La única excepción es el punto del wordmark.
+- Fondo: `bg`. Superficies apenas elevadas (sheets, barras): `surface`. Inputs, búsqueda y el fondo de ramitas: `surface-alt`.
 - Texto: `ink` para todo lo principal, `ink-muted` para metadatos (≥4.4:1 en todas las superficies).
 - Acción principal: relleno `accent` (negro en gris, hueso en grafito) con `on-accent`, y un punto `spark` adentro cuando la acción enciende algo ("Encender la chispa"). Una por pantalla.
 - Secundaria: contorno `border-strong`. Terciaria (`ghost`): `ink-muted` subrayado. Nada de texto rosa sobre gris; `accent-text` queda solo para casos puntuales.
 - Selección: el elegido va en `accent` (negro) con `on-accent`; `accent-soft` es un gris para fondos de selección suaves.
 - Pro: `pro` es negro con la palabra Pro. Información: `info-text` (gris oscuro) y links subrayados. Ya no hay violeta ni azul.
 - Estados `success`, `warning`, `danger`: siempre con ícono y palabra; no se distinguen solo por color.
-- Bordes: `border` es decorativo (separadores, el eje de las listas, la red de fondo); `border-strong` para cualquier control (≥3:1).
+- Bordes: `border` es decorativo (separadores, el eje de las listas, las ramitas que faltan); `border-strong` para cualquier control (≥3:1).
 - Foco: anillo de 2px en `focus-ring` (negro / hueso), separado 2px del control.
 
 ## Tipografía
 
 - Dos familias con roles fijos. `display` = Fraunces (serif variable, OFL, se empaqueta en ambas apps) para la marca: el wordmark, `spark-hero`, `counter`, `title-1`, `title-2`. `text` = la fuente del sistema (SF Pro en iOS, Roboto Flex/Roboto en Android) para todo lo demás: `headline`, `body`, `callout`, `caption`.
-- El contraste es intencional: una serif cálida de fuego de hogar y una sans nativa y precisa conviven y dan algo nuevo, igual que las dos neuronas que se conectan.
+- El contraste es intencional: una serif cálida de fuego de hogar y una sans nativa y precisa conviven y dan algo nuevo, igual que los dos hallazgos que se conectan.
 - Fraunces solo a 20pt o más. Nunca en botones, chips, listas, tabs, campos ni texto corrido.
 - Usá el archivo variable con `opsz` automático, peso 600 y el eje `SOFT` en 100 (curvas blandas). El eje `WONK` en 1 queda reservado al wordmark y al título de la chispa.
 - Números en Fraunces siempre con `lining-nums tabular-nums`.
@@ -50,44 +50,48 @@ Paleta "Gris neurona": casi monocroma, con un solo color. Sale del logo: una neu
 
 - Grilla de 4pt: `space-1` a `space-10`. Margen lateral de pantalla `space-4` (iOS usa los márgenes de layout del sistema cuando existen).
 - Radios con jerarquía: `radius-sm` inputs, `radius-md` tarjetas y botones, `radius-lg` sheets, `radius-full` pills y el botón principal.
-- **Menos tarjetas.** Lo neuronal se dibuja directo sobre el fondo: la chispa del día no va en una tarjeta, el contador es una línea y las listas de neuronas y chispas cuelgan de un axón (una línea `border` con un nodo por fila).
+- **Menos tarjetas.** El mundo del cuervo se dibuja directo sobre el fondo: la chispa del día no va en una tarjeta, el contador es una línea y las listas de hallazgos y chispas cuelgan de un eje (una línea `border` con una ramita por fila; `axonRow` en iOS).
 - En grafito la elevación se da con superficies más claras (`surface` → `surface-alt`), no con sombras. En gris, `elev-card` suave.
 - `glow-spark` es exclusivo del momento chispa y del CTA principal. Nunca en tarjetas comunes.
 
 ## Movimiento y háptica
 
-- Un solo momento coreografiado: el reveal de la chispa, contado como una sinapsis. Pasa en un modal a pantalla completa: el resto de la app (incluida la barra) queda desenfocado detrás de un velo `neuron` al 22%, y la chispa es lo único visible, en un panel `surface` con `radius-lg` y `glow-spark`. Se abre sin deslizar (el panel aparece en su lugar con un fundido) y se cierra con la cruz o tocando afuera, solo una vez revelada; al cerrarlo, la chispa queda en Hoy. Las dos neuronas entran desde los costados (0–250ms), cada uno estira su terminal hacia el centro (150–550ms), un impulso `info-text` cruza cada terminal (450–650ms) y a los 650ms se enciende la estrella con `glow-spark` y un háptico `.success` (iOS) / `CONFIRM` (Android). El título sube hasta los 900ms.
-- El pulso: indicador de carga propio solo para conceptualizar y encender. Un impulso recorre un axón en 1,2s. Para cualquier otra carga, el spinner del sistema.
-- Resto de transiciones: las del sistema (push, sheet, predictive back). No inventes transiciones propias para navegación. La red de fondo nunca se anima.
-- Con Reducir movimiento activado, el reveal es un fundido de 200ms sin escala ni rebote, y el pulso queda quieto.
+- Un solo momento coreografiado: el reveal de la chispa, contado como el roce. Pasa en un modal a pantalla completa: el resto de la app (incluida la barra) queda desenfocado detrás de un velo `neuron` al 22%, y la chispa es lo único visible, en un panel `surface` con `radius-lg` y `glow-spark`. Se abre sin deslizar (el panel aparece en su lugar con un fundido) y se cierra con la cruz o tocando afuera, solo una vez revelada; al cerrarlo, la chispa queda en Hoy. Las dos ramitas, una por hallazgo, aparecen a los costados (0–250ms), se deslizan hasta cruzarse en el centro (150–600ms) y a los 650ms salta la estrella en el cruce con `glow-spark` y un háptico `.success` (iOS) / `CONFIRM` (Android). El título sube hasta los 900ms. Detalle en `design/reveal/README.md`.
+- El picoteo: indicador de carga propio solo para conceptualizar y encender. El cuervo baja la cabeza en bucle, un ciclo de 1,1s (componente ImpulseLoader). Para cualquier otra carga, el spinner del sistema.
+- Resto de transiciones: las del sistema (push, sheet, predictive back). No inventes transiciones propias para navegación. Los fondos de la rama y de ramitas caídas nunca se animan.
+- Con Reducir movimiento activado, el reveal es un fundido de 200ms sin escala ni rebote, el cuervo queda quieto y no hace ningún gesto.
+- Los gestos del cuervo son cuatro, siempre con el mismo significado y nunca más de uno a la vez en pantalla: **ladeo** (algo nuevo: un aviso, un estado vacío), **picoteo** (cargando), **parpadeo** del ojo rosa (hay una chispa lista, en el contador de Hoy) y **pisar la ramita** (algo quedó guardado: el aviso de guardar un hallazgo). El ladeo es un gesto nuestro, no algo que se diga del cuervo real.
 
 ## Iconografía
 
 - iOS: SF Symbols. Android: Material Symbols Rounded (peso 400, relleno 0; relleno 1 en el tab activo).
-- Pestañas con íconos propios en el facetado de la marca (generados en `identidad/generar.py`, imagesets de plantilla en la app): Hoy `tab-hoy` (una neurona), Colección `tab-red` (nodos conectados), Proyectos `tab-circuitos` (un circuito cerrado). Los íconos todavía son los del mundo neuronal: se repiensan con el resto de las piezas (paso 95b). Perfil `brain.head.profile` / `psychology`; Capturar `plus` / `add`. En Android, los tres primeros como vector drawables desde los mismos SVG.
-- La estrella de cuatro puntas representa la chispa del día y solo se usa para eso. La neurona es de marca y no aparece como ícono de interfaz.
+- Pestañas con íconos propios en el facetado de la marca (generados en `identidad/generar.py`, imagesets de plantilla en la app): Hoy `tab-cuervo` (la cabeza del cuervo), Colección `tab-ramitas` (tres ramitas), Proyectos `tab-gancho` (la herramienta con gancho). Perfil `person.crop.circle` / `account_circle` (una persona, sin cerebro); Capturar `plus` / `add`. En Android, los tres primeros como vector drawables desde los mismos SVG. Con el flag `crow_world` apagado vuelven los íconos de la identidad neuronal anterior (`tab-hoy`, `tab-red`, `tab-circuitos`).
+- La estrella de cuatro puntas representa la chispa del día y solo se usa para eso. La ramita es el ícono del hallazgo. El cuervo entero es de marca: dentro de la interfaz aparece en el contador (la cabeza), los estados vacíos, la carga y el aviso de guardado, siempre con uno de sus cuatro gestos.
 
 ## Logo
 
-- El símbolo es un **cuervo de Nueva Caledonia** de perfil, mirando a la izquierda, negro y plano, con el ojo en `spark` (decidido el 2026-12-30, `plan.md` §3). Es el ave que dobla un alambre para hacer un gancho: usa un material para algo que no era, como cada chispa. La neurona anterior quedó en `logo/anteriores/lumbre-neurona-*` y sigue viva en el mundo neuronal de la app hasta el paso 95.
+- El símbolo es un **cuervo de Nueva Caledonia** de perfil, mirando a la izquierda, negro y plano, con el ojo en `spark` (decidido el 2026-12-30, `plan.md` §3). Es el ave que talla herramientas con gancho a partir de ramitas (Hunt 1996, ver la tabla con fuentes de `design/exploraciones/universo-cuervo/`): usa un material para algo que no era, como cada chispa. La neurona anterior quedó en `logo/anteriores/lumbre-neurona-*`.
 - Dos versiones. **Símbolo** (`lumbre-mark.svg`, 120×106): para wordmark, splash y web; mínimo 24px de alto. **En cuadrado** (`lumbre-mark-compacto.svg`): el mismo cuervo centrado en 100×100; para avatares, favicon y notificaciones.
 - Ícono de app: el cuervo en `neuron` (negro) sobre `gray`, al 80% del lado, en cuadrado a sangre (cada sistema aplica su máscara), con el ojo en `spark`. `lumbre-app-icon-mono.svg` (ojo calado) es la base para tinted (iOS) y monochrome (Android).
 - Wordmark: "Lumbre" en Fraunces 600 con SOFT 100, en `ink`, seguido de un punto `spark`. El punto es parte de la marca. Junto al wordmark el cuervo va en `ink` con el ojo calado, para que el punto sea el único rosa.
-- El símbolo de marca va en ícono, splash y wordmark. Dentro de la app, la chispa (feature) se representa con la estrella de cuatro puntas y, en el momento chispa, con la sinapsis.
+- El símbolo de marca va en ícono, splash y wordmark. Dentro de la app, la chispa (feature) se representa con la estrella de cuatro puntas y, en el momento chispa, con el roce.
 - Validar el ícono solo, sin wordmark, con personas sin contexto: que se lea como cuervo (y no como paloma o pingüino) a 29px.
 
-## Mundo neuronal
+## Mundo del cuervo
 
-La identidad sale de una sola metáfora: idea guardada = neurona, Red = todas tus neuronas, chispa = sinapsis que se enciende, conceptualizar = un impulso que recorre un axón, Circuito = proyecto. La guía visual completa, con ejemplos en los dos temas, está en `identidad.html`.
+La identidad sale de una sola historia, "el cuervo y sus ramitas" (decidida el 2026-12-30, `plan.md` §3): el cuervo de Nueva Caledonia hace herramientas con ramitas; cada hallazgo es una ramita; cuando dos ramitas de mundos distintos se cruzan, salta la chispa; y con chispas se hace la lumbre. La propuesta aprobada, con los datos del cuervo y sus fuentes, está en `design/exploraciones/universo-cuervo/`. En la app va detrás del flag `crow_world` (prendido por defecto); con el flag apagado queda de respaldo la identidad neuronal anterior.
 
-- **La metáfora se ve, pero ya no se dice.** Desde el 2026-12-30 la interfaz dice hallazgo, Colección y Proyectos (ver Voz y contenido); el mundo neuronal sigue como sistema gráfico hasta que se repiense (paso 95b). "Chispa" se mantiene; "sinapsis", "axón" y "dendrita" quedan para el sistema gráfico, no para el copy.
-- **Facetado orgánico.** Todo lo gráfico se dibuja como el símbolo: ramas que nacen gruesas y se afinan o terminan en un botón redondo, uniones blandas y un contorno hecho de tramos rectos cortos. Solo rellenos planos: sin degradés, brillos ni contornos.
-- **Color por rol, sin colores nuevos.** Neurona dormida `surface-alt`; conexión `border`; neurona encendida `ink`; impulso `info-text`; sinapsis encendida `spark` (una por pantalla). Así la ilustración funciona igual en los dos temas.
-- **La sinapsis** (`identidad/sinapsis.svg`): dos terminales enfrentadas con la estrella en el hueco. Es la ilustración del momento chispa: va entre las dos neuronas de la SparkCard (56–64pt de ancho), en el reveal y en la tarjeta para compartir. Sin estrella, es el estado de espera hasta la próxima chispa.
-- **La red** (`identidad/red-*.svg`): neuronas dormidas unidas a sus vecinas. Es el fondo de todas las pantallas: una franja arriba, detrás del título grande, que se desvanece hacia el contenido (iOS: `.neuralBackground()` en lugar de `.background(Palette.bg)`). A pantalla completa solo en el splash y la tarjeta para compartir. Nunca animada, nunca a pleno detrás de listas o texto corrido, y con un solo par encendido por pantalla como máximo.
-- **Estados vacíos** (`identidad/estado-*.svg`): red vacía (una neurona sola), antes de la chispa (dos que se buscan), sin circuitos (una conexión abierta) y sin conexión (un axón cortado).
-- Todo se genera con `identidad/generar.py` (requiere shapely). Para cambiar una forma, editá el script y regenerá; no edites los SVG a mano.
-- Los SVG de `identidad/` no tienen fondo y pintan cada parte por su clase de rol (`n-dormant`, `n-link`, `n-active`, `n-impulse`, `n-spark`), que toma los tokens del tema. Sueltos usan los valores del tema oscuro, así que sobre blanco la neurona crema casi no se ve.
+- **La historia se ve; el vocabulario es el de la interfaz.** La interfaz dice hallazgo, Colección, Proyectos y chispa (ver Voz y contenido). Del cuervo real solo se dice lo que está en la tabla con fuente de la propuesta, y nunca lo de su lista "No decimos" (que junta cosas brillantes, que enseña a sus crías, que se reconoce en el espejo, que hace fuego, entre otras). El fuego es nuestro: las ramitas son del cuervo, la chispa es de Lumbre. El cuervo no tiene nombre.
+- **Facetado orgánico.** Todo lo gráfico se dibuja como el símbolo: ramas que nacen gruesas y se afinan, uniones blandas y un contorno hecho de tramos rectos cortos. Solo rellenos planos: sin degradés, brillos ni contornos.
+- **Color por rol, sin colores nuevos.** El cuervo y las ramitas en `ink`; el suelo y las ramitas que faltan, en `border`; las ramitas partidas, en `border-strong`; los fondos, en `surface-alt`; la cabeza del contador sin chispa, en `border-strong`; el ojo del cuervo y la estrella en `spark` (una por pantalla, siempre sobre negro). Así la ilustración funciona igual en los dos temas.
+- **El roce** (`TwigCross`, usado por `Synapse` y `SynapseReveal`): dos ramitas que entran desde los costados y se cruzan, con la estrella en el cruce. Es la ilustración del momento chispa: va entre los dos hallazgos de la SparkCard, en el reveal, en la tarjeta para compartir y en el widget. Sin estrella y con las ramitas separadas, es el estado de espera hasta la próxima chispa.
+- **La ramita** (`Twig`, que dibuja `MiniNeuron`): el ícono del hallazgo en las listas, el planificador y el widget. Un nodo encendido (una chispa pendiente, la sala actual del planificador) es la cabeza del cuervo con el ojo rosa.
+- **La cabeza del cuervo** (`CrowCounter`): el contador de Hoy y del widget. Ojo rosa que parpadea una vez si hay chispa para encender; gris y con el ojo cerrado si no. A la derecha, tres ramitas que se llenan con los hallazgos guardados hacia la chispa extra.
+- **Fondos** (`NeuralNetworkBackground`): la rama en el splash, el onboarding y la tarjeta para compartir (`.tall`); ramitas caídas, muy quietas, en una franja arriba de los encabezados que se desvanece hacia el contenido (`.quiet`; iOS: `.neuralBackground()` en lugar de `.background(Palette.bg)`). Nunca animados y nunca detrás de listas o texto corrido.
+- **Estados vacíos** (`NeuralIllustration`): escenas del cuervo. Colección vacía, el cuervo solo en el suelo (ladea la cabeza); antes de la chispa, el cuervo dormido con dos ramitas lejos; sin proyectos, el cuervo con tres ramitas sueltas; sin conexión, ramitas partidas.
+- **Carga** (`ImpulseLoader`): el picoteo. **Guardado** (`CrowKeepsTwig`): el cuervo pisa la ramita, como guarda su herramienta bajo la pata entre un uso y otro.
+- Todo se genera con `identidad/generar.py` (requiere shapely). Para cambiar una forma, editá el script y regenerá; no edites los SVG a mano. Los nombres en el código siguen siendo los de antes (`Synapse`, `MiniNeuron`, `NeuralIllustration`, `NeuralArt`): cambia lo que dibujan, no cómo se llaman.
+- Los SVG de `identidad/` no tienen fondo y pintan cada parte por su clase de rol (`n-dormant`, `n-link`, `n-active`, `n-impulse`, `n-spark`), que toma los tokens del tema. Sueltos usan los valores del tema oscuro, así que sobre blanco la tinta hueso casi no se ve.
 
 ## Plataformas
 

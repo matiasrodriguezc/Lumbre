@@ -2,6 +2,7 @@
 
 Paso 13 de `plan-ejecucion.md` · MAT-228 (tarjeta) y MAT-229 (widget). Especificación para quien implemente en SwiftUI/WidgetKit y Compose/Glance.
 
+- `index.html` y `tarjeta.html` todavía dibujan las piezas de la identidad neuronal anterior (la sinapsis y la red de fondo); las vigentes están en `design/exploraciones/universo-cuervo/` y en la app con el flag `crow_world`. Esta especificación ya describe las del cuervo.
 - `index.html`: todos los mockups a tamaño real (tarjeta, widgets de iOS, accesorios, StandBy, modos de render, Glance), con selector de tema, idioma (es/en), iPhone (393 / 430 pt) y zonas táctiles.
 - `tarjeta.html`: la tarjeta sola a 1080 × 1920 px, para revisar al 100% o sacar el PNG.
 - Para verlos con el arte: `python3 -m http.server 8765 --bind 127.0.0.1 --directory design` y abrir `http://127.0.0.1:8765/compartir/`.
@@ -18,7 +19,7 @@ Plan §4: "imagen vertical con la chispa y la marca, para historias. Es el loop 
 
 | Parámetro | Valores |
 |---|---|
-| `v` | `corto` (Podcast × ruinas), `largo` (título que prueba las 4 líneas), `cuerpo` (prueba las 7 líneas), `nombres` (neuronas largas), `en` |
+| `v` | `corto` (Podcast × ruinas), `largo` (título que prueba las 4 líneas), `cuerpo` (prueba las 7 líneas), `nombres` (hallazgos con nombres largos), `en` |
 | `guias` | `medidas`, `ig`, `tiktok`, `wa`, `todas` |
 | `formato` | `feed` (1080 × 1350, propuesta) |
 | `propuesta` | `1` aplica las mejoras de la sección "Propuestas" |
@@ -34,17 +35,17 @@ PNG: abrir sin `zoom`, y en las DevTools del navegador, sobre `#card`, "Capture 
 |---|---|
 | Lienzo | 1080 × 1920, fondo `gray` (#E3E3DF), tema gris fijo (`.environment(\.colorScheme, .light)`) |
 | Márgenes | 96 a los costados, 250 arriba, 200 abajo. Ancho útil 888 |
-| Red de fondo | `NeuralNetworkBackground(.tall)` de 1000 de alto, recortada al centro (`.fill`); máscara opaca hasta 500 y transparente en 1000 |
+| Fondo | `NeuralNetworkBackground(.tall)` de 1000 de alto, recortado al centro (`.fill`); máscara opaca hasta 500 y transparente en 1000. Con `crow_world` dibuja la rama |
 | Centrado | `Spacer(minLength: 0)` arriba y `Spacer(minLength: 96)` antes de la firma: el bloque de la chispa queda centrado entre el margen de arriba y la firma |
-| Neuronas | `HStack` con 48 de separación, dos columnas de 420. Categoría 34 medium, `neuron` al 65%. 12 abajo. Título 48 semibold, `neuron`, hasta 3 líneas. La B alineada a la derecha. 40 abajo |
-| Sinapsis | `Synapse(.lit, full: true)`, 880 de ancho (≈ 293 de alto: el lienzo es 240 × 80), centrada. 96 abajo. La estrella `spark` es el único rosa de la chispa |
+| Hallazgos | `HStack` con 48 de separación, dos columnas de 420. Categoría 34 medium, `neuron` al 65%. 12 abajo. Título 48 semibold, `neuron`, hasta 3 líneas. La B alineada a la derecha. 40 abajo |
+| El roce | `Synapse(.lit, full: true)` (con `crow_world` dibuja `TwigCross`: dos ramitas cruzadas con la estrella en el cruce), 880 de ancho (≈ 293 de alto: el lienzo es 240 × 80), centrado. 96 abajo. La estrella `spark` es el único rosa de la chispa |
 | Título | Fraunces 104, `spark-hero` (SOFT 100, WONK 1), `neuron`, `lineSpacing(6)`, hasta 4 líneas, `minimumScaleFactor(0.6)` (no baja de 62,4). 48 abajo |
 | Cuerpo | Sistema 46 regular, `neuron` al 85%, `lineSpacing(12)`, hasta 7 líneas, `minimumScaleFactor(0.7)` (no baja de 32,2) |
-| Firma | `LumbreMark(.long)` de 150 de ancho · 24 · "Lumbre" Fraunces 72 (`title-1`) + punto `spark` de 18 (6 de separación, alineado a la línea de base) · `Spacer` · frase "Donde se encienden las ideas" 32 medium, `neuron` al 65%, alineada a la derecha |
+| Firma | `LumbreMark()` (el cuervo, con el ojo calado) de 96 de ancho · 24 · "Lumbre" Fraunces 72 (`title-1`) + punto `spark` de 18 (6 de separación, alineado a la línea de base) · `Spacer` · frase "Donde se encienden las ideas" 32 medium, `neuron` al 65%, alineada a la derecha |
 | Accesibilidad | La vista previa en la hoja lleva `accessibilityLabel(spark.accessibilitySummary)`. El PNG no tiene texto alternativo |
 | Analytics | `share_card_created` (`mode`) al renderizar; `spark_shared` (`activity_type`) cuando el destino pide la imagen |
 
-Rosa en la tarjeta: la estrella de la sinapsis y el punto del wordmark. El punto es la excepción que permite `design/system/README.md` ("La única excepción es el punto del wordmark"), así que se mantiene.
+Rosa en la tarjeta: la estrella del roce y el punto del wordmark. El punto es la excepción que permite `design/system/README.md` ("La única excepción es el punto del wordmark"), así que se mantiene.
 
 ### Variantes medidas en `tarjeta.html`
 
@@ -53,7 +54,7 @@ Rosa en la tarjeta: la estrella de la sinapsis y el punto del wordmark. El punto
 | Título corto ("Podcast × ruinas") | Título a 104 en 1 línea, cuerpo a 46 en 3 líneas |
 | Título largo (83 caracteres) | Título baja a ≈ 98 para entrar en 4 líneas. Como el bloque no entra en el alto, el cuerpo baja a ≈ 33 (×0,72) |
 | Cuerpo largo (≈ 420 caracteres) | Cuerpo baja a ≈ 34 (×0,74) para entrar en 7 líneas |
-| Neuronas largas | Los títulos de neurona se cortan en 3 líneas con "…"; las categorías largas ("Arquitectura y urbanismo") ocupan una línea entera |
+| Nombres largos | Los títulos de los hallazgos se cortan en 3 líneas con "…"; las categorías largas ("Arquitectura y urbanismo") ocupan una línea entera |
 | Inglés | Igual que el corto; frase "Where ideas catch fire" (provisoria) |
 
 En SwiftUI qué texto achica primero cuando el bloque no entra depende de la prioridad de layout. El mockup achica primero el cuerpo y después el título. **Propuesta:** dejarlo explícito con `.layoutPriority(1)` en el título.
@@ -73,10 +74,10 @@ Con la tarjeta actual, el título y el cuerpo quedan dentro de todas. La firma (
 ### Propuestas
 
 1. **Margen de abajo de 340 en vez de 200**, para que la firma quede fuera de la barra de responder de Instagram. El bloque de la chispa se recentra solo. Se ve en `tarjeta.html?propuesta=1&guias=ig`.
-2. **Categoría en una línea** (`.lineLimit(1)`): con categorías largas el título de la neurona baja y desalinea las dos columnas.
+2. **Categoría en una línea** (`.lineLimit(1)`): con categorías largas el título del hallazgo baja y desalinea las dos columnas.
 3. **Frase de la marca en dos líneas parejas** (`.frame(maxWidth: 300)`): hoy queda "Donde se encienden las / ideas", con una palabra sola abajo.
 4. **`layoutPriority(1)` en el título** (ver arriba).
-5. **Formato feed 1080 × 1350** como segunda opción en la hoja de compartir (no por defecto): márgenes 120 arriba, 112 abajo y 96 a los costados; red de 700; sinapsis de 760; título 88 hasta 4 líneas; cuerpo 40 hasta 5 líneas. Sumar `format` (`story`, `feed`) a `share_card_created`.
+5. **Formato feed 1080 × 1350** como segunda opción en la hoja de compartir (no por defecto): márgenes 120 arriba, 112 abajo y 96 a los costados; fondo de 700; roce de 760; título 88 hasta 4 líneas; cuerpo 40 hasta 5 líneas. Sumar `format` (`story`, `feed`) a `share_card_created`.
 6. **Texto que acompaña la imagen** (provisorio): en los destinos que aceptan texto (WhatsApp, Mensajes, X, mail) sumar "Mi chispa de hoy en Lumbre: {title}" y un link a la landing con `utm_source=share_card`. Instagram y TikTok lo ignoran. Espera al dominio definitivo (H3); mientras tanto, solo la imagen. Cuando haya dominio, puede ir también en la firma, en 28 medium al 65%.
 
 ---
@@ -95,21 +96,21 @@ Plan §4: "Widget: chispa del día y captura rápida (WidgetKit y Glance)". El c
 
 | Estado | Cuándo | Muestra | Toque principal |
 |---|---|---|---|
-| Por encender | Hay chispa de hoy (o extra) sin revelar | Las dos neuronas (categoría y título), la sinapsis **sin** estrella y "Encender la chispa" con el punto rosa. Nunca el título ni el cuerpo | `lumbre://spark/{id}` → abre Hoy y arranca el reveal |
-| Revelada | La chispa de hoy ya se vio (guardada o no) | Sinapsis encendida, título y la primera línea del cuerpo; en el grande, el contador "Chispa de hoy encendida · La próxima, mañana a las 8:00" | `lumbre://spark/{id}` → detalle |
-| Sin chispa | Usada, descartada ("No me sirve") o sin buen par | Sinapsis apagada, "Ya usaste la chispa de hoy", cuándo se recarga y cuántas neuronas faltan para la extra | `lumbre://today` |
-| Sin material | Pocas neuronas para combinar (`few_concepts`) | Neurona dormida (o `estado-red-vacia`), "Todavía no hay material para combinar" y "Capturar neuronas" | `lumbre://capture` |
+| Por encender | Hay chispa de hoy (o extra) sin revelar | Los dos hallazgos (categoría y título), las ramitas separadas **sin** estrella y "Encender la chispa" con el punto rosa. Nunca el título ni el cuerpo | `lumbre://spark/{id}` → abre Hoy y arranca el reveal |
+| Revelada | La chispa de hoy ya se vio (guardada o no) | El roce con la estrella, título y la primera línea del cuerpo; en el grande, el contador "Chispa de hoy encendida · La próxima, mañana a las 8:00" | `lumbre://spark/{id}` → detalle |
+| Sin chispa | Usada, descartada ("No me sirve") o sin buen par | Las ramitas sin estrella, "Ya usaste la chispa de hoy", cuándo se recarga y cuántos hallazgos faltan para la extra | `lumbre://today` |
+| Sin material | Pocos hallazgos para combinar (`few_concepts`) | Una ramita gris (o la escena de la Colección vacía), "Todavía no hay material para combinar" y "Capturar hallazgos" | `lumbre://capture` |
 | Sin sesión | Antes del onboarding o después de cerrar sesión | Marca y "Abrí Lumbre para empezar" | `lumbre://today` |
 | Invitado sin chispa (provisorio) | Sesión anónima sin chispa diaria (plan §6: invitado sin IA, a definir en el paso 14) | "Creá tu cuenta para recibir tu chispa diaria" y Capturar | `lumbre://account` |
 | Cargando | Placeholder de la galería y primera carga | Formas `surface-alt` (`.redacted(reason: .placeholder)` en iOS) | `lumbre://today` |
-| Sin datos | Pasó la hora de recarga y la app todavía no escribió la chispa nueva | Sinapsis apagada, "Tu chispa nueva te espera · Abrí Lumbre para traerla" | `lumbre://today` |
+| Sin datos | Pasó la hora de recarga y la app todavía no escribió la chispa nueva | Las ramitas sin estrella, "Tu chispa nueva te espera · Abrí Lumbre para traerla" | `lumbre://today` |
 
 Según la propuesta del paso 14 (`design/prototipo/invitado.md`, a confirmar), el invitado **sí** recibe la chispa diaria, así que ve los mismos estados que una cuenta. El estado "Invitado sin chispa" queda solo como respaldo si esa propuesta no se confirma.
 
 ### Una sola chispa por pieza
 
-- Por encender: el rosa es el punto del botón. La sinapsis va sin estrella y el contador del grande va sin núcleo rosa.
-- Revelada: el rosa es la estrella de la sinapsis. No hay botón con punto.
+- Por encender: el rosa es el punto del botón. El roce va sin estrella y la cabeza del cuervo del contador del grande, sin el ojo rosa.
+- Revelada: el rosa es la estrella del roce. No hay botón con punto.
 - Sin chispa, sin material, cargando y sin datos: sin rosa.
 - Sin sesión (grande): el punto del wordmark.
 - Nunca texto rosa ni relleno rosa sobre gris. En grafito, el botón es hueso con el punto rosa, igual que en la app.
@@ -129,7 +130,7 @@ Tabla de Apple, en puntos, para los dos iPhone de referencia:
 
 - Margen interno: el `contentMargins` del sistema (16 pt en la pantalla de inicio; más chico en la bloqueada y StandBy). No usar `.contentMarginsDisabled()`.
 - Radio: el del contenedor. Para formas internas, `ContainerRelativeShape`. No fijar el radio a mano (en la maqueta: 22 pt el chico y el mediano, 24 pt el grande).
-- Fondo: `.containerBackground(for: .widget) { Palette.bg }`. En el grande, por encender y revelada, la red dormida (`NeuralNetworkBackground(.quiet)`) en una franja de 120 arriba, desvanecida, solo en `.fullColor`.
+- Fondo: `.containerBackground(for: .widget) { Palette.bg }`. En el grande, por encender y revelada, las ramitas caídas (`NeuralNetworkBackground(.quiet)`) en una franja de 120 arriba, desvanecida, solo en `.fullColor`.
 - Letra mínima 11 pt (HIG).
 
 ### Tipografía
@@ -138,22 +139,22 @@ Fraunces solo en el título de la chispa y solo a 20 pt o más. Lo demás, fuent
 
 | Pieza | Chico | Mediano | Grande |
 |---|---|---|---|
-| Categoría de neurona | — | 11 medium, `ink-muted`, 1 línea | 12 medium, `ink-muted`, 1 línea |
-| Título de neurona | 14 semibold, 1 línea | 14 semibold, 1 línea | 15 semibold, hasta 2 líneas (14 en revelada) |
+| Categoría del hallazgo | — | 11 medium, `ink-muted`, 1 línea | 12 medium, `ink-muted`, 1 línea |
+| Título del hallazgo | 14 semibold, 1 línea | 14 semibold, 1 línea | 15 semibold, hasta 2 líneas (14 en revelada) |
 | Título de la chispa | Fraunces 20/23, hasta 3 líneas | Fraunces 22/26 (`title-2`), hasta 2 | Fraunces 28/32 (`title-1`), hasta 2 |
 | Cuerpo | 12 regular, `ink-muted`, hasta 2 líneas | 13 regular, hasta 2 | 15 regular, hasta 3 |
 | Título de estado | 14–15 semibold | 15 semibold | 17 semibold, o Fraunces 22 en "Tu chispa de hoy está lista" e invitado |
 | Detalle | 12 regular | 13 regular | 13 regular |
-| Contador | — | — | 15 semibold + 12 regular, neurona de 26 |
+| Contador | — | — | 15 semibold + 12 regular, cabeza del cuervo de 26 |
 | Botones | 14 semibold, alto 30 | 15 semibold, alto 36; Capturar circular de 36 | 15 semibold, alto 40; Capturar de 40 |
 
 Si el título de la chispa no entra en Fraunces 20 en el chico (o 22 en el mediano), usar `ViewThatFits` y pasar a la fuente del sistema 17 semibold: nunca achicar Fraunces por debajo de 20. Fraunces vive en `LumbreDesign`: la extensión del widget tiene que registrarla (igual que la app) o el título sale en la fuente de respaldo.
 
 ### Anatomía por tamaño
 
-- **Chico**: por encender = neurona A arriba a la izquierda, sinapsis apagada de 110 al centro, neurona B a la derecha, botón "Encender". Revelada = terminales encendidas (52), título, cuerpo. Una sola zona táctil (`widgetURL`): el botón es visual.
-- **Mediano**: por encender = par de neuronas arriba, sinapsis apagada de 150, "Encender la chispa" a la izquierda y Capturar (+) a la derecha. Revelada = terminales + "Tu chispa de hoy" + Capturar arriba, título y cuerpo debajo.
-- **Grande**: contador arriba (con línea `border` debajo, como en Hoy). Por encender = "Tu chispa de hoy está lista" en Fraunces 22, la frase "Dos neuronas tuyas…", el par, la sinapsis apagada de 190 y la fila de botones. Revelada = par, sinapsis encendida de 160, título, cuerpo y "Capturar una idea" a lo ancho.
+- **Chico**: por encender = hallazgo A arriba a la izquierda, las ramitas separadas de 110 al centro, hallazgo B a la derecha, botón "Encender". Revelada = el roce chico con la estrella (52), título, cuerpo. Una sola zona táctil (`widgetURL`): el botón es visual.
+- **Mediano**: por encender = par de hallazgos arriba, las ramitas separadas de 150, "Encender la chispa" a la izquierda y Capturar (+) a la derecha. Revelada = el roce chico + "Tu chispa de hoy" + Capturar arriba, título y cuerpo debajo.
+- **Grande**: contador arriba (con línea `border` debajo, como en Hoy). Por encender = "Tu chispa de hoy está lista" en Fraunces 22, la frase "Dos hallazgos tuyos…", el par, las ramitas separadas de 190 y la fila de botones. Revelada = par, el roce de 160, título, cuerpo y "Capturar una idea" a lo ancho.
 - **Capturar (chico)**: círculo `accent` de 44 con +, "Capturar" 17 semibold y "Una frase, un link o una nota de voz" 12. Todo el widget abre Capturar.
 
 ### Zonas táctiles
@@ -174,19 +175,19 @@ Cada `Link` ocupa al menos 44 × 44 pt: si el dibujo es más chico (el + de 36),
 | Modo | Dónde | Qué cambia |
 |---|---|---|
 | `.fullColor` | Pantalla de inicio en claro u oscuro | Tal cual: gris (`light`) o grafito (`dark`), según el sistema. El widget no sigue el ajuste de tema de la app |
-| `.accented` | Tintado (iOS 18) y transparente (Liquid Glass, iOS 26) | El sistema saca el fondo y pinta todo de un color. Sin rosa. La estrella y el botón van con `.widgetAccentable()`. El botón relleno pasa a contorno de 1,5 con el símbolo `sparkle` en lugar del punto (un relleno se tiñe y tapa el texto). Sin red de fondo. Las formas de neurona quedan en el grupo primario |
+| `.accented` | Tintado (iOS 18) y transparente (Liquid Glass, iOS 26) | El sistema saca el fondo y pinta todo de un color. Sin rosa. La estrella y el botón van con `.widgetAccentable()`. El botón relleno pasa a contorno de 1,5 con el símbolo `sparkle` en lugar del punto (un relleno se tiñe y tapa el texto). Sin fondo de ramitas. Las ramitas y el cuervo quedan en el grupo primario |
 | `.vibrant` | Pantalla bloqueada y StandBy con poca luz | Monocromo. Ver accesorios |
 | StandBy | iPhone cargando de costado | El chico aparece agrandado, sin fondo (`showsWidgetContainerBackground == false`), sobre negro. La estrella rosa queda sobre negro: se mantiene. Con poca luz el sistema lo pinta en rojo: no hay que hacer nada |
 
-Leer `@Environment(\.widgetRenderingMode)` y `\.showsWidgetContainerBackground` para decidir el botón y la red.
+Leer `@Environment(\.widgetRenderingMode)` y `\.showsWidgetContainerBackground` para decidir el botón y el fondo.
 
 ### Pantalla bloqueada
 
-- Circular: fondo `AccessoryWidgetBackground()`. Por encender = la neurona compacta; revelada = la estrella (`sparkle`); sin chispa = neurona chica + "8:00"; Capturar = "+".
+- Circular: fondo `AccessoryWidgetBackground()`. Por encender = la cabeza del cuervo; revelada = la estrella (`sparkle`); sin chispa = una ramita + "8:00"; Capturar = "+".
 - Rectangular: 15 semibold + 13 regular (hasta 2 líneas). Por encender = "✦ Tu chispa está lista" + "{a} y {b}"; revelada = título + cuerpo; sin chispa = "Próxima chispa" + "Mañana a las 8:00".
 - Inline: símbolo + texto, una línea: "Tu chispa está lista", el título, "Próxima chispa: mañana 8:00" o "Capturar una idea".
 - Sin Fraunces (todo queda por debajo de 20 pt) y sin rosa.
-- Privacidad (provisorio): `.privacySensitive()` en títulos de neurona, título y cuerpo de la chispa, en todos los tamaños. Así el sistema los oculta con el teléfono bloqueado cuando la persona apagó el acceso con bloqueo.
+- Privacidad (provisorio): `.privacySensitive()` en títulos de hallazgos, título y cuerpo de la chispa, en todos los tamaños. Así el sistema los oculta con el teléfono bloqueado cuando la persona apagó el acceso con bloqueo.
 - Always-On: el sistema baja el brillo; con `ink`/`ink-muted` alcanza el contraste.
 
 ### Captura rápida y App Intents
@@ -251,7 +252,7 @@ La app llama a `updateAll()` cuando cambia algo (igual que iOS, ver abajo) y age
 
 ### Lo que el widget necesita (provisorio)
 
-Hoy la app guarda `LumbreShared.TodaySnapshot` (id, título, cuerpo, las dos neuronas, estado y fecha). Le faltan el contador y el estado de la sesión. Propuesta, en el mismo App Group (`today.json` → `widget.json`):
+Hoy la app guarda `LumbreShared.TodaySnapshot` (id, título, cuerpo, los dos hallazgos, estado y fecha). Le faltan el contador y el estado de la sesión. Propuesta, en el mismo App Group (`today.json` → `widget.json`):
 
 ```swift
 struct WidgetState: Codable {
@@ -262,7 +263,7 @@ struct WidgetState: Codable {
     var isExtra: Bool                // "Tu chispa extra está lista"
     var available: Int, total: Int   // contador
     var refillsAt: Date              // "Se recarga mañana a las 8:00"
-    var conceptsUntilExtra: Int?     // "Guardá 3 neuronas para ganar 1 extra"
+    var conceptsUntilExtra: Int?     // "Guardá 3 hallazgos para ganar 1 extra"
     var empty: Empty?
     var updatedAt: Date
 }
@@ -302,16 +303,16 @@ El esquema `lumbre://` ya existe (`lumbre://auth-callback`, `Account.swift`) y `
 
 ## 6. Accesibilidad
 
-- **VoiceOver / TalkBack:** el área de la chispa es un solo elemento con la etiqueta de `widget.a11y.pending` o `widget.a11y.revealed` (la segunda es la misma que `accessibilitySummary`). Los botones van aparte: "Encender la chispa" y "Capturar una idea". Ilustraciones, sinapsis, red y neuronas chicas: ocultas (`accessibilityHidden` / sin `contentDescription`). En Glance, `GlanceModifier.semantics { contentDescription = … }`.
-- **Por encender no adelanta la chispa** tampoco para el lector de pantalla: la etiqueta nombra las neuronas, no el título.
+- **VoiceOver / TalkBack:** el área de la chispa es un solo elemento con la etiqueta de `widget.a11y.pending` o `widget.a11y.revealed` (la segunda es la misma que `accessibilitySummary`). Los botones van aparte: "Encender la chispa" y "Capturar una idea". Ilustraciones, el roce, el fondo, las ramitas y el cuervo: ocultos (`accessibilityHidden` / sin `contentDescription`). En Glance, `GlanceModifier.semantics { contentDescription = … }`.
+- **Por encender no adelanta la chispa** tampoco para el lector de pantalla: la etiqueta nombra los hallazgos, no el título.
 - **Texto grande (iOS: de Large a AX5 en widgets; Android: escala de fuente hasta 200%):**
-  - Chico: desde `.accessibility1`, sin sinapsis; por encender queda "Tu chispa está lista" + "Encender"; revelada, solo el título (en la fuente del sistema si Fraunces no entra).
+  - Chico: desde `.accessibility1`, sin el roce; por encender queda "Tu chispa está lista" + "Encender"; revelada, solo el título (en la fuente del sistema si Fraunces no entra).
   - Mediano: sin categorías y sin cuerpo; el título hasta 3 líneas.
-  - Grande: sin contador y sin par de neuronas.
+  - Grande: sin contador y sin par de hallazgos.
   - Accesorios: el sistema limita el tamaño; usar `ViewThatFits` en el rectangular.
   - Android: mismas reducciones con `LocalSize` + `fontScale` > 1,3.
 - **Contraste:** todo el texto en `ink` o `ink-muted` (≥ 4,4:1 en gris y grafito). En la tarjeta, el 65% de `neuron` sobre `gray` da ≈ 5,5:1.
-- **Estados nunca solo por color:** neurona dormida + texto en todos los vacíos.
+- **Estados nunca solo por color:** ramita gris o cuervo con el ojo cerrado + texto en todos los vacíos.
 - **Movimiento:** el widget no anima nada propio; las transiciones de contenido son las del sistema.
 
 ---
@@ -330,7 +331,7 @@ Los marcados "ya existe" se reusan tal cual del código actual. La hora sale con
 | `widget.capture.description` | Abrí Capturar directo desde la pantalla de inicio. | Open Capture straight from your Home Screen. | Galería de widgets |
 | `widget.pending.title` | Tu chispa de hoy está lista | Your spark for today is ready | Por encender (grande, mediano) · ya existe |
 | `widget.pending.extra.title` | Tu chispa extra está lista | Your extra spark is ready | Por encender, chispa extra · ya existe |
-| `widget.pending.body` | Dos neuronas tuyas de mundos distintos están por conectarse. | Two of your neurons from different worlds are about to connect. | Por encender (grande) · ya existe |
+| `widget.pending.body` | Dos hallazgos tuyos de mundos distintos están por conectarse. | Two of your discoveries from different worlds are about to connect. | Por encender (grande) · ya existe |
 | `widget.pending.cta` | Encender la chispa | Light the spark | Botón principal (mediano, grande) · ya existe |
 | `widget.pending.cta.short` | Encender | Light it | Botón del chico y del 2×2 |
 | `widget.pending.lock` | Tu chispa está lista | Your spark is ready | Accesorios rectangular e inline |
@@ -345,18 +346,18 @@ Los marcados "ya existe" se reusan tal cual del código actual. La hora sale con
 | `widget.next.lock.title` | Próxima chispa | Next spark | Rectangular, sin chispa |
 | `widget.next.lock.when` | Mañana a las {time} | Tomorrow at {time} | Rectangular, sin chispa |
 | `widget.used.title` | Ya usaste la chispa de hoy | You've used today's spark | Sin chispa · ya existe |
-| `widget.used.earn` | Guardá {n} neuronas para ganar 1 extra | Save {n} neurons to earn 1 extra | Sin chispa (grande, mediano) · ya existe |
+| `widget.used.earn` | Guardá {n} hallazgos para ganar 1 extra | Save {n} discoveries to earn 1 extra | Sin chispa (grande, mediano) · ya existe |
 | `widget.noMaterial.title` | Todavía no hay material para combinar | Nothing to connect yet | Sin material · ya existe |
-| `widget.noMaterial.body` | Guardá neuronas de temas distintos. | Save neurons from different topics. | Sin material (mediano) |
-| `widget.noMaterial.body.long` | Guardá algunas neuronas de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa. | Save a few neurons from different topics: a quote, a link or a voice note. That gives Lumbre what it needs to light your first spark. | Sin material (grande) · ya existe |
+| `widget.noMaterial.body` | Guardá hallazgos de temas distintos. | Save discoveries from different topics. | Sin material (mediano) |
+| `widget.noMaterial.body.long` | Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa. | Save a few discoveries from different topics: a quote, a link or a voice note. That gives Lumbre what it needs to light your first spark. | Sin material (grande) · ya existe |
 | `widget.capture.cta` | Capturar | Capture | Botón de captura · ya existe |
 | `widget.capture.cta.long` | Capturar una idea | Capture an idea | Botón de captura (grande) · ya existe |
-| `widget.capture.cta.neurons` | Capturar neuronas | Capture neurons | Sin material, sin chispa · ya existe |
+| `widget.capture.cta.neurons` | Capturar hallazgos | Capture discoveries | Sin material, sin chispa · ya existe |
 | `widget.capture.hint` | Una frase, un link o una nota de voz | A quote, a link or a voice note | Widget Capturar |
 | `widget.signedOut.title` | Abrí Lumbre para empezar | Open Lumbre to get started | Sin sesión |
-| `widget.signedOut.body` | Guardá lo que te inspira. Cada mañana, dos de tus neuronas se conectan y salta una chispa. | Save what inspires you. Every morning, two of your neurons connect and a spark flies. | Sin sesión (mediano, grande) · ya existe |
+| `widget.signedOut.body` | Guardá lo que te inspira. Cada mañana, dos de tus hallazgos se conectan y salta una chispa. | Save what inspires you. Every morning, two of your discoveries connect and a spark flies. | Sin sesión (mediano, grande) · ya existe |
 | `widget.guest.title` | Creá tu cuenta para recibir tu chispa diaria | Create your account to get your daily spark | Invitado sin chispa (provisorio) |
-| `widget.guest.body` | Mientras tanto, podés capturar neuronas como invitado. | Meanwhile, you can capture neurons as a guest. | Invitado sin chispa (provisorio) |
+| `widget.guest.body` | Mientras tanto, podés capturar hallazgos como invitado. | Meanwhile, you can capture discoveries as a guest. | Invitado sin chispa (provisorio) |
 | `widget.noData.title` | Tu chispa nueva te espera | Your new spark is waiting | Sin datos (después de la recarga) |
 | `widget.noData.body` | Abrí Lumbre para traerla. | Open Lumbre to load it. | Sin datos |
 | `widget.open` | Abrir | Open | Sin datos |

@@ -7,18 +7,18 @@ Paso 15 de `plan-ejecucion.md` (prep de MAT-224 y MAT-210). Material para que el
 | `guion.md` | Este guion: preparación, tareas, preguntas y criterio |
 | `icono.html` | Las pantallas para mostrar el ícono solo (pantalla de inicio, tamaño chico y grande, claro y oscuro) |
 | `resultados.csv` | La planilla: una fila por persona, una columna por dato |
-| `../prototipo/index.html` | El prototipo. Tiene el panel con el registro de lo que hace cada persona |
+| `../prototipo/index.html` | El prototipo. Tiene el panel con el registro de lo que hace cada persona. Sus piezas visuales todavía son las de la identidad neuronal anterior: antes de correr el test, pasarlo al vocabulario y al mundo del cuervo |
 
 ## Criterio de salida
 
 **Compuerta F1** (`plan.md` §9): **4 de 5 personas completan el onboarding y guardan una idea sin ayuda.**
 
 - *Completa el onboarding:* llega a Hoy desde la bienvenida (perfil, ideas semilla, hora y avisos, con cualquier respuesta).
-- *Guarda una idea:* guarda al menos una neurona desde Capturar (+) fuera del onboarding. Las ideas semilla no cuentan para esto.
+- *Guarda una idea:* guarda al menos un hallazgo desde Capturar (+) fuera del onboarding. Las ideas semilla no cuentan para esto.
 - *Sin ayuda:* durante esa tarea no hubo ninguna intervención del moderador más allá de leer la consigna. Si la persona pregunta y el moderador responde algo que la destraba ("probá el +", "está abajo"), cuenta como **con ayuda**. Repetir la consigna textual no cuenta como ayuda.
 - Si no se cumple: no se avanza a construir el resto (regla de `plan-ejecucion.md`). Se corrigen los problemas de mayor severidad en el prototipo y se repite con 3 personas nuevas.
 
-**Ícono** (propuesta de criterio, *a confirmar*): el ícono pasa si **al menos 3 de 5** lo describen, sin ayuda y en la primera mirada, como algo del orden de neurona, cerebro, conexión o idea, y **como mucho 1** lo lee como animal (estrella de mar, insecto, araña) u otro símbolo que confunda (virus, signo médico, "$"). Si no pasa, se revisa la forma en `design/system/identidad/generar.py` antes de publicar (plan.md §3, riesgo de lectura).
+**Ícono** (propuesta de criterio, *a confirmar*): el ícono es el cuervo de Nueva Caledonia (paso 94). Pasa si **al menos 3 de 5** lo describen, sin ayuda y en la primera mirada, como un cuervo (o un pájaro negro), también a 29 pt, y **como mucho 1** lo lee como otro pájaro que confunda (paloma, pingüino) u otro símbolo. Si no pasa, se revisa la forma en `design/system/identidad/generar.py` antes de publicar (plan.md §3, riesgo de lectura).
 
 ## Participantes
 
@@ -59,7 +59,7 @@ Abrir `icono.html`. No decir el nombre de la app ni de qué se trata.
 5. Recién ahora, una pista:
    > La app se llama Lumbre y sirve para guardar ideas y combinarlas. ¿Te cierra el dibujo con eso? ¿Qué le cambiarías?
 
-No corregir ni explicar qué es (una neurona) hasta el final de la sesión.
+No corregir ni explicar qué es (un cuervo) hasta el final de la sesión.
 
 ### 3. Tareas en el prototipo (15 min)
 
@@ -70,10 +70,10 @@ Después de cada tarea: **"Del 1 al 7, ¿qué tan fácil o difícil fue?"** (1 =
 | # | Consigna (se lee en voz alta) | Éxito | Qué mirar |
 |---|---|---|---|
 | T1 | "Acabás de bajar esta app. Empezá a usarla como lo harías en tu teléfono, hasta que llegues a la pantalla principal." | Llega a Hoy (el registro marca `onboarding_completed`) | ¿Entiende la propuesta de la bienvenida? ¿Elige "Empezar" o "Crear cuenta o entrar", y por qué? ¿Cómo reacciona al consentimiento de IA? ¿Cuántas ideas semilla escribe y cuánto tarda? ¿Acepta los avisos? |
-| T2 | "Pensá en algo que leíste, escuchaste o pensaste esta semana y que te quedó dando vueltas. Guardalo en la app." | Guarda una neurona desde Capturar (`neuron_saved`) | ¿Encuentra el +? ¿Entiende "neurona"? ¿Usa categoría? ¿Prueba Link o Voz? |
-| T3 | "Ahora buscá eso que acabás de guardar y abrilo." | Abre su neurona en la Red (`neuron_opened`) | ¿Va a Red sin dudar? ¿Entiende que Red es donde están sus ideas? ¿Usa la búsqueda? |
+| T2 | "Pensá en algo que leíste, escuchaste o pensaste esta semana y que te quedó dando vueltas. Guardalo en la app." | Guarda un hallazgo desde Capturar (`neuron_saved`) | ¿Encuentra el +? ¿Entiende "hallazgo"? ¿Usa categoría? ¿Prueba Link o Voz? |
+| T3 | "Ahora buscá eso que acabás de guardar y abrilo." | Abre su hallazgo en la Colección (`neuron_opened`) | ¿Va a Colección sin dudar? ¿Entiende que la Colección es donde están sus ideas? ¿Usa la búsqueda? |
 | T4 | "La app dice que hoy tenés algo esperándote. Encontralo y fijate qué es." | Enciende la chispa (`spark_revealed`) | ¿Entiende qué es una chispa antes de encenderla? Después: "¿Qué te está diciendo esta pantalla?" |
-| T5 | "Si esa idea te gustara, ¿cómo harías para no perderla?" | Guarda la chispa (`spark_saved`) | ¿Confunde "Guardar idea" con capturar? ¿Entiende Circuitos? |
+| T5 | "Si esa idea te gustara, ¿cómo harías para no perderla?" | Guarda la chispa (`spark_saved`) | ¿Confunde "Guardar idea" con capturar? ¿Entiende Proyectos? |
 | T6 | "Imaginá que querés más de lo que te da la app gratis. ¿Dónde te fijarías qué incluye la versión paga?" | Abre el paywall (`paywall_viewed`) | ¿Por dónde llega (Perfil, Planificar, Combinar, "Con Pro…")? ¿Se entiende qué incluye y el precio? Si entró como invitado e intenta comprar: ¿cómo toma la hoja "Esto es con cuenta"? |
 
 T1 y T2 definen la compuerta. T3 a T6 son diagnóstico.
@@ -81,13 +81,13 @@ T1 y T2 definen la compuerta. T3 a T6 son diagnóstico.
 ### 4. Preguntas finales (6 min)
 
 1. Con tus palabras, ¿para qué sirve esta app?
-2. ¿Qué es una "neurona" acá? ¿Y la "Red"? ¿Y un "Circuito"? (Anotar si lo dice bien, a medias o mal.)
+2. ¿Qué es un "hallazgo" acá? ¿Y la "Colección"? ¿Y un "Proyecto"? (Anotar si lo dice bien, a medias o mal.)
 3. ¿Qué es una "chispa"? ¿Te gustaría recibir una todas las mañanas? ¿A qué hora?
 4. Entraste sin cuenta (o con cuenta): ¿por qué elegiste eso? ¿En qué momento te parecería razonable que te pidan crear una cuenta? ¿Cuándo te molestaría?
 5. ¿Qué fue lo más confuso?
 6. ¿Qué fue lo que más te gustó?
 7. Del 0 al 10, ¿qué tan probable es que la uses si existiera? ¿Por qué ese número?
-8. (Recién ahora, si no salió antes) El ícono es una neurona. ¿Lo habías visto así?
+8. (Recién ahora, si no salió antes) El ícono es un cuervo de Nueva Caledonia, el que hace herramientas con ramitas. ¿Lo habías visto así?
 
 ### 5. Cierre (1 min)
 
@@ -108,8 +108,8 @@ En `problemas` de la planilla, uno por línea con este formato: `pantalla · qu�
 ## Síntesis (después de las 5)
 
 1. Contar cuántas personas tienen `onboarding_sin_ayuda = sí` **y** `guardo_idea_sin_ayuda = sí`. Si son 4 o 5: compuerta F1 cumplida.
-2. Ícono: contar `icono_lectura` = `neurona` (o equivalente: cerebro, conexión, idea) y las lecturas negativas. Aplicar el criterio de arriba.
+2. Ícono: contar `icono_lectura` = `cuervo` (o equivalente: pájaro negro) y las lecturas que confunden (paloma, pingüino). Aplicar el criterio de arriba.
 3. Agrupar los problemas repetidos (2 o más personas) y ordenarlos por severidad.
-4. Vocabulario: cuántas entendieron neurona, Red, Circuito y chispa.
+4. Vocabulario: cuántas entendieron hallazgo, Colección, Proyecto y chispa.
 5. Invitado: qué respondieron en la pregunta 4 y si alguna persona se frenó en la hoja de cuenta. Sirve para confirmar `prototipo/invitado.md`.
 6. Dejar la síntesis como comentario en MAT-224 (prototipo) y MAT-210 (ícono), con la planilla adjunta.

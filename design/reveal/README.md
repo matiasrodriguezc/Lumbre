@@ -2,16 +2,16 @@
 
 Paso 12 de `plan-ejecucion.md` · MAT-225. Tiempos, curvas, hápticos y accesibilidad del reveal de la chispa, para quien lo implemente en SwiftUI y en Compose.
 
-- `index.html`: el documento visual con el prototipo animado (Hoy desenfocado + modal, dentro de un teléfono), con el swipe del §12. Tiene velocidad 1× / 0,5× / 0,25×, Reducir movimiento (arranca según `prefers-reduced-motion`), tema gris o grafito, iOS o Android, una línea de tiempo dibujada con cursor, un deslizador para congelar cualquier instante y un registro de eventos (háptico, anuncio, `spark_revealed`). Para verlo: `python3 -m http.server -d design` y abrir `/reveal/`. Un instante se puede enlazar con `?t=650&tema=dark&rm=1&plataforma=android`.
+- `index.html`: el documento visual con el prototipo animado (todavía dibuja la sinapsis de la identidad neuronal anterior; el roce vigente está en `design/exploraciones/universo-cuervo/` y en la app con el flag `crow_world`) (Hoy desenfocado + modal, dentro de un teléfono), con el swipe del §12. Tiene velocidad 1× / 0,5× / 0,25×, Reducir movimiento (arranca según `prefers-reduced-motion`), tema gris o grafito, iOS o Android, una línea de tiempo dibujada con cursor, un deslizador para congelar cualquier instante y un registro de eventos (háptico, anuncio, `spark_revealed`). Para verlo: `python3 -m http.server -d design` y abrir `/reveal/`. Un instante se puede enlazar con `?t=650&tema=dark&rm=1&plataforma=android`.
 - Este README: la especificación en texto. Manda `design/system/README.md` ("Movimiento y háptica"); lo que acá se agrega y no está ahí va marcado como **provisorio, a confirmar**.
 
 ## 1. Idea
 
-El único momento coreografiado de la app, contado como una sinapsis: las dos neuronas entran desde los costados, cada una estira su terminal hacia el centro, un impulso cruza cada terminal y salta la chispa (la estrella), con un háptico. Después sube el título. Todo pasa en un modal a pantalla completa: el resto de la app, barra incluida, queda desenfocado detrás de un velo `neuron` al 22 %, y la chispa está en un panel `surface` con `radius-lg` y `glow-spark`.
+El único momento coreografiado de la app, contado como **el roce** (flag `crow_world`, decidido el 2026-12-30): dos ramitas, una por hallazgo, entran desde los costados, se cruzan en el centro y en el cruce salta la chispa (la estrella), con un háptico. Es como se prende un fuego con palitos: el cuervo de Nueva Caledonia hace herramientas con ramitas, cada hallazgo es una ramita y con chispas se hace la lumbre. Después sube el título. Todo pasa en un modal a pantalla completa: el resto de la app, barra incluida, queda desenfocado detrás de un velo `neuron` al 22 %, y la chispa está en un panel `surface` con `radius-lg` y `glow-spark`.
 
 ## 2. Línea de tiempo recomendada
 
-El reloj arranca con el toque en "Encender la chispa" (t = 0). El modal se funde **en paralelo** con la entrada de las neuronas, no antes: el toque ya es la decisión y cualquier espera previa se siente como carga. A los 200 ms el panel ya es opaco; las neuronas llegan a los 250. Todo termina a los **900 ms** (hoy la app tarda ~1.200).
+El reloj arranca con el toque en "Encender la chispa" (t = 0). El modal se funde **en paralelo** con la entrada de las ramitas, no antes: el toque ya es la decisión y cualquier espera previa se siente como carga. A los 200 ms el panel ya es opaco; las ramitas terminan de aparecer a los 250. Todo termina a los **900 ms** (hoy la app tarda ~1.200).
 
 El panel nace con su **tamaño final**: título, cuerpo y acciones ya ocupan su lugar con opacidad 0 (y ocultos a accesibilidad) hasta su momento. Así nada se reacomoda ni se vuelve a centrar.
 
@@ -20,10 +20,8 @@ El panel nace con su **tamaño final**: título, cuerpo y acciones ya ocupan su 
 | Velo y desenfoque | 0 | 200 | Opacidad 0→1 del velo `neuron` al 22 % y del material desenfocado, juntos | fundido |
 | Panel | 0 | 200 | Opacidad 0→1. Sin escala ni desplazamiento | fundido |
 | Etiqueta "Tu chispa de hoy" | 0 | 200 | Va con el panel | fundido |
-| Neurona A y su nombre | 0 | 250 | Neurona: x −22 → 0 (unidades del lienzo de 240 × 80) y opacidad 0→1. Nombre: x −16 pt → 0 y opacidad 0→1 | entrada |
-| Neurona B y su nombre | 0 | 250 | Igual desde la derecha (+22 u / +16 pt) | entrada |
-| Terminales | 150 | 400 | Cada terminal crece desde el soma hacia el centro: máscara del 43 % al 100 % del ancho de su neurona | alcance |
-| Impulsos | 450 | 200 | Un punto `info-text` por terminal viaja del soma al hueco (x 46 → 106 en la izquierda, 194 → 134 en la derecha). Aparece en los primeros 40 ms y se apaga en los últimos 40 | impulso |
+| Ramitas y nombres | 0 | 250 | Ramitas: opacidad 0→1, cada una todavía lejos, en su mitad del lienzo de 240 × 80 y cortada por el borde. Nombres de los dos hallazgos: x ∓16 pt → 0 y opacidad 0→1 | entrada |
+| Cruce | 150 | 450 | Cada ramita se desliza hacia el centro: x ∓80 u → 0 y rotación ∓6° → 0, hasta cruzarse en (120, 40) | alcance |
 | Estrella | 650 | 300 | Escala 0,1 → 1 (pasa un 7 % y vuelve); opacidad 0→1 en 70 ms lineal | encendido (resorte) |
 | `glow-spark` del panel | 650 | 250 | Opacidad 0→1 de la sombra, en una capa propia detrás del panel | fundido |
 | Háptico | 650 | — | `.success` (iOS) / `CONFIRM` (Android), mismo cuadro que la estrella | — |
@@ -33,16 +31,16 @@ El panel nace con su **tamaño final**: título, cuerpo y acciones ya ocupan su 
 | Cruz y tocar afuera | 900 | 100 | La cruz aparece; se habilitan cruz, toque afuera, escape de VoiceOver y back de Android | fundido |
 | Anuncio y foco | 900 | — | Anuncio de `spark.accessibilitySummary`, foco al título. `spark_revealed` y `api.revealSpark` | — |
 
-Los desplazamientos son fijos en pt (no dependen del tamaño de letra ni del alto del contenedor). Las unidades "u" son del lienzo de la sinapsis completa (`NeuralArt.synapseFull*`, 240 × 80): la neurona izquierda ocupa x 2–114, la derecha x 126–238, la estrella va centrada en x 120 y el axón corre a y ≈ 37,6.
+Los desplazamientos son fijos en pt (no dependen del tamaño de letra ni del alto del contenedor). Las unidades "u" son del lienzo del roce (`TwigCross`, `NeuralArt.roceLeft` y `roceRight`, 240 × 80, el mismo de la sinapsis completa): las dos ramitas cruzadas se tocan en (120, 40) y ahí va centrada la estrella. En el roce no viaja ningún impulso.
 
 ## 3. Curvas
 
 | Nombre | Uso | CSS | SwiftUI | Compose |
 |---|---|---|---|---|
 | fundido | velo, panel, glow, acciones, cruz, cierre | `cubic-bezier(0, 0, 0.2, 1)` | `.timingCurve(0, 0, 0.2, 1, duration: d)` | `tween(d, easing = LinearOutSlowInEasing)` |
-| entrada | neuronas, nombres, título, cuerpo | `cubic-bezier(0.2, 0.8, 0.2, 1)` | `.timingCurve(0.2, 0.8, 0.2, 1, duration: d)` | `tween(d, easing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f))` |
-| alcance | terminales | `cubic-bezier(0.3, 0.7, 0.2, 1)` | `.timingCurve(0.3, 0.7, 0.2, 1, duration: 0.4)` | `tween(400, easing = CubicBezierEasing(0.3f, 0.7f, 0.2f, 1f))` |
-| impulso | impulsos | `cubic-bezier(0.4, 0, 1, 1)` | `.timingCurve(0.4, 0, 1, 1, duration: 0.2)` | `tween(200, easing = FastOutLinearInEasing)` |
+| entrada | ramitas, nombres, título, cuerpo | `cubic-bezier(0.2, 0.8, 0.2, 1)` | `.timingCurve(0.2, 0.8, 0.2, 1, duration: d)` | `tween(d, easing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f))` |
+| alcance | cruce de las ramitas | `cubic-bezier(0.3, 0.7, 0.2, 1)` | `.timingCurve(0.3, 0.7, 0.2, 1, duration: 0.4)` | `tween(400, easing = CubicBezierEasing(0.3f, 0.7f, 0.2f, 1f))` |
+| impulso | impulsos (solo la sinapsis de la identidad neuronal anterior, con `crow_world` apagado) | `cubic-bezier(0.4, 0, 1, 1)` | `.timingCurve(0.4, 0, 1, 1, duration: 0.2)` | `tween(200, easing = FastOutLinearInEasing)` |
 | encendido | estrella | keyframes muestreados del resorte | `.spring(duration: 0.3, bounce: 0.35)` | `spring(dampingRatio = 0.65f, stiffness = 440f)` |
 | fundido sereno | Reducir movimiento | `cubic-bezier(0.4, 0, 0.2, 1)` | `.timingCurve(0.4, 0, 0.2, 1, duration: 0.2)` | `tween(200, easing = FastOutSlowInEasing)` |
 
@@ -69,8 +67,8 @@ Un solo háptico en todo el reveal, en el cuadro en que se enciende la estrella.
 - Android: "Quitar animaciones" deja `Settings.Global.ANIMATOR_DURATION_SCALE` en 0. Leerlo con `ValueAnimator.areAnimatorsEnabled()` (devuelve `false` en ese caso).
 
 Qué se ve:
-- El modal entero (velo, desenfoque y panel) se funde en 200 ms con el fundido sereno, sin espera previa. Adentro todo está en su estado final: neuronas en su lugar, terminales tocándose, estrella encendida, `glow-spark` puesto, título, cuerpo, acciones y cruz.
-- Sin escala, sin rebote, sin desplazamiento y sin impulsos.
+- El modal entero (velo, desenfoque y panel) se funde en 200 ms con el fundido sereno, sin espera previa. Adentro todo está en su estado final: ramitas cruzadas, estrella encendida, `glow-spark` puesto, título, cuerpo, acciones y cruz.
+- Sin escala, sin rebote y sin desplazamiento.
 
 Cuándo pasa cada cosa:
 - 0 ms: toque, empieza el fundido.
@@ -81,9 +79,9 @@ Cuándo pasa cada cosa:
 
 - El panel es modal: `.accessibilityAddTraits(.isModal)` en iOS (ya está), `paneTitle` en Compose. Mientras dura la coreografía, lo que todavía no se ve va con `.accessibilityHidden(true)` / `invisibleToUser()`; solo se expone "Tu chispa de hoy".
 - A los 900 ms (200 con Reducir movimiento): anuncio de `spark.accessibilitySummary` y foco al título, que es encabezado. En iOS, el anuncio con prioridad alta (`accessibilitySpeechAnnouncementPriority = .high`) para que el cambio de foco no lo corte; en Android, el mismo texto en una región `liveRegion = LiveRegionMode.Polite`.
-- La sinapsis es decorativa y está oculta; el par de neuronas se lee como texto.
+- El roce es decorativo y está oculto; el par de hallazgos se lee como texto.
 - Cierre: cruz con área de 44 × 44 pt / 48 × 48 dp (hoy mide 32 × 32), toque afuera, `.accessibilityAction(.escape)` en iOS y back en Android. Todo recién a los 900 ms.
-- Nada depende del movimiento ni del háptico: el estado final tiene toda la información (nombres de las dos neuronas, título, cuerpo, acciones).
+- Nada depende del movimiento ni del háptico: el estado final tiene toda la información (nombres de los dos hallazgos, título, cuerpo, acciones).
 - Con texto grande el panel scrollea, como hoy.
 
 ## 7. Casos
@@ -92,8 +90,8 @@ Cuándo pasa cada cosa:
 |---|---|
 | Chispa diaria o extra | Misma coreografía. Solo cambia la etiqueta: "Tu chispa de hoy" / "Tu chispa extra" (en Hoy: "Tu chispa de hoy está lista" / "Tu chispa extra está lista"). |
 | Entrada desde push o widget | No se reproduce sola. La app abre Hoy con la chispa por encender arriba (`consumeRoute` ya hace eso) y la coreografía arranca con el toque en "Encender la chispa". Si la chispa ya se reveló (por ejemplo, en otro dispositivo), llega revelada, sin animación. `spark_revealed.entry` tiene que ser `push` o `widget` (hoy `TodayView` no lo pasa y siempre manda `app`). |
-| Tema gris (default) | La estrella es el único rosa, apoyada entre las dos terminales negras. `glow-spark` es una sombra negra suave (`0 8 24` al 16 %): el panel "se levanta" cuando salta la chispa. |
-| Tema grafito | Neuronas hueso. `glow-spark` es un halo rosa de 28 px al 30 % alrededor del panel; es el único momento de la app con ese halo. |
+| Tema gris (default) | La estrella es el único rosa, apoyada en el cruce de las dos ramitas negras. `glow-spark` es una sombra negra suave (`0 8 24` al 16 %): el panel "se levanta" cuando salta la chispa. |
+| Tema grafito | Ramitas hueso. `glow-spark` es un halo rosa de 28 px al 30 % alrededor del panel; es el único momento de la app con ese halo. |
 | Toques durante la animación | "Encender la chispa" queda deshabilitado desde el primer toque (el doble toque no relanza; el `guard phase == .idle` ya lo cubre). Hasta los 900 ms se ignoran la cruz, el toque afuera, el escape y el back. No se puede saltear: dura menos de un segundo. Las acciones se pueden tocar desde que son visibles (750 ms). **Back y escape ignorados hasta los 900: provisorio, a confirmar.** |
 | La app pasa a segundo plano a mitad | Al volver se muestra el estado final, sin repetir. Si se cerró antes de los 900 ms, `revealSpark` no llegó: la chispa sigue por encender y se puede revelar de nuevo. |
 | Android sin desenfoque | `Modifier.blur` y el desenfoque entre ventanas existen desde API 31 (y se apagan con ahorro de batería). Sin desenfoque, el velo pasa a `scrim` (`neuron` al 50 %) para que Hoy no compita con el panel. **Provisorio, a confirmar.** |
@@ -101,7 +99,7 @@ Cuándo pasa cada cosa:
 
 ## 8. Especificación, código actual y recomendación
 
-Código leído el 2026-10-13: `ios/Lumbre/Features/Today/SparkReveal.swift` (`SparkHero.ignite()`, `SparkRevealModal`), `LumbreDesign/Components/Neural.swift` (`Synapse`), `SparkCard.swift`, `SparkActions.swift`. Tiempos del código contados desde el toque.
+Código leído el 2026-10-13: `ios/Lumbre/Features/Today/SparkReveal.swift` (`SparkHero.ignite()`, `SparkRevealModal`), `LumbreDesign/Components/Neural.swift` (`Synapse`), `SparkCard.swift`, `SparkActions.swift`. Tiempos del código contados desde el toque. Esta comparación se hizo con la sinapsis de la identidad neuronal anterior; el roce (`TwigCross`, usado por `Synapse` y `SynapseReveal` con `crow_world`) toma la misma línea de tiempo: "entrada" es la de las ramitas, "terminales" es el cruce y no hay impulso.
 
 | Tema | Especificación | Código actual | Recomendación |
 |---|---|---|---|
@@ -123,11 +121,11 @@ Código leído el 2026-10-13: `ios/Lumbre/Features/Today/SparkReveal.swift` (`Sp
 | Anuncio | — | Al final (~1.200) con `accessibilitySummary` | A los 900 (200 con Reducir movimiento), con foco al título |
 | Origen | `spark_revealed.entry`: `app`, `push`, `widget` | `TodayView` no le pasa `entry` a `SparkHero`: siempre `app` | Pasar el origen de `AppRoute.spark` hasta el reveal |
 
-Nota: la variante sin identidad neuronal (`stage` + `collision`, con las dos tarjetas que chocan) queda como está; esta coreografía es la del modal (`neuralIdentity` encendido).
+Nota: la variante sin identidad de marca (`stage` + `collision`, con las dos tarjetas que chocan) queda como está; esta coreografía es la del modal (`neuralIdentity` encendido; con `crow_world`, el roce).
 
 ## 9. Qué cambiar en `SparkReveal.swift`
 
-No se tocó el código en este paso. Para la sesión de implementación:
+Plan del 2026-10-13, escrito para la sinapsis de la identidad neuronal anterior (ya implementado; el roce reusa `SynapseProgress`). No se tocó el código en este paso. Para la sesión de implementación:
 
 1. Sacar la espera de 300 ms. El cover se presenta sin animación (como ahora) y la coreografía arranca en el mismo toque; el fundido del modal es una pista más.
 2. Reemplazar las tres fases con `Task.sleep` por pistas con su propio retraso. Un solo `Task` queda para lo que no es animación: háptico a los 650; a los 900, habilitar el cierre, anuncio, `spark_revealed` y `revealSpark`.
@@ -142,8 +140,8 @@ Esqueleto en SwiftUI (iOS 17+), un `KeyframeAnimator` para la sinapsis y animaci
 
 ```swift
 struct RevealValues {
-    var enter = 0.0      // 0 → 1: neuronas y nombres
-    var reach = 0.0      // 0 → 1: terminales
+    var enter = 0.0      // 0 → 1: ramitas y nombres
+    var reach = 0.0      // 0 → 1: cruce de las ramitas
     var impulse = 0.0    // 0 → 1: posición del impulso
     var impulseOpacity = 0.0
     var star = 0.1       // escala
@@ -219,17 +217,17 @@ fun haptic(view: View) {
 No están en `plan.md` ni en `design/system/README.md`:
 
 1. `glow-spark` en el panel, no en la estrella, encendido de 650 a 900.
-2. Impulso con borde `surface` (1,8 u, radio 4 u) para que se lea sobre la terminal `ink`.
+2. Solo en la sinapsis de la identidad neuronal anterior: impulso con borde `surface` (1,8 u, radio 4 u) para que se lea sobre la terminal `ink`.
 3. Con Reducir movimiento, el háptico al final del fundido (200 ms).
 4. Cierre con fundido de 200 ms, sin deslizar.
 5. Respaldo háptico en Android 28–29: `VIRTUAL_KEY`.
 6. Velo `scrim` sin desenfoque en Android 28–30 o con el desenfoque apagado.
 7. Back de Android y escape de VoiceOver ignorados hasta los 900 ms; no se puede saltear.
-8. La terminal crece con una máscara desde el soma (o se separa en capa propia en `generar.py`).
+8. Solo en la sinapsis de la identidad neuronal anterior: la terminal crece con una máscara desde el soma (o se separa en capa propia en `generar.py`). En el roce, las ramitas se deslizan enteras.
 
 ## 11. Copy
 
-No hay copy nuevo de interfaz. El prototipo usa el que ya está en el código: "Encender la chispa", "Tu chispa de hoy está lista", "Dos neuronas tuyas de mundos distintos están por conectarse.", "Tu chispa de hoy" / "Tu chispa extra", "Guardar idea", "Planificar", "No me sirve", "Compartir", "Más acciones", "Cerrar", "1 chispa para encender", "Usaste las chispas de hoy", y el resumen de `accessibilitySummary`.
+No hay copy nuevo de interfaz. El prototipo usa el que ya está en el código: "Encender la chispa", "Tu chispa de hoy está lista", "Dos hallazgos tuyos de mundos distintos están por conectarse.", "Tu chispa de hoy" / "Tu chispa extra", "Guardar idea", "Planificar", "No me sirve", "Compartir", "Más acciones", "Cerrar", "1 chispa para encender", "Usaste las chispas de hoy", y el resumen de `accessibilitySummary`.
 
 ## 12. Swipe en el reveal (flag `reveal_swipe`)
 
@@ -238,15 +236,15 @@ Paso 93 de `plan-ejecucion.md` (`plan.md` §4, versión 1.1). En el modal, con l
 ### Cuándo se puede
 
 - Desde que la chispa queda revelada: 900 ms desde el toque (200 con Reducir movimiento), el mismo momento en que se habilitan la cruz y el toque afuera. Antes, el panel no se mueve.
-- Solo en el modal de la sinapsis (flag `reveal_synapse`). El reveal anterior y la chispa en Hoy no tienen gesto.
+- Solo en el modal del reveal (flag `reveal_synapse`; con `crow_world`, el roce). El reveal anterior y la chispa en Hoy no tienen gesto.
 - Con el flag apagado no hay gesto ni acciones de VoiceOver: quedan solo los botones.
-- Mientras corre una acción que salió del gesto (la hoja de circuitos, el diálogo del motivo o el guardado), el panel no se puede volver a deslizar.
+- Mientras corre una acción que salió del gesto (la hoja de proyectos, el diálogo del motivo o el guardado), el panel no se puede volver a deslizar.
 
 ### Qué hace cada lado
 
 | Lado | Acción | Igual que |
 |---|---|---|
-| Derecha | Guarda. Con `projects`, abre la hoja "Dónde la guardás"; sin `projects`, guarda directo sin circuito | "Guardar idea" |
+| Derecha | Guarda. Con `projects`, abre la hoja "Dónde la guardás"; sin `projects`, guarda directo sin proyecto | "Guardar idea" |
 | Izquierda | Abre "¿Por qué no te sirve?" con los tres motivos | "No me sirve" |
 
 Si el lado no aplica (la chispa ya está guardada, por ejemplo porque se tocó "Guardar idea" antes, o ya se descartó), el panel se resiste: se mueve un cuarto de lo que se mueve el dedo, hasta 32 pt, sin indicador ni háptico, y vuelve.
@@ -275,8 +273,8 @@ Si el lado no aplica (la chispa ya está guardada, por ejemplo porque se tocó "
 |---|---|---|
 | Antes del umbral (o hacia un lado que no aplica) | Vuelve al centro con `.spring(duration: 0.3, bounce: 0.2)`; la rotación vuelve con él | Vuelve al centro en 200 ms con el fundido sereno, sin rebote |
 | Pasado el umbral | Sale por ese lado: x hasta el borde de la pantalla más 40 pt y opacidad 0, en 220 ms con la curva fundido (el impulso del dedo se nota porque arranca rápido) | Sin salida: el panel se funde en su lugar en 200 ms (fundido sereno) |
-| Después de salir | Se abre la acción: la hoja de circuitos o el diálogo del motivo; sin `projects`, se guarda directo | Igual |
-| Termina bien (eligió circuito o motivo, o se guardó) | El modal se cierra con su fundido de 200 ms (§7, "Cierre"). La chispa queda en Hoy con su estado nuevo | Igual |
+| Después de salir | Se abre la acción: la hoja de proyectos o el diálogo del motivo; sin `projects`, se guarda directo | Igual |
+| Termina bien (eligió proyecto o motivo, o se guardó) | El modal se cierra con su fundido de 200 ms (§7, "Cierre"). La chispa queda en Hoy con su estado nuevo | Igual |
 | Se cancela (cerró la hoja, canceló el diálogo) o falla | El panel vuelve desde el lado por el que salió: x a 0 y opacidad 1 en 300 ms con la curva entrada. Si falló, el aviso de error de las acciones queda a la vista | Aparece en el centro con un fundido sereno de 200 ms |
 
 Que el gesto cierre el modal y el botón no es a propósito: deslizar es sacar la tarjeta de encima; tocar el botón deja ver "Idea guardada" y seguir con Planificar o Compartir. **Provisorio, a confirmar.**
@@ -312,6 +310,8 @@ Que el gesto cierre el modal y el botón no es a propósito: deslizar es sacar l
 
 ## 13. Conos de crecimiento (flag `growth_cones`, 2026-10-17)
 
+**Solo con `crow_world` apagado (identidad neuronal anterior, de respaldo).** Con el mundo del cuervo, `Synapse` y `SynapseReveal` dibujan el roce y `growth_cones` no cambia nada.
+
 Referencia: microscopía de dos neuronas a punto de conectarse ("Dos NEURONAS a punto de CONECTARSE", La Hiperactina). En la punta de cada axón hay un **cono de crecimiento**: un cuerpo chico con filopodios que se estiran y se retraen todo el tiempo, tanteando. Los dos conos avanzan despacio, se tocan primero con las puntas y después se entrelazan, como un apretón de manos.
 
 En Lumbre la neurona estática (soma y dendritas, del arte de `generar.py`) queda igual hasta x = 56 del lienzo de 240 × 80; de ahí sale un axón vivo que se afina hasta el cono. Componente: `GrowthConeSynapse` (LumbreDesign, `GrowthCones.swift`).
@@ -328,23 +328,23 @@ En Lumbre la neurona estática (soma y dendritas, del arte de `generar.py`) qued
 
 - Ya no cruza el impulso: en el video no hay nada parecido y competía con el contacto.
 - Con Reducir movimiento los filopodios quedan quietos (el reveal ya es un fundido de 200 ms).
-- Sin el flag, vuelven las terminales fijas de §2.
+- Sin el flag, vuelven las terminales fijas de la sinapsis (con su impulso).
 - El prototipo `index.html` todavía muestra la versión de §2.
 
 ## 14. Botones de abajo (flag `reveal_buttons`, 2026-10-17)
 
-La tarjeta del reveal queda limpia: las dos neuronas, la sinapsis, el título y la idea. Las acciones salen de la tarjeta y van abajo, como botones redondos de las apps de swipe:
+La tarjeta del reveal queda limpia: los nombres de los dos hallazgos, el roce, el título y la idea. Las acciones salen de la tarjeta y van abajo, como botones redondos de las apps de swipe:
 
 | Botón | Qué hace |
 |---|---|
 | Izquierda, ✕ (64 pt, contorno) | "No me sirve": la tarjeta sale por la izquierda, igual que el swipe, y pide el motivo |
 | Medio, compartir (52 pt, contorno) | La tarjeta para compartir; al volver, la tarjeta sigue en su lugar |
-| Derecha, guardar (64 pt, negro, tick rosa) | La tarjeta sale por la derecha y se elige el circuito, igual que el swipe. El tick va en `spark`: es el único botón negro y el rosa siempre va apoyado en negro (compartir queda neutro: rosa sobre gris no se puede) |
+| Derecha, guardar (64 pt, negro, tick rosa) | La tarjeta sale por la derecha y se elige el proyecto, igual que el swipe. El tick va en `spark`: es el único botón negro y el rosa siempre va apoyado en negro (compartir queda neutro: rosa sobre gris no se puede) |
 
 - Aparecen con las acciones (750 → 900 ms) y se encogen un 8 % al tocarlos (sin escala con Reducir movimiento).
 - Planificar sale del reveal: sigue en la chispa de Hoy y en el detalle.
 - Reportar (obligatorio en Play para contenido de IA) queda con un toque largo sobre la tarjeta y como acción de VoiceOver.
-- La estrella de la sinapsis mide 46 u de alto y tapa el punto donde se juntan los conos.
+- La estrella del roce va en el cruce de las dos ramitas (con la identidad neuronal anterior, mide 46 u de alto y tapa el punto donde se juntan los conos).
 
 ## 15. Swipe hacia arriba: compartir (2026-10-17)
 

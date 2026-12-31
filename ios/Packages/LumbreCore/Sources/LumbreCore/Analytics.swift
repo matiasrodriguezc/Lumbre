@@ -410,6 +410,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case weeklySummary = "weekly_summary"
     /// Prueba del planificador en free (paso 103): un hilo de unos 10 mensajes, una sola vez; el segundo lleva a Pro.
     case freePlannerTrial = "free_planner_trial"
+    /// Mundo del cuervo (paso 95c): el roce de dos ramitas en el reveal, la cabeza del cuervo en el contador, la ramita
+    /// como hallazgo, el picoteo al cargar, las escenas del cuervo en los estados vacíos, la rama de fondo y las pestañas.
+    case crowWorld = "crow_world"
 
     public var defaultValue: Bool { true }
 

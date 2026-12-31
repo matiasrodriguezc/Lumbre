@@ -1,12 +1,12 @@
 # Design
 
-Todo lo visual y el copy de Lumbre. Las reglas (color, tipografía, voz, mundo neuronal) están en `system/README.md`; si algo de esta carpeta las contradice, manda el sistema, y por encima `plan.md`.
+Todo lo visual y el copy de Lumbre. Las reglas (color, tipografía, voz, mundo del cuervo) están en `system/README.md`; si algo de esta carpeta las contradice, manda el sistema, y por encima `plan.md`.
 
 ## Índice
 
 | Carpeta | Qué hay | Paso |
 |---|---|---|
-| `system/` | Design system: `tokens.json` (fuente única), `tokens.css`, componentes, logo, identidad neuronal (`identidad.html`, `identidad/generar.py`) | 1, 8 |
+| `system/` | Design system: `tokens.json` (fuente única), `tokens.css`, componentes, logo, identidad gráfica (`identidad.html`, `identidad/generar.py`) | 1, 8 |
 | `figma/` | Tokens como variables de Figma (modos Gris y Grafito; Tipografía iOS y Android): plugin "Lumbre tokens" y JSON para la importación nativa. Instrucciones en `figma/README.md` | 9 · MAT-221 |
 | `copy/` | Copy es/en de todas las pantallas (`copy.json`) y `copy.py`, que lo vuelca al String Catalog de iOS y a `strings.xml` de Android y lo compara con el código. Ver `copy/README.md` | 10 · MAT-226 |
 | `estados/` | Estados vacíos, de error, sin conexión y de contenido inaccesible: especificación (`README.md`), copy y mockups (`index.html`) | 11 · MAT-227 |
@@ -14,9 +14,9 @@ Todo lo visual y el copy de Lumbre. Las reglas (color, tipografía, voz, mundo n
 | `compartir/` | Tarjeta para compartir (1080×1920, `tarjeta.html` a tamaño real) y widgets de iOS y Android (`index.html`, especificación en `README.md`) | 13 · MAT-228, MAT-229 |
 | `prototipo/` | Prototipo navegable del loop con selector iOS/Android (`index.html`) y la propuesta de qué puede hacer el invitado (`invitado.md`, a confirmar) | 14 · MAT-223 |
 | `test/` | Kit del test con 5 personas: guion (`guion.md`), el ícono solo (`icono.html`) y la planilla (`resultados.csv`) | 15 · MAT-224, MAT-210 |
-| `shared/` | Base de los mockups: `maqueta.css` (teléfono, barras, sheets, piezas), `maqueta.js` (tema, plataforma, neuronas chicas), `arte.js` (los SVG de la identidad, generado por `arte.py`) y `plantilla.html` | — |
+| `shared/` | Base de los mockups: `maqueta.css` (teléfono, barras, sheets, piezas), `maqueta.js` (tema, plataforma, nodos de las listas), `arte.js` (los SVG de la identidad, generado por `arte.py`) y `plantilla.html`. Todavía dibujan las piezas de la identidad neuronal anterior: las del cuervo están en `exploraciones/universo-cuervo/` | — |
 | `propuestas/` | Propuestas de diseño anteriores | — |
-| `exploraciones/` | Exploraciones de símbolo (diciembre de 2026): neuronas tipo mancha, razorbill, pulpo, ave pergolera y cuervo, con el cuervo elegido en `opciones-cuervo/final.html` | 94 |
+| `exploraciones/` | Exploraciones de símbolo (diciembre de 2026), con el cuervo elegido en `opciones-cuervo/final.html`, y el universo del cuervo aprobado en `universo-cuervo/` (reveal, gestos, pestañas, fondos y estados vacíos) | 94, 95b |
 
 ## Cómo ver los mockups
 

@@ -205,6 +205,7 @@
   <p class="doc-head__crumb"><a href="../README.md">Lumbre · Diseño</a> · Paso 13 · MAT-228, MAT-229</p>
   <h1>Tarjeta para compartir y widget</h1>
   <p>La chispa sale de la app de dos maneras: como imagen para historias (el loop de crecimiento) y como widget en la pantalla de inicio y la bloqueada. Todo a tamaño real; la especificación en texto está en <a href="README.md">README.md</a>.</p>
+  <div class="aviso-cuervo" role="note" style="margin:16px 0;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);font:500 15px/1.45 var(--font-text,system-ui,sans-serif)"><b>Aviso.</b> Las piezas visuales de esta maqueta son del mundo neuronal anterior; las vigentes están en <code>design/exploraciones/universo-cuervo/</code> y en la app con el flag <code>crow_world</code>.</div>
   <div class="toolbar">
     <div class="seg" role="group" aria-label="Tema"><button data-set-theme="light">Gris</button><button data-set-theme="dark">Grafito</button></div>
     <div class="seg" role="group" aria-label="Idioma de los widgets"><button data-lang="es">es</button><button data-lang="en">en</button></div>
@@ -237,12 +238,12 @@
     <dl class="kv">
       <dt>Lienzo</dt><dd>1080 × 1920, fondo <code>gray</code>, tema gris fijo</dd>
       <dt>Márgenes</dt><dd>96 a los costados, 250 arriba, 200 abajo (ancho útil 888)</dd>
-      <dt>Red</dt><dd>Red dormida (<code>.tall</code>) de 1000 de alto, recortada al centro, opaca hasta 500 y desvanecida a 1000</dd>
-      <dt>Neuronas</dt><dd>Dos columnas con 48 entre ellas; categoría 34 medium al 65%, 12, título 48 semibold hasta 3 líneas; la B a la derecha; 40 abajo</dd>
-      <dt>Sinapsis</dt><dd>Encendida, 880 de ancho (≈ 293 de alto), centrada; 96 abajo</dd>
+      <dt>Fondo</dt><dd>La rama (<code>.tall</code>) de 1000 de alto, recortada al centro, opaca hasta 500 y desvanecida a 1000</dd>
+      <dt>Hallazgos</dt><dd>Dos columnas con 48 entre ellas; categoría 34 medium al 65%, 12, título 48 semibold hasta 3 líneas; la B a la derecha; 40 abajo</dd>
+      <dt>El roce</dt><dd>Dos ramitas cruzadas con la estrella, 880 de ancho (≈ 293 de alto), centrada; 96 abajo</dd>
       <dt>Título</dt><dd>Fraunces 104 (<code>spark-hero</code>, WONK 1), interlineado +6, hasta 4 líneas, escala mínima 0,6; 48 abajo</dd>
       <dt>Cuerpo</dt><dd>Sistema 46 regular al 85%, interlineado +12, hasta 7 líneas, escala mínima 0,7</dd>
-      <dt>Firma</dt><dd>Marca larga 150 · 24 · "Lumbre" Fraunces 72 + punto <code>spark</code> de 18 · frase 32 medium al 65% a la derecha. Mínimo 96 entre el cuerpo y la firma</dd>
+      <dt>Firma</dt><dd>El cuervo de 96 · 24 · "Lumbre" Fraunces 72 + punto <code>spark</code> de 18 · frase 32 medium al 65% a la derecha. Mínimo 96 entre el cuerpo y la firma</dd>
       <dt>Centrado</dt><dd>El bloque de la chispa queda centrado entre el margen de arriba y la firma</dd>
     </dl>
   </div>
@@ -323,7 +324,7 @@
     ['widget.capture.description', 'Abrí Capturar directo desde la pantalla de inicio.', 'Open Capture straight from your Home Screen.', 'Galería de widgets'],
     ['widget.pending.title', 'Tu chispa de hoy está lista', 'Your spark for today is ready', 'Por encender (grande, mediano)', 1],
     ['widget.pending.extra.title', 'Tu chispa extra está lista', 'Your extra spark is ready', 'Por encender, chispa extra', 1],
-    ['widget.pending.body', 'Dos neuronas tuyas de mundos distintos están por conectarse.', 'Two of your neurons from different worlds are about to connect.', 'Por encender (grande)', 1],
+    ['widget.pending.body', 'Dos hallazgos tuyos de mundos distintos están por conectarse.', 'Two of your discoveries from different worlds are about to connect.', 'Por encender (grande)', 1],
     ['widget.pending.cta', 'Encender la chispa', 'Light the spark', 'Botón principal (mediano, grande)', 1],
     ['widget.pending.cta.short', 'Encender', 'Light it', 'Botón del chico y del 2×2'],
     ['widget.pending.lock', 'Tu chispa está lista', 'Your spark is ready', 'Accesorios rectangular e inline'],
@@ -338,18 +339,18 @@
     ['widget.next.lock.title', 'Próxima chispa', 'Next spark', 'Rectangular, sin chispa'],
     ['widget.next.lock.when', 'Mañana a las {time}', 'Tomorrow at {time}', 'Rectangular, sin chispa'],
     ['widget.used.title', 'Ya usaste la chispa de hoy', "You've used today's spark", 'Sin chispa', 1],
-    ['widget.used.earn', 'Guardá {n} neuronas para ganar 1 extra', 'Save {n} neurons to earn 1 extra', 'Sin chispa (grande, mediano)', 1],
+    ['widget.used.earn', 'Guardá {n} hallazgos para ganar 1 extra', 'Save {n} discoveries to earn 1 extra', 'Sin chispa (grande, mediano)', 1],
     ['widget.noMaterial.title', 'Todavía no hay material para combinar', 'Nothing to connect yet', 'Sin material', 1],
-    ['widget.noMaterial.body', 'Guardá neuronas de temas distintos.', 'Save neurons from different topics.', 'Sin material (mediano)'],
-    ['widget.noMaterial.body.long', 'Guardá algunas neuronas de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa.', 'Save a few neurons from different topics: a quote, a link or a voice note. That gives Lumbre what it needs to light your first spark.', 'Sin material (grande)', 1],
+    ['widget.noMaterial.body', 'Guardá hallazgos de temas distintos.', 'Save discoveries from different topics.', 'Sin material (mediano)'],
+    ['widget.noMaterial.body.long', 'Guardá algunos hallazgos de temas distintos: una frase, un link o una nota de voz. Con eso Lumbre enciende tu primera chispa.', 'Save a few discoveries from different topics: a quote, a link or a voice note. That gives Lumbre what it needs to light your first spark.', 'Sin material (grande)', 1],
     ['widget.capture.cta', 'Capturar', 'Capture', 'Botón de captura', 1],
     ['widget.capture.cta.long', 'Capturar una idea', 'Capture an idea', 'Botón de captura (grande)', 1],
-    ['widget.capture.cta.neurons', 'Capturar neuronas', 'Capture neurons', 'Sin material, sin chispa', 1],
+    ['widget.capture.cta.neurons', 'Capturar hallazgos', 'Capture discoveries', 'Sin material, sin chispa', 1],
     ['widget.capture.hint', 'Una frase, un link o una nota de voz', 'A quote, a link or a voice note', 'Widget Capturar'],
     ['widget.signedOut.title', 'Abrí Lumbre para empezar', 'Open Lumbre to get started', 'Sin sesión'],
-    ['widget.signedOut.body', 'Guardá lo que te inspira. Cada mañana, dos de tus neuronas se conectan y salta una chispa.', 'Save what inspires you. Every morning, two of your neurons connect and a spark flies.', 'Sin sesión (mediano, grande)', 1],
+    ['widget.signedOut.body', 'Guardá lo que te inspira. Cada mañana, dos de tus hallazgos se conectan y salta una chispa.', 'Save what inspires you. Every morning, two of your discoveries connect and a spark flies.', 'Sin sesión (mediano, grande)', 1],
     ['widget.guest.title', 'Creá tu cuenta para recibir tu chispa diaria', 'Create your account to get your daily spark', 'Invitado sin chispa (provisorio)'],
-    ['widget.guest.body', 'Mientras tanto, podés capturar neuronas como invitado.', 'Meanwhile, you can capture neurons as a guest.', 'Invitado sin chispa (provisorio)'],
+    ['widget.guest.body', 'Mientras tanto, podés capturar hallazgos como invitado.', 'Meanwhile, you can capture discoveries as a guest.', 'Invitado sin chispa (provisorio)'],
     ['widget.noData.title', 'Tu chispa nueva te espera', 'Your new spark is waiting', 'Sin datos (después de la recarga)'],
     ['widget.noData.body', 'Abrí Lumbre para traerla.', 'Open Lumbre to load it.', 'Sin datos'],
     ['widget.open', 'Abrir', 'Open', 'Sin datos'],
@@ -381,7 +382,7 @@
   var AND = { s: [130, 220], row: [276, 102], m: [276, 220], l: [276, 337], cap: [130, 102] };
 
   var STATES = [
-    ['pending', 'Por encender', 'No la revela: las dos neuronas y el llamado a encender'],
+    ['pending', 'Por encender', 'No la revela: los dos hallazgos y el llamado a encender'],
     ['revealed', 'Revelada', 'Título y la primera línea'],
     ['used', 'Sin chispa', 'Ya usada, descartada o sin par: cuándo se recarga'],
     ['nomaterial', 'Sin material', 'Invita a capturar'],
@@ -411,7 +412,7 @@
   function capPill(text, cls, tap) { return '<span class="cta ' + (cls || 'cta--line') + '" data-tap="' + (tap || LINK.capture) + '">' + PLUS + esc(text) + '</span>'; }
   function capBtn(cls) { return '<span class="capbtn ' + (cls || '') + '" data-tap="' + LINK.capture + '" role="button" aria-label="' + esc(t('widget.a11y.capture')) + '">' + PLUS + '</span>'; }
   function meter(kind) {
-    // En el widget el contador no lleva núcleo rosa: la chispa de la pieza es el botón o la estrella.
+    // En el widget el contador no lleva el ojo rosa: la chispa de la pieza es el botón o la estrella.
     var m = kind === 'avail' ? mn({ size: 26 }) : mn({ dim: true, size: 26 });
     var s = kind === 'avail' ? t('widget.meter.available') : kind === 'lit' ? t('widget.meter.lit') : t('widget.meter.used');
     var d = kind === 'lit' ? t('widget.next.tomorrow', { time: sp().time }) : t('widget.refill.tomorrow', { time: sp().time });
@@ -515,7 +516,7 @@
   }
 
   function large(state) {
-    // La red de fondo solo acompaña a la chispa (por encender y revelada); en los vacíos ya hay ilustración.
+    // El fondo solo acompaña a la chispa (por encender y revelada); en los vacíos ya hay ilustración.
     var s = sp(), h = '', tap = LINK.spark, net = state === 'pending' || state === 'revealed';
     switch (state) {
       case 'pending':
@@ -703,7 +704,7 @@
     var g = document.querySelector('[data-guias][aria-pressed="true"]');
     var guias = g ? g.dataset.guias : '';
     var V = [['corto', 'Título corto', 'Podcast × ruinas'], ['largo', 'Título largo', 'Prueba el límite de 4 líneas: achica hasta ×0,6'],
-      ['cuerpo', 'Cuerpo largo', 'Prueba el límite de 7 líneas: achica hasta ×0,7'], ['nombres', 'Neuronas largas', 'Títulos de neurona hasta 3 líneas'],
+      ['cuerpo', 'Cuerpo largo', 'Prueba el límite de 7 líneas: achica hasta ×0,7'], ['nombres', 'Nombres largos', 'Títulos de los hallazgos hasta 3 líneas'],
       ['en', 'En inglés', 'Podcast × ruins']];
     function frame(q, cap, sub, feed) {
       var url = 'tarjeta.html?' + q + (guias ? '&guias=' + guias : '');

@@ -26,6 +26,7 @@ struct CaptureSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowWorld) private var crowWorld
     @AppStorage("capture.lastCategory") private var lastCategory = ""
     @AppStorage("aiConsent") private var aiConsent: Bool?
     @State private var form = CaptureForm()
@@ -285,7 +286,15 @@ struct CaptureSheet: View {
         if let confirmation {
             VStack {
                 Spacer()
-                Label(confirmation, systemImage: "checkmark.circle.fill")
+                Label {
+                    Text(confirmation)
+                } icon: {
+                    if crowWorld {
+                        CrowKeepsTwig().frame(width: 22, height: 22)
+                    } else {
+                        Image(systemName: "checkmark.circle.fill")
+                    }
+                }
                     .font(.callout.weight(.semibold))
                     .foregroundStyle(Palette.ink)
                     .padding(.horizontal, Space.s5)

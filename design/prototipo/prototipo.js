@@ -56,16 +56,16 @@
     { id: 'e4', title: 'Fermentación lenta', thesis: 'El tiempo transforma ingredientes simples en sabores complejos sin agregar nada.', principle: 'La espera es un ingrediente.', cat: 'Cocina', source: 'Nota de voz' }
   ];
   var GATES = { // cuenta.gate.*
-    spark_extra: 'Las chispas extra se ganan guardando neuronas, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.',
-    distill: 'Conceptualizar lee links, fotos y PDFs y saca las neuronas por vos. Con una cuenta gratis tenés pruebas todos los meses.',
+    spark_extra: 'Las chispas extra se ganan guardando hallazgos, y se guardan en tu cuenta. Creala gratis: lo que ya guardaste pasa con vos.',
+    distill: 'Conceptualizar lee links, fotos y PDFs y saca los hallazgos por vos. Con una cuenta gratis tenés pruebas todos los meses.',
     planner: 'El planificador es parte de Lumbre Pro, y Pro va con una cuenta. Creala primero: lo que guardaste pasa con vos.',
     pro: 'Para suscribirte a Lumbre Pro necesitás una cuenta, así Pro te sigue a cualquier teléfono.',
-    limit: 'Llegaste a las 10 neuronas de hoy como invitado. Con una cuenta gratis guardás hasta 30 por día.'
+    limit: 'Llegaste a los 10 hallazgos de hoy como invitado. Con una cuenta gratis guardás hasta 30 por día.'
   };
   var TASKS = [
     { id: 'onboarding_completed', text: 'Completa el onboarding' },
     { id: 'neuron_saved', text: 'Guarda una idea desde Capturar' },
-    { id: 'neuron_opened', text: 'La encuentra en la Red y la abre' },
+    { id: 'neuron_opened', text: 'La encuentra en la Colección y la abre' },
     { id: 'spark_revealed', text: 'Enciende la chispa de hoy' },
     { id: 'spark_saved', text: 'Guarda la chispa' },
     { id: 'paywall_viewed', text: 'Encuentra qué tiene Pro' },
@@ -141,7 +141,7 @@
         '<div class="welcome__syn" data-art="sinapsis"></div>' +
         '<div class="welcome__card"><span>Software</span><b>Code review</b></div></div>' +
       '<h1>Donde se encienden las ideas</h1>' +
-      '<p>Guardá lo que te inspira. Cada mañana, dos de tus neuronas se conectan y salta una chispa.</p></div>' +
+      '<p>Guardá lo que te inspira. Cada mañana, dos de tus hallazgos se conectan y salta una chispa.</p></div>' +
       '<div class="footer-bar">' + primary('Empezar', 'start') + secondary('Crear cuenta o entrar', 'entry-account') + '</div>';
   }
   function progress(n) {
@@ -169,14 +169,14 @@
   function seedCount() { return S.seeds.filter(function (s) { return s.text.trim(); }).length; }
   function seedButtonLabel() {
     var n = seedCount();
-    return n <= 1 ? 'Guardar neurona y seguir' : 'Guardar ' + n + ' neuronas y seguir';
+    return n <= 1 ? 'Guardar hallazgo y seguir' : 'Guardar ' + n + ' hallazgos y seguir';
   }
   function obSeeds() {
     var p = PROFILES.filter(function (x) { return x.id === S.profiles[0]; })[0] || PROFILES[0];
-    var h = obBack() + progress(2) + '<h1 class="ob-title">Tus primeras neuronas</h1><p class="ob-sub">Algo que leíste, viste o pensaste. Cada idea que guardás es una neurona, y con estas sale tu primera chispa.</p>';
+    var h = obBack() + progress(2) + '<h1 class="ob-title">Tus primeros hallazgos</h1><p class="ob-sub">Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estas sale tu primera chispa.</p>';
     S.seeds.forEach(function (s, i) {
-      h += '<div class="seed"><div class="seed__lbl"><span>Neurona ' + (i + 1) + '</span></div>' +
-        '<textarea class="field" rows="2" data-seed="' + i + '" placeholder="' + esc(i === 0 ? p.ex : 'Algo que leíste, viste o pensaste') + '" aria-label="Neurona ' + (i + 1) + '">' + esc(s.text) + '</textarea>' +
+      h += '<div class="seed"><div class="seed__lbl"><span>Hallazgo ' + (i + 1) + '</span></div>' +
+        '<textarea class="field" rows="2" data-seed="' + i + '" placeholder="' + esc(i === 0 ? p.ex : 'Algo que leíste, viste o pensaste') + '" aria-label="Hallazgo ' + (i + 1) + '">' + esc(s.text) + '</textarea>' +
         '<input class="field" style="margin-top:8px;min-height:40px;padding:8px 12px;font-size:15px" data-seedcat="' + i + '" placeholder="Categoría (ej.: Urbanismo)" value="' + esc(s.cat) + '" aria-label="Categoría de la neurona ' + (i + 1) + '">' +
         '<div class="chips" aria-label="Categorías sugeridas">' + suggestedCats().map(function (c) {
           return '<button class="chip-btn' + (s.cat === c ? ' is-on' : '') + '" data-act="seedcat" data-arg="' + i + '|' + c + '">' + c + '</button>';
@@ -190,7 +190,7 @@
   }
   function obHour() {
     return obBack() + progress(3) + '<h1 class="ob-title">¿A qué hora querés tu chispa?</h1>' +
-      '<p class="ob-sub">Todos los días, a esta hora, dos de tus neuronas se conectan y salta una chispa.</p>' +
+      '<p class="ob-sub">Todos los días, a esta hora, dos de tus hallazgos se conectan y salta una chispa.</p>' +
       '<div class="timebox" role="group" aria-label="Hora de la chispa"><button data-act="hour" data-arg="-1" aria-label="Más temprano">−</button><output>' + hourText() + '</output><button data-act="hour" data-arg="1" aria-label="Más tarde">+</button></div>' +
       '<p class="tip" style="margin-top:12px">La mayoría la elige a la mañana, antes de arrancar el día. La podés cambiar en Perfil.</p>' +
       '<div class="footer-bar">' + primary('Continuar', 'to-push') + '</div>';
@@ -198,7 +198,7 @@
   function obPush() {
     return obBack() + progress(4) + '<h1 class="ob-title">Te avisamos cuando esté lista</h1>' +
       '<p class="ob-sub">Un aviso por día, a la hora que elegiste. Nada más.</p>' +
-      '<div class="notif" aria-label="Ejemplo de aviso"><div class="notif__ic" data-art="icono-app"></div><div style="flex:1"><b>Lumbre <small>' + hourText() + '</small></b><span style="font-weight:600">Tu chispa de hoy está lista</span><span>Dos neuronas de tu red se conectaron. Entrá a ver qué chispa salió.</span></div></div>' +
+      '<div class="notif" aria-label="Ejemplo de aviso"><div class="notif__ic" data-art="icono-app"></div><div style="flex:1"><b>Lumbre <small>' + hourText() + '</small></b><span style="font-weight:600">Tu chispa de hoy está lista</span><span>Dos hallazgos de tu colección se conectaron. Entrá a ver qué chispa salió.</span></div></div>' +
       '<p class="tip">Si preferís sin avisos, la chispa te espera igual en Hoy.</p>' +
       '<div class="footer-bar">' + primary('Avisame', 'push-yes') + secondary('Ahora no', 'push-no') + '</div>';
   }
@@ -212,9 +212,9 @@
     var earn = '';
     if (S.plan === 'free') {
       var got = S.savedToday % 3;
-      earn = '<div class="dots" aria-label="' + got + ' de 3 neuronas para la próxima chispa extra">' + [0, 1, 2].map(function (i) { return mini({ dim: i >= got, size: 18 }); }).join('') + '</div>';
+      earn = '<div class="dots" aria-label="' + got + ' de 3 hallazgos para la próxima chispa extra">' + [0, 1, 2].map(function (i) { return mini({ dim: i >= got, size: 18 }); }).join('') + '</div>';
       var left = 3 - got;
-      return '<div class="meter">' + mini({ dim: true }) + '<div><b>Usaste las chispas de hoy</b><span>Guardá ' + left + (left === 1 ? ' neurona' : ' neuronas') + ' para ganar 1 extra</span></div>' + earn + '</div>';
+      return '<div class="meter">' + mini({ dim: true }) + '<div><b>Usaste las chispas de hoy</b><span>Guardá ' + left + (left === 1 ? ' hallazgo' : ' hallazgos') + ' para ganar 1 extra</span></div>' + earn + '</div>';
     }
     return '<div class="meter">' + mini({ dim: true }) + '<div><b>Usaste las chispas de hoy</b><span>' + refill + '</span></div></div>';
   }
@@ -228,12 +228,12 @@
   function todayScreen() {
     var h = '<div class="scr__net" data-art="red-encabezado"></div><h1 class="large-title">Hoy</h1><p class="date">' + today() + '</p>';
     if (S.nudge === 'show') {
-      h += '<div class="nudge" role="note"><b>Tu primera chispa ya está. Creá tu cuenta para que tu red no dependa de este teléfono.</b>' +
+      h += '<div class="nudge" role="note"><b>Tu primera chispa ya está. Creá tu cuenta para que tu colección no dependa de este teléfono.</b>' +
         '<div class="row-actions"><button class="ch-btn ch-btn--primary" data-act="account-create" data-arg="nudge">Crear cuenta</button><button class="ch-btn ch-btn--secondary" data-act="nudge-later">Más tarde</button></div></div>';
     }
     h += '<div class="pad">' + meter();
     if (S.spark === 'pending') {
-      h += '<div class="stage">' + pairhead() + synapse() + '<b>Tu chispa de hoy está lista</b><span>Dos neuronas tuyas de mundos distintos están por conectarse.</span>' +
+      h += '<div class="stage">' + pairhead() + synapse() + '<b>Tu chispa de hoy está lista</b><span>Dos hallazgos tuyos de mundos distintos están por conectarse.</span>' +
         '<button class="ch-btn ch-btn--primary btn-full" data-act="ignite"><i class="ch-dot"></i>Encender la chispa</button></div>';
     } else if (S.spark === 'discarded') {
       h += '<div class="empty-block"><div data-art="estado-sin-chispa"></div><h3>Ya usaste la chispa de hoy</h3><p>Marcaste que esta no te sirve. Con eso elegimos mejor la de mañana.</p></div>';
@@ -242,13 +242,13 @@
         (S.spark === 'saved' ? '<div class="statusline">' + I.bookmark + (S.sparkCircuit ? 'Guardada en “' + esc(S.sparkCircuit) + '”' : 'Guardada') + '</div>' : '') + '</article>';
       h += '<h3 class="sub-h">Otra chispa</h3>';
       if (isGuest()) {
-        h += '<p class="muted" style="margin-bottom:12px">Creá tu cuenta para ganar chispas extra guardando neuronas.</p>' + secondary('Pedir otra chispa', 'extra');
+        h += '<p class="muted" style="margin-bottom:12px">Creá tu cuenta para ganar chispas extra guardando hallazgos.</p>' + secondary('Pedir otra chispa', 'extra');
       } else if (S.plan === 'pro') {
         h += secondary('Pedir otra chispa', 'extra') + '<p class="muted" style="margin-top:8px;font-size:13px">Te quedan 9 chispas extra hoy.</p>';
       } else {
         var extras = Math.min(2, Math.floor(S.savedToday / 3));
         h += extras ? secondary('Pedir otra chispa', 'extra') + '<p class="muted" style="margin-top:8px;font-size:13px">' + (extras === 1 ? 'Te queda 1 chispa extra hoy.' : 'Te quedan 2 chispas extra hoy.') + '</p>'
-          : '<p class="muted">Cada 3 neuronas que guardás hoy ganás una chispa extra, hasta 2 por día.</p><button class="ch-btn ch-btn--ghost" style="padding-left:0" data-act="paywall">Con Pro, hasta 10 por día</button>';
+          : '<p class="muted">Cada 3 hallazgos que guardás hoy ganás una chispa extra, hasta 2 por día.</p><button class="ch-btn ch-btn--ghost" style="padding-left:0" data-act="paywall">Con Pro, hasta 10 por día</button>';
       }
     }
     return h + '</div>';
@@ -262,17 +262,17 @@
       var q = S.search.trim().toLowerCase();
       return (!S.catFilter || n.cat === S.catFilter) && (!q || (n.title + ' ' + n.thesis + ' ' + n.cat).toLowerCase().indexOf(q) >= 0);
     });
-    var h = '<div class="scr__net" data-art="red-encabezado"></div><h1 class="large-title">Red</h1>' +
+    var h = '<div class="scr__net" data-art="red-encabezado"></div><h1 class="large-title">Colección</h1>' +
       '<label class="search">' + I.search + '<input id="search" class="field" style="background:transparent;padding:0;min-height:0" placeholder="Buscar ideas, no palabras" value="' + esc(S.search) + '" aria-label="Buscar ideas, no palabras"></label>' +
       '<div class="chiprow" aria-label="Filtrar por categoría"><button class="chip-btn' + (!S.catFilter ? ' is-on' : '') + '" data-act="cat" data-arg="">Todos</button>' +
       categories().map(function (c) { return '<button class="chip-btn' + (S.catFilter === c ? ' is-on' : '') + '" data-act="cat" data-arg="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>';
     if (!S.neurons.length) {
-      return h + '<div class="empty-block"><div data-art="estado-red-vacia"></div><h3>Todavía no hay neuronas</h3><p>Guardá una frase, un link o una nota de voz para tener material que combinar.</p><button class="ch-btn ch-btn--primary" data-act="capture">' + I.plus + 'Capturar</button></div>';
+      return h + '<div class="empty-block"><div data-art="estado-red-vacia"></div><h3>Todavía no hay hallazgos</h3><p>Guardá una frase, un link o una nota de voz para tener material que combinar.</p><button class="ch-btn ch-btn--primary" data-act="capture">' + I.plus + 'Capturar</button></div>';
     }
     if (!list.length) {
       return h + '<div class="empty-block"><h3>Nada por acá</h3><p>' + (S.catFilter ? 'Probá con otras palabras o sacá el filtro de categoría.' : 'Probá con otras palabras: la búsqueda entiende ideas, no solo coincidencias.') + '</p></div>';
     }
-    h += '<p class="section-label" style="margin-top:4px">Neuronas</p><ul class="axonlist pad">';
+    h += '<p class="section-label" style="margin-top:4px">Hallazgos</p><ul class="axonlist pad">';
     list.forEach(function (n) {
       h += '<li><span style="cursor:pointer" data-act="open-neuron" data-arg="' + n.id + '">' + mini({ lit: false }) + '</span><div style="cursor:pointer;flex:1" data-act="open-neuron" data-arg="' + n.id + '" role="button" aria-label="' + esc(n.title) + '"><span>' + esc(n.cat || 'Sin categoría') + '</span><b>' + esc(n.title) + '</b><p>' + esc(n.thesis) + '</p><span style="margin-top:4px">' + esc(n.source) + ' · ' + (n.when || 'hoy') + '</span></div></li>';
     });
@@ -281,29 +281,29 @@
   function neuronScreen(id) {
     var n = S.neurons.filter(function (x) { return x.id === id; })[0];
     if (!n) return redScreen();
-    var h = '<div class="navbar-inline">' + back('Red') + '<button class="navbtn" aria-label="Más">···</button></div><div class="detail">' +
+    var h = '<div class="navbar-inline">' + back('Colección') + '<button class="navbtn" aria-label="Más">···</button></div><div class="detail">' +
       '<p class="cat">' + esc(n.cat || 'Sin categoría') + '</p><h1>' + esc(n.title) + '</h1><p class="thesis">' + esc(n.thesis) + '</p>';
     if (n.principle) h += '<h4>Principio</h4><p class="principle">' + esc(n.principle) + '</p>';
     h += '<h4>Fuente</h4><p class="muted">' + esc(n.source) + (n.source.indexOf('biblioteca') >= 0 ? '' : ' · Guardado el ' + longDate()) + '</p>';
     h += '<h4>Chispas donde aparece</h4>';
     h += n.spark && S.spark !== 'pending'
       ? '<ul class="axonlist"><li>' + mini({ lit: true }) + '<div><b>' + SPARK.title + '</b><span>Hoy</span></div></li></ul>'
-      : '<p class="muted">Todavía no se conectó con otra neurona. Cuando aparezca en una chispa, la vas a ver acá.</p>';
-    h += '<div style="margin-top:24px">' + secondary('Combinar con…', 'combine') + '<p class="muted" style="font-size:13px;margin-top:8px">' + (S.plan === 'pro' ? 'Elegí otra neurona y Lumbre enciende una chispa con las dos.' : 'Con Lumbre Pro elegís qué neuronas se conectan.') + '</p></div></div>';
+      : '<p class="muted">Todavía no se conectó con otro hallazgo. Cuando aparezca en una chispa, la vas a ver acá.</p>';
+    h += '<div style="margin-top:24px">' + secondary('Combinar con…', 'combine') + '<p class="muted" style="font-size:13px;margin-top:8px">' + (S.plan === 'pro' ? 'Elegí otro hallazgo y Lumbre enciende una chispa con las dos.' : 'Con Lumbre Pro elegís qué hallazgos se conectan.') + '</p></div></div>';
     return h;
   }
   function circuitsScreen() {
-    var h = '<div class="scr__net" data-art="red-encabezado"></div><h1 class="large-title">Circuitos</h1>';
+    var h = '<div class="scr__net" data-art="red-encabezado"></div><h1 class="large-title">Proyectos</h1>';
     if (!S.circuits.length) {
-      return h + '<div class="empty-block" style="padding-top:40px"><div data-art="estado-sin-circuitos"></div><h3>Todavía no hay circuitos</h3><p>Un circuito junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla.</p><button class="ch-btn ch-btn--primary" data-act="new-circuit">Crear circuito</button></div>';
+      return h + '<div class="empty-block" style="padding-top:40px"><div data-art="estado-sin-circuitos"></div><h3>Todavía no hay proyectos</h3><p>Un circuito junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy y elegí dónde sumarla.</p><button class="ch-btn ch-btn--primary" data-act="new-circuit">Crear circuito</button></div>';
     }
     h += '<ul class="axonlist pad">';
     S.circuits.forEach(function (c) {
       var count = S.sparkCircuit === c ? 1 : 0;
       h += '<li>' + mini({ lit: count > 0 }) + '<div><b>' + esc(c) + '</b><span>' + count + (count === 1 ? ' idea' : ' ideas') + '</span></div></li>';
     });
-    h += '</ul><div class="pad" style="margin-top:16px">' + secondary('Nuevo circuito', 'new-circuit') +
-      (S.plan !== 'pro' ? '<p class="muted" style="font-size:13px;margin-top:8px">Con el plan gratis tenés un circuito. Con Pro, todos los que quieras.</p>' : '') + '</div>';
+    h += '</ul><div class="pad" style="margin-top:16px">' + secondary('Nuevo proyecto', 'new-circuit') +
+      (S.plan !== 'pro' ? '<p class="muted" style="font-size:13px;margin-top:8px">Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.</p>' : '') + '</div>';
     return h;
   }
   function profileScreen() {
@@ -321,7 +321,7 @@
     h += '<p class="section-label">Tu chispa</p><div class="list-group"><div class="li">Perfil creativo<small>' + esc(profNames) + '</small></div><div class="li">Hora de la chispa<small>' + hourText() + '</small></div><div class="li">Avisos<small>' + (S.push ? 'Activados' : isAndroid() ? 'Activalos en Configuración' : 'Activalos en Ajustes') + '</small></div></div>';
     h += '<p class="section-label">Tus cupos</p><div class="list-group"><div class="li">Capturas de hoy<small>' + (limit - S.captures) + ' de ' + limit + '</small></div>' +
       (isGuest() ? '' : '<div class="li">Conceptualizaciones del mes<small>' + (S.plan === 'pro' ? '300 de 300' : '3 de 3') + '</small></div>') +
-      '<div class="li">Circuitos<small>' + S.circuits.length + ' de ' + (S.plan === 'pro' ? '∞' : '1') + '</small></div></div>';
+      '<div class="li">Proyectos<small>' + S.circuits.length + ' de ' + (S.plan === 'pro' ? '∞' : '1') + '</small></div></div>';
     h += '<p class="section-label">Apariencia</p><div class="list-group">' +
       [['light', 'Gris'], ['dark', 'Grafito']].map(function (t) { return '<button class="li" data-act="theme" data-arg="' + t[0] + '">' + t[1] + '<span class="radio' + (theme === t[0] ? ' is-on' : '') + '"></span></button>'; }).join('') + '</div>';
     h += '<p class="section-label">Privacidad</p><div class="list-group"><button class="li">Privacidad y datos' + I.chevR + '</button></div>';
@@ -330,8 +330,8 @@
   }
 
   function tabbar() {
-    var tabs = [['today', 'Hoy', '<span data-art="tab-hoy" style="width:24px"></span>'], ['red', 'Red', '<span data-art="tab-red" style="width:24px"></span>'],
-      ['circuits', 'Circuitos', '<span data-art="tab-circuitos" style="width:24px"></span>'], ['profile', 'Perfil', '<span style="width:24px;display:block">' + I.person + '</span>']];
+    var tabs = [['today', 'Hoy', '<span data-art="tab-hoy" style="width:24px"></span>'], ['red', 'Colección', '<span data-art="tab-red" style="width:24px"></span>'],
+      ['circuits', 'Proyectos', '<span data-art="tab-circuitos" style="width:24px"></span>'], ['profile', 'Perfil', '<span style="width:24px;display:block">' + I.person + '</span>']];
     var md = isAndroid();
     return '<div class="tabbar"><nav class="ch-nav' + (md ? ' ch-nav--md' : '') + '" aria-label="Pestañas">' + tabs.map(function (t) {
       var on = S.tab === t[0] && !S.sub;
@@ -355,7 +355,7 @@
     var create = a.purpose !== 'signin';
     var title = a.purpose === 'entry' ? 'Creá tu cuenta o entrá' : create ? 'Creá tu cuenta' : 'Entrá a tu cuenta';
     var body = a.purpose === 'entry' ? 'Te mandamos un código a tu email, sin contraseñas. Si todavía no tenés cuenta, la creamos con ese email.'
-      : 'Tu red queda a salvo aunque cambies o perdés el teléfono. Todo lo que guardaste como invitado pasa a tu cuenta.'.replace('perdés', 'pierdas');
+      : 'Tu colección queda a salvo aunque cambies o perdés el teléfono. Todo lo que guardaste como invitado pasa a tu cuenta.'.replace('perdés', 'pierdas');
     var h = '<div class="sheet-nav"><span></span><button class="circlebtn" data-act="close-overlay" aria-label="Cerrar">' + I.close + '</button></div>' +
       '<h2 style="font-size:28px;line-height:34px">' + title + '</h2><div class="sheet-body"><p class="muted" style="font-size:17px;line-height:24px">' + body + '</p></div>';
     if (a.step === 'email') {
@@ -393,9 +393,9 @@
         return '<button class="li" data-act="save-choice" data-arg="' + esc(c) + '"><span>' + (c ? esc(c) + '<br><small style="text-align:left;display:block">' + (S.sparkCircuit === c ? '1 idea' : '0 ideas') + '</small>' : 'Sin circuito<br><small style="text-align:left;display:block">Queda en tus ideas guardadas</small>') + '</span><span class="radio' + (sel === c ? ' is-on' : '') + '"></span></button>';
       }).join('') + '</div>';
     if (!S.circuits.length || S.plan === 'pro') {
-      h += '<p class="section-label">Nuevo circuito</p><div class="field-wrap" style="display:flex;gap:8px"><input class="field" id="newcircuit" placeholder="Nombre del circuito" aria-label="Nombre del circuito"><button class="ch-btn ch-btn--secondary" data-act="create-circuit-inline">Crear</button></div>';
+      h += '<p class="section-label">Nuevo proyecto</p><div class="field-wrap" style="display:flex;gap:8px"><input class="field" id="newcircuit" placeholder="Nombre del proyecto" aria-label="Nombre del proyecto"><button class="ch-btn ch-btn--secondary" data-act="create-circuit-inline">Crear</button></div>';
     } else {
-      h += '<p class="tip" style="margin-top:8px">Con el plan gratis tenés un circuito. Con Pro, todos los que quieras.</p>';
+      h += '<p class="tip" style="margin-top:8px">Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.</p>';
     }
     h += '<div class="btns" style="padding-top:20px">' + primary('Guardar idea', 'confirm-save') + '</div>';
     return sheet(h);
@@ -414,7 +414,7 @@
   function captureSheet() {
     var c = S.capture;
     var kinds = [['text', 'Texto', I.text], ['voice', 'Voz', I.mic], ['link', 'Link', I.link], ['photo', 'Foto', I.photo]];
-    var h = '<div class="sheet-nav"><button class="navbtn" data-act="close-overlay">Cancelar</button><span class="t">Nueva neurona</span><span style="width:70px"></span></div>' +
+    var h = '<div class="sheet-nav"><button class="navbtn" data-act="close-overlay">Cancelar</button><span class="t">Nuevo hallazgo</span><span style="width:70px"></span></div>' +
       '<div class="seg-ctl" role="tablist" aria-label="Tipo">' + kinds.map(function (k) { return '<button role="tab" aria-selected="' + (c.kind === k[0]) + '" class="' + (c.kind === k[0] ? 'is-on' : '') + '" data-act="kind" data-arg="' + k[0] + '">' + k[2] + k[1] + '</button>'; }).join('') + '</div>';
     if (c.kind === 'voice') {
       h += '<div class="mic"><button data-act="dictate" aria-label="Dictar">' + I.mic + '</button><span>' + (c.text ? 'Tocá para seguir dictando' : 'Tocá y decí tu idea') + '</span></div>' +
@@ -423,7 +423,7 @@
       h += '<div class="field-wrap"><input class="field" id="curl" placeholder="https://" value="' + esc(c.url) + '" aria-label="Link"></div>' +
         '<p class="field-lbl">¿Qué idea te deja esto?</p><div class="field-wrap"><textarea class="field" id="ctext" placeholder="En una línea, con tus palabras">' + esc(c.text) + '</textarea></div>' +
         '<div class="toggle-row"><span>Conceptualizar automáticamente</span><button class="switch' + (c.distill ? ' is-on' : '') + '" data-act="distill" role="switch" aria-checked="' + c.distill + '" aria-label="Conceptualizar automáticamente"></button></div>' +
-        '<p class="tip">' + (isGuest() ? 'La conceptualización es con cuenta. Creala desde Perfil y probala gratis.' : S.plan === 'pro' ? 'Ilimitado en Pro' : 'Lumbre lee el contenido y saca de 1 a 3 neuronas. Te quedan 3 pruebas este mes.') + '</p>';
+        '<p class="tip">' + (isGuest() ? 'La conceptualización es con cuenta. Creala desde Perfil y probala gratis.' : S.plan === 'pro' ? 'Ilimitado en Pro' : 'Lumbre lee el contenido y saca de 1 a 3 hallazgos. Te quedan 3 pruebas este mes.') + '</p>';
     } else if (c.kind === 'photo') {
       h += '<div class="row-actions" style="padding:0 16px"><button class="ch-btn ch-btn--secondary" data-act="noop">' + I.photo + 'Elegir foto</button><button class="ch-btn ch-btn--secondary" data-act="noop">Escanear página</button></div>' +
         '<p class="field-lbl">¿Qué idea te deja esto?</p><div class="field-wrap"><textarea class="field" id="ctext" placeholder="En una línea, con tus palabras">' + esc(c.text) + '</textarea></div>' +
@@ -435,13 +435,13 @@
     var cats = categories();
     h += '<p class="field-lbl">Categoría</p><div class="field-wrap"><input class="field" id="ccat" placeholder="Por ejemplo: Marketing" value="' + esc(c.cat) + '" aria-label="Categoría"></div>' +
       (cats.length ? '<div class="chiprow" style="padding-top:8px">' + cats.map(function (x) { return '<button class="chip-btn' + (c.cat === x ? ' is-on' : '') + '" data-act="ccat" data-arg="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>'
-        : '<p class="tip" style="margin-top:8px">Todavía no tenés categorías: se crean a medida que guardás neuronas.</p>') +
-      '<div class="btns" style="padding-top:12px">' + primary('Guardar neurona', 'save-neuron') + '</div>';
+        : '<p class="tip" style="margin-top:8px">Todavía no tenés categorías: se crean a medida que guardás hallazgos.</p>') +
+      '<div class="btns" style="padding-top:12px">' + primary('Guardar hallazgo', 'save-neuron') + '</div>';
     return sheet(h, true);
   }
   function paywallSheet() {
     var annual = S.planChoice !== 'monthly';
-    var benefits = ['Hasta 10 chispas por día, y elegís qué neuronas se conectan', 'Conceptualización automática de links, fotos y PDFs', 'Planificador para bajar cada idea a tareas', 'Circuitos ilimitados'];
+    var benefits = ['Hasta 10 chispas por día, y elegís qué hallazgos se conectan', 'Conceptualización automática de links, fotos y PDFs', 'Planificador para bajar cada idea a tareas', 'Circuitos ilimitados'];
     var h = '<div class="sheet-nav"><span></span><button class="circlebtn" data-act="close-overlay" aria-label="Cerrar">' + I.close + '</button></div><div class="paywall">';
     if (S.plan === 'pro') {
       return sheet(h + '<h1>Ya tenés Lumbre Pro</h1><p class="lead2">Gracias por bancar Lumbre. Tu suscripción se administra desde ' + (isAndroid() ? 'Google Play.' : 'tu cuenta de Apple.') + '</p>' + primary('Listo', 'close-overlay') + '</div>', true);
@@ -457,7 +457,7 @@
     return sheet(h, true);
   }
   function newCircuitSheet() {
-    return sheet('<h2>Nuevo circuito</h2><div class="field-wrap"><input class="field" id="ncname" placeholder="Nombre del circuito" aria-label="Nombre del circuito"></div><div class="btns" style="padding-top:12px">' + primary('Crear', 'create-circuit') + secondary('Cancelar', 'close-overlay') + '</div>');
+    return sheet('<h2>Nuevo proyecto</h2><div class="field-wrap"><input class="field" id="ncname" placeholder="Nombre del proyecto" aria-label="Nombre del proyecto"></div><div class="btns" style="padding-top:12px">' + primary('Crear', 'create-circuit') + secondary('Cancelar', 'close-overlay') + '</div>');
   }
   function alertBox(title, body, buttons) {
     return '<div class="scrim"></div><div class="alert' + (isAndroid() ? ' alert--md' : '') + '" role="alertdialog" aria-modal="true"><h4>' + title + '</h4><p>' + body + '</p><div class="alert__btns">' + buttons + '</div></div>';
@@ -498,7 +498,7 @@
     $('#chrome').classList.toggle('is-veiled', o === 'reveal');
     var map = { consent: consentSheet, account: accountSheet, gate: gateSheet, reveal: revealOverlay, save: saveSheet, feedback: feedbackSheet, share: shareSheet, capture: captureSheet, paywall: paywallSheet, 'new-circuit': newCircuitSheet, push: sysPush };
     if (o === 'signout') {
-      h = alertBox('¿Cerrar sesión?', isGuest() ? 'Usás Lumbre como invitado: si cerrás sesión, perdés tus neuronas, chispas y circuitos.' : 'Tus ideas quedan guardadas en tu cuenta. Vas a poder volver a entrar cuando quieras.',
+      h = alertBox('¿Cerrar sesión?', isGuest() ? 'Usás Lumbre como invitado: si cerrás sesión, perdés tus hallazgos, chispas y proyectos.' : 'Tus ideas quedan guardadas en tu cuenta. Vas a poder volver a entrar cuando quieras.',
         '<button data-act="close-overlay">Cancelar</button><button class="danger" data-act="signout-yes">Cerrar sesión</button>');
     } else if (o && map[o]) h = map[o]();
     $('#overlay').innerHTML = h;
@@ -587,7 +587,7 @@
     S.overlay = null;
     log('neuron_saved', src + (cat ? ' · ' + cat : ''));
     render();
-    toast('Neurona guardada');
+    toast('Hallazgo guardado');
   }
   function toastWarn(text) {
     var el = document.createElement('div');
@@ -748,9 +748,9 @@
       ['Hoy (cuenta free)', function () { quickApp('free'); }],
       ['Chispa revelada', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.spark = 'revealed'; }],
       ['Capturar', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.overlay = 'capture'; S.capture = { kind: 'text', text: '', url: '', cat: '', distill: false }; }],
-      ['Red', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.tab = 'red'; }],
-      ['Detalle de neurona', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.tab = 'red'; S.sub = S.neurons[0].id; }],
-      ['Circuitos', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.tab = 'circuits'; }],
+      ['Colección', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.tab = 'red'; }],
+      ['Detalle de hallazgo', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.tab = 'red'; S.sub = S.neurons[0].id; }],
+      ['Proyectos', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.tab = 'circuits'; }],
       ['Perfil', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.tab = 'profile'; }],
       ['Paywall', function () { quickApp(S.plan === 'none' ? 'guest' : S.plan); S.overlay = 'paywall'; }],
       ['Puerta de cuenta', function () { quickApp('guest'); S.gate = 'planner'; S.overlay = 'gate'; }]

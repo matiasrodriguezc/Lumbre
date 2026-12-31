@@ -1,7 +1,7 @@
 # LumbreMark
-El símbolo de marca: una neurona en facetado orgánico. No es un ícono de interfaz.
+El símbolo de marca: el cuervo de Nueva Caledonia, de perfil, negro y plano, con el ojo en `spark`. No es un ícono de interfaz.
 
-- `long` (horizontal, axón hacia la derecha): wordmark, splash y web. Mínimo 64pt de ancho.
-- `compact` (axón curvado hacia abajo): espacios cuadrados como avatares, favicon y notificaciones. Mínimo 24pt.
-- En `ink`. El núcleo `spark` solo en el ícono de app, el splash o cuando no hay otro rosa cerca; junto al wordmark, nunca (el punto ya es el rosa).
-- iOS: `LumbreMark(.long)` en LumbreDesign. Los SVG y PNG de marca están en `logo/`.
+- Símbolo (`lumbre-mark.svg`): wordmark, splash, tarjeta para compartir y web. Mínimo 24pt de alto.
+- En cuadrado (`lumbre-mark-compacto.svg`, el mismo cuervo centrado): espacios cuadrados como avatares, favicon y notificaciones.
+- En `ink`. El ojo `spark` (`LumbreMark(showsEye: true)`) solo en el ícono de app, el splash o cuando no hay otro rosa cerca; junto al wordmark, nunca: el ojo va calado y el punto es el único rosa.
+- iOS: `LumbreMark()` en LumbreDesign. Los SVG y PNG de marca están en `logo/`.

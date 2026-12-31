@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Plantilla de identidad.html. Los {{...}} los completa identidad/generar.py: editá este archivo y regenerá. -->
 <html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumbre · Identidad neuronal</title>
+<title>Lumbre · Identidad: el mundo del cuervo</title>
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components/bundle.css">
 <style>
 .n-dormant{fill:var(--surface-alt)}.n-link{fill:var(--border)}.n-active{fill:var(--ink)}.n-impulse{fill:var(--info-text)}.n-spark{fill:var(--spark)}
@@ -106,6 +106,15 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 @keyframes glow{from{filter:drop-shadow(0 0 0 transparent)}40%{filter:drop-shadow(0 0 10px var(--spark))}to{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--spark) 50%,transparent))}}
 @keyframes rise{from{transform:translateY(8px);opacity:0}}
 .imp-l,.imp-r{opacity:0}
+.reveal__syn svg,.today__roce svg,.share__syn svg{width:100%;height:auto;display:block}
+.today__roce{width:96px;flex:none}
+.roce-l,.roce-r,.roce-star{transform-box:fill-box;transform-origin:center}
+.reveal__syn{overflow:hidden}
+.play .roce-l{animation:roceL 500ms 150ms cubic-bezier(.3,.7,.2,1) both}
+.play .roce-r{animation:roceR 500ms 150ms cubic-bezier(.3,.7,.2,1) both}
+.play .roce-star{animation:ignite 300ms 650ms cubic-bezier(.2,1.6,.4,1) both}
+@keyframes roceL{from{transform:translateX(-80px) rotate(-6deg)}}
+@keyframes roceR{from{transform:translateX(80px) rotate(6deg)}}
 .reduced.play .reveal *{animation:none!important}
 .reduced.play .reveal,.reduced.play .reveal__title{animation:fade 200ms ease-out both}
 @keyframes fade{from{opacity:0}}
@@ -124,35 +133,37 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
   <button class="ch-btn ch-btn--secondary theme" id="theme" type="button">Ver en grafito</button>
   <div class="hero__inner">
     <div class="hero__mark" aria-hidden="true">{{mark-nucleus}}</div>
-    <h1>Una red que se enciende</h1>
-    <p>La identidad visual de Lumbre sale del mundo neuronal. Cada idea que guardás es una neurona; todas juntas, tu Red; y la chispa del día es la sinapsis que se dispara entre dos que nunca se habían tocado.</p>
+    <h1>Dos ramitas que se cruzan</h1>
+    <p>La identidad visual de Lumbre sale del cuervo de Nueva Caledonia, que hace herramientas con ramitas. Cada idea que guardás es un hallazgo, una ramita; todas juntas, tu Colección; y la chispa del día salta cuando dos ramitas de mundos distintos se cruzan. Con chispas se hace la lumbre.</p>
   </div>
 </header>
 <main>
 
 <h2>La idea</h2>
-<p class="lead">La recombinación de ideas es, literalmente, lo que hace un cerebro: conectar cosas que estaban lejos. Lumbre la vuelve visible con una sola metáfora, sostenida en todo el producto. La metáfora se ve y se dice: la interfaz habla de neuronas, de tu Red y de Circuitos. La chispa se mantiene: es la sinapsis que se enciende.</p>
+<p class="lead">Recombinar ideas es tomar algo que sirve en un mundo y llevarlo a otro. El cuervo de Nueva Caledonia hace algo parecido con lo que encuentra: talla ganchos en ramitas y, en experimentos, unió piezas que solas no alcanzaban (la tabla con fuentes está en <code>exploraciones/universo-cuervo/</code>). Lumbre lo vuelve una sola metáfora, sostenida en todo el producto: la interfaz habla de hallazgos, de tu Colección y de Proyectos, y la chispa salta en el roce de dos ramitas.</p>
 <div class="grid">
   <div class="card"><dl class="map">
-    <dt>Neurona</dt><dd>la idea que guardás (antes, concepto).</dd>
-    <dt>Red</dt><dd>todas tus neuronas, conectadas (antes, Bóveda).</dd>
-    <dt>Chispa</dt><dd>la <b>sinapsis</b> que se enciende entre dos.</dd>
-    <dt>Conceptualizar</dt><dd>un <b>impulso</b> que recorre un axón.</dd>
-    <dt>Circuito</dt><dd>neuronas que quedaron conectadas para algo (antes, Proyecto).</dd>
+    <dt>Hallazgo</dt><dd>la idea que guardás: una <b>ramita</b>.</dd>
+    <dt>Colección</dt><dd>todos tus hallazgos.</dd>
+    <dt>Chispa</dt><dd>lo que salta en el <b>roce</b> de dos ramitas de mundos distintos.</dd>
+    <dt>Conceptualizar</dt><dd>el cuervo <b>picotea</b> hasta sacar los hallazgos.</dd>
+    <dt>Proyecto</dt><dd>hallazgos y chispas juntos para algo: la <b>herramienta con gancho</b>.</dd>
   </dl></div>
-  <div class="card"><h3>Por qué funciona</h3><p>La identidad anterior hablaba de luz (un filamento de foco). La neurona habla de lo que pasa en la cabeza del usuario cuando una idea vieja choca con otra. La luz no desaparece: sigue estando en la chispa magenta, que ahora tiene un lugar físico donde ocurrir.</p></div>
+  <div class="card"><h3>Por qué funciona</h3><p>La identidad anterior era una neurona: hablaba de lo que pasa en la cabeza. El cuervo habla de lo que hace el usuario con Lumbre: junta material, lo combina y arma algo que sirve. La luz no desaparece: sigue en la chispa rosa y en el ojo del cuervo, siempre sobre negro. El cuervo no tiene nombre.</p></div>
+  <div class="card no"><h3>Lo que no decimos</h3><p>Del cuervo real solo contamos lo que tiene fuente. No decimos que junta cosas brillantes, que enseña a sus crías, que se reconoce en el espejo ni que hace fuego. El ladeo de cabeza es nuestro gesto para "algo nuevo": no decimos que el cuervo lo haga así.</p></div>
 </div>
 
 <h2>Pestañas</h2>
-<p class="lead">Los destinos de la barra hablan el mismo idioma: íconos propios en facetado orgánico, de plantilla (toman el color del sistema), a 25pt.</p>
+<p class="lead">Íconos propios en la barra, en plantilla como un SF Symbol. Perfil y Capturar siguen con los símbolos del sistema.</p>
 <div class="grid">
-  <div class="card"><div class="fig"><div style="width:72px">{{tab-hoy}}</div></div><h3>Hoy</h3><p>Una neurona: la chispa del día sale de tus neuronas. Antes, <code>sparkles</code>.</p></div>
-  <div class="card"><div class="fig"><div style="width:72px">{{tab-red}}</div></div><h3>Red</h3><p>Neuronas conectadas: todo lo que guardaste. Antes, Bóveda.</p></div>
-  <div class="card"><div class="fig"><div style="width:72px">{{tab-circuitos}}</div></div><h3>Circuitos</h3><p>Un circuito cerrado: ideas conectadas para llevar adelante. Antes, Proyectos.</p></div>
+  <div class="card"><div class="fig"><div style="width:72px">{{tab-cuervo}}</div></div><h3>Hoy</h3><p>La cabeza del cuervo: la chispa del día.</p></div>
+  <div class="card"><div class="fig"><div style="width:72px">{{tab-ramitas}}</div></div><h3>Colección</h3><p>Tres ramitas: todo lo que guardaste.</p></div>
+  <div class="card"><div class="fig"><div style="width:72px">{{tab-gancho}}</div></div><h3>Proyectos</h3><p>La herramienta con gancho: hallazgos que ya sirven para algo.</p></div>
+  <div class="card"><div class="fig"><svg viewBox="0 0 25 25" width="72" height="72" aria-hidden="true"><circle cx="12.5" cy="12.5" r="11" fill="currentColor"/><circle cx="12.5" cy="9.6" r="4" fill="var(--surface)"/><path d="M5.2 20.2c1.6-3.2 4.2-4.6 7.3-4.6s5.7 1.4 7.3 4.6" fill="var(--surface)"/></svg></div><h3>Perfil</h3><p>Una persona (<code>person.crop.circle</code>). Ya no lleva el cerebro.</p></div>
 </div>
 
 <h2>Símbolo</h2>
-<p class="lead">Un cuervo de Nueva Caledonia de perfil, negro y plano, con el ojo en <code>spark</code>. Es el ave que dobla un alambre para hacer un gancho: usa un material para algo que no era, como cada chispa. El wordmark no cambia: "Lumbre" en Fraunces seguido del punto <code>spark</code>. Junto al wordmark el ojo va calado, para que el punto sea el único rosa.</p>
+<p class="lead">Un cuervo de Nueva Caledonia de perfil, negro y plano, con el ojo en <code>spark</code>. Es el ave que talla ganchos en ramitas: convierte lo que encuentra en algo que sirve, como cada chispa. El wordmark no cambia: "Lumbre" en Fraunces seguido del punto <code>spark</code>. Junto al wordmark el ojo va calado, para que el punto sea el único rosa.</p>
 <div class="lockups">{{lockup-dark}}{{lockup-light}}</div>
 <div class="grid" style="margin-top:16px">
   <div class="card"><div class="fig" style="padding:24px 40px">{{mark}}</div><h3>Símbolo</h3><p>Para el wordmark, el splash y la web. Siempre mirando hacia la izquierda, con la palabra a su derecha. Mínimo 24px de alto.</p></div>
@@ -167,91 +178,94 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 <div class="grid">
   <div class="card"><h3>Ramas que se afinan</h3><p>Cada rama nace gruesa en el cuerpo y termina fina o en un botón redondo. Nunca hay un trazo de grosor constante.</p></div>
   <div class="card"><h3>Uniones blandas, contorno en tramos rectos</h3><p>Donde una rama se une a otra, la curva es suave. El borde exterior está hecho de segmentos rectos cortos, como un recorte en papel. Es la marca de la casa.</p></div>
-  <div class="card"><h3>Solo rellenos planos</h3><p>Sin degradés, sin brillos, sin contornos. La profundidad sale del cambio de color entre lo dormido y lo encendido. El único resplandor permitido es <code>glow-spark</code>, en la sinapsis.</p></div>
+  <div class="card"><h3>Solo rellenos planos</h3><p>Sin degradés, sin brillos, sin contornos. La profundidad sale del cambio de color entre el fondo y lo protagonista. El único resplandor permitido es <code>glow-spark</code>, en el roce.</p></div>
 </div>
 
 <h2>Color en la ilustración</h2>
 <p class="lead">No hay colores nuevos. La ilustración usa roles sobre los tokens existentes, así funciona igual en los dos temas. Probá el botón "Ver en grafito" de arriba.</p>
 <div class="swatches">
-  <div class="sw"><i style="background:var(--surface-alt)"></i><b>Dormida</b><code>surface-alt</code><span>Neuronas de fondo, la red en reposo.</span></div>
-  <div class="sw"><i style="background:var(--border)"></i><b>Conexión</b><code>border</code><span>Los axones que unen la red de fondo.</span></div>
-  <div class="sw"><i style="background:var(--ink)"></i><b>Encendida</b><code>ink</code><span>Las neuronas protagonistas y el símbolo.</span></div>
-  <div class="sw"><i style="background:var(--info-text)"></i><b>Impulso</b><code>info-text</code><span>Lo que viaja: carga, conceptualizado, el pulso antes de la chispa.</span></div>
-  <div class="sw"><i style="background:var(--spark)"></i><b>Sinapsis</b><code>spark</code><span>Solo donde salta la chispa. Uno por pantalla.</span></div>
+  <div class="sw"><i style="background:var(--surface-alt)"></i><b>Fondo</b><code>surface-alt</code><span>La rama del splash y las ramitas caídas de los encabezados.</span></div>
+  <div class="sw"><i style="background:var(--border)"></i><b>Suelo</b><code>border</code><span>La línea del suelo en los estados vacíos; las ramitas que faltan.</span></div>
+  <div class="sw"><i style="background:var(--ink)"></i><b>Protagonista</b><code>ink</code><span>El cuervo, las ramitas del roce y el símbolo.</span></div>
+  <div class="sw"><i style="background:var(--border-strong)"></i><b>Dormido</b><code>border-strong</code><span>La cabeza del contador cuando no hay chispa.</span></div>
+  <div class="sw"><i style="background:var(--spark)"></i><b>Chispa</b><code>spark</code><span>El ojo del cuervo y la estrella del roce. Siempre sobre negro, uno por pantalla.</span></div>
 </div>
 
-<h2>La sinapsis</h2>
-<p class="lead">Dos terminales que se buscan y, en el hueco, la estrella de cuatro puntas. Es la ilustración del momento chispa: reemplaza a la estrella suelta entre las dos neuronas de la tarjeta de la chispa. La estrella sigue siendo el ícono de la chispa en tabs y botones.</p>
+<h2>El roce</h2>
+<p class="lead">Dos ramitas de mundos distintos que se cruzan; en el cruce salta la chispa. Reemplaza a la sinapsis en la chispa del día, el reveal, el widget y la tarjeta para compartir. Mismo lienzo de 3:1.</p>
 <div class="grid">
-  <div class="card"><div class="fig">{{synapse}}</div><h3>Encendida</h3><p>Terminales en <code>ink</code>, estrella en <code>spark</code>. Solo en la chispa del día, el reveal y la tarjeta para compartir.</p></div>
-  <div class="card"><div class="fig">{{synapse-off}}</div><h3>En espera</h3><p>Sin estrella: dos ideas que todavía no se tocaron. Para la cuenta regresiva hasta la próxima chispa.</p></div>
-  <div class="card"><div class="fig" style="padding:20px 12px"><div class="ch-spark" style="width:100%;box-shadow:none;border:1px solid var(--border)">
-    <div class="pair"><div class="ch-spark__atom">Medios<b>Formato podcast</b></div>{{synapse}}<div class="ch-spark__atom">Historia<b>Ruinas romanas</b></div></div>
-    <h3 style="font-size:26px;line-height:30px;margin:0">Podcast × ruinas</h3></div></div><h3>En la tarjeta de la chispa</h3><p>La sinapsis va entre las dos neuronas, a 56–64pt de ancho.</p></div>
+  <div class="card"><div class="fig">{{roce}}</div><h3>Encendido</h3><p>Ramitas en <code>ink</code>, estrella en <code>spark</code> justo en el cruce.</p></div>
+  <div class="card"><div class="fig">{{roce-off}}</div><h3>En espera</h3><p>Cada ramita en su mitad, buscándose. Para la chispa lista sin encender y la cuenta regresiva.</p></div>
 </div>
 
-<h2>La red</h2>
-<p class="lead">Un campo de neuronas dormidas unidas a sus vecinas. Es el fondo de marca: da textura sin competir con el contenido, porque <code>surface-alt</code> sobre <code>bg</code> queda muy por debajo del contraste del texto.</p>
-<div class="dos">
-  <div class="card"><h3>Dónde va</h3><ul><li>Todas las pantallas: una franja arriba, detrás del título, que se desvanece hacia el contenido.</li><li>A pantalla completa en el splash y en la tarjeta para compartir.</li><li>Widget grande.</li><li>Estados vacíos, como ilustración.</li></ul></div>
-  <div class="card no"><h3>Dónde no</h3><ul><li>A pleno detrás de listas, formularios o texto corrido: ahí ya se desvaneció.</li><li>Compitiendo con las tarjetas de neurona: la red es fondo, nunca contenido.</li><li>Con más de un par encendido por pantalla.</li><li>Animada en loop de fondo: la red solo se mueve en el reveal.</li></ul></div>
+<h2>El cuervo y la ramita</h2>
+<p class="lead">El cuervo es el único personaje. Aparece entero en los estados vacíos y en avisos de una vez; en el contador de Hoy y en el widget, solo la cabeza. La ramita es el hallazgo: el nodo de cada fila de la Colección.</p>
+<div class="grid">
+  <div class="card"><div class="fig"><div style="width:120px">{{crow-full}}</div></div><h3>El cuervo</h3><p>De perfil, mirando a la izquierda, con el ojo en <code>spark</code>. La cabeza va aparte para poder ladearse y picotear sobre el cuello.</p></div>
+  <div class="card"><div class="fig"><div style="display:flex;gap:24px;align-items:center"><div style="width:40px">{{crow-awake}}</div><div style="width:40px">{{crow-asleep}}</div></div></div><h3>El contador</h3><p>Ojo rosa si hay chispa para encender (parpadea una vez); gris y con el ojo cerrado si ya la usaste.</p></div>
+  <div class="card"><div class="fig"><div style="width:44px">{{twig-icon}}</div></div><h3>La ramita</h3><p>Cada hallazgo. En gris, las que faltan para la chispa extra.</p></div>
+</div>
+
+<h2>Fondos</h2>
+<div class="grid">
+  <div class="card"><h3>Dónde va</h3><ul><li>Splash y onboarding: <b>la rama</b>, a pantalla completa.</li><li>Pantallas principales: <b>ramitas caídas</b> en una franja arriba, detrás del título, que se desvanece hacia el contenido.</li><li>La tarjeta para compartir.</li></ul></div>
+  <div class="card no"><h3>Dónde no</h3><ul><li>A pleno detrás de listas, formularios o texto corrido.</li><li>Compitiendo con el cuervo o el roce: el fondo nunca es contenido.</li><li>Animado: el fondo es estático.</li></ul></div>
 </div>
 
 <h2>Movimiento</h2>
-<p class="lead">El reveal de 900ms se vuelve una sinapsis: las dos neuronas se acercan, cada una estira su terminal, un impulso cruza y la chispa salta. El háptico <code>.success</code> (iOS) / <code>CONFIRM</code> (Android) cae justo cuando se enciende la estrella.</p>
+<p class="lead">El reveal de 900ms es el roce: las dos ramitas entran desde los costados, se deslizan hasta cruzarse y en el cruce salta la chispa. El háptico <code>.success</code> (iOS) / <code>CONFIRM</code> (Android) cae justo cuando se enciende la estrella.</p>
 <div class="grid">
   <div class="card" style="grid-column:1/-1">
     <div class="stage" id="stage">
       <div class="reveal">
         <div class="ch-spark__atom a">Medios<b>Formato podcast</b></div>
-        <svg class="reveal__syn" viewBox="0 0 120 40" aria-hidden="true"><g>{{synapse}}</g>
-          <circle class="n-impulse imp-l" cx="8" cy="20" r="3"/><circle class="n-impulse imp-r" cx="112" cy="20" r="3"/></svg>
+        <div class="reveal__syn" aria-hidden="true">{{roce}}</div>
         <div class="ch-spark__atom b">Historia<b>Ruinas romanas</b></div>
       </div>
       <p class="reveal__title">Podcast × ruinas</p>
       <div class="ctrls"><button class="ch-btn ch-btn--primary" id="play" type="button">Encender</button><button class="ch-btn ch-btn--secondary" id="reduce" type="button" aria-pressed="false">Reducir movimiento: no</button></div>
       <div class="timeline">
-        <b>0–250ms</b><span>Las dos neuronas entran desde los costados.</span>
-        <b>150–550ms</b><span>Cada uno estira su terminal hacia el centro.</span>
-        <b>450–650ms</b><span>Un impulso <code>info-text</code> recorre cada terminal.</span>
-        <b>650ms</b><span>La estrella se enciende con <code>glow-spark</code> y el háptico.</span>
+        <b>0–250ms</b><span>Los dos hallazgos entran desde los costados.</span>
+        <b>150–650ms</b><span>Las ramitas se deslizan, cada una desde su borde, hasta cruzarse.</span>
+        <b>650ms</b><span>La estrella se enciende en el cruce con <code>glow-spark</code> y el háptico.</span>
         <b>650–900ms</b><span>Sube el título de la chispa.</span>
-        <b>Reducido</b><span>Todo aparece con un fundido de 200ms, sin escala ni desplazamiento.</span>
+        <b>Reducido</b><span>Todo aparece con un fundido de 200ms, sin desplazamiento.</span>
       </div>
     </div>
   </div>
-  <div class="card"><div class="fig"><div class="loader">{{axon}}<p>Conceptualizando…</p></div></div><h3>El pulso</h3><p>Indicador de carga propio para conceptualizar y encender: un impulso que recorre un axón en 1,2s. Para el resto de las cargas, el spinner del sistema. Con Reducir movimiento, el impulso queda quieto y el texto alcanza.</p></div>
-  <div class="card"><h3>Lo que no se mueve</h3><p>La navegación, los sheets y las transiciones siguen siendo las del sistema. La red de fondo es estática. El único momento coreografiado sigue siendo uno: la chispa.</p></div>
+  <div class="card"><h3>Los gestos del cuervo</h3><ul><li><b>Ladeo</b>: algo nuevo. La cabeza gira unos 11° sobre el cuello y vuelve, una vez.</li><li><b>Picoteo</b>: cargando. Baja la cabeza en un ciclo de 1,1s.</li><li><b>Parpadeo</b> del ojo rosa: hay una chispa lista. Una vez.</li><li><b>Pisar la ramita</b>: guardado. El cuervo baja sobre la ramita en el aviso de "Guardado", como guarda su herramienta bajo la pata entre un uso y otro.</li></ul><p>De a uno por vez. Con Reducir movimiento, ninguno.</p></div>
+  <div class="card"><div class="fig"><div class="loader"><div style="width:52px">{{crow-full}}</div><p>Conceptualizando…</p></div></div><h3>El picoteo</h3><p>Indicador de carga propio para conceptualizar: el cuervo picotea sobre una línea de suelo. Para el resto de las cargas, el spinner del sistema. Con Reducir movimiento queda quieto y el texto alcanza.</p></div>
+  <div class="card"><h3>Lo que no se mueve</h3><p>La navegación, los sheets y las transiciones siguen siendo las del sistema. Los fondos son estáticos. El único momento coreografiado sigue siendo uno: la chispa.</p></div>
 </div>
 
 <h2>Estados vacíos</h2>
-<p class="lead">Cada estado vacío cuenta en qué punto de la red está el usuario. El copy final sale del paso 10; estos son de referencia.</p>
+<p class="lead">Cada estado vacío es una escena del cuervo. El copy final está en el catálogo de textos; estos son de referencia.</p>
 <div class="grid">
-  <div class="card empty"><div>{{empty-vault}}</div><h3>Red vacía</h3><p>Todavía no hay neuronas. Guardá una frase, un link o una nota de voz para tener material que conectar.</p></div>
-  <div class="card empty"><div>{{empty-circuits}}</div><h3>Sin circuitos</h3><p>Un circuito junta las ideas que querés llevar adelante. Creá uno o guardá una chispa desde Hoy.</p></div>
-  <div class="card empty"><div>{{empty-spark}}</div><h3>Antes de la chispa</h3><p>Tu próxima chispa se enciende mañana a las 8:00.</p></div>
-  <div class="card empty"><div>{{empty-offline}}</div><h3>Sin conexión</h3><p>Lo que guardes ahora se sube cuando vuelva la conexión.</p></div>
+  <div class="card empty"><div>{{scene-collection}}</div><h3>Colección vacía</h3><p>El cuervo solo en el suelo, ladeando la cabeza. Guardá una frase, un link o una nota de voz para tener material que conectar.</p></div>
+  <div class="card empty"><div>{{scene-projects}}</div><h3>Sin proyectos</h3><p>El cuervo con tres ramitas sueltas. Un proyecto junta las ideas que querés llevar adelante.</p></div>
+  <div class="card empty"><div>{{scene-before}}</div><h3>Antes de la chispa</h3><p>El cuervo dormido junto a dos ramitas. Tu próxima chispa se enciende mañana a las 8:00.</p></div>
+  <div class="card empty"><div>{{scene-offline}}</div><h3>Sin conexión</h3><p>Ramitas partidas. Lo que guardes ahora se sube cuando vuelva la conexión.</p></div>
 </div>
 
 <h2>En pantalla</h2>
 <p class="lead">Splash, Hoy y la tarjeta para compartir con la identidad aplicada. Todo lo demás (navegación, listas, formularios) queda nativo.</p>
 <div class="phones">
-  <div><div class="phone"><div class="splash"><div class="net" aria-hidden="true">{{net-tall}}</div><div class="wm">{{mark-nucleus}}</div></div></div><p class="phone__cap">Splash</p></div>
+  <div><div class="phone"><div class="splash"><div class="net" aria-hidden="true">{{branch-tall}}</div><div class="wm">{{mark-nucleus}}</div></div></div><p class="phone__cap">Splash</p></div>
   <div><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="today">
-    <div class="today__head"><div class="net" aria-hidden="true">{{net-quiet}}</div><h1>Hoy</h1><p>Martes 13 de octubre</p></div>
-    <article class="ch-spark"><div class="pair"><div class="ch-spark__atom">Medios<b>Formato podcast</b></div>{{synapse}}<div class="ch-spark__atom">Historia<b>Ruinas romanas</b></div></div>
+    <div class="today__head"><div class="net" aria-hidden="true">{{twigs-quiet}}</div><h1>Hoy</h1><p>Martes 13 de octubre</p></div>
+    <article class="ch-spark"><div class="pair"><div class="ch-spark__atom">Medios<b>Formato podcast</b></div><div class="today__roce">{{roce}}</div><div class="ch-spark__atom">Historia<b>Ruinas romanas</b></div></div>
       <h3>Podcast × ruinas</h3><p>Grabá cada episodio en un sitio histórico distinto y dejá que el lugar marque el tema.</p>
       <div class="ch-spark__actions"><button class="ch-btn ch-btn--primary" type="button">Guardar idea</button><button class="ch-btn ch-btn--secondary" type="button">Planificar</button></div></article>
   </div></div><p class="phone__cap">Hoy</p></div>
-  <div><div class="phone" data-share><div class="share"><div class="net" aria-hidden="true">{{net-share}}</div><div class="share__body">
-    <div class="share__syn">{{synapse}}</div><h3>Podcast × ruinas</h3><p>Grabá cada episodio en un sitio histórico distinto y dejá que el lugar marque el tema.</p>
+  <div><div class="phone" data-share><div class="share"><div class="net" aria-hidden="true">{{branch-tall}}</div><div class="share__body">
+    <div class="share__syn">{{roce}}</div><h3>Podcast × ruinas</h3><p>Grabá cada episodio en un sitio histórico distinto y dejá que el lugar marque el tema.</p>
     <div class="share__brand"><span>{{mark}}</span><span>Lumbre<i>.</i></span></div></div></div></div><p class="phone__cap">Tarjeta para compartir (historia 1080×1920)</p></div>
 </div>
 
 <h2>Qué cambia y qué no</h2>
-<div class="dos">
-  <div class="card"><h3>Cambia</h3><ul><li>Símbolo: de filamento a neurona.</li><li>Paleta: gris, negro neurona y un solo color, el rosa chispa, siempre apoyado en negro.</li><li>Ícono de app: neurona negra con el núcleo rosa sobre gris.</li><li>Hoy sin tarjetas: contador en una línea, la chispa dibujada con las dos neuronas, Anteriores colgadas de un axón.</li><li>Vocabulario: neurona, Red y Circuitos.</li><li>Pestañas con íconos propios.</li><li>La estrella entre neuronas pasa a ser la sinapsis.</li><li>Todas las pantallas con la red de fondo.</li><li>Reveal y pulso de carga con impulsos.</li><li>Estados vacíos ilustrados.</li></ul></div>
-  <div class="card"><h3>No cambia</h3><ul><li>Los nombres de los tokens semánticos (bg, surface, ink, accent…).</li><li>Fraunces + fuente del sistema.</li><li>Una sola chispa por pantalla.</li><li>Navegación y controles del sistema.</li><li>La estrella de cuatro puntas como ícono de la chispa.</li><li>La chispa, y la voz: se "conceptualiza" y se "enciende".</li></ul></div>
+<div class="grid">
+  <div class="card"><h3>Cambia (del mundo neuronal al cuervo)</h3><ul><li>Símbolo: de neurona a cuervo de Nueva Caledonia.</li><li>Vocabulario: hallazgo, Colección y Proyectos.</li><li>La sinapsis pasa a ser el roce de dos ramitas.</li><li>Contador de Hoy: la cabeza del cuervo.</li><li>Hallazgos colgados de ramitas en las listas.</li><li>Carga: el picoteo, en vez del impulso por un axón.</li><li>Fondos: la rama y las ramitas caídas.</li><li>Estados vacíos: escenas del cuervo.</li><li>Pestañas: cabeza, ramitas y gancho; Perfil sin cerebro.</li></ul></div>
+  <div class="card"><h3>No cambia</h3><ul><li>La paleta "Gris neurona": gris, negro y un solo color, el rosa chispa, siempre apoyado en negro.</li><li>Los nombres de los tokens semánticos (bg, surface, ink, accent…).</li><li>Fraunces + fuente del sistema.</li><li>Una sola chispa por pantalla, y la estrella de cuatro puntas.</li><li>Navegación y controles del sistema.</li><li>La voz: se "conceptualiza" y se "enciende".</li><li>En el código, los nombres de los componentes (<code>Synapse</code>, <code>MiniNeuron</code>…): con el flag <code>crow_world</code> dibujan el cuervo; apagado, la identidad neuronal de respaldo.</li></ul></div>
 </div>
 
 <h2>Archivos</h2>
@@ -260,9 +274,8 @@ code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
   <li><code>logo/lumbre-mark-compacto.svg</code>: símbolo compacto</li>
   <li><code>logo/lumbre-logo-dark.svg</code>, <code>-light.svg</code>: wordmark</li>
   <li><code>logo/lumbre-app-icon.svg</code>, <code>-mono.svg</code>: ícono</li>
-  <li><code>identidad/sinapsis.svg</code></li>
-  <li><code>identidad/red-horizontal.svg</code>, <code>red-vertical.svg</code></li>
-  <li><code>identidad/estado-*.svg</code>: estados vacíos</li>
+  <li><code>../exploraciones/universo-cuervo/</code>: la propuesta del mundo del cuervo, con las fuentes y los gestos animados</li>
+  <li><code>identidad/sinapsis.svg</code>, <code>red-*.svg</code>, <code>estado-*.svg</code>: piezas del mundo neuronal, de respaldo (flag <code>crow_world</code> apagado)</li>
   <li><code>identidad/generar.py</code>: genera todo lo anterior</li>
 </ul>
 </main>

@@ -240,6 +240,7 @@ private extension View {
 private struct MainTabsView: View {
     @Environment(AppModel.self) private var appModel
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowWorld) private var crowWorld
 
     var body: some View {
         tabs
@@ -286,15 +287,15 @@ private struct MainTabsView: View {
 }
 
 extension MainTabsView {
-    /// Pestañas de la identidad neuronal: Hoy es una neurona, Red tus neuronas conectadas, Circuitos los proyectos
-    /// y Perfil una cabeza con cerebro. Sin el flag, los símbolos del sistema de antes.
+    /// Pestañas: con el mundo del cuervo, Hoy es la cabeza del cuervo, Colección tres ramitas, Proyectos la herramienta
+    /// con gancho y Perfil una persona. Si no, la identidad neuronal o los símbolos del sistema de antes.
     @ViewBuilder
     func tabLabel(_ tab: AppTab) -> some View {
         switch tab {
         case .today: Label { Text("Hoy") } icon: { SectionIcon(.today) }
         case .vault: Label { Text("Colección") } icon: { SectionIcon(.network) }
         case .projects: Label { Text("Proyectos") } icon: { SectionIcon(.circuit) }
-        case .profile: Label("Perfil", systemImage: neuralIdentity ? "brain.head.profile" : "person.crop.circle")
+        case .profile: Label("Perfil", systemImage: neuralIdentity && !crowWorld ? "brain.head.profile" : "person.crop.circle")
         case .capture: Label("Capturar", systemImage: "plus")
         }
     }

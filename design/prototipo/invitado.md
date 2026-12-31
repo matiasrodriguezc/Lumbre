@@ -24,16 +24,16 @@ Cambio de copy propuesto: el secundario hoy dice "Ya tengo cuenta", pero tambié
 | Capturar texto, voz, OCR, link o foto con su frase | **Sí, 10 por día** | 30 por día | 200 por día |
 | Conceptualización automática (links, fotos, PDFs) | No: se cae a "¿Qué idea te deja esto?" | 3–5 pruebas por mes | 300 por mes |
 | Chispa diaria con reveal y aviso | **Sí** | Sí | Sí |
-| Chispas extra ganadas (3 neuronas = 1 extra) | No | Hasta 2 por día | Hasta 10 por día a pedido |
+| Chispas extra ganadas (3 hallazgos = 1 extra) | No | Hasta 2 por día | Hasta 10 por día a pedido |
 | Guardar la chispa, "No me sirve", compartir la tarjeta, widget | **Sí** | Sí | Sí |
-| Red con búsqueda | **Sí** (la búsqueda embebe la consulta en el servidor, sin LLM) | Sí | Sí |
-| Circuitos | **1** | 1 | Ilimitados |
+| Colección con búsqueda | **Sí** (la búsqueda embebe la consulta en el servidor, sin LLM) | Sí | Sí |
+| Proyectos | **1** | 1 | Ilimitados |
 | Planificador | No | No (es Pro) | Sí |
 | Export a Markdown | **Sí** (es local) | Sí | Sí |
 | Suscribirse a Pro | No: primero la cuenta | Sí | — |
 | Exportar datos / borrar cuenta | Cerrar sesión borra todo (con aviso) | Sí | Sí |
 
-Respecto de los límites provisorios del backend: se mantienen (10 capturas, nada de IA de pago, 1 circuito). Lo único que esta propuesta agrega es que **compartir, widget, búsqueda y export** quedan abiertos al invitado, porque no cuestan IA de pago y la tarjeta para compartir es el loop de crecimiento (`plan.md` §4).
+Respecto de los límites provisorios del backend: se mantienen (10 capturas, nada de IA de pago, 1 proyecto). Lo único que esta propuesta agrega es que **compartir, widget, búsqueda y export** quedan abiertos al invitado, porque no cuestan IA de pago y la tarjeta para compartir es el loop de crecimiento (`plan.md` §4).
 
 ## Cuándo se le pide la cuenta
 
@@ -57,19 +57,19 @@ El paywall **sí** se le muestra al invitado (puede ver qué tiene Pro); la puer
 |---|---|---|
 | Después de guardar su primera chispa | Hoy, arriba | Tarjeta con `cuenta.nudge.after_spark`, **Crear cuenta** y **Más tarde**. Una sola vez |
 | Siempre | Perfil, primera sección | `cuenta.banner.title` + `cuenta.banner.body` + **Crear cuenta** (ya existe) |
-| Al llegar a 10 neuronas | Toast después de guardar | "Tu red ya tiene 10 neuronas. Creá tu cuenta para no perderlas." (*a escribir si se confirma*) |
+| Al llegar a 10 hallazgos | Toast después de guardar | "Tu colección ya tiene 10 hallazgos. Creá tu cuenta para no perderlos." (*a escribir si se confirma*) |
 | Cerrar sesión | Alerta | `cuenta.signout_guest`: avisa que se pierde todo (ya existe) |
 
 Nunca: en el onboarding, durante o justo después del reveal (hasta que se cierra el modal), ni más de un recordatorio suave por día.
 
 ### 3. Vencimiento
 
-El job `limpiar-invitados` borra al invitado sin sesión en 30 días. Propuesta: si el invitado aceptó avisos, un push a los 25 días sin abrir la app ("Tu red se borra en 5 días si no creás una cuenta") — *requiere un tipo de push nuevo; a confirmar*. Sin avisos, no hay forma de avisarle: queda dicho en el banner de Perfil.
+El job `limpiar-invitados` borra al invitado sin sesión en 30 días. Propuesta: si el invitado aceptó avisos, un push a los 25 días sin abrir la app ("Tu colección se borra en 5 días si no creás una cuenta") — *requiere un tipo de push nuevo; a confirmar*. Sin avisos, no hay forma de avisarle: queda dicho en el banner de Perfil.
 
 ## Qué pasa al crear la cuenta
 
-- Mismo usuario (`updateUser({ email })` o `linkIdentity()`): conserva neuronas, chispas, circuitos, perfil y hora. `effective_plan()` pasa a free y se habilitan las extras y las pruebas de conceptualización.
-- Toast: **"Listo: tu red ya está en tu cuenta"** (`cuenta.created`).
+- Mismo usuario (`updateUser({ email })` o `linkIdentity()`): conserva hallazgos, chispas, proyectos, perfil y hora. `effective_plan()` pasa a free y se habilitan las extras y las pruebas de conceptualización.
+- Toast: **"Listo: tu colección ya está en tu cuenta"** (`cuenta.created`).
 - Si el email ya tiene una cuenta: aviso `cuenta.email_in_use` y la opción de entrar con esa cuenta, perdiendo lo del invitado (ya lo hace `AccountSheet.swift`).
 
 ## Métricas
@@ -79,8 +79,8 @@ Con los eventos de `docs/analytics.md` (`guest_entered`, alta de cuenta con su d
 ## Decisiones a confirmar
 
 1. Botón secundario "Crear cuenta o entrar" en lugar de "Ya tengo cuenta".
-2. Compartir la tarjeta, widget, búsqueda en la Red y export a Markdown abiertos al invitado.
+2. Compartir la tarjeta, widget, búsqueda en la Colección y export a Markdown abiertos al invitado.
 3. El paywall visible para el invitado, con la puerta en el botón de compra.
-4. El recordatorio después de la primera chispa guardada (una vez) y el de las 10 neuronas.
+4. El recordatorio después de la primera chispa guardada (una vez) y el de los 10 hallazgos.
 5. El push de vencimiento a los 25 días.
 6. Límite de 10 capturas por día para el invitado (se mantiene el provisorio).

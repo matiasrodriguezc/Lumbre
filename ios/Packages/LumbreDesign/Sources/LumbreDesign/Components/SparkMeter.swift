@@ -13,6 +13,7 @@ public struct SparkMeter: View {
     let goal: Int
 
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowWorld) private var crowWorld
 
     public init(available: Int, total: Int, status: Text, detail: Text, earned: Int? = nil, goal: Int = 3) {
         self.available = available
@@ -27,9 +28,18 @@ public struct SparkMeter: View {
         if neuralIdentity { line } else { card }
     }
 
+    /// Con el cuervo: la cabeza, con el ojo rosa que parpadea si hay chispa y dormida si no. Si no, la neurona chica.
+    @ViewBuilder private var meterIcon: some View {
+        if crowWorld {
+            CrowCounter(isAwake: available > 0, blinks: true)
+        } else {
+            MiniNeuron(isLit: available > 0, isDim: available == 0)
+        }
+    }
+
     private var line: some View {
         HStack(alignment: .center, spacing: Space.s3) {
-            MiniNeuron(isLit: available > 0, isDim: available == 0)
+            meterIcon
                 .frame(width: 32, height: 32)
             VStack(alignment: .leading, spacing: 2) {
                 status
@@ -43,7 +53,7 @@ public struct SparkMeter: View {
             if let earned {
                 HStack(spacing: 2) {
                     ForEach(0..<goal, id: \.self) { i in
-                        MiniNeuron(isDim: i >= earned).frame(width: 18, height: 18)
+                        MiniNeuron(isDim: i >= earned).frame(width: 18, height: 18) // con el cuervo, una ramita
                     }
                 }
                 .accessibilityElement(children: .ignore)

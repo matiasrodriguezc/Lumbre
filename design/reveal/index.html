@@ -159,7 +159,7 @@
 .rv-hint--save{left:16px}
 .rv-hint--dismiss{right:16px}
 .rv-hint.is-armed{background:var(--accent);color:var(--on-accent);box-shadow:none}
-/* La acción que abre el swipe, con la forma de las del sistema (hoja de circuitos / diálogo del motivo) */
+/* La acción que abre el swipe, con la forma de las del sistema (hoja de proyectos / diálogo del motivo) */
 .rv-act{position:absolute;inset:0;z-index:30}
 .rv-act[hidden]{display:none}
 .rv-act__scrim{position:absolute;inset:0;background:var(--scrim)}
@@ -175,7 +175,8 @@
 <header class="doc-head"><div class="doc-head__net" data-art="red-horizontal"></div><div class="doc-head__inner">
   <p class="doc-head__crumb"><a href="../README.md">Lumbre · Diseño</a> · Paso 12 · MAT-225</p>
   <h1>Coreografía del reveal</h1>
-  <p>El único momento coreografiado de la app, contado como una sinapsis: dos neuronas entran, estiran sus terminales, cruza un impulso y se enciende la chispa. 900&nbsp;ms desde el toque, háptico a los 650&nbsp;ms, y un fundido de 200&nbsp;ms con Reducir movimiento.</p>
+  <p>El único momento coreografiado de la app, contado como el roce: dos ramitas, una por hallazgo, entran desde los costados, se cruzan y en el cruce salta la chispa. 900&nbsp;ms desde el toque, háptico a los 650&nbsp;ms, y un fundido de 200&nbsp;ms con Reducir movimiento.</p>
+  <div class="aviso-cuervo" role="note" style="margin:16px 0;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);font:500 15px/1.45 var(--font-text,system-ui,sans-serif)"><b>Aviso.</b> Las piezas visuales de esta maqueta son del mundo neuronal anterior; las vigentes están en <code>design/exploraciones/universo-cuervo/</code> y en la app con el flag <code>crow_world</code>.</div>
   <div class="toolbar">
     <div class="seg" role="group" aria-label="Tema"><button data-set-theme="light">Gris</button><button data-set-theme="dark">Grafito</button></div>
     <div class="seg" role="group" aria-label="Plataforma"><button data-set-platform="ios">iOS</button><button data-set-platform="android">Android</button></div>
@@ -201,7 +202,7 @@
               <div class="hoy" id="hoyPending">
                 <div class="pairhead"><div><span>Medios</span><b>Formato podcast</b></div><div class="r"><span>Historia</span><b>Ruinas romanas</b></div></div>
                 <div data-syn="apart"></div>
-                <div class="hoy__text"><b>Tu chispa de hoy está lista</b><span>Dos neuronas tuyas de mundos distintos están por conectarse.</span></div>
+                <div class="hoy__text"><b>Tu chispa de hoy está lista</b><span>Dos hallazgos tuyos de mundos distintos están por conectarse.</span></div>
                 <button class="ch-btn ch-btn--primary btn-full" id="ignite" type="button"><span class="ch-dot" aria-hidden="true"></span>Encender la chispa</button>
               </div>
               <div class="hoy" id="hoyRevealed" hidden></div>
@@ -210,8 +211,8 @@
           <div class="tabbar">
             <nav class="ch-nav" aria-label="Pestañas">
               <button class="ch-nav__i is-on" type="button"><span data-art="tab-hoy" style="width:24px"></span>Hoy</button>
-              <button class="ch-nav__i" type="button"><span data-art="tab-red" style="width:24px"></span>Red</button>
-              <button class="ch-nav__i" type="button"><span data-art="tab-circuitos" style="width:24px"></span>Circuitos</button>
+              <button class="ch-nav__i" type="button"><span data-art="tab-red" style="width:24px"></span>Colección</button>
+              <button class="ch-nav__i" type="button"><span data-art="tab-circuitos" style="width:24px"></span>Proyectos</button>
               <button class="ch-nav__i" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="5"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
             </nav>
             <button class="ch-add" type="button" aria-label="Capturar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -310,21 +311,19 @@
 </div>
 
 <h2 class="sec">Fotogramas clave</h2>
-<p class="lead">La sinapsis congelada en los momentos que importan, a velocidad 1×. Salen de la misma definición de pistas que mueve el prototipo.</p>
+<p class="lead">El reveal congelado en los momentos que importan, a velocidad 1×. Salen de la misma definición de pistas que mueve el prototipo.</p>
 <div class="frames" id="frames"></div>
 
 <h2 class="sec">Línea de tiempo recomendada</h2>
-<p class="lead">Una sola línea para iOS y Android. El reloj arranca con el toque en “Encender la chispa”: el modal se funde <b>en paralelo</b> con la entrada de las neuronas, no antes. Así la sinapsis empieza en el mismo cuadro del toque y todo termina a los 900&nbsp;ms (hoy la app tarda unos 1.200&nbsp;ms).</p>
+<p class="lead">Una sola línea para iOS y Android. El reloj arranca con el toque en “Encender la chispa”: el modal se funde <b>en paralelo</b> con la entrada de las ramitas, no antes. Así el roce empieza en el mismo cuadro del toque y todo termina a los 900&nbsp;ms (hoy la app tarda unos 1.200&nbsp;ms).</p>
 <div class="tabla-wrap"><table class="tabla">
   <thead><tr><th>Pista</th><th>Inicio</th><th>Dura</th><th>Qué se anima</th><th>Curva</th></tr></thead>
   <tbody>
     <tr><td>Velo y desenfoque</td><td class="num">0</td><td class="num">200</td><td>Opacidad 0→1 del velo <code>neuron</code> al 22&nbsp;% y del material desenfocado (los dos juntos)</td><td>fundido</td></tr>
     <tr><td>Panel</td><td class="num">0</td><td class="num">200</td><td>Opacidad 0→1. Sin escala ni desplazamiento. Nace con su tamaño final</td><td>fundido</td></tr>
     <tr><td>Etiqueta “Tu chispa de hoy”</td><td class="num">0</td><td class="num">200</td><td>Va con el panel</td><td>fundido</td></tr>
-    <tr><td>Neurona A y su nombre</td><td class="num">0</td><td class="num">250</td><td>Neurona: <i>x</i> −22 → 0 (unidades del lienzo de 240) y opacidad 0→1. Nombre: <i>x</i> −16&nbsp;pt → 0 y opacidad</td><td>entrada</td></tr>
-    <tr><td>Neurona B y su nombre</td><td class="num">0</td><td class="num">250</td><td>Igual, desde la derecha (+22 / +16&nbsp;pt)</td><td>entrada</td></tr>
-    <tr><td>Terminales</td><td class="num">150</td><td class="num">400</td><td>La terminal crece desde el soma hacia el centro: máscara del 43&nbsp;% al 100&nbsp;% del ancho de cada neurona</td><td>alcance</td></tr>
-    <tr><td>Impulsos</td><td class="num">450</td><td class="num">200</td><td>Un punto <code>info-text</code> por terminal viaja del soma al hueco (<i>x</i> 46 → 106). Aparece en los primeros 40&nbsp;ms y se apaga en los últimos 40</td><td>impulso</td></tr>
+    <tr><td>Ramitas y nombres</td><td class="num">0</td><td class="num">250</td><td>Ramitas: opacidad 0→1, cada una lejos, en su mitad del lienzo de 240 × 80. Nombres de los hallazgos: <i>x</i> ∓16&nbsp;pt → 0 y opacidad</td><td>entrada</td></tr>
+    <tr><td>Cruce</td><td class="num">150</td><td class="num">450</td><td>Cada ramita se desliza hacia el centro (<i>x</i> ∓80 → 0, rotación ∓6° → 0) hasta cruzarse en (120, 40). En el roce no viaja ningún impulso</td><td>alcance</td></tr>
     <tr><td>Estrella</td><td class="num">650</td><td class="num">300</td><td>Escala 0,1 → 1 (pasa un 7&nbsp;% y vuelve) y opacidad 0→1 en 70&nbsp;ms</td><td>encendido (resorte)</td></tr>
     <tr><td><code>glow-spark</code> del panel</td><td class="num">650</td><td class="num">250</td><td>Opacidad de la sombra 0→1. En gris es sombra negra; en grafito, halo rosa</td><td>fundido</td></tr>
     <tr><td>Háptico</td><td class="num">650</td><td class="num">—</td><td><code>.success</code> en iOS, <code>CONFIRM</code> en Android, en el mismo cuadro que la estrella</td><td>—</td></tr>
@@ -335,15 +334,15 @@
     <tr><td>Anuncio y foco</td><td class="num">900</td><td class="num">—</td><td>VoiceOver/TalkBack leen el resumen de la chispa; el foco va al título. Se manda <code>spark_revealed</code> y <code>revealSpark</code></td><td>—</td></tr>
   </tbody>
 </table></div>
-<div class="callout"><p><b>Por qué el modal va en paralelo.</b> El toque ya es la decisión: cualquier espera antes de la sinapsis se siente como carga. Las neuronas entran mientras el panel se funde, así que el ojo ve armarse la escena en vez de ver primero un panel vacío. A los 200&nbsp;ms el panel está opaco y las neuronas llegan a los 250.</p></div>
+<div class="callout"><p><b>Por qué el modal va en paralelo.</b> El toque ya es la decisión: cualquier espera antes del roce se siente como carga. Las ramitas entran mientras el panel se funde, así que el ojo ve armarse la escena en vez de ver primero un panel vacío. A los 200&nbsp;ms el panel está opaco y las ramitas terminan de aparecer a los 250.</p></div>
 
 <h2 class="sec">Curvas</h2>
 <p class="lead">Cinco curvas con nombre, más la del fundido de Reducir movimiento. Las bezier son las mismas en los tres lenguajes; el resorte se define una vez y se traduce.</p>
 <div class="grid curves" id="curves">
   <div class="card curve"><svg data-curve="fade" viewBox="0 0 100 100" aria-hidden="true"></svg><div><h3>Fundido</h3><p>Velo, panel, glow, acciones, cruz.</p><dl class="kv"><dt>CSS</dt><dd><code>cubic-bezier(0, 0, 0.2, 1)</code></dd><dt>SwiftUI</dt><dd><code>.timingCurve(0, 0, 0.2, 1, duration: d)</code></dd><dt>Compose</dt><dd><code>tween(d, easing = LinearOutSlowInEasing)</code></dd></dl></div></div>
-  <div class="card curve"><svg data-curve="enter" viewBox="0 0 100 100" aria-hidden="true"></svg><div><h3>Entrada</h3><p>Neuronas, nombres, título y cuerpo: llegan rápido y frenan suave.</p><dl class="kv"><dt>CSS</dt><dd><code>cubic-bezier(0.2, 0.8, 0.2, 1)</code></dd><dt>SwiftUI</dt><dd><code>.timingCurve(0.2, 0.8, 0.2, 1, duration: d)</code></dd><dt>Compose</dt><dd><code>CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)</code></dd></dl></div></div>
-  <div class="card curve"><svg data-curve="reach" viewBox="0 0 100 100" aria-hidden="true"></svg><div><h3>Alcance</h3><p>Terminales: arranca con decisión y se estira despacio hasta tocarse.</p><dl class="kv"><dt>CSS</dt><dd><code>cubic-bezier(0.3, 0.7, 0.2, 1)</code></dd><dt>SwiftUI</dt><dd><code>.timingCurve(0.3, 0.7, 0.2, 1, duration: 0.4)</code></dd><dt>Compose</dt><dd><code>CubicBezierEasing(0.3f, 0.7f, 0.2f, 1f)</code></dd></dl></div></div>
-  <div class="card curve"><svg data-curve="impulse" viewBox="0 0 100 100" aria-hidden="true"></svg><div><h3>Impulso</h3><p>Acelera hacia el hueco: la descarga junta fuerza antes del encendido.</p><dl class="kv"><dt>CSS</dt><dd><code>cubic-bezier(0.4, 0, 1, 1)</code></dd><dt>SwiftUI</dt><dd><code>.timingCurve(0.4, 0, 1, 1, duration: 0.2)</code></dd><dt>Compose</dt><dd><code>tween(200, easing = FastOutLinearInEasing)</code></dd></dl></div></div>
+  <div class="card curve"><svg data-curve="enter" viewBox="0 0 100 100" aria-hidden="true"></svg><div><h3>Entrada</h3><p>Ramitas, nombres, título y cuerpo: llegan rápido y frenan suave.</p><dl class="kv"><dt>CSS</dt><dd><code>cubic-bezier(0.2, 0.8, 0.2, 1)</code></dd><dt>SwiftUI</dt><dd><code>.timingCurve(0.2, 0.8, 0.2, 1, duration: d)</code></dd><dt>Compose</dt><dd><code>CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)</code></dd></dl></div></div>
+  <div class="card curve"><svg data-curve="reach" viewBox="0 0 100 100" aria-hidden="true"></svg><div><h3>Alcance</h3><p>El cruce de las ramitas: arranca con decisión y se acerca despacio hasta cruzarse.</p><dl class="kv"><dt>CSS</dt><dd><code>cubic-bezier(0.3, 0.7, 0.2, 1)</code></dd><dt>SwiftUI</dt><dd><code>.timingCurve(0.3, 0.7, 0.2, 1, duration: 0.4)</code></dd><dt>Compose</dt><dd><code>CubicBezierEasing(0.3f, 0.7f, 0.2f, 1f)</code></dd></dl></div></div>
+  <div class="card curve"><svg data-curve="impulse" viewBox="0 0 100 100" aria-hidden="true"></svg><div><h3>Impulso</h3><p>Solo en la sinapsis de la identidad neuronal anterior (con <code>crow_world</code> apagado): acelera hacia el hueco antes del encendido.</p><dl class="kv"><dt>CSS</dt><dd><code>cubic-bezier(0.4, 0, 1, 1)</code></dd><dt>SwiftUI</dt><dd><code>.timingCurve(0.4, 0, 1, 1, duration: 0.2)</code></dd><dt>Compose</dt><dd><code>tween(200, easing = FastOutLinearInEasing)</code></dd></dl></div></div>
   <div class="card curve"><svg data-curve="ignite" viewBox="0 0 100 100" aria-hidden="true"></svg><div><h3>Encendido (resorte)</h3><p>Solo la estrella. Amortiguación 0,65: un rebote chico, nada de gelatina.</p><dl class="kv"><dt>SwiftUI</dt><dd><code>.spring(duration: 0.3, bounce: 0.35)</code></dd><dt>Compose</dt><dd><code>spring(dampingRatio = 0.65f, stiffness = 440f)</code></dd><dt>CSS</dt><dd>keyframes muestreados del mismo resorte (en el prototipo)</dd></dl></div></div>
   <div class="card curve"><svg data-curve="calm" viewBox="0 0 100 100" aria-hidden="true"></svg><div><h3>Fundido sereno</h3><p>Reducir movimiento: 200&nbsp;ms, solo opacidad.</p><dl class="kv"><dt>CSS</dt><dd><code>cubic-bezier(0.4, 0, 0.2, 1)</code></dd><dt>SwiftUI</dt><dd><code>.timingCurve(0.4, 0, 0.2, 1, duration: 0.2)</code></dd><dt>Compose</dt><dd><code>tween(200, easing = FastOutSlowInEasing)</code></dd></dl></div></div>
 </div>
@@ -369,8 +368,8 @@
 <p class="lead">iOS: <code>@Environment(\.accessibilityReduceMotion)</code>. Android: “Quitar animaciones” deja <code>Settings.Global.ANIMATOR_DURATION_SCALE</code> en 0; se lee con <code>ValueAnimator.areAnimatorsEnabled()</code> (falso en ese caso).</p>
 <div class="dos">
   <div class="card"><h3>Qué se ve</h3><ul>
-    <li>El modal entero (velo, desenfoque y panel) se funde en 200&nbsp;ms con el fundido sereno. Adentro, todo ya está en su estado final: neuronas en su lugar, terminales tocándose, estrella encendida, título, cuerpo, acciones y cruz.</li>
-    <li>Sin escala, sin rebote, sin desplazamiento, sin impulsos y sin <code>glow</code> animado (el <code>glow-spark</code> viene con el panel).</li>
+    <li>El modal entero (velo, desenfoque y panel) se funde en 200&nbsp;ms con el fundido sereno. Adentro, todo ya está en su estado final: ramitas cruzadas, estrella encendida, título, cuerpo, acciones y cruz.</li>
+    <li>Sin escala, sin rebote, sin desplazamiento y sin <code>glow</code> animado (el <code>glow-spark</code> viene con el panel).</li>
     <li>Sin espera previa: el fundido arranca con el toque.</li>
   </ul></div>
   <div class="card"><h3>Cuándo pasa cada cosa</h3><ul>
@@ -385,11 +384,11 @@
   <div class="card"><h3>Foco y anuncio</h3><ul>
     <li>El panel es modal (<code>.isModal</code> / <code>paneTitle</code> en Compose). Mientras dura la coreografía, lo que todavía no se ve queda oculto a VoiceOver y TalkBack; solo se expone “Tu chispa de hoy”.</li>
     <li>A los 900&nbsp;ms (200 con Reducir movimiento): anuncio de <code>spark.accessibilitySummary</code> y foco al título (encabezado). En iOS, el anuncio con prioridad alta para que el cambio de foco no lo corte; en Android, una región <code>liveRegion = Polite</code> con el mismo texto.</li>
-    <li>La sinapsis es decorativa y está oculta; el par de neuronas se lee como texto.</li>
+    <li>El roce es decorativo y está oculto; el par de hallazgos se lee como texto.</li>
   </ul></div>
   <div class="card"><h3>Cierre y lo que no depende del movimiento</h3><ul>
     <li>Se cierra con la cruz (área de 44×44&nbsp;pt / 48×48&nbsp;dp; hoy mide 32), tocando afuera, con el escape de VoiceOver (<code>.accessibilityAction(.escape)</code>) o con el back de Android, siempre recién a los 900&nbsp;ms.</li>
-    <li>Toda la información está en el estado final: nombres de las dos neuronas, título, cuerpo y acciones. El movimiento y el háptico solo acompañan.</li>
+    <li>Toda la información está en el estado final: nombres de los dos hallazgos, título, cuerpo y acciones. El movimiento y el háptico solo acompañan.</li>
     <li>Con texto grande el panel scrollea (como hoy). Los desplazamientos son fijos en pt, no dependen del tamaño de letra.</li>
   </ul></div>
 </div>
@@ -427,8 +426,8 @@
   <tbody>
     <tr><td>Chispa diaria o extra</td><td>La misma coreografía. Solo cambia la etiqueta del panel: “Tu chispa de hoy” / “Tu chispa extra” (y en Hoy, “Tu chispa de hoy está lista” / “Tu chispa extra está lista”).</td></tr>
     <tr><td>Entrada desde push o widget</td><td>No se reproduce sola: la app abre Hoy con la chispa por encender arriba y la coreografía arranca con el toque en “Encender la chispa”, como siempre. El momento le pertenece al usuario. Si la chispa ya se reveló (por ejemplo, en otro dispositivo), llega revelada, sin animación. El reveal manda <code>spark_revealed.entry = push | widget</code> (hoy siempre manda <code>app</code>).</td></tr>
-    <tr><td>Tema gris (default)</td><td>La estrella es el único rosa, apoyada entre las dos terminales negras. <code>glow-spark</code> es una sombra negra suave: el panel “se levanta” cuando salta la chispa.</td></tr>
-    <tr><td>Tema grafito</td><td>Neuronas hueso; <code>glow-spark</code> es un halo rosa de 28&nbsp;px al 30&nbsp;%, alrededor del panel. Es el único momento de la app con ese halo.</td></tr>
+    <tr><td>Tema gris (default)</td><td>La estrella es el único rosa, apoyada en el cruce de las dos ramitas negras. <code>glow-spark</code> es una sombra negra suave: el panel “se levanta” cuando salta la chispa.</td></tr>
+    <tr><td>Tema grafito</td><td>Ramitas hueso; <code>glow-spark</code> es un halo rosa de 28&nbsp;px al 30&nbsp;%, alrededor del panel. Es el único momento de la app con ese halo.</td></tr>
     <tr><td>Toques durante la animación</td><td>“Encender la chispa” queda deshabilitado desde el primer toque (el doble toque no relanza). Hasta los 900&nbsp;ms se ignoran la cruz, el toque afuera, el escape y el back. No se puede saltear: dura menos de un segundo. Las acciones se pueden tocar desde que son visibles (750&nbsp;ms).</td></tr>
     <tr><td>La app pasa a segundo plano a mitad</td><td>Al volver, la chispa se muestra revelada (estado final, sin repetir). Si la app se cerró antes de los 900&nbsp;ms, <code>revealSpark</code> no llegó: la chispa sigue por encender y el reveal se puede hacer de nuevo.</td></tr>
     <tr><td>Android sin desenfoque (API 28–30 o ahorro de batería)</td><td><code>Modifier.blur</code> y el desenfoque entre ventanas existen desde API 31. Sin desenfoque, el velo pasa a <code>scrim</code> (<code>neuron</code> al 50&nbsp;%) para que Hoy no compita con el panel. <i>Provisorio.</i></td></tr>
@@ -436,7 +435,7 @@
 </table></div>
 
 <h2 class="sec">Especificación, código y recomendación</h2>
-<p class="lead">Lo que dice <code>design/system/README.md</code>, lo que hace hoy <code>SparkReveal.swift</code> (leído el 2026-10-13) y qué adoptar. Tiempos del código contados desde el toque.</p>
+<p class="lead">Lo que dice <code>design/system/README.md</code>, lo que hace hoy <code>SparkReveal.swift</code> (leído el 2026-10-13) y qué adoptar. Tiempos del código contados desde el toque. La comparación se hizo con la sinapsis de la identidad neuronal anterior; el roce toma la misma línea de tiempo (entrada de las ramitas, cruce en lugar de terminales y sin impulso).</p>
 <div class="tabla-wrap"><table class="tabla tabla--diff">
   <thead><tr><th>Tema</th><th>Especificación</th><th>Código actual</th><th>Recomendación</th></tr></thead>
   <tbody>
@@ -461,7 +460,7 @@
 </table></div>
 
 <h2 class="sec">Qué cambiar en SparkReveal.swift</h2>
-<p class="lead">No se tocó el código en este paso. Esto es lo que haría la sesión de implementación (el detalle y el esqueleto en Swift y Compose están en el README).</p>
+<p class="lead">Plan del 2026-10-13 para la sinapsis de la identidad neuronal anterior, ya implementado. No se tocó el código en este paso. Esto es lo que haría la sesión de implementación (el detalle y el esqueleto en Swift y Compose están en el README).</p>
 <ol class="steps">
   <li><b>Sacar la espera de 300&nbsp;ms</b> y arrancar el reloj en el toque; el fundido del modal pasa a ser una pista más.</li>
   <li><b>Reemplazar las tres fases con <code>Task.sleep</code></b> por un <code>KeyframeAnimator</code> (o pistas con <code>withAnimation(curva.delay(inicio))</code>) que siga la tabla. Un solo <code>Task</code> queda para lo que no es animación: háptico a los 650; cierre, anuncio, <code>spark_revealed</code> y <code>revealSpark</code> a los 900.</li>
@@ -477,13 +476,13 @@
 <div class="callout callout--prov"><p>Estas no están en <code>plan.md</code> ni en el README del sistema. Quedan a confirmar antes de implementarlas.</p></div>
 <ul class="steps">
   <li><b><code>glow-spark</code> en el panel, no en la estrella</b>, encendido de 650 a 900.</li>
-  <li><b>Impulso con borde <code>surface</code></b> (1,8&nbsp;u, radio 4&nbsp;u) para que se lea sobre la terminal <code>ink</code>.</li>
+  <li><b>Impulso con borde <code>surface</code></b> (1,8&nbsp;u, radio 4&nbsp;u) para que se lea sobre la terminal <code>ink</code>. Solo en la sinapsis de la identidad neuronal anterior.</li>
   <li><b>Háptico al final del fundido</b> (200&nbsp;ms) con Reducir movimiento.</li>
   <li><b>Cierre con fundido de 200&nbsp;ms</b>, sin deslizar, igual que la apertura.</li>
   <li><b>Respaldo háptico en API 28–29:</b> <code>VIRTUAL_KEY</code>.</li>
   <li><b>Velo <code>scrim</code> sin desenfoque</b> en Android 28–30 o con el desenfoque apagado.</li>
   <li><b>Back de Android y escape ignorados</b> hasta los 900&nbsp;ms; no hay forma de saltear la coreografía.</li>
-  <li><b>Técnica de la terminal:</b> máscara que avanza desde el soma. Si queda mejor, separar la terminal en su propia capa en <code>identidad/generar.py</code>.</li>
+  <li><b>Técnica de la terminal</b> (solo en la sinapsis de la identidad neuronal anterior): máscara que avanza desde el soma. En el roce, las ramitas se deslizan enteras.</li>
 </ul>
 
 </main>
@@ -516,16 +515,16 @@
   var FULL = [
     { label: 'Velo y desenfoque', curve: 'fundido', start: 0, dur: 200, anims: [{ sel: '.rv-veil', kf: [{ opacity: 0 }, { opacity: 1 }], ease: FADE }] },
     { label: 'Panel', curve: 'fundido', start: 0, dur: 200, anims: [{ sel: '.rv-panel', kf: [{ opacity: 0 }, { opacity: 1 }], ease: FADE }] },
-    { label: 'Neurona A y su nombre', curve: 'entrada', start: 0, dur: 250, anims: [
+    { label: 'Hallazgo A y su nombre', curve: 'entrada', start: 0, dur: 250, anims: [
       { sel: '.rv-na', kf: [{ transform: 'translateX(-22px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], ease: ENTER },
       { sel: '.rv-pa', kf: [{ transform: 'translateX(-16px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], ease: ENTER }] },
-    { label: 'Neurona B y su nombre', curve: 'entrada', start: 0, dur: 250, anims: [
+    { label: 'Hallazgo B y su nombre', curve: 'entrada', start: 0, dur: 250, anims: [
       { sel: '.rv-nb', kf: [{ transform: 'translateX(22px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], ease: ENTER },
       { sel: '.rv-pb', kf: [{ transform: 'translateX(16px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], ease: ENTER }] },
-    { label: 'Terminales', curve: 'alcance', start: 150, dur: 400, anims: [
+    { label: 'Alcance', curve: 'alcance', start: 150, dur: 400, anims: [
       { sel: '.rv-ta', kf: [{ clipPath: 'inset(-2px 57% -2px -2px)' }, { clipPath: 'inset(-2px -2px -2px -2px)' }], ease: REACH },
       { sel: '.rv-tb', kf: [{ clipPath: 'inset(-2px -2px -2px 57%)' }, { clipPath: 'inset(-2px -2px -2px -2px)' }], ease: REACH }] },
-    { label: 'Impulsos', curve: 'impulso', start: 450, dur: 200, anims: [
+    { label: 'Impulsos (sinapsis anterior)', curve: 'impulso', start: 450, dur: 200, anims: [
       { sel: '.rv-ia', kf: [{ transform: 'translateX(0)' }, { transform: 'translateX(60px)' }], ease: IMPULSE },
       { sel: '.rv-ib', kf: [{ transform: 'translateX(0)' }, { transform: 'translateX(-60px)' }], ease: IMPULSE },
       { sel: '.rv-imp', kf: [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], ease: 'linear' }] },
@@ -673,7 +672,7 @@
     master.play();
     setSpeed(speed);
     pauseBtn.disabled = false;
-    if (!silentLog) log(0, 'Toque en <em>Encender la chispa</em>. ' + (reduced ? 'Reducir movimiento: fundido de 200 ms con la chispa ya encendida.' : 'Empiezan juntos el fundido del modal y la entrada de las neuronas.'));
+    if (!silentLog) log(0, 'Toque en <em>Encender la chispa</em>. ' + (reduced ? 'Reducir movimiento: fundido de 200 ms con la chispa ya encendida.' : 'Empiezan juntos el fundido del modal y la entrada de los hallazgos.'));
     loop();
   }
 
@@ -871,12 +870,12 @@
   function openAction(action, edge) {
     if (rv.hidden || closing) return;
     if (action === 'save' && !projectsOn) {
-      log(null, 'Sin <em>projects</em>: guarda directo, sin circuito (<em>saveSpark</em>).');
+      log(null, 'Sin <em>projects</em>: guarda directo, sin proyecto (<em>saveSpark</em>).');
       finish(true, action, edge);
       return;
     }
-    var opts = action === 'save' ? ['Sin circuito', 'Ideas para el podcast'] : ['Es obvia', 'No tiene que ver conmigo', 'Ya la había tenido'];
-    var title = action === 'save' ? 'Dónde la guardás<small>En la app es la hoja de circuitos (SaveSparkSheet).</small>' : '¿Por qué no te sirve?<small>Con esto elegimos mejor las próximas chispas.</small>';
+    var opts = action === 'save' ? ['Sin proyecto', 'Ideas para el podcast'] : ['Es obvia', 'No tiene que ver conmigo', 'Ya la había tenido'];
+    var title = action === 'save' ? 'Dónde la guardás<small>En la app es la hoja de proyectos (SaveSparkSheet).</small>' : '¿Por qué no te sirve?<small>Con esto elegimos mejor las próximas chispas.</small>';
     $('#rvActGroup').innerHTML = '<p class="rv-act__title" id="rvActTitle">' + title + '</p>' + opts.map(function (o) { return '<button type="button">' + o + '</button>'; }).join('');
     $$('#rvActGroup button').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -947,9 +946,9 @@
   /* ---------- Fotogramas ---------- */
   function drawFrames() {
     var frames = [
-      [120, 'Entran las neuronas', 'Desde los costados, con sus nombres.'],
-      [300, 'Crecen las terminales', 'Desde el soma hacia el hueco.'],
-      [520, 'Cruza el impulso', 'Uno por terminal, acelerando.'],
+      [120, 'Entran los hallazgos', 'Desde los costados, con sus nombres.'],
+      [300, 'Se acercan', 'Desde los costados hacia el centro.'],
+      [520, 'Se tocan', 'En el roce no hay impulso.'],
       [670, 'Salta la chispa', 'Estrella y háptico desde los 650.'],
       [720, 'Rebote del encendido', 'Solo la estrella; el título sube.'],
       [900, 'Revelada', 'Se habilitan la cruz y el anuncio.']

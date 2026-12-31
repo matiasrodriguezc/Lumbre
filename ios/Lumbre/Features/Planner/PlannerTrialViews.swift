@@ -5,23 +5,16 @@ import SwiftUI
 // Prueba del planificador en free (paso 103, flag `free_planner_trial`): un hilo de unos 10 mensajes, una sola vez.
 // El relato sale del cuervo de Nueva Caledonia, que prueba una ramita antes de quedarse con ella como herramienta.
 
-/// El cuervo de la marca, curioso: ladea la cabeza una vez al aparecer, como cuando algo le llama la atención.
+/// El cuervo de la marca con el ladeo, nuestro gesto para "algo nuevo" (no decimos que el cuervo real lo haga).
 /// Con "Reducir movimiento" queda quieto.
 struct CuriousCrow: View {
     var size: CGFloat = 44
     var showsEye = true
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var tilted = false
 
     var body: some View {
-        LumbreMark(showsEye: showsEye)
+        // El gesto del ladeo: la cabeza gira sobre el cuello, una vez (nada con Reducir movimiento).
+        Crow(.tilt, asleep: !showsEye)
             .frame(width: size)
-            .rotationEffect(.degrees(tilted ? -9 : 0), anchor: .bottom)
-            .onAppear {
-                guard !reduceMotion else { return }
-                withAnimation(.easeInOut(duration: 0.35).delay(0.25)) { tilted = true }
-                withAnimation(.easeInOut(duration: 0.45).delay(0.9)) { tilted = false }
-            }
     }
 }
 

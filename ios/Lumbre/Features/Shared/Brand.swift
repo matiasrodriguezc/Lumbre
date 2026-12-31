@@ -23,8 +23,9 @@ struct Wordmark: View {
     @ScaledMetric(relativeTo: .largeTitle) private var dotSize: CGFloat = 8
 }
 
-/// Ícono de sección de la identidad neuronal: Hoy es una neurona, Red tus neuronas conectadas y Circuitos
-/// los proyectos. Sin el flag `neural_identity`, el símbolo del sistema de antes.
+/// Ícono de sección. Con el mundo del cuervo (`crow_world`): Hoy es la cabeza del cuervo, Colección tres ramitas
+/// (tus hallazgos) y Proyectos la herramienta con gancho. Si no, la identidad neuronal; sin `neural_identity`,
+/// el símbolo del sistema de antes.
 struct SectionIcon: View {
     enum Kind {
         case today, network, circuit
@@ -34,6 +35,14 @@ struct SectionIcon: View {
             case .today: "tab-hoy"
             case .network: "tab-red"
             case .circuit: "tab-circuitos"
+            }
+        }
+
+        var crowAsset: String {
+            switch self {
+            case .today: "tab-cuervo"
+            case .network: "tab-ramitas"
+            case .circuit: "tab-gancho"
             }
         }
 
@@ -48,13 +57,16 @@ struct SectionIcon: View {
 
     let kind: Kind
     @Environment(\.neuralIdentity) private var neuralIdentity
+    @Environment(\.crowWorld) private var crowWorld
 
     init(_ kind: Kind) {
         self.kind = kind
     }
 
     var body: some View {
-        if neuralIdentity {
+        if crowWorld {
+            Image(kind.crowAsset)
+        } else if neuralIdentity {
             Image(kind.asset)
         } else {
             Image(systemName: kind.symbol)

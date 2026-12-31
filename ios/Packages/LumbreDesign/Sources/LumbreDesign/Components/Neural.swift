@@ -97,7 +97,7 @@ struct NeuralDot: Shape {
     }
 }
 
-private struct NeuralLayers: View {
+struct NeuralLayers: View {
     let art: NeuralArt
     var mode: ContentMode = .fit
 
@@ -158,9 +158,20 @@ public struct MiniNeuron: View {
         self.isDim = isDim
     }
 
+    @Environment(\.crowWorld) private var crowWorld
+
     public var body: some View {
+        if crowWorld {
+            // Mundo del cuervo: la chispa lista es la cabeza con el ojo rosa; lo demás, una ramita (un hallazgo).
+            if isLit && !isDim { CrowCounter(isAwake: true) } else { Twig(isDim: isDim) }
+        } else {
+            neuron
+        }
+    }
+
+    private var neuron: some View {
         let art = NeuralArt.markCompact
-        ZStack {
+        return ZStack {
             NeuralShape(rings: art.layers[0].rings, canvas: art.size)
                 .fill(isDim ? Palette.border : Palette.ink)
             if isLit && !isDim {
@@ -214,6 +225,7 @@ public struct Synapse: View {
     let full: Bool
     let live: Bool
     @Environment(\.growthCones) private var growthCones
+    @Environment(\.crowWorld) private var crowWorld
 
     /// `live`: con los conos de crecimiento, los filopodios tantean solos (para el estado previo de Hoy).
     public init(_ stage: Stage = .lit, full: Bool = false, live: Bool = false) {
@@ -223,7 +235,11 @@ public struct Synapse: View {
     }
 
     public var body: some View {
-        if full && growthCones {
+        if crowWorld {
+            // El roce: dos ramitas que se cruzan. Mismo lienzo de 3:1 que la sinapsis.
+            TwigCross(approach: stage == .apart ? 0.15 : 1, star: stage == .lit ? 1 : 0.1,
+                      starOpacity: stage == .lit ? 1 : 0)
+        } else if full && growthCones {
             GrowthConeSynapse(approach: stage == .apart ? 0.12 : 1, grip: stage == .lit ? 1 : 0,
                               starOpacity: stage == .lit ? 1 : 0, live: live)
         } else {
@@ -306,13 +322,17 @@ public struct SynapseProgress: Sendable, Equatable {
 public struct SynapseReveal: View {
     let progress: SynapseProgress
     @Environment(\.growthCones) private var growthCones
+    @Environment(\.crowWorld) private var crowWorld
 
     public init(_ progress: SynapseProgress) {
         self.progress = progress
     }
 
     public var body: some View {
-        if growthCones {
+        if crowWorld {
+            // El roce: las ramitas entran con `enter`, se cruzan con `reach` y en el cruce salta la estrella.
+            TwigCross(approach: progress.reach, enter: progress.enter, star: progress.star, starOpacity: progress.starOpacity)
+        } else if growthCones {
             // Los conos avanzan con `reach`, se tocan cuando salta la estrella y se agarran con `grip`. Sin impulso.
             GrowthConeSynapse(approach: progress.reach, grip: progress.grip, enter: progress.enter,
                               star: progress.star, starOpacity: progress.starOpacity, live: true)
@@ -381,11 +401,17 @@ public struct SynapseReveal: View {
 public struct ImpulseLoader: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    @Environment(\.crowWorld) private var crowWorld
+
     public init() {}
 
     public var body: some View {
+        if crowWorld { PeckLoader() } else { impulse }
+    }
+
+    private var impulse: some View {
         let art = NeuralArt.axon
-        TimelineView(.animation(paused: reduceMotion)) { context in
+        return TimelineView(.animation(paused: reduceMotion)) { context in
             let t = reduceMotion ? 0.5 : context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.2) / 1.2
             let eased = t < 0.5 ? 2 * t * t : 1 - pow(-2 * t + 2, 2) / 2
             ZStack {
@@ -436,14 +462,29 @@ public struct NeuralIllustration: View {
         self.kind = kind
     }
 
+    @Environment(\.crowWorld) private var crowWorld
+
     public var body: some View {
+        if crowWorld {
+            switch kind {
+            case .emptyVault: CrowScene(kind: .collection)
+            case .beforeSpark: CrowScene(kind: .beforeSpark)
+            case .offline: CrowScene(kind: .offline)
+            case .emptyCircuits: CrowScene(kind: .projects)
+            }
+        } else {
+            network
+        }
+    }
+
+    private var network: some View {
         let art: NeuralArt = switch kind {
         case .emptyVault: .emptyVault
         case .beforeSpark: .beforeSpark
         case .offline: .offline
         case .emptyCircuits: .emptyCircuits
         }
-        NeuralLayers(art: art)
+        return NeuralLayers(art: art)
             .aspectRatio(art.size, contentMode: .fit)
             .frame(maxWidth: 220)
             .accessibilityHidden(true)
@@ -466,8 +507,17 @@ public struct NeuralNetworkBackground: View {
         self.density = density
     }
 
+    @Environment(\.crowWorld) private var crowWorld
+
     public var body: some View {
-        NeuralLayers(art: density == .tall ? .networkTall : .networkQuiet, mode: .fill)
+        // Mundo del cuervo: la rama (splash, onboarding) o las ramitas caídas (encabezados).
+        let art: NeuralArt = switch (crowWorld, density) {
+        case (true, .tall): .branchTall
+        case (true, .quiet): .twigsQuiet
+        case (false, .tall): .networkTall
+        case (false, .quiet): .networkQuiet
+        }
+        NeuralLayers(art: art, mode: .fill)
             .clipped()
             .accessibilityHidden(true)
     }

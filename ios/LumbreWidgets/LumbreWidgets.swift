@@ -66,6 +66,7 @@ private struct TodaySparkEntryView: View {
 
     var body: some View {
         TodaySparkWidgetView(state: entry.state, family: family, isEnabled: entry.isEnabled)
+            .environment(\.crowWorld, FeatureFlag.crowWorld.isEnabled)
             .widgetBackground()
             .themed(entry.colorScheme)
     }
@@ -110,6 +111,7 @@ private struct QuickCaptureEntryView: View {
 
     var body: some View {
         QuickCaptureWidgetView(family: family, isEnabled: entry.isEnabled)
+            .environment(\.crowWorld, FeatureFlag.crowWorld.isEnabled)
             .widgetBackground()
             .themed(entry.colorScheme)
     }

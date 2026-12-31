@@ -1,5 +1,5 @@
 # Chip
-Pill para dominios de una neurona, filtros de la Red y selección múltiple.
+Pill para dominios de un hallazgo, filtros de la Colección y selección múltiple.
 
 - Variantes: `static` (dominio, fondo `surface-alt`), `select` (filtro sin elegir, borde `border-strong`) y `on` (elegido: relleno `accent`, negro, con texto `on-accent`).
 - El consumidor provee: label corto (1–2 palabras), ícono opcional, estado.
