@@ -277,7 +277,6 @@ struct PlannerView: View {
                             .foregroundStyle(Palette.ink)
                             .frame(width: 44, height: 44)
                             .background(Palette.surfaceAlt, in: Circle())
-                            .overlay(Circle().strokeBorder(Palette.borderStrong, lineWidth: 1))
                     }
                     .accessibilityLabel("Detener respuesta")
                 } else {
@@ -373,10 +372,9 @@ struct PlannerView: View {
             .frame(minHeight: 32)
             .background {
                 let shape = Capsule()
+                // Sin bordes: el elegido tiene fondo y el otro queda solo con el texto.
                 if selected {
-                    shape.fill(Palette.surfaceAlt).overlay(shape.strokeBorder(option == .deep ? Palette.pro : Palette.borderStrong, lineWidth: 1))
-                } else {
-                    shape.strokeBorder(Palette.border, lineWidth: 1)
+                    shape.fill(Palette.surfaceAlt)
                 }
             }
             .contentShape(Capsule())

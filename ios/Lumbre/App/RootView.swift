@@ -516,7 +516,6 @@ private struct BrandGlass<S: Shape>: ViewModifier {
         } else {
             content
                 .background(.ultraThinMaterial, in: shape)
-                .overlay(shape.stroke(Palette.ink.opacity(0.08), lineWidth: 0.5))
         }
     }
 }

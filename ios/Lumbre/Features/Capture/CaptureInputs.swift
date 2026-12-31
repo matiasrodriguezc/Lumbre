@@ -25,8 +25,7 @@ struct VoiceInput: View {
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(dictation.isListening ? Palette.danger : Palette.ink)
                         .frame(width: 64, height: 64)
-                        .background(Palette.surfaceAlt, in: Circle())
-                        .overlay(Circle().strokeBorder(dictation.isListening ? Palette.danger : Palette.borderStrong, lineWidth: 2))
+                        .background(dictation.isListening ? Palette.danger.opacity(0.14) : Palette.surfaceAlt, in: Circle())
                         .symbolEffect(.pulse, options: .repeating, isActive: dictation.state == .listening && !reduceMotion)
                 }
                 .buttonStyle(.plain)

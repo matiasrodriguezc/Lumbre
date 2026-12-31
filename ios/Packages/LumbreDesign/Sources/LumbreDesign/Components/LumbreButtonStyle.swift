@@ -62,7 +62,7 @@ public struct LumbreButtonStyle: ButtonStyle {
                 switch variant {
                 case .primary: shape.fill(Palette.accent)
                 case .pro: shape.fill(Palette.pro)
-                case .secondary: shape.strokeBorder(Palette.ink, lineWidth: 1)
+                case .secondary: shape.fill(Palette.surfaceAlt)
                 case .ghost:
                     // Un filete corto debajo, en vez del subrayado del sistema.
                     VStack {
@@ -95,7 +95,7 @@ public struct LumbreButtonStyle: ButtonStyle {
                 switch variant {
                 case .primary: shape.fill(Palette.accent)
                 case .pro: shape.fill(Palette.pro)
-                case .secondary: shape.strokeBorder(Palette.borderStrong, lineWidth: 1)
+                case .secondary: shape.fill(Palette.surfaceAlt)
                 case .ghost: Color.clear
                 }
             }

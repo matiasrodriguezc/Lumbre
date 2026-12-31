@@ -370,8 +370,8 @@ public struct CrowKeepsHook: View {
                         .fill(Palette.ink)
                         .frame(width: w, height: w / 3)
                         .offset(y: w * 0.05)
-                    // Sin el ojo rosa: el rosa de la pantalla es el nudo del gancho.
-                    Crow(asleep: true)
+                    // Con el ojo rosa: el gancho es todo tinta, así que el rosa de la escena es el ojo del cuervo.
+                    Crow()
                         .frame(width: w * 0.5)
                         .offset(x: w * 0.12, y: Self.land(t) * w * 0.5 - w * 0.07)
                         .opacity(t < 0.02 ? 0 : 1)

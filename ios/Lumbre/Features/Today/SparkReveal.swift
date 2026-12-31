@@ -953,7 +953,6 @@ private struct SynapseRevealModal: View {
             .padding(.horizontal, Space.s4)
             .padding(.vertical, 10)
             .background(armed ? Palette.accent : Palette.surface, in: Capsule())
-            .overlay(Capsule().strokeBorder(Palette.border, lineWidth: armed ? 0 : 1))
             .opacity(dragAxis == .vertical || dragY < 0 ? min(-dragY / upThreshold, 1) : min(abs(dragX) / swipeThreshold, 1))
     }
 
@@ -1081,14 +1080,9 @@ private struct RevealRoundButton: View {
             icon
                 .frame(width: size, height: size)
                 .background {
+                    // Sin borde: el botón claro se separa del fondo por la sombra.
                     Circle().fill(isFilled ? Palette.ink : Palette.surface)
                         .shadow(color: Palette.neuron.opacity(0.14), radius: 10, y: 4)
-                }
-                .overlay {
-                    if !isFilled {
-                        // Un filete suave: el de tinta sobre la sombra se veía duro (paso 95q).
-                        Circle().strokeBorder(Palette.border, lineWidth: brandButtons ? 1 : 1.5)
-                    }
                 }
                 .opacity(isEnabled ? 1 : 0.4)
                 .contentShape(Circle())

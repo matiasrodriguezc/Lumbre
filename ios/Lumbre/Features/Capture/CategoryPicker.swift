@@ -182,7 +182,7 @@ struct QuietCategoryPicker<Focus: Hashable>: View {
                     .foregroundStyle(Palette.ink)
                     .padding(.horizontal, Space.s3)
                     .frame(minHeight: 36)
-                    .overlay(Capsule().stroke(Palette.border, lineWidth: 1))
+                    .background(Palette.surfaceAlt, in: Capsule())
                     .contentShape(Capsule())
                 }
                 .accessibilityLabel(Text("Categoría"))

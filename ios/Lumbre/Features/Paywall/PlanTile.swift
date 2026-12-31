@@ -62,11 +62,8 @@ struct PlanTile: View {
                 }
             }
             .padding(Space.s4)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
-                    .strokeBorder(isSelected ? Palette.pro : Palette.borderStrong, lineWidth: isSelected ? 2 : 1.5)
-            }
+            // Sin borde: el plan elegido se marca con el fondo y el círculo con el gancho.
+            .background(isSelected ? Palette.surfaceAlt : Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -93,10 +90,6 @@ struct PlanTilePlaceholder: View {
             .frame(maxWidth: .infinity, minHeight: 176)
             .padding(Space.s4)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
-                .strokeBorder(Palette.border, lineWidth: 1.5)
-        }
         .accessibilityHidden(true)
     }
 }

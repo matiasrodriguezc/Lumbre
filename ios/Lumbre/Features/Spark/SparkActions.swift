@@ -265,14 +265,14 @@ struct SparkActions: View {
             moreItems
         } label: {
             if brandButtons {
-                // La ramita con brotes en un botón cuadrado con filete, del mismo alto que los otros.
+                // La ramita con brotes en un botón cuadrado, sin borde, del mismo alto que los otros.
                 BrandIcon(.sprig, system: "ellipsis")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Palette.ink)
                     .frame(width: 48, height: 48)
                     .background {
                         RoundedRectangle(cornerRadius: LumbreButtonStyle.brandRadius, style: .continuous)
-                            .strokeBorder(Palette.ink, lineWidth: 1)
+                            .fill(Palette.surfaceAlt)
                     }
                     .contentShape(Rectangle())
             } else {

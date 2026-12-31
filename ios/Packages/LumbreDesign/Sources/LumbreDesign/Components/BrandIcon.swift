@@ -191,7 +191,7 @@ public struct SelectionMark: View {
                         .rotationEffect(.degrees(-45))
                         .foregroundStyle(Palette.onAccent)
                 } else {
-                    Circle().strokeBorder(Palette.borderStrong, lineWidth: 1.5)
+                    Circle().fill(Palette.border)
                 }
             }
             .frame(width: size, height: size)

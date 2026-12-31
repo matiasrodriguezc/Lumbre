@@ -44,10 +44,6 @@ struct ProfileOption: View {
             }
             .padding(Space.s4)
             .background(isSelected ? Palette.surfaceAlt : Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
-                    .strokeBorder(isSelected ? Palette.accent : Palette.border, lineWidth: isSelected ? 2 : 1.5)
-            }
             .contentShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
             .opacity(isEnabled || isSelected ? 1 : 0.5)
         }

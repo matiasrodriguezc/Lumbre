@@ -342,7 +342,6 @@ struct CaptureSheet: View {
                     .padding(.horizontal, Space.s5)
                     .padding(.vertical, Space.s3)
                     .background(Palette.surfaceAlt, in: Capsule())
-                    .overlay(Capsule().strokeBorder(Palette.border, lineWidth: 1))
                     .padding(.horizontal, Space.s4)
                     .padding(.bottom, Space.s10 + Space.s8)
             }

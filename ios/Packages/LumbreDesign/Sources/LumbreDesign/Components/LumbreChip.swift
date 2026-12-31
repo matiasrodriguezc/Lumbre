@@ -56,7 +56,7 @@ public struct LumbreChip: View {
             let shape = Capsule()
             switch variant {
             case .plain: shape.fill(Palette.surfaceAlt)
-            case .select: shape.strokeBorder(Palette.borderStrong, lineWidth: 1)
+            case .select: shape.fill(Palette.surfaceAlt)
             case .on: shape.fill(Palette.accent)
             }
         }

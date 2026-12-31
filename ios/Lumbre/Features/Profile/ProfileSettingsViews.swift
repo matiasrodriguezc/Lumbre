@@ -260,7 +260,7 @@ struct DeleteAccountSheet: View {
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Palette.danger)
                     .frame(maxWidth: .infinity, minHeight: 48)
-                    .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(Palette.danger, lineWidth: 1.5))
+                    .background(Palette.danger.opacity(0.12), in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
                     .contentShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
                 }
                 .buttonStyle(.plain)
