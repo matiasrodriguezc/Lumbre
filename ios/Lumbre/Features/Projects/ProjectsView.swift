@@ -208,6 +208,11 @@ struct ProjectsView: View {
     }
 
     private func showCreated() {
+        // Con `toast_after_close` (paso 95j), el aviso de la app: sale cuando la hoja del proyecto nuevo ya se cerró.
+        if FeatureFlag.toastAfterClose.isEnabled {
+            appModel.showToast(String(localized: "Proyecto creado"), art: .projectTool, after: .milliseconds(150))
+            return
+        }
         withAnimation { justCreated = true }
         Task {
             try? await Task.sleep(for: .seconds(2.5))

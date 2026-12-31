@@ -397,18 +397,15 @@ private struct AppToastView: View {
     let toast: AppToast?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.crowWorld) private var crowWorld
+    @Environment(\.crowMotion) private var crowMotion
 
     var body: some View {
         ZStack {
             if let toast {
-                Label {
+                HStack(spacing: Space.s3) {
+                    art(toast.art)
                     Text(toast.message)
-                } icon: {
-                    if crowWorld {
-                        CrowKeepsTwig().frame(width: 22, height: 22)
-                    } else {
-                        Image(systemName: "checkmark.circle.fill")
-                    }
+                        .multilineTextAlignment(.leading)
                 }
                 .font(.callout.weight(.semibold))
                 .foregroundStyle(Palette.ink)
@@ -416,6 +413,7 @@ private struct AppToastView: View {
                 .padding(.vertical, Space.s3)
                 .background(Palette.surfaceAlt, in: Capsule())
                 .overlay(Capsule().strokeBorder(Palette.border, lineWidth: 1))
+                .padding(.horizontal, Space.s6)
                 .padding(.bottom, Space.s10 + Space.s10 + Space.s4)
                 .id(toast.id)
                 .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
@@ -424,5 +422,24 @@ private struct AppToastView: View {
         }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .snappy, value: toast)
         .allowsHitTesting(false)
+    }
+
+    /// Con el movimiento del cuervo, cada aviso lleva su gesto; sin él, el cuervo quieto o el tilde.
+    @ViewBuilder
+    private func art(_ art: AppToast.Art) -> some View {
+        if crowMotion {
+            switch art {
+            case .twig: CrowKeepsTwig().frame(width: 22, height: 22)
+            case .hookKept: CrowKeepsHook().frame(width: 40)
+            case .hookStashed: HookStash().frame(width: 84)
+            case .twigDrop: TwigDrop().frame(width: 22, height: 22)
+            case .projectTool:
+                SteppedToolCut().frame(width: 40).rotationEffect(.degrees(-40)).frame(width: 34, height: 30)
+            }
+        } else if crowWorld {
+            CrowKeepsTwig().frame(width: 22, height: 22)
+        } else {
+            Image(systemName: "checkmark.circle.fill")
+        }
     }
 }

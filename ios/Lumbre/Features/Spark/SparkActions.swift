@@ -78,7 +78,7 @@ struct SparkActions: View {
                 updated.status = .saved
                 updated.projectID = projectID
                 updated.projectName = projectName
-                notice = projectID == nil ? .saved : .savedInProject
+                confirm(projectID == nil ? .saved : .savedInProject, closingSheet: true)
                 onChange(updated)
             }
         }
@@ -281,6 +281,26 @@ struct SparkActions: View {
         onRequestFinished(succeeded)
     }
 
+    /// La confirmación de lo que se hizo. Con `toast_after_close` (paso 95j) sale abajo, en el aviso de la app, recién
+    /// cuando se cerró lo que estaba abierto: la hoja o el diálogo y, si vino del reveal, el reveal (que se cierra en
+    /// 0,2 s). Sin el flag queda debajo de los botones, como antes.
+    private func confirm(_ notice: Notice, closingSheet: Bool) {
+        guard FeatureFlag.toastAfterClose.isEnabled else {
+            self.notice = notice
+            return
+        }
+        let message: String, art: AppToast.Art
+        switch notice {
+        case .saved: (message, art) = (String(localized: "Idea guardada"), .hookKept)
+        case .savedInProject: (message, art) = (String(localized: "Idea guardada"), .hookStashed)
+        case .feedback: (message, art) = (String(localized: "Gracias. Con esto elegimos mejor los próximos."), .twigDrop)
+        case .reported: (message, art) = (String(localized: "Gracias por avisar. Lo vamos a revisar."), .twig)
+        case .failed: self.notice = notice; return
+        }
+        let wait = (closingSheet ? 450 : 150) + (activeRequest != nil ? 250 : 0)
+        appModel.showToast(message, art: art, after: .milliseconds(wait))
+    }
+
     private func saveWithoutProject() {
         isSaving = true
         Task {
@@ -291,7 +311,7 @@ struct SparkActions: View {
                 updated.status = .saved
                 updated.projectID = nil
                 updated.projectName = nil
-                notice = .saved
+                confirm(.saved, closingSheet: false)
                 onChange(updated)
                 appModel.dataChanged()
                 finishRequest(true)
@@ -309,7 +329,7 @@ struct SparkActions: View {
                 var updated = spark
                 updated.status = .discarded
                 updated.feedback = feedback
-                notice = .feedback
+                confirm(.feedback, closingSheet: true)
                 onChange(updated)
                 appModel.dataChanged()
                 finishRequest(true)
@@ -325,7 +345,7 @@ struct SparkActions: View {
             do {
                 try await api.reportSpark(id: spark.id, reason: reason, note: nil)
                 Analytics.track(.aiContentReported(object: "spark", reason: reason))
-                notice = .reported
+                confirm(.reported, closingSheet: true)
             } catch {
                 notice = .failed(error.localizedDescription)
             }

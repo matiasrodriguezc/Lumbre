@@ -134,8 +134,9 @@ final class AppModel {
     /// se cierran primero y el aviso sale recién cuando terminó de bajar la hoja (paso 95j), así se entiende.
     private(set) var toast: AppToast?
 
-    func showToast(_ message: String, after delay: Duration = .milliseconds(400), for duration: Duration = .milliseconds(1800)) {
-        let toast = AppToast(message: message)
+    func showToast(_ message: String, art: AppToast.Art = .twig, after delay: Duration = .milliseconds(400),
+                   for duration: Duration = .milliseconds(1800)) {
+        let toast = AppToast(message: message, art: art)
         Task { @MainActor in
             try? await Task.sleep(for: delay)
             self.toast = toast
@@ -180,6 +181,21 @@ final class AppModel {
 }
 
 struct AppToast: Identifiable, Equatable {
+    /// El dibujo que acompaña al aviso, uno por momento del catálogo de movimiento (paso 95e).
+    enum Art: Equatable {
+        /// Hallazgo guardado: el cuervo pisa la ramita.
+        case twig
+        /// Idea guardada: el cuervo queda parado sobre el gancho.
+        case hookKept
+        /// Idea guardada en un proyecto: el gancho entra en el hueco del tronco.
+        case hookStashed
+        /// No me sirve: la ramita cae.
+        case twigDrop
+        /// Proyecto creado: la herramienta escalonada.
+        case projectTool
+    }
+
     let id = UUID()
     let message: String
+    var art: Art = .twig
 }
