@@ -41,17 +41,20 @@ struct ShareCardView: View {
         let top, bottom, network, pairGap, synapse, synapseGap, title, titleGap, body: CGFloat
         let bodyLines: Int
         let signatureGap: CGFloat
+        /// Cuánto aire puede quedar arriba de los hallazgos: lo que sobra del alto va abajo, antes de la firma.
+        let leadSpace: CGFloat
     }
 
     private var metrics: Metrics {
         switch format {
         case .story:
             // Márgenes seguros de las historias: arriba y abajo la app de Instagram pone su interfaz.
-            Metrics(top: 250, bottom: safeZones ? 340 : 200, network: 1000, pairGap: 40, synapse: 880, synapseGap: 96,
-                    title: 104, titleGap: 48, body: 46, bodyLines: 7, signatureGap: 96)
+            // La firma va lo más abajo que deja la barra de responder de Instagram (≈ 250 px).
+            Metrics(top: 250, bottom: safeZones ? 280 : 200, network: 1000, pairGap: 40, synapse: 880, synapseGap: 96,
+                    title: 104, titleGap: 48, body: 46, bodyLines: 7, signatureGap: 96, leadSpace: 90)
         case .feed:
             Metrics(top: 120, bottom: 112, network: 700, pairGap: 28, synapse: 760, synapseGap: 64,
-                    title: 88, titleGap: 36, body: 40, bodyLines: 5, signatureGap: 72)
+                    title: 88, titleGap: 36, body: 40, bodyLines: 5, signatureGap: 72, leadSpace: 48)
         }
     }
 
@@ -75,8 +78,9 @@ struct ShareCardView: View {
 
     private func content(_ m: Metrics) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            // El bloque de la chispa va centrado entre el borde de arriba y la firma.
+            // Los hallazgos arrancan arriba, con poco aire; lo que sobra del alto queda antes de la firma, que va abajo.
             Spacer(minLength: 0)
+                .frame(maxHeight: m.leadSpace)
             HStack(alignment: .top, spacing: 48) {
                 concept(spark.conceptA, alignment: .leading)
                 concept(spark.conceptB, alignment: .trailing)
