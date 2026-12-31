@@ -16,6 +16,8 @@ struct SparkHero: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.neuralIdentity) private var neuralIdentity
     @Environment(\.crowWorld) private var crowWorld
+    @Environment(\.todayVisits) private var todayVisits
+    private var forkArrival: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled && FeatureFlag.forkArrival.isEnabled }
     @AppStorage("hasSeenSpark") private var hasSeenSpark = false
     @State private var phase: Phase
     @State private var collisions = 0
@@ -87,14 +89,24 @@ struct SparkHero: View {
             if !(crowWorld && FeatureFlag.hiddenPair.isEnabled) {
                 SparkPairHeader(a: SparkSide(spark.conceptA), b: SparkSide(spark.conceptB))
             }
-            // Mientras espera, los conos de crecimiento se tantean de lejos.
-            Synapse(phase >= .collided ? .lit : phase >= .approaching ? .reaching : .apart, full: true, live: phase == .idle)
-                .frame(maxWidth: 320)
-                .frame(maxWidth: .infinity)
-                .scaleEffect(phase >= .collided ? 1.08 : 1)
-                .padding(.vertical, Space.s2)
+            if forkArrival {
+                // El cuervo llega a la horquilla cada vez que se entra a Hoy y queda con el pico en el nudo (paso 95o).
+                CrowArrivesAtFork()
+                    .frame(maxWidth: 360)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, Space.s6)
+                    .id(todayVisits)
+            } else {
+                // Mientras espera, los conos de crecimiento se tantean de lejos.
+                Synapse(phase >= .collided ? .lit : phase >= .approaching ? .reaching : .apart, full: true, live: phase == .idle)
+                    .frame(maxWidth: 320)
+                    .frame(maxWidth: .infinity)
+                    .scaleEffect(phase >= .collided ? 1.08 : 1)
+                    .padding(.vertical, Space.s2)
+            }
             VStack(spacing: Space.s1) {
-                Text(spark.mode == .daily ? "Tu gancho de hoy está listo" : "Tu gancho extra está listo")
+                Text(forkArrival ? (spark.mode == .daily ? "Tenés un gancho para hacer" : "Tenés un gancho extra para hacer")
+                     : spark.mode == .daily ? "Tu gancho de hoy está listo" : "Tu gancho extra está listo")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
                 // Pantallas más simples (paso 95h): el par de hallazgos ya lo dice.

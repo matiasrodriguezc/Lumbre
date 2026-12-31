@@ -285,6 +285,8 @@
     <string name="hoy_retry_button">Make another hook</string>
     <!-- Reveal del gancho -->
     <string name="reveal_ready_extra">Your extra hook is ready</string>
+    <string name="reveal_to_make_daily">You have a hook to make</string>
+    <string name="reveal_to_make_extra">You have an extra hook to make</string>
     <string name="reveal_about_to_connect">Two of your discoveries from different worlds are about to connect.</string>
     <string name="reveal_ignite">Make the hook</string>
     <string name="reveal_ignite_hint">Reveals the hook</string>

@@ -60,4 +60,6 @@ extension EnvironmentValues {
     @Entry var api: any LumbreAPI = MockLumbreAPI()
     /// Cambia cada vez que se guarda algo, para que las pantallas vuelvan a cargar.
     @Entry var dataVersion: Int = 0
+    /// Cuántas veces se entró a Hoy: el cuervo vuelve a llegar a la horquilla en cada visita (paso 95o).
+    @Entry var todayVisits: Int = 0
 }

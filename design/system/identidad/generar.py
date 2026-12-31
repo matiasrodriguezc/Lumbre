@@ -876,6 +876,26 @@ def motion_world(art, extras, frag):
         art[f"steppedStep{i}"] = (100, 27, [("active", st.intersection(Polygon([(x0, -2), (x1, -2), (x1, 29), (x0, 29)])))])
     stem, _, hook = fork_parts()
     art["forkTool"] = (240, 80, [("active", unary_union([stem, hook]))])
+    art["forkBush"] = (240, 110, [("active", fork_bush())])
+    extras["forkNode"] = f"CGPoint(x: {FORK_NODE[0]}, y: {FORK_NODE[1]})"
+
+
+def fork_bush():
+    """La rama viva con la horquilla, para Hoy antes de hacer gancho (paso 95o): una rama que cruza el lienzo y, desde
+    ella, una ramita que se abre en dos en un nudo, todavía en la planta. El cuervo elige una horquilla así y talla el
+    gancho en el nudo (Hunt y Gray 2004; Klump et al. 2015). Lienzo de 240 × 110; el nudo en FORK_NODE y el cuervo
+    apoya las patas en y ≈ 82."""
+    node = FORK_NODE
+    return organic([taper([(-6, 88), (120, 81), (246, 86)], 7, 5),
+                    taper([(66, 84), (78, 72), node], 3.6, 3.0),
+                    taper([node, (74, 42), (58, 26)], 3.0, 1.6),
+                    taper([node, (96, 40), (100, 22)], 2.6, 1.4),
+                    taper([(170, 84), (186, 72), (194, 64)], 2.6, 1.3),
+                    taper([(20, 86), (12, 74), (8, 66)], 2.6, 1.3)], 1, .2).intersection(
+        Polygon([(0, 0), (240, 0), (240, 110), (0, 110)]))
+
+
+FORK_NODE = (88, 59)
 
 
 def extras_circle(center, radius):

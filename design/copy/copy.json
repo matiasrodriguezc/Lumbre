@@ -339,6 +339,8 @@
       "files": ["ios/Lumbre/Features/Today/SparkReveal.swift"],
       "strings": [
         {"id": "reveal.ready_extra", "es": "Tu gancho extra está listo", "en": "Your extra hook is ready", "note": "También el aviso push si una extra se genera en segundo plano."},
+        {"id": "reveal.to_make_daily", "es": "Tenés un gancho para hacer", "en": "You have a hook to make", "note": "Antes de hacer gancho, debajo del cuervo que llega a la horquilla (paso 95o)."},
+        {"id": "reveal.to_make_extra", "es": "Tenés un gancho extra para hacer", "en": "You have an extra hook to make"},
         {"id": "reveal.about_to_connect", "es": "Dos hallazgos tuyos de mundos distintos están por conectarse.", "en": "Two of your discoveries from different worlds are about to connect."},
         {"id": "reveal.ignite", "es": "Hacé gancho", "en": "Make the hook", "note": "Botón principal negro con el punto rosa."},
         {"id": "reveal.ignite_hint", "es": "Revela el gancho", "en": "Reveals the hook", "note": "Hint de accesibilidad."},

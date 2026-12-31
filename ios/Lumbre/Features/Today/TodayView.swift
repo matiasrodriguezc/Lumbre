@@ -38,6 +38,9 @@ struct TodayView: View {
     /// Pantallas más simples (paso 95h): el cuervo en vez del contador mientras espera el gancho y Anteriores en su
     /// propia pantalla.
     private var quiet: Bool { crowWorld && FeatureFlag.quietScreens.isEnabled }
+    /// Antes de hacer gancho, la escena del cuervo que llega a la horquilla reemplaza al cuervo de arriba (paso 95o).
+    private var forkArrival: Bool { quiet && FeatureFlag.forkArrival.isEnabled }
+    @State private var visits = 0
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -64,6 +67,8 @@ struct TodayView: View {
             // Con "tirar para actualizar" el rebote hace falta aunque el contenido entre.
             .scrollBounceBehavior(.always)
             .onAppear { Analytics.screen("today") }
+            .onChange(of: appModel.selectedTab) { _, tab in if tab == .today { visits += 1 } }
+            .environment(\.todayVisits, visits)
             .onChange(of: appModel.pendingRoute, initial: true) { consumeRoute() }
         }
     }
@@ -159,10 +164,12 @@ struct TodayView: View {
     private func quietMeter(_ today: TodayState) -> some View {
         let available = today.sparksToIgnite
         if hero(in: today)?.isPending == true {
-            Crow(.blink)
+            if !forkArrival {
+                Crow(.blink)
                 .frame(width: 92)
                 .frame(maxWidth: .infinity)
                 .padding(.top, Space.s4)
+            }
         } else {
             Group {
                 if available > 1 {

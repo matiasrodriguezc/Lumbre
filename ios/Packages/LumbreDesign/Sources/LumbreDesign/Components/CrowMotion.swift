@@ -206,6 +206,50 @@ public struct CrowFlight: View {
     }
 }
 
+/// Hoy antes de hacer gancho (paso 95o): el cuervo llega volando de derecha a izquierda a una rama viva, se posa,
+/// mira la horquilla con un ojo y se inclina con el pico en el nudo, a punto de cortarla. Así elige el cuervo real la
+/// horquilla de la que talla el gancho (Hunt y Gray 2004; Klump et al. 2015). Termina quieto en esa pose, que es la
+/// que se ve con Reducir movimiento. El único rosa es su ojo.
+public struct CrowArrivesAtFork: View {
+    public init() {}
+
+    static let canvas = CGSize(width: 240, height: 110)
+    /// La esquina del cuervo posado y su ancho, en el lienzo.
+    static let crowOrigin = CGPoint(x: 96, y: 13)
+    static let crowWidth: CGFloat = 80
+    /// Las patas, en la vista del cuervo: el pivote al inclinarse.
+    static let feet = UnitPoint(x: 0.4625, y: 0.924)
+    public static let duration = 3.0
+    /// Mira la horquilla con un ojo (Martinho et al. 2014), vuelve, y se inclina hasta el nudo con un picotazo chico.
+    static let look = MotionTrack([(1.45, 0), (1.7, -12), (2.0, -12), (2.2, 0)])
+    static let lean = MotionTrack([(2.25, 0), (2.7, -26)])
+    static let peck = MotionTrack([(2.7, 0), (2.8, -8), (2.92, 0)])
+
+    public var body: some View {
+        MotionClock(duration: Self.duration, delay: 0.15) { t in
+            GeometryReader { proxy in
+                let frame = NeuralFrame(canvas: Self.canvas, in: CGRect(origin: .zero, size: proxy.size))
+                let w = Self.crowWidth * frame.scale
+                let h = w * 112 / 120
+                let origin = frame.point(Self.crowOrigin.x, Self.crowOrigin.y)
+                let flight = min(t, CrowFlight.flightDuration)
+                ZStack(alignment: .topLeading) {
+                    NeuralShape(rings: NeuralArt.forkBush.layers[0].rings, canvas: Self.canvas)
+                        .fill(Palette.ink)
+                    WingedCrow(wing: CrowFlight.wing(flight), flap: CrowFlight.flap(flight), head: Self.look(t) + Self.peck(t))
+                        .frame(width: w, height: h)
+                        .scaleEffect(x: 1, y: CrowFlight.squash(flight), anchor: .bottom)
+                        .rotationEffect(.degrees(CrowFlight.turn(flight)))
+                        .rotationEffect(.degrees(Self.lean(t)), anchor: Self.feet)
+                        .offset(x: origin.x + CrowFlight.x(flight) * w, y: origin.y + CrowFlight.y(flight) * h * 2.4)
+                }
+            }
+        }
+        .aspectRatio(Self.canvas, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+}
+
 /// La rama de araucaria donde se posa el cuervo: paisaje de Nueva Caledonia, no un dato del cuervo.
 /// El cuervo se apoya a la mitad del alto.
 public struct AraucariaBranch: View {

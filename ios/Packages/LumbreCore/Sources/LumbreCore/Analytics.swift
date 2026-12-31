@@ -448,6 +448,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case separateCapture = "separate_capture"
     /// Paso 95n: antes de hacer gancho, Hoy y el widget no dicen qué dos hallazgos se van a unir; se ven en el reveal.
     case hiddenPair = "hidden_pair"
+    /// Paso 95o: antes de hacer gancho, el cuervo llega a una rama viva y se inclina sobre la horquilla, cada vez que
+    /// se entra a Hoy, con "Tenés un gancho para hacer".
+    case forkArrival = "fork_arrival"
 
     public var defaultValue: Bool { true }
 
