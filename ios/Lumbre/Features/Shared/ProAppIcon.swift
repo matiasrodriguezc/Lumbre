@@ -6,6 +6,8 @@ import UIKit
 /// iOS avisa siempre el cambio de ícono con su propio cartel, que no se puede evitar.
 enum ProAppIcon {
     static let name = "AppIcon-Pro"
+    /// El último plan conocido, para lo que aparece antes de cargar el perfil (el splash).
+    static let lastKnownProKey = "lastKnownPro"
 
     @MainActor
     static func sync(isPro: Bool) {

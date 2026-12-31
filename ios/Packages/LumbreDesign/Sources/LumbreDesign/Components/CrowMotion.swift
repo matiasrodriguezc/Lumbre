@@ -170,14 +170,17 @@ public struct CrowProMark: View {
 
 /// El cuervo llega volando desde la derecha, aletea, abre el ala para frenar y la pliega al posarse.
 /// Alas anchas, de ave de bosque (Kenward et al. 2004). `t` en segundos; termina posado en `flightDuration`.
-/// `showsEye` apaga el ojo cuando el punto rosa sale de ahí.
+/// `showsEye` apaga el ojo cuando el punto rosa sale de ahí. Con `pro`, al posarse no pliega el ala: la deja
+/// abierta y queda como el logo Pro.
 public struct CrowFlight: View {
     let t: Double
     let showsEye: Bool
+    let pro: Bool
 
-    public init(t: Double, showsEye: Bool = true) {
+    public init(t: Double, showsEye: Bool = true, pro: Bool = false) {
         self.t = t
         self.showsEye = showsEye
+        self.pro = pro
     }
 
     public static let flightDuration = 1.2
@@ -192,11 +195,13 @@ public struct CrowFlight: View {
     static let turn = MotionTrack([(0, -8), (0.7, -6), (0.95, 5), (1.1, 3), (1.2, 0)])
     static let flap = MotionTrack([(0, 1), (0.1, 0.22), (0.2, 1), (0.3, 0.22), (0.4, 1), (0.5, 0.22), (0.6, 1)])
     static let wing = MotionTrack([(0, 1), (0.85, 1.03), (1.0, 0.6), (1.15, 0)])
+    /// Pro: frena con el ala, la recoge apenas al apoyarse y la vuelve a estirar.
+    static let wingPro = MotionTrack([(0, 1), (0.85, 1.03), (1.0, 0.8), (1.2, 1)])
     static let squash = MotionTrack([(1.08, 1), (1.13, 0.95), (1.2, 1)])
 
     public var body: some View {
         GeometryReader { proxy in
-            WingedCrow(wing: Self.wing(t), flap: Self.flap(t), showsEye: showsEye)
+            WingedCrow(wing: pro ? Self.wingPro(t) : Self.wing(t), flap: Self.flap(t), showsEye: showsEye)
                 .scaleEffect(x: 1, y: Self.squash(t), anchor: .bottom)
                 .rotationEffect(.degrees(Self.turn(t)))
                 .offset(x: Self.x(t) * proxy.size.width, y: Self.y(t) * proxy.size.height * 2.4)

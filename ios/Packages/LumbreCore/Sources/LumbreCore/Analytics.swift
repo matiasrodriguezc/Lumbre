@@ -455,6 +455,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case editorialPlanner = "editorial_planner"
     /// El ícono de la app pasa solo al cuervo con el ala abierta (AppIcon-Pro) al ser Pro, y vuelve al de siempre si el plan se termina.
     case proAppIcon = "pro_app_icon"
+    /// Para quien es Pro, el cuervo del splash se posa con el ala abierta (el logo Pro) en vez de plegarla.
+    case proSplash = "pro_splash"
     /// Paso 95l: los botones de la marca en toda la app (esquinas casi rectas, versalitas espaciadas, filete en tinta en
     /// los secundarios) y las acciones del gancho vuelven a ser botones con esa estética.
     case brandButtons = "brand_buttons"

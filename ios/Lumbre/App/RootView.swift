@@ -21,7 +21,10 @@ struct RootView: View {
             // El ícono Pro se cambia cuando ya cerró el paywall, para que el cartel de iOS no tape el ala que se abre.
             .onChange(of: ProIconState(isPro: appModel.profile.map(\.isPro), paywallOpen: appModel.paywallTrigger != nil),
                       initial: true) { _, state in
-                guard let isPro = state.isPro, !state.paywallOpen else { return }
+                guard let isPro = state.isPro else { return }
+                // El splash sale antes de cargar el perfil: usa el último plan conocido.
+                UserDefaults.standard.set(isPro, forKey: ProAppIcon.lastKnownProKey)
+                guard !state.paywallOpen else { return }
                 ProAppIcon.sync(isPro: isPro)
             }
             .onChange(of: scenePhase) { _, newPhase in
@@ -144,6 +147,9 @@ private struct SplashView: View {
     private static let flightHold = CrowFlight.flightDuration + 0.05
     private static let flightDuration = flightHold + (duration - hold)
     private var flies: Bool { crowWorld && crowMotion }
+    /// Pro (flag `pro_splash`): el cuervo se posa con el ala abierta. Sale del último plan conocido, porque el splash
+    /// aparece antes de que cargue el perfil.
+    private var pro: Bool { FeatureFlag.proSplash.isEnabled && UserDefaults.standard.bool(forKey: ProAppIcon.lastKnownProKey) }
     private var total: Double { flies ? Self.flightDuration : Self.duration }
 
     /// Solo Debug: `-splashAt 800` congela el splash en ese instante (ms) y no sigue, para revisar cada cuadro.
@@ -212,7 +218,7 @@ private struct SplashView: View {
         let nucleus = CGPoint(x: crowFrame.minX + eye.center.x, y: crowFrame.minY + eye.center.y)
         return VStack(spacing: Space.s4) {
             VStack(spacing: -16) {
-                CrowFlight(t: min(t, CrowFlight.flightDuration), showsEye: drop <= 0)
+                CrowFlight(t: min(t, CrowFlight.flightDuration), showsEye: drop <= 0, pro: pro)
                     .frame(width: Self.markWidth)
                     .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named("splash")) }) { crowFrame = $0 }
                 AraucariaBranch().frame(width: 230)
