@@ -137,19 +137,31 @@ struct ProfileView: View {
                 Button("Administrar suscripción") { isManagingSubscription = true }
                     .foregroundStyle(Palette.ink)
             } else if FeatureFlag.paywall.isEnabled {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Lumbre Pro")
-                        .font(.headline)
-                        .foregroundStyle(Palette.ink)
-                    Text("Hasta 10 ganchos por día, conceptualización automática y el planificador")
-                        .font(.footnote)
-                        .foregroundStyle(Palette.inkMuted)
+                HStack(alignment: .center, spacing: Space.s3) {
+                    // El logo Pro también acá: el cuervo con el ala abierta es lo que te espera (paso 95e).
+                    if crowMotion {
+                        CrowProMark().frame(width: 44)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Lumbre Pro")
+                            .font(.headline)
+                            .foregroundStyle(Palette.ink)
+                        Text("Hasta 10 ganchos por día, conceptualización automática y el planificador")
+                            .font(.footnote)
+                            .foregroundStyle(Palette.inkMuted)
+                    }
                 }
+                .accessibilityElement(children: .combine)
                 Button {
                     appModel.presentPaywall(trigger: "settings")
                 } label: {
-                    Label("Conocer Lumbre Pro", systemImage: "arrow.up.circle")
-                        .foregroundStyle(Palette.proText)
+                    if crowMotion {
+                        Text("Conocer Lumbre Pro")
+                            .foregroundStyle(Palette.proText)
+                    } else {
+                        Label("Conocer Lumbre Pro", systemImage: "arrow.up.circle")
+                            .foregroundStyle(Palette.proText)
+                    }
                 }
             }
         }

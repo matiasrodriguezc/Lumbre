@@ -93,6 +93,12 @@ struct PaywallView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
+            // El logo Pro arriba de todo: el cuervo con el ala abierta (paso 95e).
+            if crowMotion {
+                CrowProMark()
+                    .frame(width: 96)
+                    .padding(.bottom, Space.s2)
+            }
             Text("Lumbre Pro")
                 .lumbreDisplay(.title1)
                 .foregroundStyle(Palette.ink)
@@ -121,8 +127,16 @@ struct PaywallView: View {
                 .font(.body)
                 .foregroundStyle(Palette.ink)
         } icon: {
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(Palette.proText)
+            // Con el cuervo, cada beneficio lleva un ganchito en vez del tilde del sistema.
+            if crowMotion {
+                HookGlyph()
+                    .frame(width: 24)
+                    .rotationEffect(.degrees(-30))
+                    .foregroundStyle(Palette.ink)
+            } else {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(Palette.proText)
+            }
         }
     }
 
