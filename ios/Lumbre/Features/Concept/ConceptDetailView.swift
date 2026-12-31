@@ -350,7 +350,7 @@ struct ConceptDetailView: View {
                 if appModel.isPro {
                     isPickingPartner = true
                 } else {
-                    appModel.presentPaywall(trigger: "extra_sparks")
+                    appModel.presentPaywall(trigger: "combine_with")
                 }
             } label: {
                 Label { Text("Combinar con…") } icon: { BrandIcon(.twig) }

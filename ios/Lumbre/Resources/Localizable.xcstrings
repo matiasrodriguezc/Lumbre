@@ -1018,6 +1018,17 @@
         }
       }
     },
+    "Bajá tus ganchos a tierra" : {
+      "comment" : "[paywall.pitch.planner.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring your hooks down to earth"
+          }
+        }
+      }
+    },
     "Benjamin Franklin aprendió a escribir resumiendo ensayos del Spectator, reescribiéndolos días después y comparándolos con el original." : {
       "comment" : "[biblioteca.writing.4.thesis]",
       "localizations" : {
@@ -1586,6 +1597,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Combine with…"
+          }
+        }
+      }
+    },
+    "Combiná un hallazgo con el que quieras y mirá qué gancho sale." : {
+      "comment" : "[paywall.pitch.combine.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combine a discovery with any other and see what hook comes out."
           }
         }
       }
@@ -2426,6 +2448,17 @@
         }
       }
     },
+    "Destrabá tu proyecto" : {
+      "comment" : "[paywall.pitch.stuck.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get your project unstuck"
+          }
+        }
+      }
+    },
     "Detener respuesta" : {
       "comment" : "[planificador.stop]",
       "localizations" : {
@@ -2998,6 +3031,17 @@
         }
       }
     },
+    "El planificador convierte cada gancho en pasos concretos." : {
+      "comment" : "[paywall.pitch.planner.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The planner turns each hook into concrete steps."
+          }
+        }
+      }
+    },
     "El planificador es parte de Lumbre Pro" : {
       "comment" : "[planificador.pro.title]",
       "localizations" : {
@@ -3016,6 +3060,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The planner is typing"
+          }
+        }
+      }
+    },
+    "El planificador para bajar cada gancho a pasos, con seguimiento de lo que hiciste" : {
+      "comment" : "[paywall.benefit.planner_followup]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The planner to turn each hook into steps, with follow-up on what you did"
           }
         }
       }
@@ -3240,6 +3295,17 @@
         }
       }
     },
+    "Elegí qué se cruza" : {
+      "comment" : "[paywall.pitch.combine.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose what crosses"
+          }
+        }
+      }
+    },
     "Elegí un momento en que puedas mirarlo con calma. La podés cambiar en Perfil." : {
       "comment" : "Auditoría P6 (D33): sin cifras que no tenemos. [onboarding.hour.tip]",
       "localizations" : {
@@ -3258,6 +3324,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose a category"
+          }
+        }
+      }
+    },
+    "Elegís qué hallazgos se cruzan" : {
+      "comment" : "[paywall.benefit.pick]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You choose which discoveries cross"
           }
         }
       }
@@ -3313,6 +3390,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In ceviche, lime juice changes the fish's proteins and makes it opaque and firm, as if it had been cooked."
+          }
+        }
+      }
+    },
+    "En gratis importás hasta 50. Con Pro, todas." : {
+      "comment" : "[paywall.pitch.import.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free imports up to 50. With Pro, all of them."
           }
         }
       }
@@ -4426,6 +4514,17 @@
         }
       }
     },
+    "Guardá un link y listo" : {
+      "comment" : "[paywall.pitch.distill.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save a link and you're done"
+          }
+        }
+      }
+    },
     "Guardá una frase, un link o una nota de voz para tener material que conectar." : {
       "comment" : "[comun.no_neurons_body]",
       "localizations" : {
@@ -4587,6 +4686,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Up to %lld characters."
+          }
+        }
+      }
+    },
+    "Hasta 10 ganchos por día" : {
+      "comment" : "[paywall.benefit.volume]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to 10 hooks a day"
           }
         }
       }
@@ -4951,6 +5061,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Import notes to Lumbre"
+          }
+        }
+      }
+    },
+    "Importás todas tus notas, sin el tope de 50" : {
+      "comment" : "[paywall.benefit.imports]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import all your notes, with no 50-note cap"
           }
         }
       }
@@ -5593,6 +5714,28 @@
         }
       }
     },
+    "Llevá este gancho a un plan" : {
+      "comment" : "Titular por trigger (auditoría G10). [paywall.pitch.planner_trial_end.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take this hook to a plan"
+          }
+        }
+      }
+    },
+    "Lo gratis no cambia: tu gancho de cada día y tu colección sin límite." : {
+      "comment" : "[paywall.free_stays]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free stays the same: your daily hook and an unlimited collection."
+          }
+        }
+      }
+    },
     "Lo guardamos sin conceptualizar" : {
       "comment" : "[capturar.draft.saved_raw]",
       "localizations" : {
@@ -5782,6 +5925,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lumbre Pro"
+          }
+        }
+      }
+    },
+    "Lumbre gratis te da un gancho por día. Pro te ayuda a llevarlo a algo." : {
+      "comment" : "[paywall.pitch.default.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free Lumbre gives you one hook a day. Pro helps you take it somewhere."
           }
         }
       }
@@ -6930,6 +7084,17 @@
         }
       }
     },
+    "Otro gancho cuando tengas ganas" : {
+      "comment" : "[paywall.pitch.extra.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another hook whenever you feel like it"
+          }
+        }
+      }
+    },
     "Otro motivo" : {
       "comment" : "[chispa.report.other]",
       "localizations" : {
@@ -7036,6 +7201,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "For today"
+          }
+        }
+      }
+    },
+    "Para los días en que querés seguir cruzando ideas." : {
+      "comment" : "[paywall.pitch.extra.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For the days you want to keep crossing ideas."
           }
         }
       }
@@ -7596,6 +7772,17 @@
         }
       }
     },
+    "Pro lee links, fotos y PDFs y los conceptualiza por vos." : {
+      "comment" : "[paywall.pitch.distill.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro reads links, photos and PDFs and conceptualizes them for you."
+          }
+        }
+      }
+    },
     "Probar %lld días gratis" : {
       "comment" : "[paywall.try_days]",
       "localizations" : {
@@ -7746,6 +7933,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unlimited projects"
+          }
+        }
+      }
+    },
+    "Proyectos ilimitados, con “Estoy trabado” cuando uno no avanza" : {
+      "comment" : "[paywall.benefit.projects_stuck]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlimited projects, with “I'm stuck” when one isn't moving"
           }
         }
       }
@@ -8280,6 +8478,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue as guest"
+          }
+        }
+      }
+    },
+    "Seguí con el planificador hasta tener los próximos pasos." : {
+      "comment" : "[paywall.pitch.planner_trial_end.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep going with the planner until you have your next steps."
           }
         }
       }
@@ -9309,6 +9518,17 @@
         }
       }
     },
+    "Todo lo que tenés entre manos" : {
+      "comment" : "[paywall.pitch.projects.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything you have in the works"
+          }
+        }
+      }
+    },
     "Todos los días, a esta hora, te llega el aviso de tu gancho." : {
       "comment" : "[onboarding.hour.subtitle]",
       "localizations" : {
@@ -9331,6 +9551,17 @@
         }
       }
     },
+    "Trabajá cada idea" : {
+      "comment" : "[paywall.pitch.default.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Work every idea"
+          }
+        }
+      }
+    },
     "Trama" : {
       "comment" : "[planificador.lens.plot]",
       "localizations" : {
@@ -9349,6 +9580,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Transcript"
+          }
+        }
+      }
+    },
+    "Traé todas tus notas" : {
+      "comment" : "[paywall.pitch.import.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring all your notes"
           }
         }
       }
@@ -9701,6 +9943,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A project gathers the ideas you want to move forward. Create one, or save a hook from Today and choose where to add it."
+          }
+        }
+      }
+    },
+    "Un proyecto para cada cosa, y ganchos que trabajan para el que tenés en la mira." : {
+      "comment" : "[paywall.pitch.projects.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A project for each thing, and hooks that work for the one in your sights."
           }
         }
       }
@@ -10499,6 +10752,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Got something in the works?"
+          }
+        }
+      }
+    },
+    "“Estoy trabado” te da ganchos pensados para lo que no avanza." : {
+      "comment" : "[paywall.pitch.stuck.subtitle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“I'm stuck” gives you hooks made for what isn't moving."
           }
         }
       }

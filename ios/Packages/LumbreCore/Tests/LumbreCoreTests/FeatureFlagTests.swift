@@ -25,4 +25,23 @@ import Testing
         #expect(event.properties["input"] == .string("gesture"))
         #expect(FeatureFlag(rawValue: "reveal_swipe") == .revealSwipe)
     }
+
+    /// Crecimiento (auditoría G1–G11): flags con los nombres de PostHog, prendidos por defecto, y los eventos nuevos.
+    @Test func growthFlagsAndEvents() {
+        let flags: [(FeatureFlag, String)] = [
+            (.shortOnboarding, "short_onboarding"), (.onboardingProject, "onboarding_project"),
+            (.pushAfterReveal, "push_after_reveal"), (.shareCardCrow, "share_card_crow"), (.reviewPrompt, "review_prompt"),
+            (.doneShare, "done_share"), (.paywallByTrigger, "paywall_by_trigger"),
+        ]
+        for (flag, name) in flags {
+            #expect(FeatureFlag(rawValue: name) == flag)
+            #expect(flag.defaultValue)
+        }
+        let review = AnalyticsEvent.reviewRequested(trigger: "pico")
+        #expect(review.name == "review_requested")
+        #expect(review.properties["trigger"] == .string("pico"))
+        let done = AnalyticsEvent.doneCardCreated(format: "story")
+        #expect(done.name == "done_card_created")
+        #expect(done.properties["format"] == .string("story"))
+    }
 }

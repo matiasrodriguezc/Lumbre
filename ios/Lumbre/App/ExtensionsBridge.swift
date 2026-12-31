@@ -80,7 +80,7 @@ struct ExtensionsBridge: ViewModifier {
         case "planner": appModel.open(.planner(spark.id))
         case "concept": appModel.open(.concept(MockData.concepts[2].id))
         case "draft": appModel.open(.concept(MockData.concepts[7].id))
-        case "paywall": appModel.open(.paywall(trigger: "settings"))
+        case "paywall": appModel.open(.paywall(trigger: UserDefaults.standard.string(forKey: "paywallTrigger") ?? "settings"))
         case "share": debugShareSpark = spark
         case "done": debugDone = true
         case "review": ReviewPrompt.picked()

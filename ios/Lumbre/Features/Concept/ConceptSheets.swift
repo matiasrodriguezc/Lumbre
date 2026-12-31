@@ -221,7 +221,7 @@ struct CombinePickerSheet: View {
                 onSpark(spark)
             } catch LumbreAPIError.proRequired {
                 dismiss()
-                appModel.presentPaywall(trigger: "extra_sparks")
+                appModel.presentPaywall(trigger: "combine_with")
             } catch LumbreAPIError.quotaExceeded {
                 errorMessage = String(localized: "Ya pediste todos los ganchos de hoy. Mañana podés seguir.")
             } catch {

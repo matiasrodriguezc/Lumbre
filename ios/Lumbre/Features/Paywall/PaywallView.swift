@@ -6,9 +6,13 @@ import SwiftUI
 /// Paywall de Lumbre Pro (plan.md §8). Aparece solo al tocar algo Pro, nunca al abrir la app.
 /// Precio, período, cómo cancelar, Restaurar compras, términos y privacidad siempre visibles (plan.md §10).
 struct PaywallView: View {
-    /// `trigger` de `paywall_shown`: `planner`, `distill`, `extra_sparks`, `problem_mode`, `graph`, `settings`.
+    /// `trigger` de `paywall_shown`: `planner`, `planner_trial`, `planner_trial_end`, `distill`, `extra_sparks`,
+    /// `combine_with`, `projects`, `stuck`, `import_notes`, `settings`.
     let trigger: String
-    var variant = "default"
+    /// Con el flag `paywall_by_trigger`, `by_trigger`: así se mide qué trigger convierte con cada versión.
+    var variant = FeatureFlag.paywallByTrigger.isEnabled ? "by_trigger" : "default"
+
+    private var pitch: PaywallPitch? { FeatureFlag.paywallByTrigger.isEnabled ? PaywallPitch(trigger: trigger) : nil }
 
     @Environment(\.api) private var api
     @Environment(\.purchases) private var purchases
@@ -98,23 +102,52 @@ struct PaywallView: View {
             CrowProArrival()
                 .frame(width: 96)
                 .padding(.bottom, Space.s2)
-            Text("Lumbre Pro")
-                .lumbreDisplay(.title1)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text("Más ganchos por día y un plan para cada idea.")
-                .font(.body)
-                .foregroundStyle(Palette.inkMuted)
+            if let pitch {
+                Text(verbatim: "Lumbre Pro")
+                    .font(.caption.weight(.semibold))
+                    .textCase(.uppercase)
+                    .tracking(1.2)
+                    .foregroundStyle(Palette.inkMuted)
+                Text(pitch.title)
+                    .lumbreDisplay(.title1)
+                    .foregroundStyle(Palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(pitch.subtitle)
+                    .font(.body)
+                    .foregroundStyle(Palette.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("Lumbre Pro")
+                    .lumbreDisplay(.title1)
+                    .foregroundStyle(Palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Más ganchos por día y un plan para cada idea.")
+                    .font(.body)
+                    .foregroundStyle(Palette.inkMuted)
+            }
         }
         .padding(.top, Space.s2)
     }
 
     private var benefits: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            benefit("Hasta 10 ganchos por día, y elegís qué hallazgos se conectan")
-            benefit("Conceptualización automática de links, fotos y PDFs")
-            benefit("Planificador para bajar cada idea a tareas")
-            benefit("Proyectos ilimitados")
+            if let pitch {
+                ForEach(pitch.benefits, id: \.self) { item in
+                    benefit(item.text)
+                }
+                // Pro suma, no recorta (auditoría G11).
+                Text("Lo gratis no cambia: tu gancho de cada día y tu colección sin límite.")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, Space.s1)
+            } else {
+                benefit("Hasta 10 ganchos por día, y elegís qué hallazgos se conectan")
+                benefit("Conceptualización automática de links, fotos y PDFs")
+                benefit("Planificador para bajar cada idea a tareas")
+                benefit("Proyectos ilimitados")
+            }
         }
         // "Conceptualización" sola ya no entra en una línea desde AX3 y se cortaba por sílabas.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
