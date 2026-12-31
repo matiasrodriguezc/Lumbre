@@ -24,6 +24,10 @@ struct ProjectFormSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft = ProjectDraft()
     @State private var aim = false
+    /// Tocó el interruptor sin haber escrito el problema: se lleva el foco al campo y queda prendido apenas lo escriba.
+    @State private var wantsAimWithoutProblem = false
+    /// Lo prendió a mano sin el problema: el aviso se marca en tinta.
+    @State private var nudged = false
     @State private var showsDetail = false
     @State private var isWorking = false
     @State private var errorMessage: String?
@@ -90,18 +94,29 @@ struct ProjectFormSheet: View {
 
                     if FeatureFlag.projectAim.isEnabled {
                         VStack(alignment: .leading, spacing: Space.s2) {
-                            Toggle(isOn: $aim) {
+                            Toggle(isOn: Binding(
+                                get: { aim || wantsAimWithoutProblem },
+                                set: { on in
+                                    if on && !hasProblem {
+                                        wantsAimWithoutProblem = true
+                                        nudged = true
+                                        focus = .problem
+                                    } else {
+                                        aim = on
+                                        wantsAimWithoutProblem = false
+                                    }
+                                })) {
                                 Text("Que el gancho de cada mañana trabaje para este proyecto")
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(Palette.ink)
                             }
                             .tint(Palette.ink)
-                            .disabled(!hasProblem)
                             Text(hasProblem
                                  ? "El cuervo trae una ramita cerca del problema y otra de lejos."
                                  : "Para ponerlo en la mira, contá qué querés resolver.")
                                 .font(.footnote)
-                                .foregroundStyle(Palette.inkMuted)
+                                // Si lo prendió sin el problema, el aviso se marca en tinta.
+                                .foregroundStyle(nudged && !hasProblem ? Palette.ink : Palette.inkMuted)
                         }
                         .padding(.top, Space.s1)
                     }
@@ -130,13 +145,25 @@ struct ProjectFormSheet: View {
                 }
                 .withoutGlass()
             }
-            .onChange(of: hasProblem) { _, has in if !has { aim = false } }
+            .onChange(of: hasProblem) { _, has in
+                if has && wantsAimWithoutProblem {
+                    aim = true
+                    wantsAimWithoutProblem = false
+                } else if !has && aim {
+                    // Si borra el problema, el proyecto sale de la mira pero recuerda que lo quería ahí.
+                    aim = false
+                    wantsAimWithoutProblem = true
+                }
+            }
             .task {
                 guard editing == nil else { return }
                 focus = .name
                 // Si ningún otro proyecto está en la mira, el nuevo arranca en la mira.
                 let others = (try? await api.projects()) ?? []
-                if !others.contains(where: \.isAimed) { aim = true }
+                // Sin otro proyecto en la mira, el nuevo va a la mira apenas tenga el problema escrito.
+                if !others.contains(where: \.isAimed) {
+                    if hasProblem { aim = true } else { wantsAimWithoutProblem = true }
+                }
             }
         }
         .presentationDetents([.large])
