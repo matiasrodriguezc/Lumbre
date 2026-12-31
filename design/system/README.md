@@ -7,10 +7,19 @@ Lumbre es una app de creatividad por recombinación: absorbés ideas, la IA las 
 - **Nativo antes que idéntico.** iOS y Android comparten tokens, copy, ilustraciones y la tarjeta del gancho. La navegación, los controles del sistema, la tipografía de texto, los gestos y los sheets son los de cada plataforma.
 - **El hallazgo es el átomo.** La unidad visual es la fila del hallazgo (componente ConceptCard: título, tesis, dominio, fuente). Todo lo que el usuario guarda se muestra así, nunca como texto crudo.
 
+## Por qué se ve bien
+
+Lo visual se entiende antes que el texto: el cerebro lee formas, orden y señales conocidas en un instante, y decide si algo le cae bien antes de leer una palabra. Cuando una pantalla "cierra" es porque usa señales que se decodifican rápido. Cuatro reglas para Lumbre (salen de un video sobre por qué las cosas se ven bien; ver `docs/diseno-app.md`, "Fuentes procesadas"):
+
+- **Curvas que invitan.** Las formas redondeadas se sienten naturales y amables; las angulosas, precisas pero agresivas. El cuervo, las ramitas y la pluma son formas blandas y llenas, y así se quedan: nada de puntas, cortes en diagonal ni íconos filosos en la interfaz. Las esquinas casi rectas de los botones de la marca (paso 95l) van contra esta regla; quedan como están hasta que se decida si se redondean.
+- **Espacio vacío.** Lo que se percibe como cuidado no es lo llamativo sino lo que se sacó para que lo esencial se note. Cada pantalla tiene un protagonista (en Hoy, el gancho) y como mucho una tarjeta secundaria por visita (auditoría, P4). Antes de sumar algo, probar si sacar otra cosa resuelve lo mismo.
+- **Señales estables.** Cómo nos sentimos con algo cambia cómo lo vemos, y la confianza se arma repitiendo las mismas señales. Las de Lumbre son el cuervo, la ramita, la pluma y el ojo rosa: no cambian de forma ni de significado, y si evolucionan es de a poco. Se frena la rotación de lo visual: nada se redibuja sin un problema visto (un test con personas, una métrica, una queja que se repite).
+- **Todo con intención.** El orden y la coherencia se leen como calidad: las mismas distancias, los mismos componentes, el hallazgo dibujado de una sola manera (auditoría, E1). Cada elemento tiene que poder decir para qué está; si no puede, se va. A veces lo mejor que se le puede sumar a una pantalla es nada.
+
 ## Voz y contenido
 
 - Rioplatense neutro con voseo: "Elegí tu perfil", "Guardá esta idea", "Te queda 1 gancho hoy". En otros idiomas, tono equivalente: directo y cálido.
-- Sentence case siempre. Nada de MAYÚSCULAS en labels ni botones.
+- Sentence case siempre en el copy: los textos se escriben en minúscula con mayúscula inicial, nunca en MAYÚSCULAS. Las etiquetas chicas sí se **ven** en versalitas espaciadas: el texto de los botones de la marca (`LumbreButtonStyle`), encabezados chicos como "Planificando" o "Para La revista del barrio", la categoría de un hallazgo (`LumbreChip` plano) y el dato a la derecha de una fila (`QuietRow`). Se aplican con el estilo (en iOS, `.textCase(.uppercase)` más `.tracking`), no escribiendo el texto en mayúsculas, para que la traducción y VoiceOver lean la palabra normal. `LumbreChip` y `QuietRow` todavía usan `.uppercased()` y hay que pasarlos a `.textCase` (auditoría, E24). Títulos, texto corrido, avisos y campos nunca van en versalitas.
 - Los botones dicen exactamente qué pasa y mantienen el nombre en todo el flujo: "Guardar hallazgo" → toast "Hallazgo guardado".
 - El gancho se escribe como un cruce de mundos: "Podcast × ruinas", "Ciclones × aspiradoras". Usá el signo × entre los dos hallazgos, con espacios.
 - Vacíos y errores dan dirección, no disculpas: "Todavía no hay hallazgos. Guardá una frase, un link o una nota de voz para tener material que conectar."
@@ -28,8 +37,8 @@ Paleta "Gris neurona" (el nombre quedó de la identidad anterior): casi monocrom
 - **El rosa va siempre apoyado en negro** (o en el cuervo): el ojo, el punto del botón principal, el nudo de la horquilla. Sobre gris solo llega a 2,5:1 y se pierde; sobre negro, 6:1. La única excepción es el punto del wordmark.
 - Fondo: `bg`. Superficies apenas elevadas (sheets, barras): `surface`. Inputs, búsqueda y el fondo de ramitas: `surface-alt`.
 - Texto: `ink` para todo lo principal, `ink-muted` para metadatos (≥4.4:1 en todas las superficies).
-- Acción principal: relleno `accent` (negro en gris, hueso en grafito) con `on-accent`, y un punto `spark` adentro cuando la acción hace gancho ("Hacé gancho"). Una por pantalla.
-- Secundaria: contorno `border-strong`. Terciaria (`ghost`): `ink-muted` subrayado. Nada de texto rosa sobre gris; `accent-text` queda solo para casos puntuales.
+- Acción principal: relleno `accent` (negro en gris, hueso en grafito) con `on-accent`. "Hacé gancho" lleva el ganchito tallado del color del texto: el rosa de Hoy es el ojo del cuervo. La única excepción es el botón negro de guardar del reveal, que lleva el gancho en rosa al lado del nudo (paso 95q). Una acción principal por pantalla.
+- Secundaria: relleno `surface-alt`, sin contorno. Terciaria (`ghost`): `ink-muted` sin fondo, con un filete corto debajo en lugar del subrayado. Ni botones, ni tarjetas, ni campos llevan contorno: se distinguen por el tono de la superficie (el campo activo muestra el anillo de foco). Nada de texto rosa sobre gris; `accent-text` queda solo para casos puntuales.
 - Selección: el elegido va en `accent` (negro) con `on-accent`; `accent-soft` es un gris para fondos de selección suaves.
 - Pro: `pro` es negro con la palabra Pro. Información: `info-text` (gris oscuro) y links subrayados. Ya no hay violeta ni azul.
 - Estados `success`, `warning`, `danger`: siempre con ícono y palabra; no se distinguen solo por color.
@@ -49,7 +58,7 @@ Paleta "Gris neurona" (el nombre quedó de la identidad anterior): casi monocrom
 ## Espaciado, forma y elevación
 
 - Grilla de 4pt: `space-1` a `space-10`. Margen lateral de pantalla `space-4` (iOS usa los márgenes de layout del sistema cuando existen).
-- Radios con jerarquía: `radius-sm` inputs, `radius-md` tarjetas y botones, `radius-lg` sheets, `radius-full` pills y el botón principal.
+- Radios con jerarquía: `radius-sm` inputs, `radius-md` tarjetas, `radius-lg` sheets y el panel del gancho, `radius-full` pills. Los botones de la marca (paso 95l, flag `brand_buttons`) tienen esquinas casi rectas, de 3 pt (`LumbreButtonStyle.brandRadius`), como una herramienta tallada; ese radio todavía no es un token y `tokens.json` sigue diciendo `radius-md` para botones. Ver "Por qué se ve bien" sobre esta excepción.
 - **Menos tarjetas.** El mundo del cuervo se dibuja directo sobre el fondo: el gancho del día no va en una tarjeta, el contador es una línea y las listas de hallazgos y ganchos cuelgan de un eje (una línea `border` con una ramita por fila; `axonRow` en iOS).
 - En grafito la elevación se da con superficies más claras (`surface` → `surface-alt`), no con sombras. En gris, `elev-card` suave.
 - `glow-spark` es exclusivo del momento del gancho y del CTA principal. Nunca en tarjetas comunes.
@@ -65,7 +74,8 @@ Paleta "Gris neurona" (el nombre quedó de la identidad anterior): casi monocrom
 ## Iconografía
 
 - iOS: SF Symbols. Android: Material Symbols Rounded (peso 400, relleno 0; relleno 1 en el tab activo).
-- Pestañas con íconos propios en el facetado de la marca (generados en `identidad/generar.py`, imagesets de plantilla en la app): Hoy `tab-cuervo` (la cabeza del cuervo), Colección `tab-ramitas` (tres ramitas), Proyectos `tab-escalonada` (con el flag `fork_hook`; antes `tab-gancho`), la herramienta escalonada de pandano: un proyecto avanza por pasos, como los escalones que el cuervo corta en la hoja (Hunt y Gray 2004). Perfil `person.crop.circle` / `account_circle` (una persona, sin cerebro); Capturar `plus` / `add`. En Android, los tres primeros como vector drawables desde los mismos SVG. Con el flag `crow_world` apagado vuelven los íconos de la identidad neuronal anterior (`tab-hoy`, `tab-red`, `tab-circuitos`).
+- Pestañas con íconos propios en el facetado de la marca (generados en `identidad/generar.py`, imagesets de plantilla en la app; ver `RootView.swift`): Hoy `tab-gancho` (el gancho tallado), Colección `tab-ramitas` (tres ramitas), Proyectos `tab-escalonada` (la herramienta escalonada de pandano: un proyecto avanza por pasos, como los escalones que el cuervo corta en la hoja; Hunt y Gray 2004), Perfil `tab-cuervo` (la cabeza del cuervo) y Capturar `tab-pluma` (la pluma sola, en su círculo aparte; `tab-pluma-circulo` en la barra del sistema). En Android, como vector drawables desde los mismos SVG. Con los flags `quiet_screens` o `crow_world` apagados vuelven íconos anteriores (`SectionIcon`, `tab-hoy`, `tab-red`, `tab-circuitos` y los símbolos del sistema); se van con la limpieza de flags (auditoría, O1 y O2).
+- A la vista no van SF Symbols donde hay pieza de marca: flecha fina, cruz fina, ramita que se pasa (Compartir) y ramita con brotes (Más) reemplazan al chevron, a "Cancelar", al ícono de compartir y a los tres puntos (`BrandIcon`). Los símbolos del sistema quedan dentro de menús y acciones de deslizar.
 - El nudo rosa de la horquilla representa el gancho del día y solo se usa para eso. La ramita es el ícono del hallazgo. El cuervo entero es de marca: dentro de la interfaz aparece en el contador (la cabeza), los estados vacíos, la carga y el aviso de guardado, siempre con uno de sus cuatro gestos.
 
 ## Logo
@@ -96,7 +106,7 @@ La identidad sale de una sola historia, "el cuervo y sus ramitas" (decidida el 2
 
 ## Plataformas
 
-- Navegación: barra flotante con los cuatro destinos y, separado a su derecha, un botón + flotante para Capturar. Ver el componente NavBar.
-- iOS (SwiftUI): `TabView` flotante con Liquid Glass y botón + de vidrio tintado en `accent`, `NavigationStack` con large titles, sheets con detents, `.buttonStyle(.borderedProminent)` tintado con `accent`, materiales y controles del sistema (incluido el material de iOS 26). Tokens como Color Assets con variantes Any/Dark.
-- Android (Jetpack Compose, Material 3): barra de navegación flotante tipo floating toolbar de M3 Expressive, `FloatingActionButton` separado para Capturar, `TopAppBar`, `ModalBottomSheet`, predictive back. `ColorScheme` propio generado desde estos tokens; dynamic color apagado por defecto (la marca es la noche), opcional en ajustes.
+- Navegación: una barra flotante propia, un bloque de vidrio con los cuatro destinos (Hoy, Colección, Proyectos, Perfil) y, aparte a su derecha, un círculo de vidrio con la pluma para Capturar (paso 95m, flag `separate_capture`). Ver el componente NavBar.
+- iOS (SwiftUI): barra propia (`BrandTabBar` en `RootView.swift`) con el vidrio del sistema en iOS 26 o más y material fino antes; no usa la `TabView` del sistema porque no separa una pestaña mientras está expandida y tapaba el final de las listas. `NavigationStack` con títulos en Fraunces, sheets con detents, botones con `LumbreButtonStyle`, materiales y controles del sistema. Tokens como Color Assets con variantes Any/Dark.
+- Android (Jetpack Compose, Material 3): barra de navegación flotante tipo floating toolbar de M3 Expressive, Capturar como botón aparte con la pluma (sin rosa), `TopAppBar`, `ModalBottomSheet`, predictive back. `ColorScheme` propio generado desde estos tokens; dynamic color apagado por defecto (la marca es la noche), opcional en ajustes.
 - Los tokens se exportan a Swift y Kotlin desde `tokens.json` (Style Dictionary u otro script) para que ninguna app tenga valores escritos a mano.

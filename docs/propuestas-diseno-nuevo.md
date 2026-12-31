@@ -15,11 +15,16 @@ Todo lo que se adopte o adapte va detrás de un flag de PostHog, como cualquier 
 
 ## Decisiones para vos
 
-Estas dos definen el resto. Hasta que las decidas, las filas que dependen de ellas quedan en pausa.
+**Cerradas (revisado el 2026-12-31).** Las dos están decididas; abajo, qué se aplicó y qué falta de cada una. Lo único que sigue abierto de este documento es la galería pública (ver "Perfil, voz y planes"): no está en `plan.md` y queda para después de la 1.x.
+
+| # | Decisión | Estado |
+|---|---|---|
+| 1 | Quién escribe la idea: **híbrido (B)** | **Decidida, aplicada en parte.** El Crítico que pregunta en vez de dictaminar ya está en el planificador v3 (paso 100a, flag `planner_v3`). El gancho con preguntas y la línea propia al guardar están en el paso 98 (flag `spark_hybrid`), que espera al prompt del gancho (paso 30). La auditoría del 31/12 (P1) suma un criterio para ese paso: la idea en una frase, más un ejemplo |
+| 2 | Símbolo: **ni neurona ni razorbill, el cuervo de Nueva Caledonia** | **Decidida y aplicada.** Logo, ícono y exportes (paso 94a), vocabulario hallazgo, Colección, Proyectos y gancho (95a y 95d) y el mundo del cuervo en la app (95b a 95q). Falta el test del ícono con 5 personas y el cuervo en las capturas de tienda (paso 94b). La pregunta que quedaba abierta, si cambiaba el vocabulario, se cerró el 2026-12-30: cambió |
 
 ### 1. ¿Quién escribe la idea?
 
-**Decidido el 2026-12-30: opción B, híbrido.**
+**Decidido el 2026-12-30: opción B, híbrido.** Aplicado en parte: ver la tabla de arriba. Lo que sigue es el razonamiento de entonces; "chispa" es el nombre viejo del gancho.
 
 - **Lumbre hoy:** la IA escribe la chispa (título y una o dos oraciones con un caso concreto) y el planificador la desarrolla con el método Disney.
 - **Diseño nuevo (decisiones de producto, D2 y D11):** la IA solo provoca. Da el cruce y preguntas que apuntan al puente; la idea la escribe el usuario. La IA critica con preguntas y nunca reescribe.
@@ -34,7 +39,7 @@ Estas dos definen el resto. Hasta que las decidas, las filas que dependen de ell
 
 ### 2. ¿Neurona o razorbill?
 
-**Decidido el 2026-12-30: ninguno de los dos. El logo es un cuervo de Nueva Caledonia** de perfil, negro, con el ojo en rosa (ver `plan.md` §3). Se probaron también el razorbill, el ave pergolera, el pulpo y combinaciones de cuervo con neurona (`design/exploraciones/`). Queda abierto si el vocabulario de la interfaz cambia.
+**Decidido el 2026-12-30: ninguno de los dos. El logo es un cuervo de Nueva Caledonia** de perfil, negro, con el ojo en rosa (ver `plan.md` §3). Se probaron también el razorbill, el ave pergolera, el pulpo y combinaciones de cuervo con neurona (hoy en `design/exploraciones/_archivo/`). El vocabulario también cambió el 2026-12-30: hallazgo, Colección, Proyectos y gancho (`plan.md` §3). Aplicado: ver la tabla de arriba. Lo que sigue es el razonamiento de entonces.
 
 - **Lumbre hoy:** todo sale de la neurona: el logo (hecho el 13/10 con los exportes de ícono), la Red, los Circuitos, la sinapsis y la animación del reveal.
 - **Diseño nuevo (D35):** el símbolo es un razorbill (alca común).
@@ -139,7 +144,7 @@ Lo barato y compatible primero; lo que depende de tus decisiones, después.
 3. **Con el paso 91 (perilla):** probar "uno cercano y uno lejano".
 4. **Planificador v3:** instinto antes de la crítica, Crítico con preguntas, lentes "probarla en 3 lugares" y "presentarla", principios propios.
 5. **Con el resumen semanal (1.1):** elección entre ideas y seguimiento de ideas en práctica.
-6. **Después de decidir 1 y 2:** el formato de la chispa, el modo problema con brief y "Estoy trabado", y lo que se haga con el símbolo.
+6. **Después de decidir 1 y 2** (decididas el 2026-12-30): el formato de la chispa (paso 98, pendiente), el modo problema con brief y "Estoy trabado" (hecho como Proyectos en la mira, paso 99) y el símbolo (el cuervo, pasos 94a y 95).
 
 Hecho el 2026-12-30: ver "Estado".
 

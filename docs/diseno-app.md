@@ -43,6 +43,7 @@ Este documento se arma fuente por fuente: cada material leído suma principios y
 | 1 | James Webb Young, *A Technique for Producing Ideas* (1940; ed. McGraw-Hill 1965) | Reseña de 2 páginas de Archan Boonyanan (JARS 8(1), 2011), no el libro | Provisorio: el libro está en HathiTrust, pendiente de leer |
 | 2 | Playlist de YouTube: bloque de dirección creativa (62 videos) | Transcripciones automáticas completas. Notas en `fuentes/playlist/notas/` (A1 a B2) y en el apunte de Notion | Procesado |
 | 3 | Playlist de YouTube: resto de los temas (127 videos) | Transcripciones automáticas completas. Notas en `fuentes/playlist/notas/` (C1 a C7b) y en el apunte de Notion. Bloques: artistas, ciencia, técnicas, hábitos, motivación, gusto, IA (dos bloques), marca y storytelling, portfolio | Procesado. Los 2 videos sin subtítulos (018 y 120) se transcribieron con Whisper, así que están los 191 |
+| 4 | Video sobre por qué las cosas se ven bien (estética y marcas: Porsche, Lamborghini, Starbucks, Tesla, Rolls-Royce, Apple, Rolex) | Transcripción compartida el 2026-12-31 | Procesado. Reglas en `design/system/README.md`, "Por qué se ve bien"; implicancias abajo, en "Desde el video sobre estética" |
 
 Las fuentes de la playlist son sobre todo de publicidad, branding, moda y redes, y casi todos los autores venden cursos. Lo que viene de ahí se usa como criterio de oficio, no como evidencia. El bloque de ciencia (C2) separa en sus notas lo que tiene estudios detrás de lo que es opinión.
 
@@ -333,6 +334,21 @@ Salen de los bloques C1 a C7b (127 videos). Junté las propuestas que se repetí
 - C4b propone que el primer día tenga un solo cruce, con los otros dos opcionales, para no abrumar. Decidiste 3.
 
 **Lo que no se toma:** consejos de crecer en redes, urgencia fabricada para vender y recetas de portfolio (C7a, C7b). Las afirmaciones de neurociencia sin fuente (dopamina, cifras de George Land, "28 % más feliz").
+
+## Desde el video sobre estética (2026-12-31)
+
+Un video sobre por qué algunas cosas se ven bien: las formas y las señales que el cerebro decodifica rápido, la familiaridad y el lujo como resta. Es opinión de oficio con ejemplos de marcas, no evidencia; se usa como criterio visual. Pedido el 2026-12-31 y pasado a `design/system/README.md`.
+
+**Lo que confirma.** La identidad con un gesto artístico estable y sin festejos (D34). El rosa único sobre negro y las pantallas con un solo protagonista (paso 95h de `plan-ejecucion.md`).
+
+| # | Idea del video | Qué implica para la app | Dónde queda |
+|---|---|---|---|
+| V1 | Lo curvo se siente natural y amable; lo anguloso, preciso y agresivo (un auto redondeado frente a uno de cuñas, un logo circular frente a uno de puntas) | El cuervo y sus piezas siguen siendo formas blandas; nada filoso en la interfaz. Las esquinas casi rectas de los botones (95l) quedan en duda | Regla "Curvas que invitan" |
+| V2 | El diseño funciona cuando usa señales que se leen al instante | Pocas piezas, siempre con el mismo significado: la ramita es el hallazgo, la pluma es escribir, el ojo rosa es que hay gancho | Reglas "Señales estables" y "Todo con intención" |
+| V3 | Cómo nos sentimos con algo cambia cómo lo vemos; las marcas de lujo cambian despacio y conservan lo conocido | Dejar de rotar lo visual: el cuervo, la ramita, la pluma y el ojo rosa evolucionan de a poco y solo por un problema visto | Regla "Señales estables" |
+| V4 | El lujo no grita: espacio vacío, menos distracciones, lo esencial al frente; el orden se percibe premium. A veces lo mejor es no sumar nada | Una sola tarjeta secundaria por visita en Hoy (P4 de la auditoría); cada elemento tiene que justificar su lugar | Reglas "Espacio vacío" y "Todo con intención" |
+
+**Lo que no se toma:** las comparaciones de precio y estatus. Lumbre no se vende como lujo; toma la calma y la resta, no la exclusividad.
 
 ## Huecos pendientes
 
