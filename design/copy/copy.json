@@ -1012,7 +1012,10 @@
         {"id": "compartir.unreadable", "es": "No pudimos leer lo que compartiste.", "en": "We couldn't read what you shared."},
         {"id": "compartir.queued", "es": "Guardado. Se suma a tu colección cuando abras Lumbre.", "en": "Saved. It joins your collection when you open Lumbre.", "note": "Sin sesión o sin conexión: queda en la cola compartida."},
         {"id": "compartir.save_failed", "es": "No pudimos guardarla. Probá de nuevo.", "en": "We couldn't save it. Try again.", "note": "También en Siri y Atajos."},
-        {"id": "compartir.local_failed", "es": "No pudimos guardarla en el teléfono. Probá de nuevo.", "en": "We couldn't save it on your phone. Try again."}
+        {"id": "compartir.local_failed", "es": "No pudimos guardarla en el teléfono. Probá de nuevo.", "en": "We couldn't save it on your phone. Try again."},
+        {"id": "compartir.question", "es": "¿Qué harías vos con esto?", "en": "What would you do with this?"},
+        {"id": "compartir.cta", "es": "Hacé tu gancho", "en": "Make your hook"},
+        {"id": "compartir.message", "es": "¿Qué harías vos con esto? Hacé tu gancho en Lumbre: %@", "en": "What would you do with this? Make your hook with Lumbre: %@", "note": "Texto que acompaña a la imagen al compartir. %@ es el link de la App Store."}
       ]
     },
     {

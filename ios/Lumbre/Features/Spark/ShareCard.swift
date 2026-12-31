@@ -3,6 +3,23 @@ import LumbreDesign
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// El link de la tienda que va en el texto al compartir (auditoría G7). Una sola constante para toda la app.
+enum StoreLinks {
+    /// PENDIENTE: el id real de la App Store. El dominio propio todavía no está decidido (auditoría L6), así que va el
+    /// link de la tienda con el mismo marcador que `docs/lanzamiento/email-waitlist.md` (`id[ID]`).
+    static let appStoreID = "0000000000"
+
+    /// Con `campaign`, el campaign token de App Store Connect (`ct`) para medir descargas por origen.
+    static func appStore(campaign: String) -> URL {
+        URL(string: "https://apps.apple.com/app/id\(appStoreID)?ct=\(campaign)")!
+    }
+
+    /// El texto que acompaña a la imagen: la pregunta y la invitación, con el link.
+    static func shareMessage(campaign: String) -> String {
+        String(localized: "¿Qué harías vos con esto? Hacé tu gancho en Lumbre: \(appStore(campaign: campaign).absoluteString)")
+    }
+}
+
 /// Los formatos de la tarjeta (design/compartir). Historias es el de siempre; feed es la segunda opción.
 enum ShareCardFormat: String, CaseIterable, Identifiable {
     /// 1080 × 1920, para historias de Instagram, TikTok y WhatsApp.
@@ -32,6 +49,9 @@ enum ShareCardFormat: String, CaseIterable, Identifiable {
 struct ShareCardView: View {
     let spark: Spark
     var format: ShareCardFormat = .story
+    /// Con el cuervo (flag `share_card_crow`, auditoría G7): el gancho tallado en vez de la sinapsis, la pregunta
+    /// "¿Qué harías vos con esto?" y "Hacé tu gancho" en la firma.
+    var crow = FeatureFlag.shareCardCrow.isEnabled
 
     /// Las medidas que cambian entre formatos (px a escala 1, de design/compartir/tarjeta.html).
     private struct Metrics {
@@ -84,10 +104,19 @@ struct ShareCardView: View {
             }
             .padding(.bottom, m.pairGap)
 
-            Synapse(.lit)
-                .frame(width: m.synapse)
-                .frame(maxWidth: .infinity)
-                .padding(.bottom, m.synapseGap)
+            if crow {
+                // El cuervo sobre la vara, mirando el gancho que talló; el rosa es el nudo, sobre negro.
+                CrowCarving(t: nil, stays: true)
+                    .frame(width: m.synapse * 0.86)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, m.pairGap)
+                    .padding(.bottom, m.synapseGap)
+            } else {
+                Synapse(.lit)
+                    .frame(width: m.synapse)
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, m.synapseGap)
+            }
 
             Text(spark.title)
                 .font(Font(LumbreFont.uiDisplay(.sparkHero, size: m.title) as CTFont))
@@ -101,8 +130,15 @@ struct ShareCardView: View {
                 .font(.system(size: m.body, weight: .regular))
                 .foregroundStyle(Palette.neuron.opacity(0.85))
                 .lineSpacing(12)
-                .lineLimit(m.bodyLines)
+                .lineLimit(crow ? max(m.bodyLines - 2, 3) : m.bodyLines)
                 .minimumScaleFactor(0.7)
+
+            if crow {
+                Text("¿Qué harías vos con esto?")
+                    .font(Font(LumbreFont.uiDisplay(.title1, size: m.body * 1.25) as CTFont))
+                    .foregroundStyle(Palette.neuron)
+                    .padding(.top, m.titleGap)
+            }
 
             Spacer(minLength: m.signatureGap)
 
@@ -112,14 +148,15 @@ struct ShareCardView: View {
                     Text(verbatim: "Lumbre")
                         .font(Font(LumbreFont.uiDisplay(.title1, size: 72) as CTFont))
                         .foregroundStyle(Palette.neuron)
+                    // Con el cuervo, el rosa es el nudo del gancho: el punto va en tinta.
                     Circle()
-                        .fill(Palette.spark)
+                        .fill(crow ? Palette.neuron : Palette.spark)
                         .frame(width: 18, height: 18)
                 }
                 Spacer(minLength: 0)
-                Text("Donde tus ideas hacen gancho")
-                    .font(.system(size: 32, weight: .medium))
-                    .foregroundStyle(Palette.neuron.opacity(0.65))
+                Text(crow ? "Hacé tu gancho" : "Donde tus ideas hacen gancho")
+                    .font(.system(size: crow ? 38 : 32, weight: crow ? .semibold : .medium))
+                    .foregroundStyle(Palette.neuron.opacity(crow ? 1 : 0.65))
                     .multilineTextAlignment(.trailing)
             }
         }
@@ -206,6 +243,7 @@ struct ShareCardSheet: View {
                 if let png, let image {
                     ShareLink(
                         item: ShareCardImage(png: png),
+                        message: FeatureFlag.shareCardCrow.isEnabled ? Text(StoreLinks.shareMessage(campaign: "share_card")) : nil,
                         preview: SharePreview(spark.title, image: Image(uiImage: image))
                     ) {
                         Label { Text("Compartir imagen") } icon: { BrandIcon(.pass) }

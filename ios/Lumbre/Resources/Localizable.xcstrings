@@ -3042,6 +3042,17 @@
         }
       }
     },
+    "El principio puede tener hasta 600 caracteres." : {
+      "comment" : "[neurona.principle_limit]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The principle can be up to 600 characters."
+          }
+        }
+      }
+    },
     "El problema de medir la longitud en el mar lo resolvió John Harrison, un carpintero y relojero, mientras los astrónomos buscaban la respuesta en el cielo." : {
       "comment" : "[biblioteca.history.5.thesis]",
       "localizations" : {
@@ -3467,6 +3478,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "It's too obvious"
+          }
+        }
+      }
+    },
+    "Es lo que Lumbre usa para cruzar este hallazgo con otros. Si se entendió mal, corregilo con tus palabras." : {
+      "comment" : "Auditoría P5 (flag editable_principle): el principio se edita y recalcula el embedding. [neurona.principle_help]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's what Lumbre uses to cross this discovery with others. If it was misread, fix it in your own words."
           }
         }
       }
@@ -4488,6 +4510,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Make another hook"
+          }
+        }
+      }
+    },
+    "Hacé tu gancho" : {
+      "comment" : "[compartir.cta]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make your hook"
           }
         }
       }
@@ -10290,6 +10323,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Why isn't it useful?"
+          }
+        }
+      }
+    },
+    "¿Qué harías vos con esto?" : {
+      "comment" : "[compartir.question]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What would you do with this?"
+          }
+        }
+      }
+    },
+    "¿Qué harías vos con esto? Hacé tu gancho en Lumbre: %@" : {
+      "comment" : "Texto que acompaña a la imagen al compartir. %@ es el link de la App Store. [compartir.message]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What would you do with this? Make your hook with Lumbre: %@"
           }
         }
       }
