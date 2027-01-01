@@ -21,33 +21,17 @@
   <script type="module" src="assets/landing.js"></script>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="./" aria-label="Lumbre, inicio">
-        <img class="brand__mark" src="assets/img/lumbre-mark-calado.svg" alt="" width="120" height="106">
-        <img class="brand__word" src="assets/img/lumbre-wordmark.svg" alt="Lumbre" width="361" height="128">
-      </a>
-    </div>
-  </header>
 
   <main>
-    <!-- Como la bienvenida de la app: el título, una línea y una sola acción. Las plumas caen detrás. -->
+    <!-- Como la bienvenida de la app: el cuervo, el nombre y una línea. El email queda solo al final. Las plumas caen detrás. -->
     <div class="hero hero--quiet">
       <div class="wrap">
         <!-- Frase de posicionamiento provisoria: la de la app, hasta elegir una sola (auditoría, G13). -->
+        <img class="hero__crow" src="assets/img/lumbre-mark.svg" alt="" width="120" height="106">
+        <p class="hero__name">Lumbre</p>
         <h1>Donde tus ideas hacen gancho.</h1>
         <p class="lead">Cada mañana, dos de tus hallazgos hacen gancho.</p>
-        <div id="fila" data-flag="web_waitlist">
-          <form class="join" data-join novalidate>
-            <label class="sr-only" for="join-email">Tu email</label>
-            <input class="input" id="join-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Tu email" required maxlength="254">
-            <div class="hp" aria-hidden="true"><label>No completar <input name="website" tabindex="-1" autocomplete="off"></label></div>
-            <button class="btn btn--primary" type="submit">Anotarme</button>
-          </form>
-          <p class="status" data-status role="status" aria-live="polite" hidden></p>
-          <p class="privacy-note" data-ref-note hidden>Llegaste con una invitación.</p>
-        </div>
-        <p class="privacy-note" data-flag-off="web_waitlist" hidden>La fila abre en unos días.</p>
+        <a class="hero__cue" href="#lugares" aria-label="Seguir"><span></span></a>
       </div>
     </div>
 
@@ -97,7 +81,7 @@
 
     <section class="closing" id="bandada" aria-labelledby="cierre-title" data-flag="web_waitlist">
       <div class="wrap">
-        <div class="closing__box">
+        <div class="closing__box" id="fila">
           <h2 id="cierre-title" class="quiet-title"><span data-flag-off="web_bandada" hidden>Anotate en la fila.</span><span data-flag="web_bandada">Sumate a la primera bandada.</span></h2>
           <p class="lead" data-flag="web_bandada">Tu nombre en los créditos, acceso temprano y un canal directo.</p>
           <form class="join" data-join novalidate>
@@ -114,9 +98,11 @@
             </div>
           </form>
           <p class="status" data-status role="status" aria-live="polite" hidden></p>
+          <p class="privacy-note" data-ref-note hidden>Llegaste con una invitación.</p>
         </div>
       </div>
     </section>
+    <p class="privacy-note closing__off" data-flag-off="web_waitlist" hidden>La fila abre en unos días.</p>
   </main>
 
   <footer>

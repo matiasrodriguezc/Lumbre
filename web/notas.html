@@ -25,31 +25,19 @@
 <!-- Página por ángulo (notas), para anuncios: el home no la enlaza. Orden: la situación en palabras de la persona,
      cómo Lumbre la vuelve un gancho, el producto y la fila. Flag web_angles; guía en docs/marketing/angulos.md. -->
 <body data-angulo="notas">
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="./" aria-label="Lumbre, inicio">
-        <img class="brand__mark" src="assets/img/lumbre-mark-calado.svg" alt="" width="120" height="106">
-        <img class="brand__word" src="assets/img/lumbre-wordmark.svg" alt="Lumbre" width="361" height="128">
-      </a>
-    </div>
-  </header>
 
   <main data-flag="web_angles">
     <div class="hero hero--quiet">
       <div class="wrap">
+        <img class="hero__crow" src="assets/img/lumbre-mark.svg" alt="" width="120" height="106">
+        <p class="hero__name">Lumbre</p>
         <h1>Tengo cientos de notas en el teléfono y no volví a abrir ninguna.</h1>
         <p class="lead">Lumbre las junta de a dos, cada mañana.</p>
-        <form class="join" data-join novalidate>
-          <label class="sr-only" for="join-email">Tu email</label>
-          <input class="input" id="join-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Tu email" required maxlength="254">
-          <div class="hp" aria-hidden="true"><label>No completar <input name="website" tabindex="-1" autocomplete="off"></label></div>
-          <button class="btn btn--primary" type="submit">Anotarme</button>
-        </form>
-        <p class="status" data-status role="status" aria-live="polite" hidden></p>
+        <a class="hero__cue" href="#ejemplo" aria-label="Seguir"><span></span></a>
       </div>
     </div>
 
-    <section aria-labelledby="gancho-title">
+    <section id="ejemplo" aria-labelledby="gancho-title">
       <div class="wrap">
         <h2 id="gancho-title" class="quiet-title">Con dos notas cualquiera.</h2>
         <figure class="specimen" aria-labelledby="ejemplo-title">
