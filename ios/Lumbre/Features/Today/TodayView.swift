@@ -58,6 +58,11 @@ struct TodayView: View {
     @State var yearInHooks: YearInHooks?
     @State var isShowingYear = false
     @AppStorage("yearInHooks.shown") var yearInHooksShown = 0
+    /// El oficio (flag `craft_levels`): la lección nueva para anunciar, la hoja abierta y las ya anunciadas.
+    @State var craftLesson: CraftLesson?
+    @State var craftSheet: CraftLesson?
+    @AppStorage(CraftStorage.announcedKey) var craftAnnounced = ""
+    @AppStorage(CraftStorage.readKey) var craftRead = ""
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -104,6 +109,11 @@ struct TodayView: View {
             }
             .environment(\.todayVisits, visits)
             .onChange(of: appModel.pendingRoute, initial: true) { consumeRoute() }
+            .sheet(item: $craftSheet, onDismiss: {
+                withAnimation { craftLesson = nil }
+            }) { lesson in
+                CraftLessonSheet(lesson: lesson)
+            }
             .sheet(isPresented: $isShowingYear, onDismiss: {
                 withAnimation { yearInHooks = nil }
             }) {
@@ -397,6 +407,7 @@ struct TodayView: View {
             loadProWeek()
             await loadCrowCollection()
             await loadYearInHooks()
+            await loadCraft()
             await loadHasWidget()
             secondaryReady = true
         } catch {

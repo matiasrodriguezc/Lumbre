@@ -14,6 +14,8 @@ enum TodaySecondaryKind: String {
     case proWeek = "pro_week"
     case crowCollection = "crow_collection"
     case yearInHooks = "year_in_hooks"
+    /// El oficio (flag `craft_levels`): se abrió una lección nueva. Una vez por lección.
+    case craft
     case weekly
     case bridge
     case widget
@@ -29,6 +31,7 @@ extension TodayView {
         if proWeek != nil { kinds.append(.proWeek) }
         if showsCrowCollection { kinds.append(.crowCollection) }
         if showsYearInHooks { kinds.append(.yearInHooks) }
+        if showsCraft { kinds.append(.craft) }
         // Ya elegida en otra visita, Tu semana deja lugar a las demás.
         if let weekly, weekly.chosenSparkID == nil || weeklyChosenThisVisit { kinds.append(.weekly) }
         if bridge != nil, today.needsMoreConcepts, let hero = hero(in: today), !hero.isPending { kinds.append(.bridge) }
@@ -60,6 +63,7 @@ extension TodayView {
         if kind == .proWeek, let proWeek { ProFirstWeek.markShown(proWeek.stage) }
         if kind == .crowCollection, let crowCollection { crowCollectionMonth = crowCollection.id }
         if kind == .yearInHooks, let yearInHooks { yearInHooksShown = yearInHooks.year }
+        if kind == .craft, let craftLesson { markCraftAnnounced(craftLesson) }
     }
 
     @ViewBuilder
@@ -89,6 +93,16 @@ extension TodayView {
                 }, onClose: {
                     Analytics.track(.secondaryCardAction(kind: "year_in_hooks", action: "dismissed"))
                     withAnimation { self.yearInHooks = nil }
+                })
+            }
+        case .craft:
+            if let craftLesson {
+                CraftLessonCard(lesson: craftLesson, onOpen: {
+                    Analytics.track(.secondaryCardAction(kind: "craft", action: "opened"))
+                    craftSheet = craftLesson
+                }, onClose: {
+                    Analytics.track(.secondaryCardAction(kind: "craft", action: "dismissed"))
+                    withAnimation { self.craftLesson = nil }
                 })
             }
         case .weekly:

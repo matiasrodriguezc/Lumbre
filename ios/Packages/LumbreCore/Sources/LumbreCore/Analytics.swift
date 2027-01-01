@@ -57,6 +57,11 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// Tu año en ganchos: `entry` es `profile` o `today`; al compartir, el formato (`story`, `print`) y cuántos ganchos.
     case yearInHooksOpened(entry: String)
     case yearInHooksShared(format: String, hooks: Int)
+    /// El oficio (flag `craft_levels`): se abrió el camino (`entry`: `profile`), una lección (`entry`: `path` o `today`)
+    /// y su ejercicio (`place`: capture, collection, today, planner o principles).
+    case craftPathOpened(entry: String, unlocked: Int)
+    case craftLessonOpened(lesson: String, entry: String)
+    case craftExerciseTapped(lesson: String, place: String)
     // Bóveda
     case vaultSearched(words: Int, results: Int)
     case vaultFiltered(domain: String)
@@ -144,6 +149,9 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .crowFindSaved: "crow_find_saved"
         case .yearInHooksOpened: "year_in_hooks_opened"
         case .yearInHooksShared: "year_in_hooks_shared"
+        case .craftPathOpened: "craft_path_opened"
+        case .craftLessonOpened: "craft_lesson_opened"
+        case .craftExerciseTapped: "craft_exercise_tapped"
         case .vaultSearched: "vault_searched"
         case .vaultFiltered: "vault_filtered"
         case .bridgeTopicsShown: "bridge_topics_shown"
@@ -251,6 +259,12 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["entry": .string(entry)]
         case let .yearInHooksShared(format, hooks):
             ["format": .string(format), "hooks": .int(hooks)]
+        case let .craftPathOpened(entry, unlocked):
+            ["entry": .string(entry), "unlocked": .int(unlocked)]
+        case let .craftLessonOpened(lesson, entry):
+            ["lesson": .string(lesson), "entry": .string(entry)]
+        case let .craftExerciseTapped(lesson, place):
+            ["lesson": .string(lesson), "place": .string(place)]
         case let .sparkShared(activityType):
             ["activity_type": activityType.map(AnalyticsValue.string) ?? .null]
         case let .aiContentReported(object, reason):
@@ -503,6 +517,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case crowCollection = "crow_collection"
     /// Tu año en ganchos: la pieza con los mejores ganchos del año, desde Perfil y, en temporada, en Hoy.
     case yearInHooks = "year_in_hooks"
+    /// El oficio, por niveles: diez lecciones cortas que se abren haciendo, en Perfil, y una tarjeta de Hoy cuando se abre
+    /// una nueva (una vez por lección).
+    case craftLevels = "craft_levels"
     /// Paywall sin urgencias (`docs/diseno-app.md` F1): sin "Ahorrás X %" ni nada que empuje. Apagado vuelve el badge.
     case calmPaywall = "calm_paywall"
     /// Pro cierra el ciclo (`docs/diseno-app.md` K5): la primera semana de Pro, Hoy vuelve sobre el motivo que la vendió

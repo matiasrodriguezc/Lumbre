@@ -42,6 +42,8 @@ struct ProfileView: View {
                     case .principles: PrinciplesEditor(source: "profile")
                     case .privacy: PrivacyView()
                     case .account: accountScreen
+                    case .craft: CraftPathView { path.append(.craftLesson($0)) }
+                    case .craftLesson(let lesson): CraftLessonView(lesson: lesson, entry: "path")
                     }
                 }
                 .brandBackButton()
@@ -130,6 +132,12 @@ struct ProfileView: View {
             Section {
                 profileLink(.account) {
                     Text("Cuenta y privacidad").foregroundStyle(Palette.ink)
+                }
+                if FeatureFlag.craftLevels.isEnabled {
+                    // El oficio: lecciones que se abren haciendo (como el cuervo joven, probando cerca de los suyos).
+                    profileLink(.craft) {
+                        Text("El oficio").foregroundStyle(Palette.ink)
+                    }
                 }
                 if FeatureFlag.yearInHooks.isEnabled {
                     Button { isShowingYear = true } label: {
@@ -593,6 +601,9 @@ enum ProfileDestination: Hashable {
     case privacy
     /// Pantallas más simples (paso 95h): cuenta, cupos, apariencia, privacidad y sesión juntos.
     case account
+    /// El oficio (flag `craft_levels`): el camino de lecciones y cada lección.
+    case craft
+    case craftLesson(CraftLesson)
 }
 
 /// Plan actual. El violeta significa Pro y nada más.

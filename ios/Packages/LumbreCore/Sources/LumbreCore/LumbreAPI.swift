@@ -76,6 +76,8 @@ public protocol LumbreAPI: Sendable {
     func crowCollections() async throws -> [CrowCollection]
     /// Tu año en ganchos (flag `year_in_hooks`): los guardados del año y cuáles picaron, ya elegidos.
     func yearInHooks(year: Int) async throws -> YearInHooks
+    /// El oficio (flag `craft_levels`): lo que la persona ya hizo, para abrir las lecciones (`craft_progress()`).
+    func craftProgress() async throws -> CraftProgress
     /// Chispas anteriores, de la más nueva a la más vieja.
     func recentSparks() async throws -> [Spark]
     func spark(id: Spark.ID) async throws -> Spark
@@ -227,6 +229,7 @@ extension LumbreAPI {
     public func tasteEcho() async throws -> [TasteTerm] { [] }
     public func crowCollections() async throws -> [CrowCollection] { [] }
     public func yearInHooks(year: Int) async throws -> YearInHooks { YearInHooks(year: year, savedCount: 0, hooks: []) }
+    public func craftProgress() async throws -> CraftProgress { .empty }
 
     /// Por defecto, ninguna idea con plan (dobles de los tests).
     public func plannedIdeasCount() async throws -> Int { 0 }

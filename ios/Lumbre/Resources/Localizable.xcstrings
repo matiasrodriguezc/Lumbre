@@ -597,6 +597,17 @@
         }
       }
     },
+    "Abrir el planificador" : {
+      "comment" : "[oficio.action.planner]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the planner"
+          }
+        }
+      }
+    },
     "Abrí Lumbre" : {
       "comment" : "Sin datos, widget rectangular. [widget.open]",
       "localizations" : {
@@ -637,6 +648,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open a saved hook and tap Plan it. I ask; the insight is yours."
+          }
+        }
+      }
+    },
+    "Abrí un hallazgo y reescribí su principio con tus palabras." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.principle.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a discovery and rewrite its principle in your own words."
           }
         }
       }
@@ -774,7 +796,7 @@
       }
     },
     "Ahorrás %lld%%" : {
-      "comment" : "[paywall.save_pct]",
+      "comment" : "Solo con el flag calm_paywall apagado: el paywall sin urgencias no muestra el badge de ahorro (PaywallCopyTests lo exceptúa). [paywall.save_pct]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1884,6 +1906,17 @@
         }
       }
     },
+    "Con el tiempo, lo que elegiste y lo que soltaste empieza a mostrar un patrón: eso es tu criterio. Escribilo en dos o tres principios cortos, con tus palabras: «prefiero lo que se puede probar en una semana», «nada que necesite explicación»." : {
+      "comment" : "[oficio.own_principles.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over time, what you chose and what you let go starts to show a pattern: that's your judgment. Write it down in two or three short principles, in your own words: “I prefer what can be tested in a week,” “nothing that needs explaining.”"
+          }
+        }
+      }
+    },
     "Con esto elegimos mejor los próximos ganchos." : {
       "comment" : "[chispa.why_not_body]",
       "localizations" : {
@@ -2324,6 +2357,28 @@
         }
       }
     },
+    "Criticar preguntando" : {
+      "comment" : "[oficio.critique.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Critique by asking"
+          }
+        }
+      }
+    },
+    "Cruzar mundos lejanos" : {
+      "comment" : "[oficio.distant_fields.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cross distant worlds"
+          }
+        }
+      }
+    },
     "Crítico" : {
       "comment" : "[planificador.room.critic]",
       "localizations" : {
@@ -2346,6 +2401,17 @@
         }
       }
     },
+    "Cuando critiques lo tuyo o lo de otro, no reescribas: preguntá. Quien hizo la idea es quien mejor la arregla." : {
+      "comment" : "[oficio.critique.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you critique your work or someone else's, don't rewrite: ask. Whoever made the idea is the one who fixes it best."
+          }
+        }
+      }
+    },
     "Cuando guardes un gancho, elegí este proyecto para sumarlo." : {
       "comment" : "[circuitos.detail.empty_body]",
       "localizations" : {
@@ -2364,6 +2430,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whenever you want another, ask for it in Today: up to 10 a day."
+          }
+        }
+      }
+    },
+    "Cuando un gancho no te sirva, decí por qué antes de soltarlo." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.let_go.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When a hook isn't useful, say why before letting it go."
           }
         }
       }
@@ -2610,6 +2687,17 @@
         }
       }
     },
+    "Dejala incubar" : {
+      "comment" : "[oficio.incubation.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let it incubate"
+          }
+        }
+      }
+    },
     "Dejar la masa de pan en la heladera durante la noche hace la fermentación más lenta y le da más sabor." : {
       "comment" : "[biblioteca.cooking.3.thesis]",
       "localizations" : {
@@ -2661,6 +2749,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "From a discovery, “Combine with…” brings in any twig you want."
+          }
+        }
+      }
+    },
+    "Después de juntar y cruzar, hay un momento en que conviene soltar el problema. Young recomendaba dejarlo y hacer otra cosa: según él, la idea suele llegar cuando no la estás buscando." : {
+      "comment" : "[oficio.incubation.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After gathering and crossing, there's a moment when it pays to let go of the problem. Young advised dropping it and doing something else: in his view, the idea tends to arrive when you're not looking for it."
           }
         }
       }
@@ -3204,6 +3303,28 @@
         }
       }
     },
+    "El gusto no se trae: se forma. Se forma mirando cosas variadas, sabiendo de dónde vienen y, sobre todo, preguntándote por qué algo te gusta." : {
+      "comment" : "[oficio.taste.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You aren't born with taste: it's built. It's built by looking at varied things, knowing where they come from and, above all, asking yourself why you like something."
+          }
+        }
+      }
+    },
+    "El gusto se forma" : {
+      "comment" : "[oficio.taste.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taste is built"
+          }
+        }
+      }
+    },
     "El hallazgo no se guarda en tu colección." : {
       "comment" : "[capturar.draft.discard_body]",
       "localizations" : {
@@ -3255,6 +3376,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mario's level 1-1"
+          }
+        }
+      }
+    },
+    "El oficio" : {
+      "comment" : "Fila de Perfil, título de la pantalla y de la tarjeta de Hoy. [oficio.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The craft"
           }
         }
       }
@@ -3336,6 +3468,17 @@
         }
       }
     },
+    "El principio detrás del hallazgo" : {
+      "comment" : "[oficio.principle.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The principle behind a discovery"
+          }
+        }
+      }
+    },
     "El principio lo saca la conceptualización y no se edita." : {
       "comment" : "[neurona.principle_locked]",
       "localizations" : {
@@ -3398,6 +3541,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The dream, the plan in five steps, the three holes, your instinct and the room you skip."
+          }
+        }
+      }
+    },
+    "Elegir" : {
+      "comment" : "Nombre del nivel 3. [oficio.level.choose]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose"
           }
         }
       }
@@ -3677,6 +3831,28 @@
         }
       }
     },
+    "En el gancho de hoy, fijate qué toma de cada hallazgo." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.distant_fields.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In today's hook, notice what it takes from each discovery."
+          }
+        }
+      }
+    },
+    "En el planificador de una idea, tocá «La prueba más chica»." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.smallest_test.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In an idea's planner, tap “The smallest test.”"
+          }
+        }
+      }
+    },
     "En gratis importás hasta 50. Con Pro, todas." : {
       "comment" : "[paywall.pitch.import.subtitle]",
       "localizations" : {
@@ -3941,6 +4117,17 @@
         }
       }
     },
+    "Escribir mis principios" : {
+      "comment" : "[oficio.action.principles]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write my principles"
+          }
+        }
+      }
+    },
     "Escribir o pegar uno propio" : {
       "comment" : "[onboarding.library.own]",
       "localizations" : {
@@ -3981,6 +4168,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Write or ask…"
+          }
+        }
+      }
+    },
+    "Escribí uno o dos principios." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.own_principles.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write one or two principles."
           }
         }
       }
@@ -4227,6 +4425,17 @@
         }
       }
     },
+    "Falta 1." : {
+      "comment" : "[oficio.missing.one]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 to go."
+          }
+        }
+      }
+    },
     "Falta el permiso" : {
       "comment" : "[capturar.dictate.no_permission]",
       "localizations" : {
@@ -4234,6 +4443,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permission needed"
+          }
+        }
+      }
+    },
+    "Faltan %lld." : {
+      "comment" : "[oficio.missing.many]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld to go."
           }
         }
       }
@@ -4874,6 +5094,17 @@
         }
       }
     },
+    "Guardá un hallazgo de algo que no tenga nada que ver con lo que hacés." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.raw_material.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save a discovery about something that has nothing to do with what you do."
+          }
+        }
+      }
+    },
     "Guardá un link y listo" : {
       "comment" : "[paywall.pitch.distill.title]",
       "localizations" : {
@@ -5101,6 +5332,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "That’s the end of the trial"
+          }
+        }
+      }
+    },
+    "Hay dos clases de material. El específico: tu trabajo y tu problema. Y el general: todo lo demás que te llama la atención. El general es el que más se descuida y el que más sorprende cuando se cruza. No hace falta que sirva para algo hoy." : {
+      "comment" : "[oficio.raw_material.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are two kinds of material. The specific: your work and your problem. And the general: everything else that catches your eye. The general is the one people neglect most, and the one that surprises most when it crosses. It doesn't need to be useful today."
           }
         }
       }
@@ -5546,6 +5788,28 @@
         }
       }
     },
+    "Juntar" : {
+      "comment" : "Nombre del nivel 1. [oficio.level.gather]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gather"
+          }
+        }
+      }
+    },
+    "Juntá material crudo" : {
+      "comment" : "[oficio.raw_material.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gather raw material"
+          }
+        }
+      }
+    },
     "Junté tus mejores ganchos de %@ en una pieza para guardar o imprimir." : {
       "comment" : "Tarjeta de Hoy, una vez por año. %@ es el año. [perfil.year.card]",
       "localizations" : {
@@ -5722,6 +5986,17 @@
         }
       }
     },
+    "La idea antes que la ejecución" : {
+      "comment" : "[oficio.idea_first.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The idea before the execution"
+          }
+        }
+      }
+    },
     "La idea en una oración" : {
       "comment" : "Campo de la idea del hallazgo en una frase. Antes \"Tesis\" (auditoría E16). [comun.thesis]",
       "localizations" : {
@@ -5740,6 +6015,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The idea can be up to 600 characters."
+          }
+        }
+      }
+    },
+    "La mayoría de los ganchos no van a servir, y está bien: para llegar a una buena idea se pasa por muchas flojas. Soltar una no es fracasar, es elegir." : {
+      "comment" : "[oficio.let_go.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most hooks won't be useful, and that's fine: on the way to a good idea you go through many weak ones. Letting one go isn't failing, it's choosing."
           }
         }
       }
@@ -5821,6 +6107,17 @@
         }
       }
     },
+    "La próxima vez que guardes algo, anotá en una línea qué te gustó." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.taste.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next time you save something, write one line about what you liked."
+          }
+        }
+      }
+    },
     "La revista del barrio" : {
       "comment" : "Ejemplo en el campo vacío. [circuitos.name_placeholder]",
       "localizations" : {
@@ -5894,6 +6191,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The hexagonal cells of a honeycomb divide space with the least amount of wax, something Thomas Hales proved in 1999."
+          }
+        }
+      }
+    },
+    "Las etapas de incubación y de aparición de la idea son de James Webb Young." : {
+      "comment" : "De dónde sale la idea de la lección. [oficio.incubation.source]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The incubation and arrival stages come from James Webb Young."
           }
         }
       }
@@ -5997,6 +6305,17 @@
         }
       }
     },
+    "Leerla" : {
+      "comment" : "[oficio.today.read]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read it"
+          }
+        }
+      }
+    },
     "Lejos" : {
       "comment" : "Extremo derecho del suelo con las dos ramitas. En versalitas por estilo. [chispa.craft.far]",
       "localizations" : {
@@ -6059,6 +6378,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reading your notes…"
+          }
+        }
+      }
+    },
+    "Leé el gancho de hoy y no hagas nada con él hasta mañana. Fijate qué te quedó." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.incubation.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read today's hook and do nothing with it until tomorrow. Notice what stayed with you."
+          }
+        }
+      }
+    },
+    "Leída" : {
+      "comment" : "La lección ya se leyó (participio). [oficio.state.done]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read"
           }
         }
       }
@@ -6195,6 +6536,17 @@
         }
       }
     },
+    "Lo cuenta David Epstein a partir de un estudio de Brian Uzzi sobre trabajos científicos." : {
+      "comment" : "De dónde sale la idea de la lección. [oficio.distant_fields.source]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "David Epstein tells it, drawing on a study of scientific papers by Brian Uzzi."
+          }
+        }
+      }
+    },
     "Lo gratis no cambia: tu gancho de cada día y tu colección sin límite." : {
       "comment" : "[paywall.free_stays]",
       "localizations" : {
@@ -6294,6 +6646,28 @@
         }
       }
     },
+    "Lo que mejor funciona es una mezcla casi toda conocida con un toque de afuera. Por eso el gancho junta un hallazgo de un mundo con uno de otro: uno hace de mango y el otro se vuelve el gancho." : {
+      "comment" : "[oficio.distant_fields.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What works best is a mix that's mostly familiar, with a touch from outside. That's why the hook joins a discovery from one world with one from another: one is the handle and the other becomes the hook."
+          }
+        }
+      }
+    },
+    "Lo que sí sirve es saber por qué la soltaste: era obvia, quedó muy lejos, ya la tenías. Ese motivo afina los próximos cruces y te dice algo de tu criterio." : {
+      "comment" : "[oficio.let_go.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What does help is knowing why you let it go: it was obvious, too far, you already had it. That reason tunes the next crossings and tells you something about your judgment."
+          }
+        }
+      }
+    },
     "Lo que tomó" : {
       "comment" : "Encima del principio de cada hallazgo en Cómo se talló. [chispa.craft.took]",
       "localizations" : {
@@ -6349,6 +6723,17 @@
         }
       }
     },
+    "Los cuervos jóvenes pasan su primer año junto a sus padres y aprenden a fuerza de intentos (Holzhaider, Hunt y Gray 2010). Acá es igual: cada lección se abre cuando hacés algo." : {
+      "comment" : "[oficio.intro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Young crows spend their first year with their parents and learn by trying (Holzhaider, Hunt and Gray 2010). It's the same here: each lesson opens when you do something."
+          }
+        }
+      }
+    },
     "Los dos hallazgos" : {
       "comment" : "[chispa.the_two]",
       "localizations" : {
@@ -6356,6 +6741,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The two discoveries"
+          }
+        }
+      }
+    },
+    "Los dos materiales son de James Webb Young, en A Technique for Producing Ideas (1940)." : {
+      "comment" : "De dónde sale la idea de la lección. [oficio.raw_material.source]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The two kinds of material come from James Webb Young, in A Technique for Producing Ideas (1940)."
           }
         }
       }
@@ -7059,6 +7455,34 @@
         }
       }
     },
+    "Nivel %lld" : {
+      "comment" : "[oficio.level]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld"
+          }
+        }
+      }
+    },
+    "Nivel %lld · %@ · Lección %lld" : {
+      "comment" : "Arriba del título de la lección. [oficio.lesson.eyebrow]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %1$lld · %2$@ · Lesson %3$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Nivel %1$lld · %2$@ · Lección %3$lld"
+          }
+        }
+      }
+    },
     "Nixtamalización del maíz" : {
       "comment" : "[biblioteca.cooking.4.title]",
       "localizations" : {
@@ -7407,6 +7831,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't move it"
+          }
+        }
+      }
+    },
+    "No son reglas para siempre: cambian cuando vos cambiás. El planificador los usa para preguntarte si una idea va con vos." : {
+      "comment" : "[oficio.own_principles.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They aren't rules forever: they change when you change. The planner uses them to ask whether an idea fits you."
           }
         }
       }
@@ -7950,6 +8385,17 @@
         }
       }
     },
+    "Para leer" : {
+      "comment" : "[oficio.state.open]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To read"
+          }
+        }
+      }
+    },
     "Para los días en que querés seguir cruzando ideas." : {
       "comment" : "[paywall.pitch.extra.subtitle]",
       "localizations" : {
@@ -7990,6 +8436,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "To put it in its sights, say what you want to solve."
+          }
+        }
+      }
+    },
+    "Para probar" : {
+      "comment" : "[oficio.lesson.try]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try it"
           }
         }
       }
@@ -8451,6 +8908,17 @@
         }
       }
     },
+    "Por eso Lumbre te da un gancho por día y no cien. Entre uno y otro pasa una noche. No es tiempo perdido: es parte del método." : {
+      "comment" : "[oficio.incubation.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's why Lumbre gives you one hook a day, not a hundred. A night goes by between one and the next. It isn't lost time: it's part of the method."
+          }
+        }
+      }
+    },
     "Por hoy ya está. Mañana el cuervo vuelve." : {
       "comment" : "[circuitos.stuck_used_pro]",
       "localizations" : {
@@ -8458,6 +8926,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "That's it for today. The crow comes back tomorrow."
+          }
+        }
+      }
+    },
+    "Por lo que hiciste, se abrió una lección: «%@». Se lee en un minuto." : {
+      "comment" : "Tarjeta de Hoy, una vez por lección. [oficio.today.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Because of what you did, a lesson opened: “%@”. It takes a minute to read."
           }
         }
       }
@@ -8590,6 +9069,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro reads links, photos and PDFs and conceptualizes them for you."
+          }
+        }
+      }
+    },
+    "Probar" : {
+      "comment" : "Nombre del nivel 2. [oficio.level.test]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test"
           }
         }
       }
@@ -8825,6 +9315,17 @@
         }
       }
     },
+    "Que la idea crece con la crítica es de James Webb Young; dirigir con preguntas viene de la práctica de la dirección creativa." : {
+      "comment" : "De dónde sale la idea de la lección. [oficio.critique.source]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That an idea grows with critique comes from James Webb Young; directing with questions comes from the practice of creative direction."
+          }
+        }
+      }
+    },
     "Que la lean más de diez personas" : {
       "comment" : "[circuitos.problem_placeholder]",
       "localizations" : {
@@ -8832,6 +9333,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Getting more than ten people to read it"
+          }
+        }
+      }
+    },
+    "Que las ideas dependen de ver relaciones es de James Webb Young." : {
+      "comment" : "De dónde sale la idea de la lección. [oficio.principle.source]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That ideas depend on seeing relationships comes from James Webb Young."
+          }
+        }
+      }
+    },
+    "Que más intentos traen más aciertos, y también más fracasos, lo cuenta David Epstein." : {
+      "comment" : "De dónde sale la idea de la lección. [oficio.let_go.source]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That more attempts bring more hits, and also more misses, is something David Epstein tells."
           }
         }
       }
@@ -9177,6 +9700,28 @@
         }
       }
     },
+    "Sale de la práctica de directores creativos como Jason Murray y Adam Morgan." : {
+      "comment" : "De dónde sale la idea de la lección. [oficio.idea_first.source]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It comes from the practice of creative directors like Jason Murray and Adam Morgan."
+          }
+        }
+      }
+    },
+    "Sale de los ensayos de Design Theory sobre estética y de la práctica de directores de arte." : {
+      "comment" : "De dónde sale la idea de la lección. [oficio.taste.source]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It comes from Design Theory's essays on aesthetics and from the practice of art directors."
+          }
+        }
+      }
+    },
     "Sale de tu colección y de los próximos ganchos. No se puede deshacer." : {
       "comment" : "[neurona.delete_body]",
       "localizations" : {
@@ -9206,6 +9751,105 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skip"
+          }
+        }
+      }
+    },
+    "Se abre cuando abras 7 ganchos." : {
+      "comment" : "[oficio.unlock.incubation]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens when you've opened 7 hooks."
+          }
+        }
+      }
+    },
+    "Se abre cuando abras tu primer gancho." : {
+      "comment" : "[oficio.unlock.distant_fields]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens when you open your first hook."
+          }
+        }
+      }
+    },
+    "Se abre cuando cuentes que una idea picó." : {
+      "comment" : "Picó: la persona hizo algo con una idea (¡Picó!). [oficio.unlock.critique]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens when you tell us an idea got a bite."
+          }
+        }
+      }
+    },
+    "Se abre cuando guardes un gancho." : {
+      "comment" : "[oficio.unlock.idea_first]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens when you save a hook."
+          }
+        }
+      }
+    },
+    "Se abre cuando planifiques 3 ideas." : {
+      "comment" : "[oficio.unlock.own_principles]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens when you've planned 3 ideas."
+          }
+        }
+      }
+    },
+    "Se abre cuando planifiques una idea." : {
+      "comment" : "[oficio.unlock.smallest_test]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens when you plan an idea."
+          }
+        }
+      }
+    },
+    "Se abre cuando sueltes 3 ganchos." : {
+      "comment" : "[oficio.unlock.let_go]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens when you let go of 3 hooks."
+          }
+        }
+      }
+    },
+    "Se abre cuando tengas 15 hallazgos." : {
+      "comment" : "[oficio.unlock.taste]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens when you have 15 discoveries."
+          }
+        }
+      }
+    },
+    "Se abre cuando tengas 5 hallazgos." : {
+      "comment" : "[oficio.unlock.principle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens when you have 5 discoveries."
           }
         }
       }
@@ -9447,6 +10091,17 @@
         }
       }
     },
+    "Si juntás dos cosas del mismo campo, lo que sale probablemente ya se le ocurrió a alguien. Si vienen de mundos lejanos, aparece lo raro. Pero si todo es lejano, la idea queda sin piso." : {
+      "comment" : "[oficio.distant_fields.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you put together two things from the same field, what comes out has probably occurred to someone already. If they come from distant worlds, the strange shows up. But if everything is distant, the idea has nothing to stand on."
+          }
+        }
+      }
+    },
     "Si no aceptás, podés guardar ideas igual, pero los ganchos y la conceptualización necesitan este permiso." : {
       "comment" : "[onboarding.consent.decline_note]",
       "localizations" : {
@@ -9454,6 +10109,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "If you decline, you can still save ideas, but hooks and conceptualizing need this permission."
+          }
+        }
+      }
+    },
+    "Si no hay frase, lo que tenés es una táctica: algo llamativo que se agota en sí mismo. La prueba es simple: si podés contarla en una oración y se te ocurren tres formas distintas de hacerla, la idea tiene patas." : {
+      "comment" : "[oficio.idea_first.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without the sentence, what you have is a tactic: something eye-catching that runs out on its own. The test is simple: if you can tell it in one sentence and think of three different ways to make it, the idea has legs."
           }
         }
       }
@@ -9685,6 +10351,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Only what each hook needs is sent: your ideas and your creative profile."
+          }
+        }
+      }
+    },
+    "Soltar sin drama" : {
+      "comment" : "[oficio.let_go.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let go without drama"
           }
         }
       }
@@ -10500,6 +11177,17 @@
         }
       }
     },
+    "Tomá el gancho de hoy y decí su idea en una sola frase. Después, tres formas de hacerla." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.idea_first.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take today's hook and say its idea in a single sentence. Then, three ways to make it."
+          }
+        }
+      }
+    },
     "Torres de viento persas" : {
       "comment" : "[biblioteca.design.5.title]",
       "localizations" : {
@@ -10869,6 +11557,17 @@
         }
       }
     },
+    "Tus propios principios" : {
+      "comment" : "[oficio.own_principles.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own principles"
+          }
+        }
+      }
+    },
     "Términos" : {
       "comment" : "[paywall.terms]",
       "localizations" : {
@@ -10924,6 +11623,17 @@
         }
       }
     },
+    "Un boceto, un mensaje a una persona, una página con un botón. Si sale mal, aprendiste barato. Si sale bien, ya empezaste." : {
+      "comment" : "[oficio.smallest_test.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sketch, a message to one person, a page with a button. If it goes badly, you learned cheaply. If it goes well, you've already started."
+          }
+        }
+      }
+    },
     "Un cuarto por vez" : {
       "comment" : "[planificador.disney.title]",
       "localizations" : {
@@ -10942,6 +11652,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A hook, in steps"
+          }
+        }
+      }
+    },
+    "Un hallazgo vale por lo que se puede llevar a otro lado. El dato suelto sirve poco: «las abejas hacen celdas hexagonales». El principio viaja: «con la forma justa se gasta menos material»." : {
+      "comment" : "[oficio.principle.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A discovery is worth what you can carry somewhere else. A loose fact helps little: “bees build hexagonal cells.” The principle travels: “with the right shape you use less material.”"
           }
         }
       }
@@ -11030,6 +11751,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "An Obsidian folder"
+          }
+        }
+      }
+    },
+    "Una idea entra en una frase. Una ejecución es una de las muchas formas de llevarla a cabo: un video, un producto, un cartel." : {
+      "comment" : "[oficio.idea_first.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An idea fits in one sentence. An execution is one of the many ways to carry it out: a video, a product, a poster."
+          }
+        }
+      }
+    },
+    "Una idea mejora cuando alguien la critica. Pero un veredicto («no funciona») cierra la conversación, y una pregunta la abre: ¿para quién es? ¿Qué tendría que pasar para que falle? ¿Es un insight o una observación?" : {
+      "comment" : "[oficio.critique.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An idea gets better when someone critiques it. But a verdict (“it doesn't work”) closes the conversation, and a question opens it: who is it for? What would have to happen for it to fail? Is it an insight or an observation?"
+          }
+        }
+      }
+    },
+    "Una idea no se valida pensándola más: se valida tocando el mundo. ¿Cuál es la versión más chica que podés probar esta semana, con lo que tenés y sin pedirle permiso a nadie?" : {
+      "comment" : "[oficio.smallest_test.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An idea isn't validated by thinking about it more: it's validated by touching the world. What's the smallest version you can try this week, with what you have and without asking anyone's permission?"
+          }
+        }
+      }
+    },
+    "Una idea nueva casi nunca sale de la nada: sale de juntar cosas que ya existen. Por eso el primer paso no es pensar, es juntar." : {
+      "comment" : "[oficio.raw_material.p1]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A new idea almost never comes out of nowhere: it comes from gathering things that already exist. That's why the first step isn't thinking, it's gathering."
           }
         }
       }
@@ -11221,6 +11986,17 @@
         }
       }
     },
+    "Ver esa relación es buena parte del oficio: sacar la regla general de un caso y probarla en otro. Cada hallazgo de tu colección tiene su principio. No es sagrado: si lo decís mejor con tus palabras, cambialo." : {
+      "comment" : "[oficio.principle.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seeing that relationship is a big part of the craft: pulling the general rule out of one case and trying it in another. Every discovery in your collection has its principle. It isn't sacred: if you can say it better in your own words, change it."
+          }
+        }
+      }
+    },
     "Ver las seis" : {
       "comment" : "Abre la hoja con los seis hallazgos del mes. [hoy.crow.open]",
       "localizations" : {
@@ -11305,6 +12081,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're back online: what was waiting is saved."
+          }
+        }
+      }
+    },
+    "Volvé a la idea con la que hiciste algo y hacete una pregunta difícil en el planificador." : {
+      "comment" : "El ejercicio chico de la lección. [oficio.critique.exercise]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go back to the idea you did something with and ask yourself a hard question in the planner."
           }
         }
       }
@@ -11507,6 +12294,17 @@
         }
       }
     },
+    "Yo tardé más de un año en hacer herramientas como un adulto. Aprendí cerca de los míos, probando." : {
+      "comment" : "El cuervo habla en primera persona. No decir que los padres enseñan (no está demostrado). [oficio.crow]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It took me more than a year to make tools like an adult. I learned close to my own, by trying."
+          }
+        }
+      }
+    },
     "_(Respuesta detenida)_" : {
       "comment" : "Markdown: se agrega al final de una respuesta cortada. [planificador.stopped]",
       "localizations" : {
@@ -11600,6 +12398,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@” is now in your sights. The next hooks will aim there."
+          }
+        }
+      }
+    },
+    "«Me gusta» no alcanza. «Me gusta porque se entiende de lejos» ya es un criterio. Y ojo con los algoritmos: te muestran más de lo que ya te gusta, y así el gusto se achica." : {
+      "comment" : "[oficio.taste.p2]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“I like it” isn't enough. “I like it because it reads from far away” is already a criterion. And watch out for algorithms: they show you more of what you already like, and taste shrinks."
           }
         }
       }

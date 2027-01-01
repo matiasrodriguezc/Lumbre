@@ -19,6 +19,9 @@ struct ExtensionsBridge: ViewModifier {
     /// Solo Debug: la tarjeta para compartir que abre `-open share`.
     @State private var debugShareSpark: Spark?
     @State private var debugDone = false
+    /// Solo Debug: El oficio (`-open craft`) y una lección (`-open lesson`, con `-lesson <id>`).
+    @State private var debugCraft = false
+    @State private var debugLesson: CraftLesson?
 
     func body(content: Content) -> some View {
         content
@@ -67,6 +70,8 @@ struct ExtensionsBridge: ViewModifier {
             #if DEBUG
             .sheet(item: $debugShareSpark) { ShareCardSheet(spark: $0) }
             .sheet(isPresented: $debugDone) { DoneShareSheet(sparkTitle: MockData.recentSparks[0].title) }
+            .sheet(isPresented: $debugCraft) { DebugCraftSheet() }
+            .sheet(item: $debugLesson) { CraftLessonSheet(lesson: $0) }
             #endif
     }
 
@@ -83,6 +88,8 @@ struct ExtensionsBridge: ViewModifier {
         case "paywall": appModel.open(.paywall(trigger: UserDefaults.standard.string(forKey: "paywallTrigger") ?? "settings"))
         case "share": debugShareSpark = spark
         case "done": debugDone = true
+        case "craft": debugCraft = true
+        case "lesson": debugLesson = CraftLesson(rawValue: UserDefaults.standard.string(forKey: "lesson") ?? "") ?? .distantFields
         case "review": ReviewPrompt.picked()
         case "consent": appModel.presentAIConsent()
         case "import": appModel.presentImport()
