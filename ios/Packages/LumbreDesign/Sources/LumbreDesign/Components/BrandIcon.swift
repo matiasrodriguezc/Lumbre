@@ -24,6 +24,8 @@ public struct BrandIcon: View {
         case down
         /// Una cruz de línea fina: no me sirve, cerrar (paso 95l).
         case cross
+        /// La ramita partida: algo salió mal (auditoría E7). Es el cuadro final de `SnappedTwig`, quieto.
+        case snapped
     }
 
     let kind: Kind
@@ -38,7 +40,9 @@ public struct BrandIcon: View {
     }
 
     public var body: some View {
-        if kind.isStroke {
+        if kind == .snapped {
+            snapped
+        } else if kind.isStroke {
             Self.strokes(kind)
                 .stroke(.foreground, style: StrokeStyle(lineWidth: size * 0.1, lineCap: .round, lineJoin: .round))
                 .frame(width: size, height: size)
@@ -57,10 +61,35 @@ public struct BrandIcon: View {
         }
     }
 
+    /// La ramita acostada, quebrada hacia arriba (Λ) y con las mitades un poco separadas, como queda `SnappedTwig`.
+    private var snapped: some View {
+        ZStack {
+            snappedHalf(leading: true)
+            snappedHalf(leading: false)
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+
+    private func snappedHalf(leading: Bool) -> some View {
+        let art = NeuralArt.twig
+        return NeuralShape(rings: art.layers[0].rings, canvas: art.size)
+            .fill(.foreground)
+            .aspectRatio(1, contentMode: .fit)
+            .rotationEffect(.degrees(38))
+            .mask {
+                HStack(spacing: 0) {
+                    if leading { Rectangle(); Color.clear } else { Color.clear; Rectangle() }
+                }
+            }
+            .rotationEffect(.degrees(leading ? -18 : 18), anchor: leading ? .leading : .trailing)
+            .offset(x: (leading ? -1 : 1) * size * 0.07)
+    }
+
     private static func art(_ kind: Kind) -> NeuralArt {
         switch kind {
         case .hook: NeuralArt.forkTool
-        case .twig, .pass, .sprig, .forward, .down, .cross: NeuralArt.twig
+        case .twig, .pass, .sprig, .forward, .down, .cross, .snapped: NeuralArt.twig
         case .feather: NeuralArt.feather
         case .crow: NeuralArt.crowHead
         case .leaf: NeuralArt.pandanusLeaf
@@ -122,6 +151,7 @@ private struct UnitStrokes: Shape {
         BrandIcon(.leaf)
         BrandIcon(.pass)
         BrandIcon(.sprig)
+        BrandIcon(.snapped)
     }
     .padding()
     .background(Palette.bg)

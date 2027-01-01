@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Un mensaje del planificador Pro en clave editorial: sin globos, como una entrevista impresa.
 public struct ChatBubble: View {
@@ -28,7 +29,7 @@ public struct ChatBubble: View {
             HStack(alignment: .top, spacing: Space.s3) {
                 Rectangle().fill(Palette.ink).frame(width: 2)
                 Text(text)
-                    .font(Font(LumbreFont.uiDisplay(.title2, size: 18) as CTFont).italic())
+                    .modifier(QuestionFont())
                     .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
@@ -98,6 +99,17 @@ public struct ChatBubble: View {
             styled[start..<styled.endIndex].foregroundColor = Palette.inkMuted
         }
         return Text(styled)
+    }
+}
+
+/// Tu pregunta: Fraunces cursiva a 20 pt, que crece con el tamaño de texto como `.title3` (auditoría E14).
+private struct QuestionFont: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    func body(content: Content) -> some View {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(dynamicTypeSize))
+        let size = UIFontMetrics(forTextStyle: .title3).scaledValue(for: 20, compatibleWith: traits)
+        content.font(Font(LumbreFont.uiDisplay(.title2, size: size) as CTFont).italic())
     }
 }
 

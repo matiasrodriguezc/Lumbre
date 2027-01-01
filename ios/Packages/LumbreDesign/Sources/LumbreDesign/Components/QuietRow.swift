@@ -32,8 +32,9 @@ public struct QuietRow<Leading: View>: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if let trailing {
-                Text(trailing.uppercased())
+                Text(trailing)
                     .font(.caption2.weight(.medium))
+                    .textCase(.uppercase)
                     .tracking(0.6)
                     .foregroundStyle(Palette.inkMuted)
                     .lineLimit(1)

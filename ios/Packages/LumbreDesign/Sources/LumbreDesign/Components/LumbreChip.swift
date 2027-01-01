@@ -23,8 +23,10 @@ public struct LumbreChip: View {
         // Pantallas más simples (paso 95h): la categoría es texto chico en mayúsculas, como en Colección, y las
         // opciones van sin ícono.
         if variant == .plain {
-            Text(title.uppercased())
+            // Versalitas con el estilo, no con el texto (auditoría E24): VoiceOver y la traducción leen la palabra normal.
+            Text(title)
                 .font(.caption2.weight(.medium))
+                .textCase(.uppercase)
                 .tracking(1)
                 .foregroundStyle(Palette.inkMuted)
         } else {
@@ -46,6 +48,9 @@ public struct LumbreChip: View {
             case .on: shape.fill(Palette.accent)
             }
         }
+        // El chip se ve chico, pero se toca en 44 pt de alto (auditoría E22).
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(variant == .on ? .isSelected : [])
     }

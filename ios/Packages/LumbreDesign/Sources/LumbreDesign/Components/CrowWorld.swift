@@ -109,14 +109,18 @@ public struct CrowCounter: View {
     let isAwake: Bool
     let blinks: Bool
     let trigger: Int
+    let eyeLit: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var eyeOpen: Double = 1
 
     /// `trigger` vuelve a parpadear cada vez que cambia (elegir la hora en el onboarding, paso 95e).
-    public init(isAwake: Bool, blinks: Bool = false, trigger: Int = 0) {
+    /// `eyeLit` en `false` deja el ojo calado, sin rosa: para las listas, donde el rosa de la pantalla ya está en otro
+    /// lado (auditoría E15).
+    public init(isAwake: Bool, blinks: Bool = false, trigger: Int = 0, eyeLit: Bool = true) {
         self.isAwake = isAwake
         self.blinks = blinks
         self.trigger = trigger
+        self.eyeLit = eyeLit
     }
 
     public var body: some View {
@@ -125,7 +129,7 @@ public struct CrowCounter: View {
         ZStack {
             NeuralShape(rings: art.layers[0].rings, canvas: art.size)
                 .fill(isAwake ? Palette.ink : Palette.borderStrong, style: FillStyle(eoFill: true))
-            if isAwake {
+            if isAwake && eyeLit {
                 NeuralDot(center: NeuralAnchors.counterEye, radius: NeuralAnchors.counterEyeRadius, canvas: art.size)
                     .fill(Palette.spark)
                     .scaleEffect(x: 1, y: max(eyeOpen, 0.12), anchor: eye)
@@ -157,6 +161,33 @@ public struct Twig: View {
             .fill(isDim ? Palette.border : Palette.ink)
             .aspectRatio(1, contentMode: .fit)
             .accessibilityHidden(true)
+    }
+}
+
+/// Un cupo como tres ramitas que se llenan, igual que las del contador (auditoría E9): en tinta lo que queda, en
+/// `border` lo usado. `fraction` va de 0 a 1; con algo de cupo, al menos una ramita queda llena.
+public struct TwigMeter: View {
+    let fraction: Double
+
+    public init(fraction: Double) {
+        self.fraction = min(max(fraction, 0), 1)
+    }
+
+    /// Cuántas de las tres ramitas van llenas.
+    public static func filled(for fraction: Double) -> Int {
+        guard fraction > 0 else { return 0 }
+        return max(1, min(3, Int((fraction * 3).rounded())))
+    }
+
+    public var body: some View {
+        let filled = Self.filled(for: fraction)
+        HStack(spacing: 2) {
+            ForEach(0..<3, id: \.self) { i in
+                Twig(isDim: i >= filled)
+                    .frame(width: 18)
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
 
