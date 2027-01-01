@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumbre · Tus notas tienen ideas nuevas</title>
+  <meta name="description" content="Guardás notas, links y capturas que nunca volvés a abrir. Lumbre las junta: cada mañana, dos de mundos distintos hacen gancho y sale una idea nueva.">
+  <meta name="theme-color" content="#E3E3DF">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lumbre">
+  <meta property="og:title" content="Lumbre · Tus notas tienen ideas nuevas">
+  <meta property="og:description" content="Esa nota del teléfono que no volviste a abrir tiene una idea adentro. Anotate en la fila.">
+  <meta property="og:image" content="assets/img/og-notas.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/fraunces-600-soft.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/landing.js"></script>
+</head>
+<!-- Página por ángulo (notas), para anuncios: el home no la enlaza. Orden: la situación en palabras de la persona,
+     cómo Lumbre la vuelve un gancho, el producto y la fila. Flag web_angles; guía en docs/marketing/angulos.md. -->
+<body data-angulo="notas">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Lumbre, inicio">
+        <img class="brand__mark" src="assets/img/lumbre-mark-calado.svg" alt="" width="120" height="106">
+        <img class="brand__word" src="assets/img/lumbre-wordmark.svg" alt="Lumbre" width="361" height="128">
+      </a>
+      <nav aria-label="Secciones">
+        <a class="btn btn--secondary btn--sm" href="#fila" data-flag="web_waitlist">Anotarme</a>
+      </nav>
+    </div>
+  </header>
+
+  <main data-flag="web_angles">
+    <div class="hero angle-hero">
+      <div class="wrap">
+        <div class="hero__inner">
+          <div class="hero__text">
+            <p class="eyebrow">Para tus notas</p>
+            <h1>Tengo cientos de notas en el teléfono y no volví a abrir ninguna.</h1>
+            <p class="lead">Una frase que subrayaste, un link para después, una idea a las dos de la mañana. Las guardás para no perderlas y ahí quedan: a salvo y quietas.</p>
+          </div>
+          <figure class="place" data-flag="web_setting">
+            <img src="assets/img/lugar-lectura.svg" alt="Un libro abierto sobre la mesa, con un lápiz al lado y una ramita entre las hojas" width="280" height="200">
+            <figcaption><b>Leyendo</b> La frase que subrayaste dos veces.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="gancho-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="gancho-title">Lumbre las vuelve a poner a trabajar</h2>
+          <p class="lead">Cada cosa que guardás se vuelve un hallazgo: la idea de fondo, en una línea. Cada mañana, dos hallazgos de mundos distintos se juntan y sale un gancho: una idea nueva en una oración, con un ejemplo.</p>
+        </div>
+        <figure class="specimen" aria-labelledby="ejemplo-title">
+          <div class="reveal">
+            <div class="atom atom--a">Historia<b>Bajo un palimpsesto raspado todavía se lee el texto anterior</b></div>
+            <svg class="reveal__fork" viewBox="0 0 240 80" aria-hidden="true"><path class="n-active" d="M13.4 55.3 L11.4 56.0 L10.1 57.3 L9.4 59.0 L9.3 60.9 L10.0 62.6 L11.3 63.9 L13.0 64.6 L14.8 64.7 L80.6 54.2 L142.8 45.5 L147.2 48.0 L149.1 48.4 L151.9 48.3 L154.5 47.2 L156.7 45.3 L158.0 42.8 L158.4 39.1 L157.6 36.3 L155.3 33.4 L152.8 32.0 L149.1 31.6 L147.2 32.0 L144.7 33.4 L142.8 35.5 L141.8 37.6 L141.0 38.1 L79.4 45.8Z"/><path class="n-active" d="M150.5 44.4 L188.9 61.0 L231.1 76.3 L233.0 76.3 L234.3 74.9 L234.3 73.0 L233.0 71.7 L191.3 55.1 L153.4 37.5 L150.6 37.5 L148.6 39.5 L148.5 42.4Z"/><path class="n-active" d="M147.0 36.9 L146.4 37.7 L146.1 38.3 L145.8 39.1 L145.7 40.0 L145.8 40.8 L146.1 41.7 L146.5 42.4 L147.0 43.1 L147.7 43.6 L148.3 43.9 L149.1 44.2 L150.0 44.3 L150.9 44.2 L151.7 43.9 L152.3 43.6 L153.0 43.1 L156.3 39.8 L159.6 36.8 L163.0 34.1 L166.5 31.7 L169.9 29.5 L173.4 27.6 L176.7 26.0 L180.1 24.7 L183.4 23.7 L186.4 23.1 L189.2 22.8 L191.9 22.8 L194.5 23.2 L196.5 23.8 L198.4 24.7 L200.1 26.0 L201.2 27.2 L202.1 28.5 L202.9 29.9 L203.3 31.3 L203.6 32.5 L203.6 33.9 L203.5 35.4 L203.2 36.7 L202.7 37.9 L201.9 39.3 L201.0 40.5 L199.9 41.7 L198.6 42.7 L197.1 43.6 L195.4 44.4 L193.2 45.2 L192.6 45.6 L192.3 45.9 L192.1 46.3 L192.0 47.0 L192.1 47.4 L192.3 48.1 L192.9 48.7 L193.6 48.9 L194.0 49.0 L194.6 48.9 L196.8 48.3 L199.2 47.3 L201.1 46.3 L202.8 45.0 L204.6 43.3 L205.8 41.8 L206.8 40.2 L207.7 38.3 L208.4 35.9 L208.6 34.4 L208.6 32.3 L208.3 30.1 L207.8 28.1 L206.7 25.7 L205.6 24.0 L204.1 22.2 L201.6 20.0 L198.8 18.4 L195.5 17.3 L192.2 16.7 L189.2 16.5 L185.7 16.7 L181.9 17.3 L177.8 18.3 L174.3 19.5 L170.4 21.0 L166.4 23.0 L162.2 25.3 L158.4 27.7 L154.6 30.5 L150.8 33.5Z"/><circle class="n-spark" cx="150" cy="40" r="3.6"/></svg>
+            <div class="atom atom--b">Escritura<b>Las notas viejas se leen con los ojos de hoy</b></div>
+          </div>
+          <h3 class="spark-title" id="ejemplo-title">Notas palimpsesto</h3>
+          <p class="spark-body">Escribí encima de una nota vieja en lugar de empezar otra, y dejá a la vista lo que pensabas antes.</p>
+          <p class="example">Por ejemplo, abrís la nota de un proyecto de hace un año y debajo de cada idea anotás qué pensás hoy.</p>
+          <figcaption>Historia × Escritura. Un ejemplo con dos hallazgos cualquiera: los tuyos salen de lo que guardás vos.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="producto-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="producto-title">Lo que hace Lumbre con tus notas</h2>
+        </div>
+        <ol class="axon">
+          <li><span class="node" aria-hidden="true"><svg viewBox="0 0 25 25"><path d="M1.7 24.4 L6.2 19.6 L6.8 19.4 L7.4 19.3 L8.2 18.9 L8.9 18.5 L10.7 17.3 L12.9 15.5 L12.8 14.2 L12.8 14.0 L12.9 13.9 L13.1 13.9 L13.3 14.0 L13.7 14.8 L16.0 12.7 L18.1 10.6 L19.5 9.1 L20.9 7.3 L22.2 5.6 L23.0 4.3 L23.6 3.2 L24.0 2.3 L24.1 1.7 L24.0 1.4 L23.9 1.0 L24.1 0.7 L24.0 0.5 L23.9 0.5 L23.5 0.7 L23.0 0.6 L22.5 0.6 L21.9 0.7 L21.2 0.8 L20.0 1.3 L18.3 2.2 L17.1 2.9 L15.7 4.0 L16.0 4.8 L16.0 5.0 L15.9 5.1 L15.7 5.1 L15.6 5.1 L15.1 4.4 L13.1 6.2 L11.0 8.2 L9.6 9.8 L8.1 11.7 L7.1 13.2 L6.2 14.6 L5.6 16.0 L5.2 17.1 L5.1 18.1 L5.2 18.6 L5.3 19.0 L5.3 19.2 L1.0 23.7 L0.9 23.9 L0.9 24.1 L1.0 24.2 L1.1 24.4 L1.3 24.5 L1.5 24.5Z" class="n-active"/></svg></span>
+            <div><h3>Traé las que ya tenés</h3><p>Importá archivos de Markdown o tu bóveda de Obsidian, o tus notas de Apple Notes con un atajo. Elegís cuáles entran y cada una se vuelve un hallazgo.</p></div></li>
+          <li><span class="node" aria-hidden="true"><svg viewBox="0 0 30 30"><path class="n-active" d="M6.0 24.0 L13.3 16.6 L20.1 10.7 L27.0 6.9 L27.0 5.7 L26.0 5.5 L19.1 8.8 L16.9 10.4 L15.8 10.2 L15.1 9.0 L14.3 9.1 L11.8 14.2 L3.2 21.8 L3.0 23.0 L3.6 24.0 L4.7 24.5Z"/></svg></span>
+            <div><h3>Guardá lo nuevo desde cualquier app</h3><p>Con Compartir: una frase, un link, una captura o una nota de voz. Lumbre saca la idea de fondo para que se pueda cruzar con otras.</p></div></li>
+          <li><span class="node" aria-hidden="true"><svg viewBox="0 0 25 25"><path d="M2.5 21.6 L2.2 22.1 L2.0 22.8 L2.3 23.8 L2.8 24.2 L3.4 24.5 L4.5 24.4 L5.1 24.0 L11.6 16.7 L13.1 16.4 L14.0 15.9 L14.3 15.5 L14.7 14.6 L14.7 13.3 L21.1 7.2 L22.9 4.8 L23.0 4.0 L21.8 1.2 L21.2 0.9 L18.4 0.5 L17.9 0.6 L17.6 0.8 L17.3 1.4 L17.6 2.1 L18.1 2.3 L20.2 2.8 L20.5 3.9 L20.4 4.2 L19.3 5.4 L12.4 11.4 L11.2 11.7 L10.4 12.3 L9.8 13.1 L9.5 14.4Z" class="n-active"/></svg></span>
+            <div><h3>Un gancho cada mañana</h3><p>A la hora que elijas. Si no te sirve, tocás «No me sirve» y Lumbre ajusta los próximos: ni tan obvios ni tan disparatados.</p></div></li>
+          <li><span class="node" aria-hidden="true"><svg viewBox="0 0 25 25"><path d="M2.2 19.4 L7.3 24.5 L14.1 17.7 L12.6 16.2 L12.6 16.0 L12.6 15.8 L18.5 9.9 L17.0 8.5 L16.9 8.2 L17.0 8.0 L22.8 2.2 L21.1 0.5Z" class="n-active"/></svg></span>
+            <div><h3>Sin culpa por las que no abriste</h3><p>Lumbre no cuenta días sin entrar ni rachas cortadas. Cuando volvés, te muestra lo que hay.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="cierre-title" data-flag="web_waitlist">
+      <div class="wrap">
+        <div class="closing__box" id="fila">
+          <h2 id="cierre-title">Anotate en la fila</h2>
+          <p class="lead">Llegamos primero a iPhone y después a Android. Cuando te anotes vas a tener tu link: cada persona que se anote con él te sube puestos.</p>
+          <form class="join" data-join novalidate>
+            <label class="sr-only" for="join-email">Tu email</label>
+            <input class="input" id="join-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Tu email" required maxlength="254">
+            <div class="hp" aria-hidden="true"><label>No completar <input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn--primary" type="submit">Anotarme en la fila</button>
+          </form>
+          <p class="status" data-status role="status" aria-live="polite" hidden></p>
+          <p class="privacy-note">Solo te pedimos el email, para avisarte cuando Lumbre esté lista y contarte tu puesto en la fila. Nada más. <a href="privacidad.html">Privacidad</a></p>
+          <p class="privacy-note" data-ref-note hidden>Llegaste con una invitación: si te anotás y confirmás tu email, quien te invitó sube en la fila.</p>
+        </div>
+      </div>
+    </section>
+    <p class="wrap privacy-note" data-flag-off="web_waitlist" hidden>La fila abre en unos días. Volvé pronto.</p>
+  </main>
+
+  <div class="wrap angle-fallback" data-flag-off="web_angles" hidden>
+    <h1>Esta página ya no está</h1>
+    <p class="lead">Lo que buscabas sigue en el inicio.</p>
+    <a class="btn btn--primary" href="./">Ir a Lumbre</a>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p class="small"><b>Lumbre.</b> <span class="muted">Donde tus ideas hacen gancho.</span></p>
+      <p class="small"><a href="privacidad.html">Privacidad</a></p>
+    </div>
+  </footer>
+</body>
+</html>

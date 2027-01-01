@@ -33,6 +33,8 @@ for (const form of document.querySelectorAll("[data-join]")) {
     busy(button, true, t("join.sending"));
     setStatus(status, null, "");
     const { ref, utm } = campaign();
+    // Las páginas por ángulo (data-angulo en <body>) dejan su ángulo como campaña si el anuncio no trajo utm_campaign.
+    if (!utm.campaign && document.body.dataset.angulo) utm.campaign = `angulo-${document.body.dataset.angulo}`;
     const { ok, data } = await api("waitlist", {
       action: "join",
       email: email.value.trim(),

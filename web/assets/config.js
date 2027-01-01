@@ -11,12 +11,14 @@ export const config = {
   posthogKey: "",
   posthogHost: "https://eu.i.posthog.com",
 
-  // Valores por defecto de los flags de la web. Con PostHog, se pisan con los flags web_waitlist, web_demo_spark y
-  // web_setting (el escenario: los lugares donde aparecen los hallazgos y la franja del monte).
+  // Valores por defecto de los flags de la web. Con PostHog, se pisan con los flags web_waitlist, web_demo_spark,
+  // web_setting (el escenario: los lugares donde aparecen los hallazgos y la franja del monte) y web_angles (las páginas
+  // por ángulo para anuncios: notas.html, contenido.html y negocio.html; ver docs/marketing/angulos.md).
   // El servidor tiene además sus propios interruptores en app_config (web_waitlist_enabled, web_demo_enabled).
   flags: {
     web_waitlist: true,
     web_demo_spark: true,
     web_setting: true,
+    web_angles: true,
   },
 };

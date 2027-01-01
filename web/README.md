@@ -9,6 +9,7 @@ HTML, CSS y JS sin build: lo que está en esta carpeta es exactamente lo que se 
 | Archivo | Qué es |
 |---|---|
 | `index.html` | Landing: hero con la fila y la historia del cuervo que talla ganchos (con fuentes), cómo funciona, los lugares donde aparecen los hallazgos (flag `web_setting`), demo del gancho (con el reveal de la horquilla), la franja del monte del cuervo (mismo flag) y cierre con la fila. El título es provisorio: "Donde tus ideas hacen gancho", la línea de la app, hasta elegir la frase de posicionamiento (auditoría, G13) |
+| `notas.html`, `contenido.html`, `negocio.html` | Páginas por ángulo para anuncios (flag `web_angles`): la situación en palabras de la persona, un gancho de ejemplo, el producto y la fila. El home no las enlaza. Si el anuncio no trae `utm_campaign`, el alta se guarda con `angulo-<página>`. Su `og:image` (`assets/img/og-<página>.png`) la genera `design/anuncios/generar.py --og`. Guía en `docs/marketing/angulos.md` |
 | `fila.html` | "Estás en el puesto N": confirma el email (link del mail), muestra el puesto, el link para compartir y permite salir de la fila |
 | `privacidad.html` | Aviso de privacidad (texto provisorio hasta la revisión legal) |
 | `404.html` | Página no encontrada (Netlify, Vercel y Cloudflare Pages la usan solas) |
@@ -35,7 +36,7 @@ Dos Edge Functions públicas (`verify_jwt = false`), sin ninguna clave en el fro
 - **Email repetido:** la web no dice si estaba (responde "revisá tu mail") y le reenvía su link por mail, hasta 3 por día.
 - **Anti-abuso:** por IP (hasheada con sal) 10 altas por hora y 30 por día, 60 consultas por hora, 5 ganchos por hora y 10 por día; campo trampa y tiempo mínimo de 1,5 s; máximo global de ganchos por día (`web_demo_daily_max`, 500); tope diario en dólares del gateway.
 - **Demo:** las ideas van delimitadas en el prompt (`demo-spark/prompt.ts`, versión `demo_spark.v0`) y se tratan como datos; moderación de entrada y salida; no se guardan ni se loguean. Se registra en `llm_calls` como `demo_spark`, sin usuario.
-- **Flags:** en el servidor, `app_config.web_waitlist_enabled` y `web_demo_enabled` (se cambian sin publicar). En la web, `web_waitlist`, `web_demo_spark` y `web_setting` (el escenario) de PostHog (si hay clave), con los valores por defecto de `config.js`.
+- **Flags:** en el servidor, `app_config.web_waitlist_enabled` y `web_demo_enabled` (se cambian sin publicar). En la web, `web_waitlist`, `web_demo_spark`, `web_setting` (el escenario) y `web_angles` (las páginas por ángulo) de PostHog (si hay clave), con los valores por defecto de `config.js`.
 - **Limpieza diaria** (`limpiar-web`, 06:37 UTC): ventanas de límites de más de 2 días, ganchos de la demo de más de 30 y emails sin confirmar de más de 30.
 - **Analytics** (`docs/analytics.md`, fuente W): `waitlist_joined` y `demo_spark_generated` salen del servidor con el id de la fila; `referral_link_copied` sale de la web solo si hay clave de PostHog, sin cookies. Nunca el email.
 
