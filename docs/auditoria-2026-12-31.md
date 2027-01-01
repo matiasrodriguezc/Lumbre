@@ -12,6 +12,20 @@ Tamaños: **chico** (una sesión o menos), **medio** (un paso), **grande** (vari
 4. **Hoy puede apilar demasiado**, el hallazgo se dibuja de tres maneras y quedan estados genéricos.
 5. **Afuera de la app el cuervo no existe:** la web, la ficha de la tienda, las capturas y el OG siguen con la neurona, y hay cuatro frases de posicionamiento distintas.
 
+## Estado al cierre del 31/12
+
+**Resuelto** (en `main`, con flag cuando cambia comportamiento; decisiones en `plan.md` §4 "Decisiones de la auditoría"):
+- Bloqueantes: L1, L2, L7 y L8. Los pgTAP nuevos (`22_`, `23_`) no corrieron porque no hay Docker, y `02_cuotas.sql` está desactualizado desde los pasos 92 a 103.
+- Orden: O1 (35 flags retirados), O2 (0 warnings), O3 (archivos de menos de 500 líneas; quedan 5 fuera de la lista original), O4, O5 (menos los SVG de neurona que todavía genera `generar.py`) y O6 (tests de `today`, `spark`, `capture` y workflow de iOS, que no corrió: espera H13).
+- Producto: P1, P2, P3, P4, P5, P6, P7, P8, P9 y P11.
+- Experiencia y marca: E1 a E25.
+- Crecimiento: G1, G2, G3, G4, G5, G6, G7, G8 (solo la reseña), G9 (menos compartir la síntesis del planificador), G10, G11, G12 (web) y G14 (menos el subtítulo final).
+
+**Sigue abierto:**
+- Necesita H1: L3 (compra), L4 (PostHog), L5 (calidad del gancho), el ID real de la App Store para los links.
+- Decisiones tuyas (§6): posicionamiento (G13), paywall suave del día 3, gancho extra por hallazgos con línea propia, soltar con motivo (P10), referidos y "Hacé gancho con alguien" (G8), email de soporte y dominio (L6: `lumbre.app` está a la venta), galería pública y las esquinas de 3 pt de los botones frente a la regla de formas suaves.
+- Sin hacer: P12 (prioridad baja), capturas de tienda con el cuervo (paso 94b).
+
 ---
 
 ## 1. Antes de lanzar (bloqueantes)
