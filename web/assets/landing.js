@@ -18,10 +18,10 @@ function validEmail(input) {
 // Fila
 // ---------------------------------------------------------------
 
-/** Créditos de la primera bandada: solo si la casilla se ve y está marcada. El nombre es opcional (hasta 60 caracteres). */
+/** Créditos de la primera bandada: solo si la casilla se ve y está marcada. El nombre es opcional (hasta 40 caracteres, como corta el servidor). */
 function creditsPayload(box, name) {
   if (!box || box.closest("[hidden]") || !box.checked) return {};
-  return { credits: { opt_in: true, name: name?.value.trim().slice(0, 60) || null } };
+  return { credits: { opt_in: true, name: name?.value.trim().slice(0, 40) || null } };
 }
 
 for (const form of document.querySelectorAll("[data-join]")) {

@@ -360,12 +360,10 @@ Quien se anota antes del lanzamiento es parte de la primera bandada: una experie
 - **Acceso temprano** a lo nuevo, para probarlo antes y decir qué falta.
 - **Un canal directo** con quien hace Lumbre.
 
-Nada de cuentas regresivas, cupos ("quedan N lugares") ni escasez inventada. Va detrás del flag `web_bandada`. La casilla "Quiero mi nombre en los créditos" y el nombre opcional van detrás de `web_bandada_credits`, **apagado** hasta que `/waitlist` los guarde: hoy la web ya los manda como `credits: { opt_in: true, name }` y el servidor los ignora. Para prenderlo hace falta, en `backend/`:
+Nada de cuentas regresivas, cupos ("quedan N lugares") ni escasez inventada. Va detrás del flag `web_bandada`. La casilla "Quiero mi nombre en los créditos" y el nombre opcional van detrás de `web_bandada_credits`, **apagado** hasta que la migración esté aplicada. El backend ya está hecho (migración `20261231200000_primera_bandada.sql`): la fila guarda `founder_credits`, `credits_name` (hasta 40 caracteres, sin links, con `credits_hidden` para moderar) y `/waitlist` acepta `credits: { opt_in, name }` como lo manda la web, y la acción `credits` deja sumarse, cambiar el nombre o sacarse desde la página de la fila. El nombre no va a logs ni a analytics. Para prender el flag falta:
 
-1. Migración: `waitlist.credits_opt_in boolean not null default false` y `waitlist.credits_name text` (hasta 60 caracteres, `check (char_length(credits_name) <= 60)`), y dos parámetros nuevos en `waitlist_join` (`p_credits_opt_in boolean default false`, `p_credits_name text default null`) que se guardan solo en el alta nueva.
-2. `_web/waitlist.ts`: `JoinInput.credits`, limpiar el nombre con `shortText(name, 60)` y pasarlo a la RPC; no loguearlo ni mandarlo a analytics (como mucho `credits_opt_in` en `waitlist_joined`).
-3. `waitlist/index.ts`: pasar `body.credits` en `join`, y en la página de la fila (`status`) dejar sacarse de los créditos o cambiar el nombre.
-4. `web/privacidad.html`: sumar el nombre para los créditos a "Qué guardamos" (se usa solo para eso y se borra con el resto al salir de la fila). Ojo: la política dice que la fila se guarda hasta el lanzamiento, así que los nombres de los créditos tienen que pasar a la app antes de borrarla, y eso también va en el texto.
+1. Aplicar la migración en Supabase.
+2. Ya está: `web/privacidad.html` cuenta qué se guarda del nombre y que pasa a los créditos de la app antes de borrar la fila.
 
 Los créditos en la app y el canal directo (un mail que responde el fundador, o un grupo) son compromisos: prenderlos solo cuando existan.
 
