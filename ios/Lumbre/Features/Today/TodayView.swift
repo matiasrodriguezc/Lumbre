@@ -33,6 +33,8 @@ struct TodayView: View {
     /// Resumen semanal y seguimiento de ideas con plan (flag `weekly_summary`).
     @State var weekly: WeeklySummary?
     @State var followup: IdeaFollowup?
+    /// Pro cierra el ciclo: la tarjeta de la primera semana de Pro que toca hoy.
+    @State var proWeek: ProFirstWeek.Card?
     /// Volver sin culpa: las chispas del repaso quedan fijas desde que aparece, para que al dejar pasar una no entre
     /// otra más vieja y el repaso termine. Las que no entraron siguen en Anteriores.
     @State private var catchUpIDs: [Spark.ID]?
@@ -392,6 +394,7 @@ struct TodayView: View {
             await loadBridge(loaded)
             await loadWeekly()
             await loadTaste()
+            loadProWeek()
             await loadCrowCollection()
             await loadYearInHooks()
             await loadHasWidget()

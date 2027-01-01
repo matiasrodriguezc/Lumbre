@@ -10,6 +10,8 @@ import WidgetKit
 enum TodaySecondaryKind: String {
     case catchUp = "catch_up"
     case followup
+    /// Pro cierra el ciclo: la primera semana de Pro (`ProFirstWeek`).
+    case proWeek = "pro_week"
     case crowCollection = "crow_collection"
     case yearInHooks = "year_in_hooks"
     case weekly
@@ -24,6 +26,7 @@ extension TodayView {
         var kinds: [TodaySecondaryKind] = []
         if !missed.isEmpty { kinds.append(.catchUp) }
         if followup != nil { kinds.append(.followup) }
+        if proWeek != nil { kinds.append(.proWeek) }
         if showsCrowCollection { kinds.append(.crowCollection) }
         if showsYearInHooks { kinds.append(.yearInHooks) }
         // Ya elegida en otra visita, Tu semana deja lugar a las demás.
@@ -54,6 +57,7 @@ extension TodayView {
         secondaryShown = kind
         Analytics.track(.secondaryCardShown(kind: kind.rawValue))
         if kind == .taste { tasteEchoMonth = Self.currentMonth }
+        if kind == .proWeek, let proWeek { ProFirstWeek.markShown(proWeek.stage) }
         if kind == .crowCollection, let crowCollection { crowCollectionMonth = crowCollection.id }
         if kind == .yearInHooks, let yearInHooks { yearInHooksShown = yearInHooks.year }
     }
@@ -65,6 +69,8 @@ extension TodayView {
             CatchUpCard(sparks: missed, total: catchUpTotal ?? missed.count) { updated in replaceRecent(updated) }
         case .followup:
             if let followup { followupCard(followup) }
+        case .proWeek:
+            if let proWeek { proWeekCard(proWeek) }
         case .crowCollection:
             if let crowCollection {
                 CrowCollectionCard(collection: crowCollection, onOpen: {
@@ -121,6 +127,51 @@ extension TodayView {
                               self.weekly?.chosenSparkID = id
                           })
             .id(weekly.id)
+    }
+
+    // MARK: Pro cierra el ciclo
+
+    /// La tarjeta del día de Pro que toca, si no se mostró. Se marca vista al aparecer: no vuelve en otra visita.
+    func loadProWeek() {
+        guard FeatureFlag.proCloseLoop.isEnabled, appModel.isPro, secondaryShown != .proWeek else { return }
+        proWeek = ProFirstWeek.card(for: ProFirstWeek.state, used: ProFirstWeek.used)
+    }
+
+    func proWeekCard(_ card: ProFirstWeek.Card) -> some View {
+        let kind = "pro_week_\(card.stage.rawValue)"
+        return ProWeekCard(card: card, onOpen: proWeekAction(card.use).map { action in
+            {
+                Analytics.track(.secondaryCardAction(kind: kind, action: "opened_\(card.use.rawValue)"))
+                withAnimation { proWeek = nil }
+                action()
+            }
+        }, onClose: {
+            Analytics.track(.secondaryCardAction(kind: kind, action: "dismissed"))
+            withAnimation { proWeek = nil }
+        })
+        .id(card)
+    }
+
+    /// Adónde lleva cada uso. nil si no hay adónde ir: el gancho extra se pide ahí mismo, y el plan necesita un
+    /// gancho guardado.
+    private func proWeekAction(_ use: ProFirstWeek.Use) -> (() -> Void)? {
+        switch use {
+        case .planner:
+            let todays = (today?.spark.map { [$0] } ?? []) + (today?.extras ?? [])
+            guard let saved = (todays + recent).first(where: { $0.status == .saved }) else { return nil }
+            return { path.append(SparkRoute.planner(saved.id, entry: "pro_week")) }
+        case .projects, .stuck:
+            return { appModel.selectedTab = .projects }
+        case .pick:
+            return { appModel.selectedTab = .vault }
+        case .distill:
+            return { appModel.presentCapture(entry: "pro_week") }
+        case .imports:
+            guard FeatureFlag.importNotes.isEnabled else { return nil }
+            return { appModel.presentImport() }
+        case .extra:
+            return nil
+        }
     }
 
     // MARK: Lo que juntó el cuervo

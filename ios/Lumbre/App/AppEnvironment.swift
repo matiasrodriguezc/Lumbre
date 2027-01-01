@@ -67,6 +67,8 @@ enum AppEnvironment {
 
     #if DEBUG
     private static func makeMockAPI(arguments: [String]) -> MockLumbreAPI? {
+        // `-mockProWeek planner -mockProDay 2` (con `-mockPro`): la primera semana de Pro, comprada desde ese paywall.
+        ProFirstWeek.applyLaunchArguments(arguments)
         // `-mockRunwayDays 3`: pocos pares buenos en Hoy (el aviso de capturar más y los temas puente).
         let runway = arguments.firstIndex(of: "-mockRunwayDays").flatMap { arguments.indices.contains($0 + 1) ? Int(arguments[$0 + 1]) : nil }
         if arguments.contains("-mockGuest") { return MockLumbreAPI(onboarded: false) }

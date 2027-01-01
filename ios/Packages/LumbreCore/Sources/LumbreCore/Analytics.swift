@@ -381,12 +381,14 @@ public enum Analytics {
     public static func track(_ event: AnalyticsEvent) {
         let sink = lock.withLock { $0 }
         sink.track(event.name, properties: event.properties)
+        ProFirstWeek.note(event)
     }
 
     /// Nombres de pantalla de `docs/analytics.md` §6.
     public static func screen(_ name: String) {
         let sink = lock.withLock { $0 }
         sink.screen(name)
+        ProFirstWeek.note(screen: name)
     }
 
     public static func identify(userID: UUID, profile: Profile) {

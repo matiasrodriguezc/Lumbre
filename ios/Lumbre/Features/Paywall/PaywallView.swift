@@ -372,6 +372,8 @@ struct PaywallView: View {
         do {
             switch try await purchases.purchase(offer) {
             case .purchased:
+                // Pro cierra el ciclo: la primera semana vuelve sobre esto que la persona quiso hacer.
+                if FeatureFlag.proCloseLoop.isEnabled { ProFirstWeek.start(trigger: trigger) }
                 await activatePro()
                 didPurchase = true
                 finishPurchase()

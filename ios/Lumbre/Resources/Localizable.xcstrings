@@ -630,6 +630,28 @@
         }
       }
     },
+    "Abrí un gancho guardado y tocá Planificar. Yo pregunto; el insight lo ponés vos." : {
+      "comment" : "[hoy.pro_week.other.planner.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a saved hook and tap Plan it. I ask; the insight is yours."
+          }
+        }
+      }
+    },
+    "Abrí un hallazgo y tocá “Combinar con…”. Vos elegís la otra ramita; yo tallo el gancho." : {
+      "comment" : "[hoy.pro_week.reason.pick.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a discovery and tap “Combine with…”. You pick the other twig; I carve the hook."
+          }
+        }
+      }
+    },
     "Aceptar" : {
       "comment" : "[comun.accept]",
       "localizations" : {
@@ -1312,6 +1334,17 @@
         }
       }
     },
+    "Cada nota que importes puede ser una ramita para mañana." : {
+      "comment" : "[hoy.pro_week.reason.imports.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every note you import can be a twig for tomorrow."
+          }
+        }
+      }
+    },
     "Cada respuesta usa una consulta del planificador." : {
       "comment" : "[planificador.cost_note]",
       "localizations" : {
@@ -1895,6 +1928,17 @@
         }
       }
     },
+    "Con un proyecto en la mira, el gancho de cada mañana va para él." : {
+      "comment" : "[hoy.pro_week.other.projects.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With a project in your sights, each morning's hook goes to it."
+          }
+        }
+      }
+    },
     "Conceptualizaciones del mes" : {
       "comment" : "[perfil.quota.distill]",
       "localizations" : {
@@ -2291,6 +2335,17 @@
         }
       }
     },
+    "Cuando algo se frena" : {
+      "comment" : "[hoy.pro_week.again.stuck.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When something stalls"
+          }
+        }
+      }
+    },
     "Cuando guardes un gancho, elegí este proyecto para sumarlo." : {
       "comment" : "[circuitos.detail.empty_body]",
       "localizations" : {
@@ -2298,6 +2353,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "When you save a hook, pick this project to add it."
+          }
+        }
+      }
+    },
+    "Cuando quieras otro, pedilo en Hoy: hasta 10 por día." : {
+      "comment" : "[hoy.pro_week.other.extra.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whenever you want another, ask for it in Today: up to 10 a day."
           }
         }
       }
@@ -2489,6 +2555,17 @@
         }
       }
     },
+    "De los ganchos de esta semana, guardá el que no se te va de la cabeza." : {
+      "comment" : "[hoy.pro_week.again.extra.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of this week's hooks, save the one you can't stop thinking about."
+          }
+        }
+      }
+    },
     "De los pares más cercanos de tu colección." : {
       "comment" : "Percentil menor a 15. [chispa.craft.closest]",
       "localizations" : {
@@ -2573,6 +2650,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Discard"
+          }
+        }
+      }
+    },
+    "Desde un hallazgo, “Combinar con…” junta la ramita que quieras." : {
+      "comment" : "[hoy.pro_week.other.pick.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From a discovery, “Combine with…” brings in any twig you want."
           }
         }
       }
@@ -2705,6 +2793,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Two or three sentences you use to decide whether an idea is worth it. The planner uses them to ask you questions, never to decide for you."
+          }
+        }
+      }
+    },
+    "Dos que nunca se cruzaron" : {
+      "comment" : "[hoy.pro_week.again.pick.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two that never crossed"
           }
         }
       }
@@ -3369,6 +3468,17 @@
         }
       }
     },
+    "Elegí dos hallazgos de mundos bien distintos y mirá qué sale." : {
+      "comment" : "[hoy.pro_week.again.pick.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick two discoveries from very different worlds and see what comes out."
+          }
+        }
+      }
+    },
     "Elegí en Lumbre cuáles de las %lld notas importás." : {
       "comment" : "[importar.intent.many]",
       "localizations" : {
@@ -3475,6 +3585,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose a category"
+          }
+        }
+      }
+    },
+    "Elegí vos qué se cruza" : {
+      "comment" : "[hoy.pro_week.other.pick.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You choose what crosses"
           }
         }
       }
@@ -5315,6 +5436,17 @@
         }
       }
     },
+    "Importá las notas que tengas en otra app y se suman a tu colección." : {
+      "comment" : "[hoy.pro_week.other.imports.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import the notes you keep in another app and they join your collection."
+          }
+        }
+      }
+    },
     "Importás todas tus notas, sin el tope de 50" : {
       "comment" : "[paywall.benefit.imports]",
       "localizations" : {
@@ -5377,6 +5509,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Go to Today"
+          }
+        }
+      }
+    },
+    "Ir a la Colección" : {
+      "comment" : "[hoy.pro_week.to_collection]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to Collection"
           }
         }
       }
@@ -5942,6 +6085,17 @@
         }
       }
     },
+    "Links, fotos y PDFs" : {
+      "comment" : "[hoy.pro_week.other.distill.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links, photos and PDFs"
+          }
+        }
+      }
+    },
     "Listo" : {
       "comment" : "[comun.done]",
       "localizations" : {
@@ -6085,6 +6239,17 @@
         }
       }
     },
+    "Lo que anotaste hace años también se cruza con lo de hoy." : {
+      "comment" : "[hoy.pro_week.again.imports.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you wrote down years ago crosses with today's too."
+          }
+        }
+      }
+    },
     "Lo que dictes aparece acá. Podés corregirlo." : {
       "comment" : "[capturar.dictate.transcript_placeholder]",
       "localizations" : {
@@ -6118,6 +6283,17 @@
         }
       }
     },
+    "Lo que leíste esta semana" : {
+      "comment" : "[hoy.pro_week.again.distill.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you read this week"
+          }
+        }
+      }
+    },
     "Lo que tomó" : {
       "comment" : "Encima del principio de cada hallazgo en Cómo se talló. [chispa.craft.took]",
       "localizations" : {
@@ -6136,6 +6312,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "We review it and adjust what Lumbre generates."
+          }
+        }
+      }
+    },
+    "Lo trabado a veces se destraba con algo lejano. “Estoy trabado” está en cada proyecto, cuando lo necesites." : {
+      "comment" : "[hoy.pro_week.again.stuck.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sometimes what's stuck comes loose with something far away. “I'm stuck” is in every project, whenever you need it."
           }
         }
       }
@@ -6428,6 +6615,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lumbre-your-year.png"
+          }
+        }
+      }
+    },
+    "Mandame un link, una foto o un PDF: lo leo y lo dejo como hallazgo." : {
+      "comment" : "[hoy.pro_week.reason.distill.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send me a link, a photo or a PDF: I'll read it and keep it as a discovery."
           }
         }
       }
@@ -6725,6 +6923,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "More actions"
+          }
+        }
+      }
+    },
+    "Más de un gancho" : {
+      "comment" : "[hoy.pro_week.other.extra.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More than one hook"
           }
         }
       }
@@ -7367,6 +7576,17 @@
         }
       }
     },
+    "Notas viejas, ganchos nuevos" : {
+      "comment" : "[hoy.pro_week.again.imports.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Old notes, new hooks"
+          }
+        }
+      }
+    },
     "Nueva categoría" : {
       "comment" : "Pantallas más simples (paso 95h). [capturar.quiet.new_category]",
       "localizations" : {
@@ -7598,6 +7818,17 @@
         }
       }
     },
+    "Otro gancho, cuando quieras" : {
+      "comment" : "[hoy.pro_week.reason.extra.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another hook, whenever you like"
+          }
+        }
+      }
+    },
     "Otro motivo" : {
       "comment" : "[chispa.report.other]",
       "localizations" : {
@@ -7814,6 +8045,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Looks like a link. Save it as a link so the source is kept."
+          }
+        }
+      }
+    },
+    "Pasame uno y lo leo por vos." : {
+      "comment" : "[hoy.pro_week.other.distill.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pass me one and I'll read it for you."
           }
         }
       }
@@ -8099,6 +8341,17 @@
         }
       }
     },
+    "Planificar un gancho" : {
+      "comment" : "[hoy.pro_week.other.planner.action]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan a hook"
+          }
+        }
+      }
+    },
     "Podés cambiar esto cuando quieras en Perfil › Cuenta y privacidad." : {
       "comment" : "La ruta real (auditoría E4). [onboarding.consent.change]",
       "localizations" : {
@@ -8161,6 +8414,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Put in its sights"
+          }
+        }
+      }
+    },
+    "Poné un proyecto en la mira y tallo los ganchos de cada mañana a su medida." : {
+      "comment" : "[hoy.pro_week.reason.projects.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put a project in your sights and I'll carve each morning's hooks to fit it."
           }
         }
       }
@@ -8590,6 +8854,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open until the end of %@."
+          }
+        }
+      }
+    },
+    "Quedó donde lo dejaste. Si un paso se trabó, lo miramos de nuevo." : {
+      "comment" : "[hoy.pro_week.reason.planner.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's right where you left it. If a step got stuck, we can look at it again."
           }
         }
       }
@@ -9150,6 +9425,17 @@
         }
       }
     },
+    "Si algo te quedó de una nota o de un libro, pasámelo. Lo convierto en ramita." : {
+      "comment" : "[hoy.pro_week.again.distill.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If something stayed with you from an article or a book, pass it to me. I'll turn it into a twig."
+          }
+        }
+      }
+    },
     "Si entrás con esa cuenta, lo que guardaste como invitado en este teléfono no pasa a ella." : {
       "comment" : "[cuenta.email_in_use]",
       "localizations" : {
@@ -9201,6 +9487,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "If you like, say it in your own words"
+          }
+        }
+      }
+    },
+    "Si sigue duro, tocá “Estoy trabado” adentro del proyecto. Voy a buscar la ramita más lejana." : {
+      "comment" : "[hoy.pro_week.reason.stuck.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If it's still tough, tap “I'm stuck” inside the project. I'll go find the farthest twig."
+          }
+        }
+      }
+    },
+    "Si te quedaste con ganas, pedí otro acá mismo, en Hoy. Sin apuro." : {
+      "comment" : "[hoy.pro_week.reason.extra.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you want more, ask for another right here in Today. No rush."
           }
         }
       }
@@ -10528,6 +10836,17 @@
         }
       }
     },
+    "Tus notas, como ramitas" : {
+      "comment" : "[hoy.pro_week.other.imports.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your notes, as twigs"
+          }
+        }
+      }
+    },
     "Tus primeros hallazgos" : {
       "comment" : "[onboarding.seeds.title]",
       "localizations" : {
@@ -10616,6 +10935,17 @@
         }
       }
     },
+    "Un gancho, en pasos" : {
+      "comment" : "[hoy.pro_week.other.planner.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hook, in steps"
+          }
+        }
+      }
+    },
     "Un modelo de negocio, una trama o un post, cada uno con su formato." : {
       "comment" : "[planificador.lens.intro_body]",
       "localizations" : {
@@ -10634,6 +10964,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A business model, a plot, a post, three places to try it or how to pitch it, each in its own format."
+          }
+        }
+      }
+    },
+    "Un proyecto en la mira" : {
+      "comment" : "[hoy.pro_week.other.projects.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A project in your sights"
           }
         }
       }
@@ -10733,6 +11074,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A quick question"
+          }
+        }
+      }
+    },
+    "Una prueba chica" : {
+      "comment" : "[hoy.pro_week.again.planner.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A small test"
+          }
+        }
+      }
+    },
+    "Una semana con tus proyectos" : {
+      "comment" : "[hoy.pro_week.again.projects.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A week with your projects"
           }
         }
       }
@@ -10880,6 +11243,17 @@
         }
       }
     },
+    "Ver proyectos" : {
+      "comment" : "[hoy.pro_week.see_projects]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See projects"
+          }
+        }
+      }
+    },
     "Ver tu colección" : {
       "comment" : "[importar.sending.see_network]",
       "localizations" : {
@@ -10909,6 +11283,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back to “%@”"
+          }
+        }
+      }
+    },
+    "Volver al plan" : {
+      "comment" : "[hoy.pro_week.back_to_plan]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to the plan"
           }
         }
       }
@@ -11255,6 +11640,17 @@
         }
       }
     },
+    "¿Algún gancho le sirvió a tu proyecto? Guardalo ahí y no se pierde." : {
+      "comment" : "[hoy.pro_week.again.projects.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did any hook help your project? Save it there so it doesn't get lost."
+          }
+        }
+      }
+    },
     "¿Borrar este hallazgo?" : {
       "comment" : "[neurona.delete_q]",
       "localizations" : {
@@ -11310,6 +11706,17 @@
         }
       }
     },
+    "¿Cuál es la prueba más chica que podrías hacer con tu idea? El plan sigue ahí." : {
+      "comment" : "[hoy.pro_week.again.planner.body]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's the smallest test you could run with your idea? The plan is still there."
+          }
+        }
+      }
+    },
     "¿Cuál es la prueba más chica que podés hacer hoy, en menos de una hora?" : {
       "comment" : "[circuitos.prompt_smallest_test]",
       "localizations" : {
@@ -11328,6 +11735,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What's the smallest test I can run this week to know if this idea works?"
+          }
+        }
+      }
+    },
+    "¿Cuál te quedó dando vueltas?" : {
+      "comment" : "[hoy.pro_week.again.extra.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which one stayed with you?"
+          }
+        }
+      }
+    },
+    "¿Cómo te fue con el plan?" : {
+      "comment" : "Flag pro_close_loop: tarjeta de Hoy en la primera semana de Pro (ProWeekCard). Voz del cuervo, sin vender. [hoy.pro_week.reason.planner.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How did the plan go?"
+          }
+        }
+      }
+    },
+    "¿Cómo viene lo que tenés entre manos?" : {
+      "comment" : "[hoy.pro_week.reason.projects.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How's what you have in the works?"
           }
         }
       }
@@ -11387,6 +11827,17 @@
         }
       }
     },
+    "¿Me pasaste un link?" : {
+      "comment" : "[hoy.pro_week.reason.distill.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have you sent me a link?"
+          }
+        }
+      }
+    },
     "¿Por qué no te sirve?" : {
       "comment" : "[chispa.why_not]",
       "localizations" : {
@@ -11405,6 +11856,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Why?"
+          }
+        }
+      }
+    },
+    "¿Probaste elegir qué se cruza?" : {
+      "comment" : "[hoy.pro_week.reason.pick.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have you tried choosing what crosses?"
           }
         }
       }
@@ -11541,6 +12003,17 @@
         }
       }
     },
+    "¿Se destrabó?" : {
+      "comment" : "[hoy.pro_week.reason.stuck.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did it get unstuck?"
+          }
+        }
+      }
+    },
     "¿Se distingue de lo que ya existe?" : {
       "comment" : "[hoy.weekly.q_distinct]",
       "localizations" : {
@@ -11570,6 +12043,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Got something in the works?"
+          }
+        }
+      }
+    },
+    "¿Trajiste tus notas?" : {
+      "comment" : "[hoy.pro_week.reason.imports.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you bring your notes over?"
           }
         }
       }
