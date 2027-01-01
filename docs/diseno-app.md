@@ -44,6 +44,7 @@ Este documento se arma fuente por fuente: cada material leído suma principios y
 | 2 | Playlist de YouTube: bloque de dirección creativa (62 videos) | Transcripciones automáticas completas. Notas en `fuentes/playlist/notas/` (A1 a B2) y en el apunte de Notion | Procesado |
 | 3 | Playlist de YouTube: resto de los temas (127 videos) | Transcripciones automáticas completas. Notas en `fuentes/playlist/notas/` (C1 a C7b) y en el apunte de Notion. Bloques: artistas, ciencia, técnicas, hábitos, motivación, gusto, IA (dos bloques), marca y storytelling, portfolio | Procesado. Los 2 videos sin subtítulos (018 y 120) se transcribieron con Whisper, así que están los 191 |
 | 4 | Video sobre por qué las cosas se ven bien (estética y marcas: Porsche, Lamborghini, Starbucks, Tesla, Rolls-Royce, Apple, Rolex) | Transcripción compartida el 2026-12-31 | Procesado. Reglas en `design/system/README.md`, "Por qué se ve bien"; implicancias abajo, en "Desde el video sobre estética" |
+| 5 | Video sobre la dirección de arte del lujo silencioso (Loro Piana, The Row, Brunello Cucinelli, Bottega Veneta); canal sin identificar, no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Gusto, estética y cultura») | Procesado. Implicancias abajo, en "Desde el video sobre el lujo silencioso" |
 
 Las fuentes de la playlist son sobre todo de publicidad, branding, moda y redes, y casi todos los autores venden cursos. Lo que viene de ahí se usa como criterio de oficio, no como evidencia. El bloque de ciencia (C2) separa en sus notas lo que tiene estudios detrás de lo que es opinión.
 
@@ -349,6 +350,21 @@ Un video sobre por qué algunas cosas se ven bien: las formas y las señales que
 | V4 | El lujo no grita: espacio vacío, menos distracciones, lo esencial al frente; el orden se percibe premium. A veces lo mejor es no sumar nada | Una sola tarjeta secundaria por visita en Hoy (P4 de la auditoría); cada elemento tiene que justificar su lugar | Reglas "Espacio vacío" y "Todo con intención" |
 
 **Lo que no se toma:** las comparaciones de precio y estatus. Lumbre no se vende como lujo; toma la calma y la resta, no la exclusividad.
+
+## Desde el video sobre el lujo silencioso (2026-12-31)
+
+Un video sobre cómo las marcas de lujo que no usan el logo (Loro Piana, The Row, Brunello Cucinelli, Bottega Veneta) justifican el precio armando un mundo con la imagen. Propone cuatro pilares: escenario, proceso, curaduría y *upsell to downsell* (piezas halo que hacen valer la entrada). Es opinión de oficio, analizando las marcas desde afuera; el autor critica a Loro Piana aunque la toma como el ejemplo central. Trae un segmento auspiciado por HubSpot con un dato de SurveyMonkey: 75 % de los líderes de marketing cree que la IA es más importante que nunca y solo 19 % de los consumidores está entusiasmado con ella. Es un dato del auspiciante, no evidencia. Lo que sigue son propuestas, no decisiones.
+
+**Lo que confirma.** La marca-universo del cuervo (el mundo vale más que el logo) y la voz breve y callada. La IA que provoca y no piensa por vos.
+
+| # | Idea del video | Qué implica para la app (propuesta) | Dónde quedaría |
+|---|---|---|---|
+| L1 | Escenario: Cucinelli y Bottega muestran a una persona en lugares que ya son escultóricos, y el mensaje es "vos sos esa persona". El escenario que elige una marca ya dice a quién le habla | En marketing y capturas de las tiendas, mostrar a la persona en los lugares donde aparecen los hallazgos (leyendo, caminando, en un museo, en la calle) y el bosque del cuervo como mundo de la marca. Nunca el producto solo | Marketing y capturas de las tiendas |
+| L2 | Proceso: las casas con historia muestran el oficio (lana, taller, armado) como prueba de tiempo y cuidado. Quien no puede mostrarlo de forma creíble tiene que revisar su precio | Un pliegue "Cómo se talló" en el gancho: qué principio tomó de cada hallazgo y qué tan lejos estaban. Además, una pieza web o editorial sobre el oficio. También responde a la desconfianza en la IA: el gancho sale de lo que guardaste, la IA no piensa por vos | Pantalla del gancho (detrás de flag) y sitio web |
+| L3 | Curaduría y misterio: The Row, sin un gran proceso para mostrar, cura arte y cultura, hace playlists mensuales y deja ver solo una parte de su mundo | Un set mensual "Lo que juntó el cuervo": 6 hallazgos curados de arte, ciencia y cultura, en la app y en redes, con la voz breve del cuervo | App y redes |
+| L4 | Del halo a la entrada: las piezas espectaculares de pasarela no son lo que se vende; hacen que valga la pena comprar la entrada | Piezas únicas y ambiciosas de muestra (un gancho impreso en gran formato, un "Tu año en ganchos" anual) que hagan valer la entrada: el gancho diario gratis y Pro | Marketing y una pieza anual |
+
+**Lo que no se toma:** el precio alto como señal y la exclusividad. Tampoco el misterio de fundadores famosos: el aura de Lumbre es la del cuervo, no la de una persona.
 
 ## Huecos pendientes
 
