@@ -44,7 +44,7 @@ struct SeedLibraryStepView: View {
             }
         } footer: {
             if model.filledSeedCount == 0 {
-                Button("Saltear por ahora") { model.complete(.seeds) }
+                Button("Saltear") { model.complete(.seeds) }
                     .buttonStyle(.lumbre(.secondary, fullWidth: true))
             } else {
                 Button {
@@ -266,7 +266,8 @@ struct SeedLibrarySheet: View {
                     if isSaving {
                         CrowLoader(width: 30, ink: Palette.onAccent)
                             .accessibilityLabel(Text("Guardando"))
-                    } else if picked.count == 1 {
+                    } else if picked.count <= 1 {
+                        // Sin elegir, el botón queda apagado: "Guardar 0 hallazgos" no se lee bien.
                         Text("Guardar hallazgo")
                     } else {
                         Text("Guardar \(picked.count) hallazgos")
@@ -283,13 +284,7 @@ struct SeedLibrarySheet: View {
             .navigationTitle("Hallazgos de ejemplo")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        BrandIcon(.cross)
-                            .accessibilityLabel(Text("Cerrar"))
-                    }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
             }
             .onAppear { Analytics.screen("seed_library") }
         }
@@ -311,7 +306,7 @@ struct SeedLibrarySheet: View {
         do {
             for (offset, id) in picked.enumerated() where !saved.contains(id) {
                 guard let (seed, field) = SeedLibrary.seed(id) else { continue }
-                _ = try await api.capture(CaptureRequest(thesis: seed.thesis, category: field.name, source: .text, sourceTitle: seed.title))
+                try await SeedLibrary.save(seed, in: field, api: api)
                 saved.insert(id)
                 Analytics.track(.seedIdeaAdded(index: offset + 1, input: "library_today"))
             }

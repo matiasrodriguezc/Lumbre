@@ -128,8 +128,8 @@ struct RevealRoundButton: View {
     @ViewBuilder
     private var icon: some View {
         BrandIcon(brand, scale: size * 0.36 / 18)
-            // En el botón negro, el gancho en rosa: el rosa siempre sobre negro.
-            .foregroundStyle(isFilled ? Palette.spark : Palette.ink)
+            // En el botón negro, el gancho en claro: el rosa de la pantalla ya está en el nudo del gancho (uno por pantalla).
+            .foregroundStyle(isFilled ? Palette.surface : Palette.ink)
     }
 }
 

@@ -203,6 +203,9 @@ private struct AimLine: View {
             .tracking(1.1)
             .foregroundStyle(Palette.inkMuted)
             .opacity(isWorking ? 0.4 : 1)
+            // La línea es chica, el blanco no (auditoría E22).
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .disabled(isWorking)
         .accessibilityHint(Text("Cambiar para qué proyecto es el gancho"))

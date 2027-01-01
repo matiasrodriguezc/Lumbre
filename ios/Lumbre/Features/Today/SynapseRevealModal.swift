@@ -85,6 +85,11 @@ struct SynapseRevealModal: View {
                 }
                 .padding(.horizontal, Space.s4)
                 .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+                // El modal es la tarjeta y sus botones de abajo: con el rasgo solo en la tarjeta, VoiceOver no llegaba a
+                // "No me sirve", "Compartir" ni "Guardar gancho" (auditoría E21).
+                .accessibilityElement(children: .contain)
+                .accessibilityAddTraits(.isModal)
+                .accessibilityAction(.escape) { if isRevealed { close(then: onClose) } }
             }
             .scrollBounceBehavior(.basedOnSize)
             // Ya decidido como swipe, el panel no scrollea hasta soltar (con texto grande scrollea).
@@ -195,9 +200,6 @@ struct SynapseRevealModal: View {
                     .fill(Palette.surface)
             }
         }
-        .accessibilityElement(children: .contain)
-        .accessibilityAddTraits(.isModal)
-        .accessibilityAction(.escape) { if isRevealed { close(then: onClose) } }
         // Reportar (lo exige Play para el contenido de IA) sin ensuciar la tarjeta: con un toque largo.
         .contextMenu {
             if isRevealed {
@@ -227,12 +229,11 @@ struct SynapseRevealModal: View {
                 .disabled(!allows(.dismiss))
             RevealRoundButton(brand: .pass, size: 52, isFilled: false) { share() }
                 .accessibilityLabel(Text("Compartir"))
-            // El tick va en rosa: es el único botón negro, y el rosa siempre va apoyado en negro. Con los botones de la
-            // marca (paso 95l) va el gancho en blanco: el rosa de la pantalla queda solo en el nudo del gancho.
+            // El único botón negro lleva el gancho en claro: el rosa de la pantalla queda solo en el nudo del gancho.
             RevealRoundButton(brand: .hook, size: 64, isFilled: true) {
                 buttonSwipe(.save, screenWidth: screenWidth)
             }
-            .accessibilityLabel(Text("Guardar idea"))
+            .accessibilityLabel(Text("Guardar gancho"))
             .disabled(!allows(.save))
         }
         .disabled(!isRevealed || isClosing || isSwipeBusy)
@@ -384,7 +385,7 @@ struct SynapseRevealModal: View {
     private var swipeAccessibilityActions: some View {
         if isSwipeOn && isRevealed {
             if allows(.save) {
-                Button("Guardar idea") { accessibilitySwipe(.save) }
+                Button("Guardar gancho") { accessibilitySwipe(.save) }
             }
             if allows(.dismiss) {
                 Button("No me sirve") { accessibilitySwipe(.dismiss) }
@@ -429,11 +430,11 @@ struct SynapseRevealModal: View {
         }
     }
 
-    /// Detrás del panel, el lado que la tarjeta deja al descubierto: "Guardar idea" a la izquierda, "No me sirve" a la derecha.
+    /// Detrás del panel, el lado que la tarjeta deja al descubierto: "Guardar gancho" a la izquierda, "No me sirve" a la derecha.
     private var swipeHints: some View {
         HStack {
             if dragX > 0, allows(.save) {
-                swipeHint(Label { Text("Guardar idea") } icon: { BrandIcon(.hook) })
+                swipeHint(Label { Text("Guardar gancho") } icon: { BrandIcon(.hook) })
             }
             Spacer(minLength: 0)
             if dragX < 0, allows(.dismiss) {

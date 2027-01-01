@@ -103,8 +103,9 @@ actor MockStore {
     }
 
     init(onboarded: Bool, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false, plannedIdeas: Int = 0, weekly: Bool = false,
-         firstSpark: Bool = false, aim: Bool = false, taste: Bool = false, weeklyChoices: Int = 0) {
+         firstSpark: Bool = false, aim: Bool = false, taste: Bool = false, weeklyChoices: Int = 0, aimChangesUsed: Int = 0) {
         runwayOverride = runwayDays
+        aimChangesToday = aimChangesUsed
         tasteEnabled = taste
         weeklyChoicesBase = weeklyChoices
         plannedIdeasBase = plannedIdeas
@@ -326,6 +327,7 @@ actor MockStore {
     }
 
     func today() -> TodayState {
+        generateDailyIfNeeded()
         let daily = todaySpark
         let dailyAvailable = daily.map { $0.status == .pending || $0.status == .revealed ? 1 : 0 } ?? 0
         let extras = sparks.filter { $0.mode != .daily && Calendar.current.isDateInToday($0.createdAt) }
@@ -342,6 +344,25 @@ actor MockStore {
         let pairs = concepts.count * (concepts.count - 1) / 2
         return TodayState(spark: daily, quota: quota, extras: extras, runwayDays: runwayOverride ?? max(0, pairs / 3 - sparks.count), conceptCount: concepts.count,
                           firstRetries: TodayState.offeredRetries(statuses: sparks.sorted { $0.createdAt > $1.createdAt }.map(\.status)))
+    }
+
+    /// Como /today: si todavía no hay gancho de hoy y hay dos hallazgos de mundos distintos, lo hace en el momento.
+    /// Así el onboarding con `-mockGuest` termina en Hoy con su primer gancho, como con el servidor.
+    private func generateDailyIfNeeded() {
+        guard profile.isOnboarded, todaySpark == nil else { return }
+        let used = Set(sparks.map { Set([$0.conceptA.id, $0.conceptB.id]) })
+        let candidates = concepts.flatMap { a in concepts.compactMap { b -> (Concept, Concept)? in
+            a.id.uuidString < b.id.uuidString && a.category != b.category && !a.isSparkRelative(of: b) && !used.contains([a.id, b.id]) ? (a, b) : nil
+        } }
+        guard let pair = candidates.first else { return }
+        let project = aimedProject.flatMap { aimSkipToday ? nil : $0 }
+        sparks.insert(Spark(
+            conceptA: pair.0, conceptB: pair.1,
+            title: "\(pair.0.title) × \(pair.1.title)",
+            body: MockData.hookBody(pair.0, pair.1, project: project),
+            status: .pending, aimedProject: project?.ref,
+            scheduledFor: Calendar.current.startOfDay(for: .now), createdAt: .now
+        ), at: 0)
     }
 
     func recent() -> [Spark] {

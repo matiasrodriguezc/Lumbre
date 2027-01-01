@@ -16,10 +16,11 @@ public final class MockLumbreAPI: LumbreAPI {
     /// `firstSpark`: solo el gancho de hoy, sin anteriores, para ver la segunda chance del primer gancho (paso 104).
     public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false,
                 plannedIdeas: Int = 0, weekly: Bool = false, firstSpark: Bool = false, aim: Bool = false, taste: Bool = false,
-                weeklyChoices: Int = 0) {
+                weeklyChoices: Int = 0, aimChangesUsed: Int = 0) {
         self.latency = latency
         store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks, plannedIdeas: plannedIdeas,
-                          weekly: weekly, firstSpark: firstSpark, aim: aim, taste: taste, weeklyChoices: weeklyChoices)
+                          weekly: weekly, firstSpark: firstSpark, aim: aim, taste: taste, weeklyChoices: weeklyChoices,
+                          aimChangesUsed: aimChangesUsed)
     }
 
     // MARK: Sesión y perfil

@@ -46,6 +46,15 @@ enum SeedLibrary {
         return nil
     }
 
+    /// Guarda un hallazgo de ejemplo en la Colección con su título curado. La captura arma el título con las primeras
+    /// palabras de la idea (y a un invitado nadie se lo mejora), así que después se le pone el del ejemplo.
+    static func save(_ seed: LibrarySeed, in field: LibraryField, api: any LumbreAPI) async throws {
+        let result = try await api.capture(CaptureRequest(thesis: seed.thesis, category: field.name, source: .text, sourceTitle: seed.title))
+        if result.concepts.first?.title != seed.title {
+            _ = try? await api.updateConcept(id: result.conceptID, ConceptUpdate(title: seed.title))
+        }
+    }
+
     static var all: [LibraryField] {
         [
             LibraryField(id: "nature", name: String(localized: "Naturaleza"), seeds: [

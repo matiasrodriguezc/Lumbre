@@ -221,7 +221,7 @@ final class OnboardingModel {
         defer { isSavingSeeds = false }
         for (offset, id) in pickedSeeds.enumerated() where !savedPicks.contains(id) {
             guard let (seed, field) = SeedLibrary.seed(id) else { continue }
-            _ = try await api.capture(CaptureRequest(thesis: seed.thesis, category: field.name, source: .text, sourceTitle: seed.title))
+            try await SeedLibrary.save(seed, in: field, api: api)
             savedPicks.insert(id)
             Analytics.track(.seedIdeaAdded(index: offset + 1, input: "library"))
         }
