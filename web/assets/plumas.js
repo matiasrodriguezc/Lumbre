@@ -52,7 +52,7 @@ export function startFeathers() {
       const y = -120 + progress * travel - 10 * Math.abs(lean);
       // Aparecen y se van de a poco, arriba y abajo.
       const edge = Math.min(1, y / (height * 0.12), (height - y) / (height * 0.12));
-      ctx.globalAlpha = Math.max(0, edge) * (0.03 + 0.05 * p.depth);
+      ctx.globalAlpha = Math.max(0, edge) * (0.015 + 0.03 * p.depth);
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(((-50 + 24 * lean) * Math.PI) / 180);
