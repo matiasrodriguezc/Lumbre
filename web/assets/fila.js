@@ -3,7 +3,9 @@
 // El token llega por el fragmento (#t= desde la web, #c= desde el mail, que además confirma el email)
 // o queda guardado en este navegador. El fragmento no viaja al servidor ni a los logs; igual se borra de la barra.
 
-import { api, copyText, errorText, setStatus, store, track } from "./lumbre.js";
+import { api, copyText, errorText, loadFlags, setStatus, store, track } from "./lumbre.js";
+
+loadFlags();
 
 const $ = (selector) => document.querySelector(selector);
 const show = (name) => {

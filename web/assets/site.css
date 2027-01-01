@@ -25,6 +25,14 @@ a { color: inherit; text-underline-offset: 3px; }
 .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 var(--space-4); }
 [hidden] { display: none !important; }
 
+/* Plumas de fondo (flag web_feathers, assets/plumas.js): un lienzo fijo detrás de todo; el contenido va encima. */
+.plumas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+body > :is(header, main, footer) { position: relative; z-index: 1; }
+/* Cursor de pluma (flag web_feather_cursor): la punta del cañón es el punto que toca. */
+.feather-cursor, .feather-cursor body { cursor: url("img/cursor-pluma.svg") 3 3, auto; }
+.feather-cursor :is(a, button, label, summary, [role="button"], .chip) { cursor: url("img/cursor-pluma.svg") 3 3, pointer; }
+.feather-cursor :is(input:not([type="checkbox"]):not([type="radio"]), textarea) { cursor: text; }
+
 /* Roles de la ilustración del cuervo (las SVG en línea pintan por clase) */
 .n-dormant { fill: var(--surface-alt); } .n-link { fill: var(--border); } .n-active { fill: var(--ink); }
 .n-impulse { fill: var(--info-text); } .n-spark { fill: var(--spark); }

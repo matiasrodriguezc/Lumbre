@@ -17,6 +17,8 @@ export const config = {
   // web_bandada cambia el cierre de la fila por "Sumate a la primera bandada" (qué incluye, sin descuentos ni cupos).
   // web_bandada_credits muestra la casilla "Quiero mi nombre en los créditos" y el nombre opcional: queda apagado hasta
   // que /waitlist guarde esos datos (hoy los ignora; ver docs/marketing/angulos.md, "Primera bandada").
+  // web_feathers pone plumas que caen detrás de la página (como la bienvenida de la app) y web_feather_cursor cambia el
+  // cursor por la pluma (en los campos de texto queda el cursor de texto).
   // El servidor tiene además sus propios interruptores en app_config (web_waitlist_enabled, web_demo_enabled).
   flags: {
     web_waitlist: true,
@@ -25,5 +27,7 @@ export const config = {
     web_angles: true,
     web_bandada: true,
     web_bandada_credits: false,
+    web_feathers: true,
+    web_feather_cursor: true,
   },
 };

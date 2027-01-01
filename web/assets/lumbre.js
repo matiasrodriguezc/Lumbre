@@ -123,6 +123,9 @@ export async function loadFlags() {
   }
   for (const el of document.querySelectorAll("[data-flag]")) el.hidden = flags[el.dataset.flag] === false;
   for (const el of document.querySelectorAll("[data-flag-off]")) el.hidden = flags[el.dataset.flagOff] !== false;
+  // El mundo del cuervo en toda la web: plumas que caen de fondo y el cursor de pluma.
+  document.documentElement.classList.toggle("feather-cursor", flags.web_feather_cursor !== false);
+  if (flags.web_feathers !== false) import("./plumas.js").then((m) => m.startFeathers()).catch(() => {});
   return flags;
 }
 

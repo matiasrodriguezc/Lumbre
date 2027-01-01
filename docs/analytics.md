@@ -263,7 +263,7 @@ La fila de la waitlist acepta `credits: { opt_in, name }` (Primera bandada, flag
 
 Nunca viajan títulos, principios ni nombres. La primera semana de Pro (flag `pro_close_loop`) usa `secondary_card_action` con `kind: pro_week`; el motivo de compra ya sale en `purchase_started`.
 
-Flags nuevos: `craft_story`, `crow_collection`, `year_in_hooks`, `craft_levels`, `shared_hook`, `pro_close_loop`, `calm_paywall`, `first_flock`, `time_ingredient` (primero para la bandada, `EarlyAccess.flockFirst`), `guest_curators`; en la web `web_setting`, `web_angles`, `web_bandada`, `web_bandada_credits`.
+Flags nuevos: `craft_story`, `crow_collection`, `year_in_hooks`, `craft_levels`, `shared_hook`, `pro_close_loop`, `calm_paywall`, `first_flock`, `time_ingredient` (primero para la bandada, `EarlyAccess.flockFirst`), `guest_curators`; en la web `web_setting`, `web_angles`, `web_bandada`, `web_bandada_credits`, `web_feathers` (plumas que caen de fondo) y `web_feather_cursor` (cursor de pluma).
 
 ## 6. Nombres de pantalla
 
