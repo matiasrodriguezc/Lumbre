@@ -5,24 +5,28 @@
 <title>Captura de tienda</title>
 <!-- Paso 66: compone una captura de App Store de 1320×2868 (6,9") a partir de la pantalla cruda del simulador.
      La llama componer.sh con ?n=<número>&lang=<es|en>. Guion y títulos: docs/tiendas/capturas.md. -->
-<!-- Las piezas visuales de esta maqueta son del mundo neuronal anterior (el fondo red-vertical.svg); las vigentes están en
-     design/exploraciones/universo-cuervo/ y en la app con el flag crow_world. El aviso va como comentario y no en pantalla
-     porque esta página se captura tal cual para la tienda. -->
+<!-- Escenario (dirección de arte en docs/tiendas/capturas.md): arriba, el monte del cuervo o uno de los lugares donde
+     aparecen los hallazgos, o nada (gris liso). Las piezas salen de web/scripts/escenas.py y se leen de web/assets/img/.
+     Las pantallas crudas todavía son las del 17/10, con la neurona: se rehacen con el cuervo en el paso 94b. -->
 <link rel="stylesheet" href="../system/tokens.css">
 <style>
   @font-face { font-family: "Fraunces"; src: url("../../web/assets/fonts/fraunces-600-soft.woff") format("woff"); font-weight: 600; }
   html, body { margin: 0; width: 1320px; height: 2868px; overflow: hidden; background: var(--gray); }
-  .red { position: absolute; inset: 0 0 auto 0; height: 1200px; background: url("../system/identidad/red-vertical.svg") top center / 1320px auto no-repeat; opacity: .55;
-         -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
-  h1 { position: absolute; left: 110px; right: 110px; top: 230px; margin: 0; color: var(--ink);
+  /* La franja del escenario: 1320 × 264, arriba, y se desvanece antes del título. Nunca detrás del texto. */
+  .escenario { position: absolute; left: 0; right: 0; top: 0; height: 264px; }
+  .escenario--monte { background: url("../../web/assets/img/escena-monte.svg") center top / 1320px auto no-repeat;
+                      -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  /* El lugar, grande y alineado con el título: el piso del dibujo queda justo arriba del título. */
+  .escenario--lugar { left: 73px; top: -91px; width: 520px; height: 372px; background: center / contain no-repeat; }
+  h1 { position: absolute; left: 110px; right: 110px; top: 270px; margin: 0; color: var(--ink);
        font: 600 104px/1.08 "Fraunces", serif; font-variation-settings: "SOFT" 100; letter-spacing: -1px; text-wrap: balance; }
-  .pantalla { position: absolute; left: 50%; top: 640px; width: 1000px; transform: translateX(-50%);
+  .pantalla { position: absolute; left: 50%; top: 680px; width: 980px; transform: translateX(-50%);
               border-radius: 64px; overflow: hidden; box-shadow: 0 30px 80px rgba(14,14,16,.18), 0 0 0 2px rgba(14,14,16,.06); }
   .pantalla img { display: block; width: 100%; }
 </style>
 </head>
 <body>
-  <div class="red"></div>
+  <div class="escenario" id="escenario" hidden></div>
   <h1 id="titulo"></h1>
   <div class="pantalla"><img id="img" alt=""></div>
 <script>
@@ -32,6 +36,9 @@
     en: ["Two ideas from different worlds. One hook.", "A new hook every morning", "Save what inspires you, from any app",
          "Everything you save, in one line", "Find ideas by what they mean", "From hook to a plan for this week", "Share your hooks"],
   };
+  // El escenario de cada captura: un lugar solo en la primera, el monte como el único escenario que se repite y el resto
+  // en gris liso (docs/tiendas/capturas.md, "Escenario").
+  const ESCENARIOS = ["lectura", "monte", "gris", "gris", "monte", "gris", "gris"];
   const ARCHIVOS = ["01-reveal", "02-hoy", "03-capturar", "04-neurona", "05-red", "06-planificador", "07-tarjeta"];
   const q = new URLSearchParams(location.search);
   const n = Math.min(Math.max(parseInt(q.get("n") || "1", 10), 1), 7);
@@ -39,6 +46,13 @@
   document.documentElement.lang = lang;
   document.getElementById("titulo").textContent = TITULOS[lang][n - 1];
   document.getElementById("img").src = `crudas/${lang}/${ARCHIVOS[n - 1]}.png`;
+  const esc = ESCENARIOS[n - 1], fondo = document.getElementById("escenario");
+  if (esc === "monte") { fondo.className = "escenario escenario--monte"; fondo.hidden = false; }
+  else if (esc !== "gris") {
+    fondo.className = "escenario escenario--lugar";
+    fondo.style.backgroundImage = `url("../../web/assets/img/lugar-${esc}.svg")`;
+    fondo.hidden = false;
+  }
 </script>
 </body>
 </html>

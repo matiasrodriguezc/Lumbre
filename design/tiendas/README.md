@@ -5,7 +5,7 @@ Guion, títulos y orden en `docs/tiendas/capturas.md`. Formato App Store 6,9" (1
 | Ruta | Qué es |
 |---|---|
 | `crudas/<idioma>/` | Las pantallas tal cual salen del simulador (iPhone 17 Pro Max, `-mock`, barra de estado 9:41) |
-| `plantilla.html` | Compone una captura: fondo `gray`, un fondo de la identidad arriba, el título en Fraunces 600 y la pantalla. El fondo todavía es el de la identidad neuronal anterior (`identidad/red-vertical.svg`): pasa a las ramitas caídas del cuervo cuando se rehagan las capturas (paso 94b) |
+| `plantilla.html` | Compone una captura: fondo `gray`, arriba el escenario (un lugar en la primera, el monte del cuervo o gris liso; ver "Escenario" en `docs/tiendas/capturas.md`), el título en Fraunces 600 y la pantalla. Las piezas del escenario se leen de `web/assets/img/` (las dibuja `web/scripts/escenas.py`) |
 | `componer.sh` | Genera las 7 con Chrome sin ventana: `design/tiendas/componer.sh es` |
 | `capturas/<idioma>/` | Las finales, listas para subir |
 

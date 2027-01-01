@@ -8,7 +8,7 @@ HTML, CSS y JS sin build: lo que está en esta carpeta es exactamente lo que se 
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Landing: hero con la fila y la historia del cuervo que talla ganchos (con fuentes), cómo funciona, demo del gancho (con el reveal de la horquilla) y cierre con la fila. El título es provisorio: "Donde tus ideas hacen gancho", la línea de la app, hasta elegir la frase de posicionamiento (auditoría, G13) |
+| `index.html` | Landing: hero con la fila y la historia del cuervo que talla ganchos (con fuentes), cómo funciona, los lugares donde aparecen los hallazgos (flag `web_setting`), demo del gancho (con el reveal de la horquilla), la franja del monte del cuervo (mismo flag) y cierre con la fila. El título es provisorio: "Donde tus ideas hacen gancho", la línea de la app, hasta elegir la frase de posicionamiento (auditoría, G13) |
 | `fila.html` | "Estás en el puesto N": confirma el email (link del mail), muestra el puesto, el link para compartir y permite salir de la fila |
 | `privacidad.html` | Aviso de privacidad (texto provisorio hasta la revisión legal) |
 | `404.html` | Página no encontrada (Netlify, Vercel y Cloudflare Pages la usan solas) |
@@ -17,7 +17,7 @@ HTML, CSS y JS sin build: lo que está en esta carpeta es exactamente lo que se 
 | `assets/lumbre.js` | Lo compartido: llamadas a la API, textos, flags, analytics y almacenamiento local |
 | `assets/landing.js`, `assets/fila.js` | La lógica de cada página |
 | `assets/tokens.css`, `assets/img/`, `assets/fonts/` | Copias del design system (ver "Actualizar los assets") |
-| `scripts/` | `sync-assets.sh` y `og.py`. No hace falta publicarlos |
+| `scripts/` | `sync-assets.sh`, `og.py` y `escenas.py` (los escenarios). No hace falta publicarlos |
 
 ## Backend
 
@@ -35,7 +35,7 @@ Dos Edge Functions públicas (`verify_jwt = false`), sin ninguna clave en el fro
 - **Email repetido:** la web no dice si estaba (responde "revisá tu mail") y le reenvía su link por mail, hasta 3 por día.
 - **Anti-abuso:** por IP (hasheada con sal) 10 altas por hora y 30 por día, 60 consultas por hora, 5 ganchos por hora y 10 por día; campo trampa y tiempo mínimo de 1,5 s; máximo global de ganchos por día (`web_demo_daily_max`, 500); tope diario en dólares del gateway.
 - **Demo:** las ideas van delimitadas en el prompt (`demo-spark/prompt.ts`, versión `demo_spark.v0`) y se tratan como datos; moderación de entrada y salida; no se guardan ni se loguean. Se registra en `llm_calls` como `demo_spark`, sin usuario.
-- **Flags:** en el servidor, `app_config.web_waitlist_enabled` y `web_demo_enabled` (se cambian sin publicar). En la web, `web_waitlist` y `web_demo_spark` de PostHog (si hay clave), con los valores por defecto de `config.js`.
+- **Flags:** en el servidor, `app_config.web_waitlist_enabled` y `web_demo_enabled` (se cambian sin publicar). En la web, `web_waitlist`, `web_demo_spark` y `web_setting` (el escenario) de PostHog (si hay clave), con los valores por defecto de `config.js`.
 - **Limpieza diaria** (`limpiar-web`, 06:37 UTC): ventanas de límites de más de 2 días, ganchos de la demo de más de 30 y emails sin confirmar de más de 30.
 - **Analytics** (`docs/analytics.md`, fuente W): `waitlist_joined` y `demo_spark_generated` salen del servidor con el id de la fila; `referral_link_copied` sale de la web solo si hay clave de PostHog, sin cookies. Nunca el email.
 
@@ -92,3 +92,14 @@ Tokens, logos, las piezas del cuervo (el hero, el gancho y el estado vacío, sac
 ```bash
 web/scripts/sync-assets.sh   # requiere Pillow y fonttools
 ```
+
+## Escenario
+
+La web y las capturas de tienda ponen a Lumbre en un lugar, como hacen las marcas de lujo silencioso: el mundo de una persona curiosa que junta hallazgos, y alrededor el monte del cuervo (dirección de arte en `docs/tiendas/capturas.md`, "Escenario"). Las piezas las dibuja `scripts/escenas.py` con las mismas formas de `design/system/identidad/generar.py` (requiere shapely; `sync-assets.sh` lo corre si está):
+
+| Archivo | Qué es |
+|---|---|
+| `assets/img/lugar-lectura.svg`, `lugar-calle.svg`, `lugar-museo.svg`, `lugar-cocina.svg` | Los lugares donde aparecen los hallazgos (280 × 200): naturalezas muertas en grises, sin personas, con la ramita o la pluma como única pieza en tinta |
+| `assets/img/escena-monte.svg` | El monte: una araucaria con sus pisos y un pandano (1200 × 240), en `surface-alt`. La araucaria es paisaje de Nueva Caledonia, no un dato del cuervo |
+
+Ningún escenario lleva rosa: el único de cada vista sigue siendo el ojo del cuervo o el nudo de la horquilla. La franja del monte va entre secciones y nunca detrás de texto; en pantallas angostas se recorta y queda la araucaria.

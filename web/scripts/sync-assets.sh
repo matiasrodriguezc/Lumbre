@@ -68,4 +68,12 @@ cp "$root/ios/Packages/LumbreDesign/Sources/LumbreDesign/Resources/Fraunces-OFL.
 rm -rf "$tmp"
 
 python3 "$web/scripts/og.py" "$root"
+
+# Los escenarios (el monte y los lugares donde aparecen los hallazgos) se dibujan con shapely, como la identidad.
+# Sin shapely quedan los SVG ya generados.
+if python3 -c "import shapely" 2>/dev/null; then
+  python3 "$web/scripts/escenas.py"
+else
+  echo "Sin shapely: quedan los escenarios ya generados (web/scripts/escenas.py)."
+fi
 echo "Listo: web/assets actualizado."
