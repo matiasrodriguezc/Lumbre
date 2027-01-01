@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Anuncio</title>
+<!-- Generador de anuncios: un gancho de ganchos.json = un anuncio nuevo. La llama generar.py con
+     ?i=<índice>&formato=feed|historia|og&lang=es|en, después de escribir salida/_datos.js.
+     Dirección de arte en docs/marketing/angulos.md ("Dirección de arte de los anuncios"): gris, tinta, un solo rosa
+     (el nudo de la horquilla, sobre negro), mucho espacio vacío y Fraunces solo en los títulos. -->
+<link rel="stylesheet" href="../system/tokens.css">
+<style>
+  @font-face { font-family: "Fraunces"; src: url("../../web/assets/fonts/fraunces-600-soft.woff") format("woff"); font-weight: 600; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--gray); color: var(--ink); overflow: hidden; }
+  body { font-family: var(--font-text); -webkit-font-smoothing: antialiased; }
+  .n-active { fill: var(--ink); } .n-spark { fill: var(--spark); }
+
+  .lienzo { position: relative; display: flex; flex-direction: column; width: var(--w); height: var(--h); padding: var(--pad-top) var(--pad-x) var(--pad-bottom); }
+  .angulo { margin: 0; max-width: 20em; font: 500 var(--angulo)/1.3 var(--font-text); letter-spacing: -0.005em; text-wrap: balance; }
+  .aire { flex: 1 1 0; min-height: 24px; }
+
+  /* Los dos hallazgos y la horquilla, como en el reveal de la app. Sin tarjetas: se dibujan sobre el fondo. */
+  .par { display: grid; grid-template-columns: minmax(0, 1fr) var(--horquilla) minmax(0, 1fr); align-items: start; gap: var(--gap-par); }
+  .par .horquilla { align-self: center; }
+  .hallazgo { min-width: 0; }
+  .hallazgo--b { text-align: right; }
+  .hallazgo span { display: block; font: 600 var(--etiqueta)/1.3 var(--font-text); color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 0.5em; }
+  .hallazgo b { display: block; font: 600 var(--hallazgo)/1.25 var(--font-text); text-wrap: balance; }
+  .horquilla { width: 100%; overflow: visible; }
+
+  .titulo { margin: var(--gap-titulo) 0 0; font: 600 var(--titulo)/1.0 "Fraunces", Georgia, serif;
+            font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; text-wrap: balance; }
+  .idea { margin: var(--gap-idea) 0 0; max-width: 30em; font: 400 var(--idea)/1.38 var(--font-text); text-wrap: pretty; }
+  .ejemplo { margin: 0.6em 0 0; max-width: 32em; font: 400 var(--ejemplo)/1.4 var(--font-text); color: var(--ink-muted); text-wrap: pretty; }
+
+  .pie { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .marca { display: flex; align-items: center; gap: calc(var(--marca) * 0.22); }
+  .marca img { height: var(--marca); width: auto; }
+  .marca svg { height: calc(var(--marca) * 0.78); width: auto; }
+  .pie p { margin: 0; font: 400 var(--pie)/1.3 var(--font-text); color: var(--ink-muted); text-align: right; }
+
+  /* 4:5, el del feed (1080 × 1350) */
+  .feed { --w: 1080px; --h: 1350px; --pad-top: 96px; --pad-x: 88px; --pad-bottom: 84px;
+          --angulo: 36px; --horquilla: 244px; --gap-par: 20px; --etiqueta: 17px; --hallazgo: 25px;
+          --gap-titulo: 56px; --titulo: 92px; --gap-idea: 30px; --idea: 31px; --ejemplo: 26px; --marca: 46px; --pie: 22px; }
+  /* 9:16, historias y Reels (1080 × 1920). Arriba y abajo quedan libres las zonas que tapa la interfaz de la red. */
+  .historia { --w: 1080px; --h: 1920px; --pad-top: 260px; --pad-x: 88px; --pad-bottom: 380px;
+              --angulo: 42px; --horquilla: 264px; --gap-par: 20px; --etiqueta: 18px; --hallazgo: 27px;
+              --gap-titulo: 72px; --titulo: 104px; --gap-idea: 36px; --idea: 34px; --ejemplo: 29px; --marca: 50px; --pie: 24px; }
+
+  /* 1200 × 630, la imagen para compartir de las páginas por ángulo (og:image). El ángulo es el título. */
+  .og { --w: 1200px; --h: 630px; padding: 64px 72px 56px; display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto 1fr auto; column-gap: 56px; }
+  .og .marca { grid-column: 1 / -1; --marca: 40px; }
+  .og .og-texto { align-self: center; }
+  .og .og-titulo { margin: 0; font: 600 54px/1.06 "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100; letter-spacing: -0.015em; text-wrap: balance; }
+  .og .og-gancho { margin: 22px 0 0; font: 400 24px/1.35 var(--font-text); color: var(--ink-muted); }
+  .og .og-gancho b { color: var(--ink); font-weight: 600; }
+  .og .horquilla { align-self: center; }
+</style>
+</head>
+<body>
+<div class="lienzo" id="lienzo"></div>
+
+<!-- La horquilla con el gancho tallado: la misma de la web (index.html, el reveal). El rosa va en el nudo, sobre negro. -->
+<template id="horquilla">
+  <svg class="horquilla" viewBox="0 0 240 80" aria-hidden="true"><path class="n-active" d="M13.4 55.3 L11.4 56.0 L10.1 57.3 L9.4 59.0 L9.3 60.9 L10.0 62.6 L11.3 63.9 L13.0 64.6 L14.8 64.7 L80.6 54.2 L142.8 45.5 L147.2 48.0 L149.1 48.4 L151.9 48.3 L154.5 47.2 L156.7 45.3 L158.0 42.8 L158.4 39.1 L157.6 36.3 L155.3 33.4 L152.8 32.0 L149.1 31.6 L147.2 32.0 L144.7 33.4 L142.8 35.5 L141.8 37.6 L141.0 38.1 L79.4 45.8Z"/><path class="n-active" d="M150.5 44.4 L188.9 61.0 L231.1 76.3 L233.0 76.3 L234.3 74.9 L234.3 73.0 L233.0 71.7 L191.3 55.1 L153.4 37.5 L150.6 37.5 L148.6 39.5 L148.5 42.4Z"/><path class="n-active" d="M147.0 36.9 L146.4 37.7 L146.1 38.3 L145.8 39.1 L145.7 40.0 L145.8 40.8 L146.1 41.7 L146.5 42.4 L147.0 43.1 L147.7 43.6 L148.3 43.9 L149.1 44.2 L150.0 44.3 L150.9 44.2 L151.7 43.9 L152.3 43.6 L153.0 43.1 L156.3 39.8 L159.6 36.8 L163.0 34.1 L166.5 31.7 L169.9 29.5 L173.4 27.6 L176.7 26.0 L180.1 24.7 L183.4 23.7 L186.4 23.1 L189.2 22.8 L191.9 22.8 L194.5 23.2 L196.5 23.8 L198.4 24.7 L200.1 26.0 L201.2 27.2 L202.1 28.5 L202.9 29.9 L203.3 31.3 L203.6 32.5 L203.6 33.9 L203.5 35.4 L203.2 36.7 L202.7 37.9 L201.9 39.3 L201.0 40.5 L199.9 41.7 L198.6 42.7 L197.1 43.6 L195.4 44.4 L193.2 45.2 L192.6 45.6 L192.3 45.9 L192.1 46.3 L192.0 47.0 L192.1 47.4 L192.3 48.1 L192.9 48.7 L193.6 48.9 L194.0 49.0 L194.6 48.9 L196.8 48.3 L199.2 47.3 L201.1 46.3 L202.8 45.0 L204.6 43.3 L205.8 41.8 L206.8 40.2 L207.7 38.3 L208.4 35.9 L208.6 34.4 L208.6 32.3 L208.3 30.1 L207.8 28.1 L206.7 25.7 L205.6 24.0 L204.1 22.2 L201.6 20.0 L198.8 18.4 L195.5 17.3 L192.2 16.7 L189.2 16.5 L185.7 16.7 L181.9 17.3 L177.8 18.3 L174.3 19.5 L170.4 21.0 L166.4 23.0 L162.2 25.3 L158.4 27.7 L154.6 30.5 L150.8 33.5Z"/><circle class="n-spark" cx="150" cy="40" r="3.6"/></svg>
+</template>
+
+<script src="salida/_datos.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const formato = ["feed", "historia", "og"].includes(q.get("formato")) ? q.get("formato") : "feed";
+  const lang = q.get("lang") === "en" ? "en" : "es";
+  const datos = window.ANUNCIOS;
+  const gancho = datos.ganchos[Math.min(Math.max(parseInt(q.get("i") || "0", 10), 0), datos.ganchos.length - 1)];
+  const g = gancho[lang];
+  const angulo = datos.angulos[gancho.angulo][lang];
+  document.documentElement.lang = lang;
+
+  const lienzo = document.getElementById("lienzo");
+  lienzo.classList.add(formato);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const horquilla = () => document.getElementById("horquilla").content.firstElementChild.cloneNode(true);
+
+  // El cuervo con el ojo calado junto al wordmark, y el punto del wordmark en tinta: el único rosa del anuncio es el nudo.
+  function marca() {
+    const m = el("div", "marca");
+    const cuervo = el("img"); cuervo.src = "../../web/assets/img/lumbre-mark-calado.svg"; cuervo.alt = "";
+    m.append(cuervo);
+    m.insertAdjacentHTML("beforeend", datos.wordmark);
+    return m;
+  }
+
+  function hallazgo(h, lado) {
+    const d = el("div", `hallazgo hallazgo--${lado}`);
+    d.append(el("span", null, h.categoria), el("b", null, h.titulo));
+    return d;
+  }
+
+  if (formato === "og") {
+    const texto = el("div", "og-texto");
+    texto.append(el("h1", "og-titulo", angulo));
+    const linea = el("p", "og-gancho");
+    linea.append(`${g.a.categoria} × ${g.b.categoria}: `, el("b", null, g.titulo));
+    texto.append(linea);
+    lienzo.append(marca(), texto, horquilla());
+  } else {
+    const par = el("div", "par");
+    par.append(hallazgo(g.a, "a"), horquilla(), hallazgo(g.b, "b"));
+    const pie = el("div", "pie");
+    pie.append(marca(), el("p", null, datos.pie[lang]));
+    lienzo.append(
+      el("p", "angulo", angulo),
+      el("div", "aire"),
+      par,
+      el("h1", "titulo", g.titulo),
+      el("p", "idea", g.idea),
+      el("p", "ejemplo", g.ejemplo),
+      el("div", "aire"),
+      pie,
+    );
+  }
+
+  // Si un texto largo no entra, se achica de a poco la tipografía de ese bloque (nunca por debajo del 70 %).
+  document.fonts.ready.then(() => {
+    const sobra = () => lienzo.scrollHeight > lienzo.clientHeight + 1;
+    for (const sel of [".titulo", ".og-titulo", ".idea", ".ejemplo", ".hallazgo b"]) {
+      for (const node of lienzo.querySelectorAll(sel)) {
+        const base = parseFloat(getComputedStyle(node).fontSize);
+        let size = base;
+        while (sobra() && size > base * 0.7) { size -= 2; node.style.fontSize = `${size}px`; }
+      }
+    }
+    document.body.dataset.listo = sobra() ? "no-entra" : "ok";
+  });
+</script>
+</body>
+</html>

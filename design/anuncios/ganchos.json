@@ -1,0 +1,315 @@
+{
+  "_nota": "Fuente del generador de anuncios (design/anuncios/generar.py). Los ángulos salen de docs/marketing/angulos.md. Cada gancho sigue la regla de la auditoría: la idea en una oración y un ejemplo («Por ejemplo, …»). Los hallazgos son de ejemplo, no de usuarios reales.",
+  "pie": {
+    "es": "Donde tus ideas hacen gancho",
+    "en": "Where your ideas hook together"
+  },
+  "angulos": {
+    "notas": {
+      "es": "Esa nota del teléfono que no volviste a abrir tiene una idea adentro.",
+      "en": "That note you never reopened has an idea in it."
+    },
+    "pagina-en-blanco": {
+      "es": "La próxima lluvia de ideas no arranca de cero.",
+      "en": "Your next brainstorm doesn’t start from zero."
+    },
+    "scroll": {
+      "es": "La inspiración que buscás scrolleando ya la guardaste.",
+      "en": "The inspiration you’re scrolling for, you already saved."
+    },
+    "chatbot": {
+      "es": "La idea no sale de una pregunta en blanco: sale de dos cosas que guardaste vos.",
+      "en": "The idea doesn’t come from a blank prompt: it comes from two things you saved."
+    },
+    "links": {
+      "es": "Guardás links que nunca volvés a abrir. Acá se juntan.",
+      "en": "You save links you never reopen. Here they meet."
+    },
+    "trabado": {
+      "es": "¿Trabado con tu proyecto? Juntá dos cosas que no tienen nada que ver.",
+      "en": "Stuck on your project? Put two unrelated things together."
+    }
+  },
+  "ganchos": [
+    {
+      "id": "posts-con-silencio",
+      "angulo": "scroll",
+      "pagina": "contenido",
+      "es": {
+        "a": {
+          "categoria": "Música",
+          "titulo": "En el jazz, el silencio también marca el ritmo",
+          "fuente": "Un documental"
+        },
+        "b": {
+          "categoria": "Contenido",
+          "titulo": "Un post que lo dice todo no deja nada para contestar",
+          "fuente": "Una nota propia"
+        },
+        "titulo": "Posts con silencio",
+        "idea": "Dejá un hueco a propósito en cada post, el paso que falta, para que los comentarios lo completen.",
+        "ejemplo": "Por ejemplo, un método de cinco pasos donde el cuarto dice «este se los dejo a ustedes»."
+      },
+      "en": {
+        "a": {
+          "categoria": "Music",
+          "titulo": "In jazz, silence keeps time too",
+          "fuente": "A documentary"
+        },
+        "b": {
+          "categoria": "Content",
+          "titulo": "A post that says everything leaves nothing to reply to",
+          "fuente": "A note of mine"
+        },
+        "titulo": "Posts with a rest",
+        "idea": "Leave a deliberate gap in each post, the missing step, so the comments fill it in.",
+        "ejemplo": "For example, a five-step method where step four says “I’ll leave this one to you”."
+      }
+    },
+    {
+      "id": "comercios-liquen",
+      "angulo": "trabado",
+      "pagina": "negocio",
+      "es": {
+        "a": {
+          "categoria": "Naturaleza",
+          "titulo": "Un liquen es un hongo y un alga que solos no viven en la roca",
+          "fuente": "Una caminata"
+        },
+        "b": {
+          "categoria": "Negocios",
+          "titulo": "Los comercios de la cuadra se pelean los mismos clientes",
+          "fuente": "Un podcast"
+        },
+        "titulo": "Comercios liquen",
+        "idea": "Dos negocios de la cuadra que se complementan comparten un cliente fiel en lugar de pelearlo.",
+        "ejemplo": "Por ejemplo, la panadería y la verdulería arman una sola tarjeta de sellos: diez compras entre las dos y el pan del domingo va de regalo."
+      },
+      "en": {
+        "a": {
+          "categoria": "Nature",
+          "titulo": "A lichen is a fungus and an alga that can’t live on rock alone",
+          "fuente": "A walk"
+        },
+        "b": {
+          "categoria": "Business",
+          "titulo": "Shops on the same block fight over the same customers",
+          "fuente": "A podcast"
+        },
+        "titulo": "Lichen shops",
+        "idea": "Two shops on the block that complement each other share one loyal customer instead of fighting over them.",
+        "ejemplo": "For example, the bakery and the grocer share one stamp card: ten purchases between them and Sunday’s bread is free."
+      }
+    },
+    {
+      "id": "notas-palimpsesto",
+      "angulo": "notas",
+      "pagina": "notas",
+      "es": {
+        "a": {
+          "categoria": "Historia",
+          "titulo": "Bajo un palimpsesto raspado todavía se lee el texto anterior",
+          "fuente": "Un museo"
+        },
+        "b": {
+          "categoria": "Escritura",
+          "titulo": "Las notas viejas se leen con los ojos de hoy",
+          "fuente": "Un libro"
+        },
+        "titulo": "Notas palimpsesto",
+        "idea": "Escribí encima de una nota vieja en lugar de empezar otra, y dejá a la vista lo que pensabas antes.",
+        "ejemplo": "Por ejemplo, abrís la nota de un proyecto de hace un año y debajo de cada idea anotás qué pensás hoy."
+      },
+      "en": {
+        "a": {
+          "categoria": "History",
+          "titulo": "Under a scraped palimpsest you can still read the old text",
+          "fuente": "A museum"
+        },
+        "b": {
+          "categoria": "Writing",
+          "titulo": "Old notes get read with today’s eyes",
+          "fuente": "A book"
+        },
+        "titulo": "Palimpsest notes",
+        "idea": "Write over an old note instead of starting a new one, and keep what you used to think in sight.",
+        "ejemplo": "For example, you open a project note from a year ago and under each idea you write what you think now."
+      }
+    },
+    {
+      "id": "avisos-por-destino",
+      "angulo": "chatbot",
+      "pagina": null,
+      "es": {
+        "a": {
+          "categoria": "Ingeniería",
+          "titulo": "Los ascensores de las torres agrupan a la gente por piso de destino",
+          "fuente": "Un video"
+        },
+        "b": {
+          "categoria": "Tecnología",
+          "titulo": "Las notificaciones llegan de a una, apenas pasa algo",
+          "fuente": "Una nota propia"
+        },
+        "titulo": "Avisos por destino",
+        "idea": "Las notificaciones se agrupan por lo que te piden hacer, no por la app que las manda, y llegan juntas en pocos viajes.",
+        "ejemplo": "Por ejemplo, a la una un solo aviso con las tres cosas que esperan tu respuesta, y el resto a la tarde."
+      },
+      "en": {
+        "a": {
+          "categoria": "Engineering",
+          "titulo": "Tower elevators group people by destination floor",
+          "fuente": "A video"
+        },
+        "b": {
+          "categoria": "Technology",
+          "titulo": "Notifications arrive one by one, the moment anything happens",
+          "fuente": "A note of mine"
+        },
+        "titulo": "Destination notifications",
+        "idea": "Notifications are grouped by what they ask you to do, not by the app that sends them, and arrive together in a few trips.",
+        "ejemplo": "For example, at 1 pm a single notice with the three things waiting for your reply, and the rest in the evening."
+      }
+    },
+    {
+      "id": "el-boceto-se-publica",
+      "angulo": "pagina-en-blanco",
+      "pagina": null,
+      "es": {
+        "a": {
+          "categoria": "Arte",
+          "titulo": "A veces el museo cuelga el boceto al lado del cuadro",
+          "fuente": "Un museo"
+        },
+        "b": {
+          "categoria": "Contenido",
+          "titulo": "Los creadores muestran solo la pieza terminada",
+          "fuente": "Un hilo"
+        },
+        "titulo": "El boceto también se publica",
+        "idea": "Publicá el boceto de cada pieza antes de la versión final, para que quien te sigue vea el camino y después el cuadro.",
+        "ejemplo": "Por ejemplo, el lunes el guion tachado del video y el jueves el video."
+      },
+      "en": {
+        "a": {
+          "categoria": "Art",
+          "titulo": "Sometimes a museum hangs the sketch next to the painting",
+          "fuente": "A museum"
+        },
+        "b": {
+          "categoria": "Content",
+          "titulo": "Creators only show the finished piece",
+          "fuente": "A thread"
+        },
+        "titulo": "Publish the sketch too",
+        "idea": "Post the sketch of each piece before the final version, so your audience sees the path and then the painting.",
+        "ejemplo": "For example, the crossed-out script on Monday and the video on Thursday."
+      }
+    },
+    {
+      "id": "tercer-tiempo",
+      "angulo": "trabado",
+      "pagina": null,
+      "es": {
+        "a": {
+          "categoria": "Deporte",
+          "titulo": "En el rugby, los dos equipos comparten el tercer tiempo",
+          "fuente": "Una charla"
+        },
+        "b": {
+          "categoria": "Negocios",
+          "titulo": "Cuando un cliente se va, nadie le pregunta por qué",
+          "fuente": "Una nota propia"
+        },
+        "titulo": "Tercer tiempo con el cliente que se fue",
+        "idea": "Cuando un cliente se va, se lo invita a una charla corta sin venderle nada, solo para entender qué pasó.",
+        "ejemplo": "Por ejemplo, un café de veinte minutos con tres preguntas fijas y la promesa de no ofrecerle nada."
+      },
+      "en": {
+        "a": {
+          "categoria": "Sports",
+          "titulo": "In rugby, both teams share the third half",
+          "fuente": "A talk"
+        },
+        "b": {
+          "categoria": "Business",
+          "titulo": "When a client leaves, nobody asks them why",
+          "fuente": "A note of mine"
+        },
+        "titulo": "A third half with the client who left",
+        "idea": "When a client leaves, invite them to a short chat with nothing to sell, just to understand what happened.",
+        "ejemplo": "For example, a twenty-minute coffee with three set questions and a promise not to pitch anything."
+      }
+    },
+    {
+      "id": "temario-del-deseo",
+      "angulo": "pagina-en-blanco",
+      "pagina": null,
+      "es": {
+        "a": {
+          "categoria": "Urbanismo",
+          "titulo": "Algunos parques esperan a ver por dónde pisa la gente antes de hacer los caminos",
+          "fuente": "Un artículo"
+        },
+        "b": {
+          "categoria": "Educación",
+          "titulo": "Los temarios se arman antes de conocer a quien va a estudiar",
+          "fuente": "Una clase"
+        },
+        "titulo": "Temario del deseo",
+        "idea": "Armá solo la primera clase de un curso y dejá que las preguntas de la gente marquen el camino de las siguientes.",
+        "ejemplo": "Por ejemplo, un taller de escritura con una clase fija y tres que salen de lo que se preguntó en la primera."
+      },
+      "en": {
+        "a": {
+          "categoria": "Urban planning",
+          "titulo": "Some parks wait to see where people walk before paving paths",
+          "fuente": "An article"
+        },
+        "b": {
+          "categoria": "Education",
+          "titulo": "Syllabuses are written before meeting the students",
+          "fuente": "A class"
+        },
+        "titulo": "Desire-path syllabus",
+        "idea": "Plan only the first class of a course and let people’s questions set the path for the rest.",
+        "ejemplo": "For example, a writing workshop with one fixed class and three that come from what was asked in the first."
+      }
+    },
+    {
+      "id": "repositorio-ardilla",
+      "angulo": "links",
+      "pagina": null,
+      "es": {
+        "a": {
+          "categoria": "Naturaleza",
+          "titulo": "Las semillas que la ardilla entierra y olvida se vuelven árboles",
+          "fuente": "Un libro"
+        },
+        "b": {
+          "categoria": "Software",
+          "titulo": "Los proyectos abandonados quedan en una carpeta que nadie abre",
+          "fuente": "Una nota propia"
+        },
+        "titulo": "Proyectos ardilla",
+        "idea": "Enterrá cada proyecto abandonado con una línea sobre qué tenía de bueno, para que alguno brote en el próximo.",
+        "ejemplo": "Por ejemplo, un archivo «semillas» con una línea por proyecto archivado, que abrís cada vez que arrancás algo nuevo."
+      },
+      "en": {
+        "a": {
+          "categoria": "Nature",
+          "titulo": "The seeds a squirrel buries and forgets grow into trees",
+          "fuente": "A book"
+        },
+        "b": {
+          "categoria": "Software",
+          "titulo": "Abandoned projects sit in a folder nobody opens",
+          "fuente": "A note of mine"
+        },
+        "titulo": "Squirrel projects",
+        "idea": "Bury each abandoned project with one line on what it had going for it, so some of it sprouts in the next one.",
+        "ejemplo": "For example, a “seeds” file with one line per archived project, which you open every time you start something new."
+      }
+    }
+  ]
+}
