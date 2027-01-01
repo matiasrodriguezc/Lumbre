@@ -7,10 +7,14 @@ Uso, desde la raíz del repo (requiere shapely 2, como generar.py):
 
 Escribe en web/assets/img/:
     escena-monte.svg      el monte: una araucaria con sus pisos y una mata de pandano, muy quietos (1200 × 240)
-    lugar-lectura.svg     un libro abierto y un lápiz; una ramita entre las hojas (280 × 200)
-    lugar-calle.svg       una esquina con un farol y un banco; una pluma en el banco
-    lugar-museo.svg       una pared con un solo cuadro (una ramita) y un banco
-    lugar-cocina.svg      una mesada con un frasco; una ramita en el frasco
+    lugar-lectura.svg     un libro abierto, un lápiz, una pila de libros y una taza a medio tomar; una ramita entre
+                          las hojas (280 × 200)
+    lugar-calle.svg       una esquina con un farol y un banco con un abrigo encima y un vaso al pie; una pluma en el banco
+    lugar-museo.svg       una pared con un solo cuadro (una ramita), un banco con un cuaderno abierto y un bolso al pie
+    lugar-cocina.svg      una mesada con un frasco, una taza y un repasador colgando; una ramita en el frasco
+
+Los lugares son vividos, no de catálogo (docs/diseno-app.md, U4): alguien estuvo ahí hace un rato y dejó sus cosas.
+Siguen siendo pocos objetos y mucho aire.
 
 Reglas (design/system/README.md): todo en grises, la única pieza en tinta es la señal de marca (la ramita o la
 pluma) y ningún rosa, para que el ojo del cuervo siga siendo el único rosa de cada vista. Sin caras ni personas.
@@ -23,7 +27,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "design/system/identidad"))
 import generar as g  # noqa: E402
-from shapely.affinity import scale  # noqa: E402
+from shapely.affinity import rotate, scale, translate  # noqa: E402
 from shapely.geometry import Point, Polygon, box  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
@@ -131,21 +135,44 @@ def monte():
 W, H, FLOOR = 280, 200, 176
 
 
+def taza(x, y, h=24, w=20, role="link"):
+    """Una taza de costado con su asa, apoyada en (x, y): el cuerpo y el asa a la derecha."""
+    body = rr(x, y - h, x + w, y, 4)
+    cx, cy = x + w, y - h * .55
+    handle = Point(cx, cy).buffer(6.5, 10).difference(Point(cx, cy).buffer(3.4, 10)).difference(box(cx - 8, cy - 8, cx, cy + 8))
+    return [(role, soft([body, handle], 0.8, 0.15))]
+
+
 def lectura():
+    """La mesa de alguien que está leyendo: el libro abierto con la ramita entre las hojas, el lápiz, una pila de
+    libros al costado y una taza a medio tomar arriba de la pila."""
     table = ground(W, FLOOR)
+    k, dx = 0.8, -22  # el libro abierto, un poco más chico y a la izquierda, para que entre la pila
+
+    def fit(geom):
+        return translate(scale(geom, k, k, origin=(140, FLOOR)), dx, 0)
+
     cover = soft(Polygon([(44, 160), (140, 170), (236, 160), (232, 120), (140, 128), (48, 120)]), 2, 0.2)
     left = soft(Polygon([(52, 156), (138, 164), (138, 118), (92, 108), (56, 112)]), 2, 0.2)
     right = soft(Polygon([(142, 164), (228, 156), (224, 112), (188, 108), (142, 118)]), 2, 0.2)
     lines = unary_union([g.taper([(64, 122 + i * 8), (128, 126 + i * 8)], 1.6, 1.6) for i in range(4)]
-                        + [g.taper([(154, 126 + i * 8), (214, 122 + i * 8)], 1.6, 1.6) for i in range(4)])
-    pencil_body = g.taper([(70, 171), (190, 171)], 5, 5)
-    pencil_tip = soft(Polygon([(190, 168.5), (202, 171), (190, 173.5)]), 0.6, 0.1)
-    twig = hallazgo(80, -14, 116, 150)
-    return [("link", table), ("link", cover), ("surface", left), ("surface", right), ("dormant", lines),
-            ("active", twig), ("link", pencil_body), ("strong", pencil_tip)]
+                        + [g.taper([(154, 126 + i * 8), (214, 122 + i * 8)], 1.6, 1.6) for i in range(3)])
+    pencil_body = g.taper([(40, 171), (150, 171)], 5, 5)
+    pencil_tip = soft(Polygon([(150, 168.5), (162, 171), (150, 173.5)]), 0.6, 0.1)
+    twig = hallazgo(70, -14, 96, 154)
+    # La pila: tres libros cerrados, ninguno bien alineado.
+    stack = [rotate(rr(194, FLOOR - 11, 266, FLOOR, 2), 0, origin="center"),
+             rotate(rr(200, FLOOR - 21, 258, FLOOR - 11, 2), -3, origin="center"),
+             rotate(rr(196, FLOOR - 29, 262, FLOOR - 21, 2), 4, origin="center")]
+    cup = taza(218, FLOOR - 29, 22, 19)
+    return [("link", table), ("link", fit(cover)), ("surface", fit(left)), ("surface", fit(right)),
+            ("dormant", fit(lines)), ("active", twig), ("link", pencil_body), ("strong", pencil_tip),
+            ("dormant", stack[0]), ("link", stack[1]), ("dormant", stack[2]), *cup]
 
 
 def calle():
+    """Una esquina con un farol y un banco. Alguien dejó el abrigo doblado sobre el respaldo y un vaso al pie del
+    banco; la pluma quedó en el asiento."""
     walk = ground(W, FLOOR)
     post = soft([g.taper([(62, FLOOR), (62, 46)], 6, 4.2),
                  curve("M62 46 C62 30 70 22 84 22 C94 22 100 28 102 36", 4.2, 3.4)], 1, 0.15)
@@ -154,12 +181,21 @@ def calle():
     back = unary_union([rr(106, 120, 190, 125, 2), rr(106, 129, 190, 134, 2)])
     legs = unary_union([g.taper([(112, 148), (112, FLOOR)], 3.2, 3.2), g.taper([(184, 148), (184, FLOOR)], 3.2, 3.2),
                         g.taper([(110, 125), (112, 142)], 3, 3), g.taper([(186, 125), (184, 142)], 3, 3)])
-    feather = pluma(-6, 132, 133, 0.9)
+    # El abrigo, doblado sobre el respaldo: cae por delante hasta el asiento y por detrás un poco más abajo.
+    coat = soft([Polygon([(160, 117), (184, 116), (190, 122), (188, 140), (182, 146), (166, 146), (162, 136)]),
+                 Polygon([(178, 120), (192, 121), (196, 150), (190, 156), (182, 152)])], 2.5, 0.2)
+    fold = g.taper([(168, 124), (172, 140)], 1.4, 1.4)
+    cup = soft(Polygon([(88, 158), (100, 158), (98, FLOOR), (90, FLOOR)]), 1.2, 0.1)
+    lid = rr(87, 155, 101, 159, 1.2)
+    feather = pluma(-6, 122, 133, 0.9)
     return [("link", walk), ("link", post),
-            ("link", lamp), ("link", legs), ("dormant", back), ("dormant", seat), ("active", feather)]
+            ("link", lamp), ("link", legs), ("dormant", back), ("dormant", seat), ("link", coat),
+            ("dormant", fold), ("dormant", cup), ("link", lid), ("active", feather)]
 
 
 def museo():
+    """Una sala con un solo cuadro (una ramita). En el banco, el cuaderno abierto de alguien que estaba dibujando,
+    con el lápiz; al pie, su bolso."""
     floor = ground(W, FLOOR)
     frame = rr(92, 22, 188, 118, 3)
     mat = rr(102, 32, 178, 108, 2)
@@ -167,11 +203,21 @@ def museo():
     plaque = rr(196, 74, 212, 84, 1.5)
     bench = rr(76, 146, 204, 156, 3)
     legs = unary_union([rr(84, 156, 92, FLOOR, 1.5), rr(188, 156, 196, FLOOR, 1.5)])
+    pad_l = soft(Polygon([(134, 146), (162, 146), (160, 137), (137, 136)]), 0.8, 0.1)
+    pad_r = soft(Polygon([(162, 146), (190, 146), (187, 136), (164, 137)]), 0.8, 0.1)
+    sketch = unary_union([g.taper([(141, 141), (157, 140)], 1.3, 1.3), g.taper([(167, 140), (183, 141)], 1.3, 1.3)])
+    pencil = rotate(g.taper([(104, 143.5), (126, 143.5)], 2.6, 2.6), -5, origin="center")
+    bag = soft([rr(44, 150, 70, FLOOR, 4),
+                Point(57, 150).buffer(9, 12).difference(Point(57, 150).buffer(6.5, 12)).difference(box(44, 150, 70, 170))],
+               1.2, 0.15)
     return [("link", floor), ("link", frame), ("surface", mat), ("active", piece), ("link", plaque),
-            ("dormant", legs), ("dormant", bench)]
+            ("dormant", legs), ("dormant", bench), ("surface", pad_l), ("surface", pad_r), ("link", sketch),
+            ("link", pencil), ("link", bag)]
 
 
 def cocina():
+    """Una mesada en uso: la tabla, el bol, el frasco con la ramita, una taza al lado y un repasador que cuelga del
+    borde."""
     top = rr(16, FLOOR - 4, W - 16, FLOOR + 4, 2)
     splash = g.taper([(20, 118), (W - 20, 118)], 2, 2)
     board = soft([rr(178, 88, 226, FLOOR - 4, 10), Point(202, 84).buffer(8, 10)], 2, 0.2).difference(Point(202, 86).buffer(3.5, 10))
@@ -179,8 +225,11 @@ def cocina():
     rim = rr(113, 114, 147, 120, 2)
     twig = hallazgo(80, -78, 126, 150)
     bowl = soft(Polygon([(44, 152), (88, 152), (82, 164), (72, FLOOR - 4), (60, FLOOR - 4), (50, 164)]), 3, 0.2)
+    cup = taza(236, FLOOR - 4, 20, 17, role="dormant")
+    towel = soft(Polygon([(150, FLOOR + 2), (172, FLOOR + 2), (174, 196), (166, 198), (152, 195)]), 1.5, 0.2)
+    stripe = g.taper([(153, 189), (172, 190)], 1.6, 1.6)
     return [("link", splash), ("dormant", board), ("link", bowl), ("active", twig), ("surface", jar), ("link", rim),
-            ("link", top)]
+            ("link", top), *cup, ("dormant", towel), ("link", stripe)]
 
 
 def main():
