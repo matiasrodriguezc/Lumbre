@@ -501,6 +501,19 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case crowCollection = "crow_collection"
     /// Tu año en ganchos: la pieza con los mejores ganchos del año, desde Perfil y, en temporada, en Hoy.
     case yearInHooks = "year_in_hooks"
+    /// Paywall sin urgencias (`docs/diseno-app.md` F1): sin "Ahorrás X %" ni nada que empuje. Apagado vuelve el badge.
+    case calmPaywall = "calm_paywall"
+    /// Pro cierra el ciclo (`docs/diseno-app.md` K5): la primera semana de Pro, Hoy vuelve sobre el motivo que la vendió
+    /// (días 2-3 y 6-7) y entre medio muestra otro uso de Pro que la persona todavía no probó.
+    case proCloseLoop = "pro_close_loop"
+    /// Primera bandada (E3): créditos con los nombres de quienes llegaron antes del lanzamiento, la línea de la bandada
+    /// en Perfil, "Escribile a Matías" y el acceso temprano (`EarlyAccess`).
+    case firstFlock = "first_flock"
+    /// El tiempo como ingrediente (U3): cuánto maduró cada hallazgo en la Colección y, en "Cómo se talló", cuánto esperó
+    /// la ramita vieja. Primero para la Primera bandada (`EarlyAccess.flockFirst`).
+    case timeIngredient = "time_ingredient"
+    /// Curadores invitados (U5): "Elegido por …" con la línea del curador en Lo que juntó el cuervo, cuando el mes tiene.
+    case guestCurators = "guest_curators"
 
     public var defaultValue: Bool { true }
 

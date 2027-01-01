@@ -2,7 +2,7 @@ import LumbreDesign
 import SwiftUI
 
 /// Componente PlanTile (`design/system/components/PlanTile`): opción de plan en el paywall.
-/// Recomendado: borde 2px `pro` y badge `pro`/`on-pro`. El resto: borde `border-strong`.
+/// El badge queda solo con el flag `calm_paywall` apagado: el paywall sin urgencias no muestra "Ahorrás X %".
 /// El precio llega localizado desde la tienda.
 struct PlanTile: View {
     let name: LocalizedStringKey

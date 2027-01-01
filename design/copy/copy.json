@@ -894,7 +894,7 @@
         {"id": "paywall.monthly_equiv", "es": "%@ por mes", "en": "%@ a month"},
         {"id": "paywall.annual", "es": "Anual", "en": "Yearly"},
         {"id": "paywall.per_year", "es": "por año", "en": "a year"},
-        {"id": "paywall.save_pct", "es": "Ahorrás %lld%%", "en": "Save %lld%%"},
+        {"id": "paywall.save_pct", "es": "Ahorrás %lld%%", "en": "Save %lld%%", "note": "Solo con el flag calm_paywall apagado: el paywall sin urgencias no muestra el badge de ahorro (PaywallCopyTests lo exceptúa)."},
         {"id": "paywall.monthly", "es": "Mensual", "en": "Monthly"},
         {"id": "paywall.per_month", "es": "por mes", "en": "a month"},
         {"id": "paywall.cancel_anytime", "es": "Cancelás cuando quieras", "en": "Cancel anytime"},

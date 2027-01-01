@@ -5,6 +5,9 @@ import SwiftUI
 
 /// Paywall de Lumbre Pro (plan.md §8). Aparece solo al tocar algo Pro, nunca al abrir la app.
 /// Precio, período, cómo cancelar, Restaurar compras, términos y privacidad siempre visibles (plan.md §10).
+/// Sin urgencias (flag `calm_paywall`, `docs/diseno-app.md` F1): ni descuentos, ni cuentas regresivas, ni "oferta",
+/// ni precios tachados; la prueba se dice tal cual (cuántos días, cuánto después y cómo cancelar).
+/// `PaywallCopyTests` revisa que el copy de Pro no use esas palabras.
 struct PaywallView: View {
     /// `trigger` de `paywall_shown`: `planner`, `planner_trial`, `planner_trial_end`, `distill`, `extra_sparks`,
     /// `combine_with`, `projects`, `stuck`, `import_notes`, `settings`.
@@ -206,8 +209,9 @@ struct PaywallView: View {
             } else {
                 Text("\(offer.monthlyEquivalent) por mes")
             }
-            return PlanTile(name: "Anual", price: offer.displayPrice, period: "por año", detail: detail,
-                            badge: savingsPercent.map { Text("Ahorrás \($0)%") }, isSelected: isSelected) {
+            // Sin "Ahorrás X %" (flag `calm_paywall`): el precio por mes ya dice la diferencia, sin aire de descuento.
+            let badge = FeatureFlag.calmPaywall.isEnabled ? nil : savingsPercent.map { Text("Ahorrás \($0)%") }
+            return PlanTile(name: "Anual", price: offer.displayPrice, period: "por año", detail: detail, badge: badge, isSelected: isSelected) {
                 selected = .annual
             }
         case .monthly:
@@ -335,7 +339,7 @@ struct PaywallView: View {
         offers.first { $0.period == selected }
     }
 
-    /// Cuánto se ahorra con el anual respecto de 12 meses del mensual.
+    /// Cuánto se ahorra con el anual respecto de 12 meses del mensual. Solo con `calm_paywall` apagado.
     private var savingsPercent: Int? {
         guard let annual = offers.first(where: { $0.period == .annual }),
               let monthly = offers.first(where: { $0.period == .monthly }),
