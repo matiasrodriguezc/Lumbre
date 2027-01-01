@@ -48,6 +48,7 @@ Este documento se arma fuente por fuente: cada material leído suma principios y
 | 6 | Entrevista a Levi Knox, marketing de Ultra, en el podcast Sweat Equity (ángulos, fórmula *core three*, creadores y embudos); no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde la entrevista a Levi Knox sobre los ángulos de Ultra". Los segmentos auspiciados no se toman |
 | 7 | Video de Omar (agencia Orrow Labs) sobre la fórmula de anuncios premium; no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde el video sobre la fórmula de anuncios premium". Cierra con una venta de sus servicios |
 | 8 | Video sobre por qué algunas marcas se sienten premium (exclusividad, identificación y storytelling), probablemente de Omar (agencia Orrow Labs); no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde el video sobre exclusividad, identidad e historia". El autor no está confirmado; cierra con una venta de sus servicios |
+| 9 | Video *The psychology of luxury branding*, probablemente del mismo canal que el del lujo silencioso; no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Gusto, estética y cultura») | Procesado. Implicancias abajo, en "Desde el video sobre la psicología del lujo". El autor no está confirmado; los datos de ventas vienen del auspiciante (Particle) |
 
 Las fuentes de la playlist son sobre todo de publicidad, branding, moda y redes, y casi todos los autores venden cursos. Lo que viene de ahí se usa como criterio de oficio, no como evidencia. El bloque de ciencia (C2) separa en sus notas lo que tiene estudios detrás de lo que es opinión.
 
@@ -417,6 +418,22 @@ Un video sobre por qué algunas marcas se sienten premium, probablemente de Omar
 | E7 | Optimizar por métricas de historia y valor de marca, no solo por ROAS | Medir tasa de gancho, retención del video y cohortes de retención de la app, además de instalaciones y conversiones a Pro | Analítica (PostHog) y anuncios |
 
 **Lo que no se toma:** la escasez fingida (cupos, stock o "últimos lugares" inventados), aunque el video ponga los drops como ejemplo: se toma el ritmo, no el faltante. Tampoco depender de una celebridad como Clooney: la encarnación de la historia es el cuervo y la gente que usa la app. Ni los descuentos en ráfaga, que el propio video muestra cómo manchan una marca.
+
+## Desde el video sobre la psicología del lujo (2026-12-31)
+
+Un video sobre por qué se compra lujo, probablemente del mismo canal que el del lujo silencioso (abre igual y pone a las marcas de precio medio-alto frente al lujo). Distingue dos motivos (los que quieren que su capital valga la pena y los que quieren sentir algo con un extra) y cuatro factores: pertenencia, lo hecho a medida ("me lo merezco"), el disfrute de un oficio y la señal de ser mejor. Con el caviar explica el consumo conspicuo de Veblen (1899) y cómo hoy la muestra es conocer los códigos: el lujo nuevo es exclusividad accesible con niveles de entendido, como el champán que Moët volvió estilo de vida. Suma el tiempo como ingrediente (esturiones de 20 años, listas de espera de Hermès), la estética vivida frente al control del sillón blanco (Merci, Toast, Flamingo Estate), la fantasía de abundancia y la curaduría como negocio. Los datos de ventas de Moncler y Cucinelli vienen del auspiciante (Particle). Es opinión de oficio. Lo que sigue son propuestas, no decisiones.
+
+**Lo que confirma.** Que lo vistoso vende el núcleo (L4): según el auspiciante, lo más vendido de Cucinelli es una zapatilla de entrada. Y que el gancho es a medida por construcción: sale de la Colección de cada uno.
+
+| # | Idea del video | Qué implica para la app (propuesta) | Dónde quedaría |
+|---|---|---|---|
+| U1 | Lo hecho a medida: "me lo merezco", algo hecho para mí y frente a mí | Decir que el gancho se hace con tu Colección, para vos, y mostrarlo en el reveal (los dos hallazgos son tuyos) | Reveal y marketing |
+| U2 | Niveles de entendido: el conocimiento es lo que te hace pertenecer, y la marca te educa por niveles | El oficio de las ideas se aprende de a poco, como los cuervos juveniles, que pasan el primer año junto a los padres y tardan más de un año en hacer herramientas como un adulto (Holzhaider, Hunt y Gray 2010; sin decir que los padres "enseñan", que no está demostrado) | Contenido editorial y primera semana |
+| U3 | El tiempo como ingrediente: se vende paciencia en un mundo impaciente | Hallazgos que maduran en la Colección e ideas que incuban; el valor de lo guardado crece con el tiempo | Copy de la Colección y marketing |
+| U4 | Estética vivida frente al control estéril | En las piezas de escenario, una mesa de trabajo con libros y hallazgos en uso, no un set impecable | Dirección de arte (lista de fotos) |
+| U5 | La curaduría pasa por creadores | Curadores invitados para "Lo que juntó el cuervo", con la voz del cuervo presentándolos | App y redes |
+
+**Lo que no se toma:** el arbitraje entre apariencia y procedencia (macetas de aspecto europeo hechas en Indonesia), que puede engañar sobre el origen. Tampoco la señal de "soy mejor" ni el consumo conspicuo: el lujo de Lumbre es el entendimiento, no el derroche. Los datos del auspiciante no se citan como evidencia.
 
 ## Huecos pendientes
 
