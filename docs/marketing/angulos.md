@@ -340,7 +340,7 @@ El mensaje lo escriben los usuarios (K1): si varios dicen que Lumbre les sirvió
 
 ## 10. Páginas por ángulo
 
-Cada ángulo fuerte tiene su página en `web/`, que hace leer la situación antes del formulario (K4): `notas.html`, `contenido.html` y `negocio.html`. Orden: la situación en palabras de la persona, cómo Lumbre la vuelve un gancho (con un gancho de ejemplo de ese campo), lo que hace la app y el bloque de la fila. El home no las enlaza; van detrás del flag `web_angles` de `web/assets/config.js`.
+Cada ángulo fuerte tiene su página en `web/`, que hace leer la situación antes del formulario (K4): `notas.html`, `contenido.html` y `negocio.html`. Desde el 2027-01-01 son tan calladas como la bienvenida de la app: la situación en palabras de la persona con una línea y el email, un gancho de ejemplo de ese campo y el cierre de la bandada. Nada más: ni lista de funciones ni notas largas; las plumas caen detrás. El home no las enlaza; van detrás del flag `web_angles` de `web/assets/config.js`.
 
 | Página | Ángulos que llevan ahí | Gancho de ejemplo |
 |---|---|---|

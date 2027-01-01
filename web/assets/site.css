@@ -356,3 +356,13 @@ footer a { color: var(--ink-muted); }
   .atom { padding: var(--space-2); }
   .atom b { font-size: 14px; line-height: 18px; }
 }
+
+/* Versión callada (pedido 2027-01-01): como la bienvenida de la app, una idea por pantalla y mucho aire. */
+.hero--quiet .wrap { min-height: calc(100svh - 96px); display: flex; flex-direction: column; justify-content: center; gap: var(--space-5); padding-bottom: var(--space-10); }
+.hero--quiet h1 { margin: 0; max-width: 12ch; }
+.hero--quiet .lead { margin: 0; }
+.quiet-title { max-width: 22ch; margin: 0 0 var(--space-8); }
+.places--quiet figcaption { color: var(--ink-muted); }
+.closing .quiet-title { margin-bottom: 0; }
+.demo--quiet .demo__pair, #demo .demo__pair { grid-template-columns: 1fr 1fr; }
+@media (max-width: 720px) { #demo .demo__pair { grid-template-columns: 1fr; } }
