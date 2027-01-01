@@ -608,6 +608,17 @@
         }
       }
     },
+    "Abre un mail nuevo" : {
+      "comment" : "VoiceOver de la fila \"Escribile a Matías\". [perfil.flock.mail_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens a new email"
+          }
+        }
+      }
+    },
     "Abrir Ajustes" : {
       "comment" : "[capturar.dictate.open_settings]",
       "localizations" : {
@@ -1000,6 +1011,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Earlier"
+          }
+        }
+      }
+    },
+    "Antes de que Lumbre saliera a volar, estas personas ya estaban en la rama." : {
+      "comment" : "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Pantalla de créditos, voz del cuervo. [perfil.flock.intro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before Lumbre took flight, these people were already on the branch."
           }
         }
       }
@@ -2506,6 +2528,17 @@
         }
       }
     },
+    "Créditos" : {
+      "comment" : "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Fila de Perfil (sección Lumbre) y título de la pantalla de créditos. [perfil.flock.credits_row]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credits"
+          }
+        }
+      }
+    },
     "Crítico" : {
       "comment" : "[planificador.room.critic]",
       "localizations" : {
@@ -2755,6 +2788,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "From the Lumbre library"
+          }
+        }
+      }
+    },
+    "De la primera bandada" : {
+      "comment" : "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Línea tranquila debajo del email en Perfil, solo para miembros. Sin insignia. [perfil.flock.member]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the first flock"
           }
         }
       }
@@ -4317,6 +4361,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scan page"
+          }
+        }
+      }
+    },
+    "Escribile a Matías" : {
+      "comment" : "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Canal directo con el fundador, solo para miembros. Se oculta mientras el email de soporte esté PENDIENTE. [perfil.flock.mail_row]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write to Matías"
           }
         }
       }
@@ -6850,6 +6905,17 @@
         }
       }
     },
+    "Lo lee él" : {
+      "comment" : "Valor a la derecha de \"Escribile a Matías\". [perfil.flock.mail_value]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "He reads it"
+          }
+        }
+      }
+    },
     "Lo podés sumar cuando quieras, desde Proyectos." : {
       "comment" : "[onboarding.project.later]",
       "localizations" : {
@@ -7099,6 +7165,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bats send out calls and, from the echo that comes back, they know the distance and shape of whatever is ahead."
+          }
+        }
+      }
+    },
+    "Los nombres llegan con la bandada: aparecen acá cuando entra a la app." : {
+      "comment" : "Créditos sin nombres todavía. [perfil.flock.empty]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The names arrive with the flock: they show up here once it lands in the app."
           }
         }
       }
@@ -9354,6 +9431,17 @@
         }
       }
     },
+    "Primera bandada" : {
+      "comment" : "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Asunto del mail al fundador y título de sección de la pantalla de créditos. [perfil.flock.mail_subject]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First flock"
+          }
+        }
+      }
+    },
     "Primeros borradores malos" : {
       "comment" : "[biblioteca.writing.2.title]",
       "localizations" : {
@@ -10252,6 +10340,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opens when you have 5 discoveries."
+          }
+        }
+      }
+    },
+    "Se anotaron en la fila antes del lanzamiento y quisieron su nombre acá." : {
+      "comment" : "Créditos, para quien no es de la bandada. [perfil.flock.intro_other]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They joined the list before launch and wanted their name here."
           }
         }
       }
@@ -12593,6 +12692,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Go back to the idea you did something with and ask yourself a hard question in the planner."
+          }
+        }
+      }
+    },
+    "Vos sos una de ellas. Gracias por llegar temprano." : {
+      "comment" : "Créditos, para miembros. [perfil.flock.intro_member]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're one of them. Thanks for coming early."
           }
         }
       }

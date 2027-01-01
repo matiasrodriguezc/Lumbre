@@ -920,7 +920,17 @@
         {"id": "perfil.quiet.create_account_detail", "es": "Para no perder tus ideas", "en": "So you don't lose your ideas", "note": "Al lado de \"Crear cuenta\" en la raíz de Perfil, para el invitado (auditoría E3, flag simpler_profile)."},
         {"id": "perfil.pro_discover", "es": "Conocer Lumbre Pro", "en": "Discover Lumbre Pro"},
         {"id": "perfil.quiet.account", "es": "Cuenta y privacidad", "en": "Account and privacy", "note": "Pantallas más simples (paso 95h)."},
-        {"id": "perfil.quiet.lumbre", "es": "Lumbre", "en": "Lumbre", "note": "Pantallas más simples (paso 95h)."}
+        {"id": "perfil.quiet.lumbre", "es": "Lumbre", "en": "Lumbre", "note": "Pantallas más simples (paso 95h)."},
+        {"id": "perfil.flock.member", "es": "De la primera bandada", "en": "From the first flock", "note": "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Línea tranquila debajo del email en Perfil, solo para miembros. Sin insignia."},
+        {"id": "perfil.flock.credits_row", "es": "Créditos", "en": "Credits", "note": "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Fila de Perfil (sección Lumbre) y título de la pantalla de créditos."},
+        {"id": "perfil.flock.mail_row", "es": "Escribile a Matías", "en": "Write to Matías", "note": "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Canal directo con el fundador, solo para miembros. Se oculta mientras el email de soporte esté PENDIENTE."},
+        {"id": "perfil.flock.mail_value", "es": "Lo lee él", "en": "He reads it", "note": "Valor a la derecha de \"Escribile a Matías\"."},
+        {"id": "perfil.flock.mail_hint", "es": "Abre un mail nuevo", "en": "Opens a new email", "note": "VoiceOver de la fila \"Escribile a Matías\"."},
+        {"id": "perfil.flock.mail_subject", "es": "Primera bandada", "en": "First flock", "note": "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Asunto del mail al fundador y título de sección de la pantalla de créditos."},
+        {"id": "perfil.flock.intro", "es": "Antes de que Lumbre saliera a volar, estas personas ya estaban en la rama.", "en": "Before Lumbre took flight, these people were already on the branch.", "note": "Flag first_flock (Primera bandada): quienes se anotaron en la fila antes del lanzamiento. Pantalla de créditos, voz del cuervo."},
+        {"id": "perfil.flock.intro_member", "es": "Vos sos una de ellas. Gracias por llegar temprano.", "en": "You're one of them. Thanks for coming early.", "note": "Créditos, para miembros."},
+        {"id": "perfil.flock.intro_other", "es": "Se anotaron en la fila antes del lanzamiento y quisieron su nombre acá.", "en": "They joined the list before launch and wanted their name here.", "note": "Créditos, para quien no es de la bandada."},
+        {"id": "perfil.flock.empty", "es": "Los nombres llegan con la bandada: aparecen acá cuando entra a la app.", "en": "The names arrive with the flock: they show up here once it lands in the app.", "note": "Créditos sin nombres todavía."}
       ]
     },
     {

@@ -44,6 +44,7 @@ struct ProfileView: View {
                     case .account: accountScreen
                     case .craft: CraftPathView { path.append(.craftLesson($0)) }
                     case .craftLesson(let lesson): CraftLessonView(lesson: lesson, entry: "path")
+                    case .flockCredits: FlockCreditsView()
                     }
                 }
                 .brandBackButton()
@@ -163,6 +164,29 @@ struct ProfileView: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(Palette.ink)
+                if FeatureFlag.firstFlock.isEnabled {
+                    profileLink(.flockCredits) {
+                        Text("Créditos").foregroundStyle(Palette.ink)
+                    }
+                    // El canal directo, solo para la bandada y solo si ya hay dirección (hoy PENDIENTE: no se muestra).
+                    if appModel.isFoundingMember, let mail = FirstFlock.mailURL(subject: String(localized: "Primera bandada")) {
+                        Button {
+                            Analytics.track(.firstFlockMailOpened)
+                            openURL(mail)
+                        } label: {
+                            HStack(spacing: Space.s3) {
+                                Text("Escribile a Matías")
+                                Spacer(minLength: 0)
+                                Text("Lo lee él").foregroundStyle(Palette.inkMuted)
+                                QuietChevron()
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Palette.ink)
+                        .accessibilityHint(Text("Abre un mail nuevo"))
+                    }
+                }
             } header: {
                 quietSectionTitle("Lumbre")
             }
@@ -218,6 +242,12 @@ struct ProfileView: View {
                     Text(profile.isGuest ? String(localized: "Invitado") : profile.email ?? "")
                         .font(.footnote)
                         .foregroundStyle(Palette.inkMuted)
+                    if FeatureFlag.firstFlock.isEnabled, appModel.isFoundingMember {
+                        // Una línea tranquila, sin insignia: la primera bandada se nota, no se exhibe.
+                        Text("De la primera bandada")
+                            .font(.footnote)
+                            .foregroundStyle(Palette.ink)
+                    }
                 }
             }
             .accessibilityElement(children: .combine)
@@ -604,6 +634,8 @@ enum ProfileDestination: Hashable {
     /// El oficio (flag `craft_levels`): el camino de lecciones y cada lección.
     case craft
     case craftLesson(CraftLesson)
+    /// Primera bandada (flag `first_flock`): los créditos.
+    case flockCredits
 }
 
 /// Plan actual. El violeta significa Pro y nada más.

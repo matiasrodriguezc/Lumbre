@@ -65,6 +65,21 @@ final class AppModel {
         } catch {
             profileError = error
         }
+        // Sin frenar el arranque: es una llamada aparte y, si falla, queda lo último que se supo.
+        Task { await refreshFoundingMember(api: api) }
+    }
+
+    /// Primera bandada (flag `first_flock`): si la persona es miembro. Se guarda en el teléfono para que los flags
+    /// "bandada primero" (`EarlyAccess`) se lean sin red en el próximo arranque. Un invitado nunca lo es.
+    private(set) var isFoundingMember = EarlyAccess.isFoundingMember
+
+    func refreshFoundingMember(api: any LumbreAPI) async {
+        guard let profile, !profile.isGuest else {
+            if profile?.isGuest == true { EarlyAccess.setFoundingMember(false) }
+            isFoundingMember = EarlyAccess.isFoundingMember && FeatureFlag.firstFlock.isEnabled
+            return
+        }
+        isFoundingMember = await FirstFlock.refresh(api: api)
     }
 
     func setProfile(_ profile: Profile) {

@@ -78,6 +78,32 @@ function shortText(value: unknown, max: number): string | null {
   return clean ? clean.slice(0, max) : null;
 }
 
+/** Primera bandada: el nombre para los créditos de la app, si la persona quiere. */
+export interface Credits {
+  optIn: boolean;
+  name: string | null;
+}
+
+const LINK = /(https?:\/\/|www\.|[a-z0-9-]+\.(com|net|org|io|app|ar|co|me|ly|xyz)(\/|$|\s))/i;
+
+/** Hasta 40 caracteres, sin caracteres de control ni espacios de más. Un nombre que parece un link no se guarda. */
+export function creditsName(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const clean = value.replace(/[\u0000-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim().slice(0, 40).trim();
+  if (!clean || LINK.test(clean)) return null;
+  return clean;
+}
+
+/**
+ * Lee los créditos del pedido. Acepta `founder_credits` y `credits_name` sueltos o el `credits: { opt_in, name }`
+ * que manda la landing. Sin la casilla no hay nombre.
+ */
+export function readCredits(body: Record<string, unknown>): Credits {
+  const nested = body.credits && typeof body.credits === "object" ? body.credits as Record<string, unknown> : {};
+  const optIn = body.founder_credits === true || nested.opt_in === true;
+  return { optIn, name: optIn ? creditsName(body.credits_name ?? nested.name) : null };
+}
+
 export interface JoinInput {
   email: string;
   referralCode: unknown;
@@ -86,6 +112,8 @@ export interface JoinInput {
   utm: unknown;
   /** Si ya estaba, reenviarle su link por mail (la landing sí; la demo no, para no mandar un mail por gancho). */
   resendIfExisting: boolean;
+  /** Primera bandada. Solo se guarda en el alta nueva. */
+  credits?: Credits;
 }
 
 export interface JoinResult {
@@ -117,6 +145,8 @@ export async function joinWaitlist(input: JoinInput): Promise<JoinResult> {
     p_utm_source: shortText(utm.source, 100),
     p_utm_medium: shortText(utm.medium, 100),
     p_utm_campaign: shortText(utm.campaign, 100),
+    // Solo con la casilla: sin ella la llamada queda igual que antes de la migración de la primera bandada.
+    ...(input.credits?.optIn ? { p_founder_credits: true, p_credits_name: input.credits.name } : {}),
   });
   if (error) throw new Error(`waitlist_join: ${error.message}`);
   const entry = data as Entry;
@@ -131,6 +161,8 @@ export async function joinWaitlist(input: JoinInput): Promise<JoinResult> {
       utm_source: shortText(utm.source, 100),
       utm_medium: shortText(utm.medium, 100),
       utm_campaign: shortText(utm.campaign, 100),
+      // El nombre nunca va a analytics ni a los logs: solo si marcó la casilla.
+      founder_credits: input.credits?.optIn === true,
     });
     await analytics.flush();
     webLog("waitlist", { event: "joined", source: input.source, referred: code !== null });

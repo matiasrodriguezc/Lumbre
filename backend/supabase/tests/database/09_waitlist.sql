@@ -1,7 +1,7 @@
--- Waitlist con referidos, límites de la web y demo de la chispa (pasos 5 y 6).
+-- Waitlist con referidos, límites de la web y demo de la chispa (pasos 5 y 6), y la primera bandada (créditos y miembros).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(37);
+select plan(60);
 
 -- Hashes de token de prueba (64 hex).
 create function pg_temp.h(n int) returns text language sql immutable as $$
@@ -87,11 +87,68 @@ select results_eq($$ select email from public.waitlist where email in ('dani@eje
   $$ values ('caro@ejemplo.test') $$, 'cleanup: borra los emails sin confirmar de más de 30 días y deja los confirmados');
 
 -- ---------------------------------------------------------------
+-- Primera bandada: créditos
+-- ---------------------------------------------------------------
+select is((public.waitlist_join('fede@ejemplo.test', pg_temp.h(8), pg_temp.h(1008), null, 'es', 'landing', null, null, null, true, '  Fede   Ruiz ')).created,
+  true, 'bandada: se anota con créditos');
+select results_eq($$ select founder_credits, credits_name from public.waitlist where email = 'fede@ejemplo.test' $$,
+  $$ values (true, 'Fede Ruiz') $$, 'bandada: guarda el nombre limpio');
+select public.waitlist_join('gabi@ejemplo.test', pg_temp.h(9), pg_temp.h(1009), null, 'es', 'landing', null, null, null, true, 'https://spam.test');
+select is((select credits_name from public.waitlist where email = 'gabi@ejemplo.test'), null, 'bandada: un nombre que es un link no se guarda');
+select public.waitlist_join('hugo@ejemplo.test', pg_temp.h(10), pg_temp.h(1010), null, 'es', 'landing', null, null, null, false, 'Hugo');
+select is((select credits_name from public.waitlist where email = 'hugo@ejemplo.test'), null, 'bandada: sin la casilla no guarda el nombre');
+select public.waitlist_join('fede@ejemplo.test', pg_temp.h(11), pg_temp.h(1011), null, 'es', 'landing', null, null, null, true, 'Otro');
+select is((select credits_name from public.waitlist where email = 'fede@ejemplo.test'), 'Fede Ruiz', 'bandada: un alta repetida no cambia el nombre');
+select throws_ok($$ update public.waitlist set credits_name = repeat('x', 41) where email = 'fede@ejemplo.test' $$, '23514', null,
+  'bandada: la base rechaza nombres de más de 40');
+select ok(public.waitlist_set_credits(pg_temp.h(10), true, ' Hugo B. '), 'bandada: desde la página de la fila se suma a los créditos');
+select is((select credits_name from public.waitlist where email = 'hugo@ejemplo.test'), 'Hugo B.', 'bandada: y guarda el nombre limpio');
+select is(public.waitlist_set_credits(pg_temp.h(98), true, 'X'), false, 'bandada: un token que no existe no cambia nada');
+
+select public.waitlist_status(pg_temp.h(1008), true);
+select public.waitlist_status(pg_temp.h(1010), true);
+select results_eq($$ select name from public.founding_credit_names() $$, $$ values ('Fede Ruiz'), ('Hugo B.') $$,
+  'créditos: solo confirmados con casilla y nombre, en orden de llegada');
+update public.waitlist set credits_hidden = true where email = 'hugo@ejemplo.test';
+select results_eq($$ select name from public.founding_credit_names() $$, $$ values ('Fede Ruiz') $$, 'créditos: la moderación oculta un nombre');
+
+-- ---------------------------------------------------------------
+-- Primera bandada: miembros (email verificado de la cuenta = email confirmado en la fila)
+-- ---------------------------------------------------------------
+insert into auth.users (id, email, aud, role, email_confirmed_at) values
+  ('bbbbbbbb-0000-4000-8000-000000000001', 'fede@ejemplo.test', 'authenticated', 'authenticated', now()),
+  ('bbbbbbbb-0000-4000-8000-000000000002', 'gabi@ejemplo.test', 'authenticated', 'authenticated', now()),
+  ('bbbbbbbb-0000-4000-8000-000000000003', 'hugo@ejemplo.test', 'authenticated', 'authenticated', null);
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub": "bbbbbbbb-0000-4000-8000-000000000001", "role": "authenticated"}', true);
+select is(public.claim_founding_member(), true, 'miembro: email verificado y confirmado en la fila');
+select throws_ok($$ update public.profiles set founding_member = false where id = auth.uid() $$, '42501', null,
+  'miembro: el usuario no escribe la columna');
+select results_eq($$ select name from public.founding_credits $$, $$ values ('Fede Ruiz') $$, 'créditos: la app lee la vista, solo nombres');
+select throws_ok($$ select * from public.waitlist $$, '42501', null, 'authenticated no lee la waitlist');
+select set_config('request.jwt.claims', '{"sub": "bbbbbbbb-0000-4000-8000-000000000002", "role": "authenticated"}', true);
+select is(public.claim_founding_member(), false, 'miembro: con la fila sin confirmar, no');
+select set_config('request.jwt.claims', '{"sub": "bbbbbbbb-0000-4000-8000-000000000003", "role": "authenticated"}', true);
+select is(public.claim_founding_member(), false, 'miembro: con el email de la cuenta sin verificar, no');
+reset role;
+select is((select founding_member from public.profiles where id = 'bbbbbbbb-0000-4000-8000-000000000001'), true, 'miembro: queda en el perfil');
+
+select ok(public.waitlist_set_credits(pg_temp.h(8), false, 'Fede'), 'bandada: se saca de los créditos');
+select is((select credits_name from public.waitlist where email = 'fede@ejemplo.test'), null, 'bandada: sacarse borra el nombre');
+update public.waitlist set founder_credits = true, credits_name = 'Fede Ruiz' where email = 'fede@ejemplo.test';
+update public.app_config set value = '"2000-01-01T00:00:00Z"' where key = 'first_flock_until';
+select is((select count(*)::int from public.founding_credit_names()), 0, 'créditos: respeta la fecha de corte de app_config');
+update public.app_config set value = 'null' where key = 'first_flock_until';
+
+-- ---------------------------------------------------------------
 -- Acceso: nada de esto se ve ni se llama sin el service role
 -- ---------------------------------------------------------------
 set local role anon;
 select throws_ok($$ select * from public.waitlist $$, '42501', null, 'anon no lee la waitlist');
 select throws_ok($$ select public.waitlist_join('x@y.test', repeat('a', 64), repeat('b', 64)) $$, '42501', null, 'anon no se anota directo en la base');
+select throws_ok($$ select * from public.founding_credits $$, '42501', null, 'anon no lee los créditos');
+select throws_ok($$ select public.claim_founding_member() $$, '42501', null, 'anon no reclama la bandada');
 set local role authenticated;
 select throws_ok($$ select * from public.demo_sparks $$, '42501', null, 'authenticated no lee las chispas de la demo');
 select throws_ok($$ select public.web_rate_hit('t', 's', 60, 1) $$, '42501', null, 'authenticated no toca los límites');

@@ -57,6 +57,9 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// Tu año en ganchos: `entry` es `profile` o `today`; al compartir, el formato (`story`, `print`) y cuántos ganchos.
     case yearInHooksOpened(entry: String)
     case yearInHooksShared(format: String, hooks: Int)
+    /// Primera bandada (flag `first_flock`): se abrieron los créditos desde Perfil y se tocó "Escribile a Matías".
+    case firstFlockCreditsOpened
+    case firstFlockMailOpened
     /// El oficio (flag `craft_levels`): se abrió el camino (`entry`: `profile`), una lección (`entry`: `path` o `today`)
     /// y su ejercicio (`place`: capture, collection, today, planner o principles).
     case craftPathOpened(entry: String, unlocked: Int)
@@ -156,6 +159,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .crowFindSaved: "crow_find_saved"
         case .yearInHooksOpened: "year_in_hooks_opened"
         case .yearInHooksShared: "year_in_hooks_shared"
+        case .firstFlockCreditsOpened: "first_flock_credits_opened"
+        case .firstFlockMailOpened: "first_flock_mail_opened"
         case .craftPathOpened: "craft_path_opened"
         case .craftLessonOpened: "craft_lesson_opened"
         case .craftExerciseTapped: "craft_exercise_tapped"
@@ -199,7 +204,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// Propiedades del evento, con los nombres y valores de `docs/analytics.md`.
     public var properties: [String: AnalyticsValue] {
         switch self {
-        case .onboardingStarted, .guestEntered, .sparkOriginOpened, .plannerTrialNoticeShown:
+        case .onboardingStarted, .guestEntered, .sparkOriginOpened, .plannerTrialNoticeShown, .firstFlockCreditsOpened,
+             .firstFlockMailOpened:
             [:]
         case let .onboardingStepCompleted(step, index):
             ["step": .string(step), "step_index": .int(index)]
@@ -561,6 +567,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
         if UserDefaults.standard.object(forKey: "flag.\(rawValue)") != nil {
             return UserDefaults.standard.bool(forKey: "flag.\(rawValue)")
         }
+        // Primera bandada: los flags "bandada primero" están prendidos para sus miembros aunque PostHog los apague.
+        if EarlyAccess.opensEarly(self) { return true }
         return FeatureFlags.remote(self) ?? FeatureFlags.shared(self) ?? defaultValue
     }
 }

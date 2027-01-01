@@ -74,6 +74,10 @@ public protocol LumbreAPI: Sendable {
     /// Nil si todavía no hay ninguna.
     /// Lo que juntó el cuervo: la del mes primero y después las pasadas, que quedan para leer.
     func crowCollections() async throws -> [CrowCollection]
+    /// Primera bandada (flag `first_flock`): si la persona es miembro (`claim_founding_member()`, lo marca si hace falta).
+    func claimFoundingMember() async throws -> Bool
+    /// Los nombres de los créditos de la Primera bandada (vista `founding_credits`: solo nombres).
+    func foundingCredits() async throws -> [FoundingCredit]
     /// Tu año en ganchos (flag `year_in_hooks`): los guardados del año y cuáles picaron, ya elegidos.
     func yearInHooks(year: Int) async throws -> YearInHooks
     /// El oficio (flag `craft_levels`): lo que la persona ya hizo, para abrir las lecciones (`craft_progress()`).
@@ -237,6 +241,8 @@ extension LumbreAPI {
     public func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int { 1 }
     public func tasteEcho() async throws -> [TasteTerm] { [] }
     public func crowCollections() async throws -> [CrowCollection] { [] }
+    public func claimFoundingMember() async throws -> Bool { false }
+    public func foundingCredits() async throws -> [FoundingCredit] { [] }
     public func yearInHooks(year: Int) async throws -> YearInHooks { YearInHooks(year: year, savedCount: 0, hooks: []) }
     public func craftProgress() async throws -> CraftProgress { .empty }
     public func createSharedHookInvite(conceptID: Concept.ID, name: String?) async throws -> SharedHookInvite { throw LumbreAPIError.unexpected }

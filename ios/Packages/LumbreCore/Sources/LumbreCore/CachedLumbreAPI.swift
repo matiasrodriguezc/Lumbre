@@ -143,6 +143,8 @@ public struct CachedLumbreAPI: LumbreAPI {
     }
     public func tasteEcho() async throws -> [TasteTerm] { try await base.tasteEcho() }
     public func crowCollections() async throws -> [CrowCollection] { try await base.crowCollections() }
+    public func claimFoundingMember() async throws -> Bool { try await base.claimFoundingMember() }
+    public func foundingCredits() async throws -> [FoundingCredit] { try await base.foundingCredits() }
     public func yearInHooks(year: Int) async throws -> YearInHooks { try await base.yearInHooks(year: year) }
     public func craftProgress() async throws -> CraftProgress { try await base.craftProgress() }
     public func createSharedHookInvite(conceptID: Concept.ID, name: String?) async throws -> SharedHookInvite {
