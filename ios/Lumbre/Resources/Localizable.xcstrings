@@ -3771,6 +3771,17 @@
         }
       }
     },
+    "El tiempo" : {
+      "comment" : "Flag time_ingredient (El tiempo como ingrediente): cuánto maduró un hallazgo en la Colección. Bandada primero (EarlyAccess). Cómo se talló: el gancho cruzó un hallazgo de 6 meses o más con uno de 2 meses o menos. [chispa.craft.time_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        }
+      }
+    },
     "El tuyo" : {
       "comment" : "[con_alguien.hook.yours]",
       "localizations" : {
@@ -4519,6 +4530,88 @@
         }
       }
     },
+    "Esta ramita esperó %lld años en tu colección." : {
+      "comment" : "Flag time_ingredient (El tiempo como ingrediente): cuánto maduró un hallazgo en la Colección. Bandada primero (EarlyAccess). Habla el cuervo, desde los 24 meses. [chispa.craft.waited_years]",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This twig waited %lld year in your collection."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This twig waited %lld years in your collection."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Esta ramita esperó %lld año en tu colección."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Esta ramita esperó %lld años en tu colección."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Esta ramita esperó %lld meses en tu colección." : {
+      "comment" : "Flag time_ingredient (El tiempo como ingrediente): cuánto maduró un hallazgo en la Colección. Bandada primero (EarlyAccess). Habla el cuervo. [chispa.craft.waited_months]",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This twig waited %lld month in your collection."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This twig waited %lld months in your collection."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Esta ramita esperó %lld mes en tu colección."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Esta ramita esperó %lld meses en tu colección."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Esta semana" : {
       "comment" : "[red.period.week]",
       "localizations" : {
@@ -5097,6 +5190,88 @@
         }
       }
     },
+    "Guardado hace %lld años" : {
+      "comment" : "Flag time_ingredient (El tiempo como ingrediente): cuánto maduró un hallazgo en la Colección. Bandada primero (EarlyAccess). Fila de la Colección, desde los 24 meses. [neurona.row_years]",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Saved %lld year ago"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Saved %lld years ago"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Guardado hace %lld año"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Guardado hace %lld años"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Guardado hace %lld meses" : {
+      "comment" : "Flag time_ingredient (El tiempo como ingrediente): cuánto maduró un hallazgo en la Colección. Bandada primero (EarlyAccess). Fila de la Colección, solo desde unos 3 meses. [neurona.row_months]",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Saved %lld month ago"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Saved %lld months ago"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Guardado hace %lld mes"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Guardado hace %lld meses"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Guardado sin conexión: se manda cuando vuelvas a tener señal" : {
       "comment" : "[capturar.offline_queued]",
       "localizations" : {
@@ -5459,6 +5634,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ultraviolet nectar guides"
+          }
+        }
+      }
+    },
+    "Hace %lld años que madura en tu colección." : {
+      "comment" : "Flag time_ingredient (El tiempo como ingrediente): cuánto maduró un hallazgo en la Colección. Bandada primero (EarlyAccess). Detalle del hallazgo, desde los 24 meses. [neurona.matured_years]",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "It's been maturing in your collection for %lld year."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "It's been maturing in your collection for %lld years."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hace %lld año que madura en tu colección."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hace %lld años que madura en tu colección."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Hace %lld meses que madura en tu colección." : {
+      "comment" : "Flag time_ingredient (El tiempo como ingrediente): cuánto maduró un hallazgo en la Colección. Bandada primero (EarlyAccess). Detalle del hallazgo. [neurona.matured_months]",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "It's been maturing in your collection for %lld month."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "It's been maturing in your collection for %lld months."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hace %lld mes que madura en tu colección."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hace %lld meses que madura en tu colección."
+                }
+              }
+            }
           }
         }
       }

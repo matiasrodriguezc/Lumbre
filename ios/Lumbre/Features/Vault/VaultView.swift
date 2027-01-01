@@ -228,8 +228,8 @@ struct VaultView: View {
 
     private func conceptLink(_ concept: Concept, entry: String) -> some View {
         NavigationLink(value: VaultRoute.concept(concept.id, preview: concept, entry: entry)) {
-            // La ramita: cada hallazgo es una (universo del cuervo).
-            DiscoveryRow(concept)
+            // La ramita: cada hallazgo es una (universo del cuervo). Con cuánto lleva madurando (flag `time_ingredient`).
+            DiscoveryRow(maturing: concept)
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("Abre el hallazgo"))

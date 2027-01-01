@@ -24,6 +24,15 @@ struct CraftStorySection: View {
                 CraftDistance(distance: distance, percentile: spark.distancePercentile ?? 0)
                     .padding(.top, Space.s2)
             }
+            if FeatureFlag.timeIngredient.isEnabled, let waited = Maturation.waited(spark) {
+                VStack(alignment: .leading, spacing: Space.s2) {
+                    Text("El tiempo")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Palette.inkMuted)
+                    CraftWaited(concept: waited.concept, age: waited.age)
+                }
+                .padding(.top, Space.s2)
+            }
             CraftCrowLine()
                 .padding(.top, Space.s2)
         }
@@ -38,6 +47,10 @@ struct CraftStoryFold: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isOpen = false
+
+    private var waited: (concept: Concept, age: Maturation.Age)? {
+        FeatureFlag.timeIngredient.isEnabled ? Maturation.waited(spark) : nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
@@ -75,6 +88,13 @@ struct CraftStoryFold: View {
                                     Text(principle)
                                         .font(.footnote)
                                         .foregroundStyle(Palette.inkMuted)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                // El tiempo como ingrediente: en la ramita que esperó, sin repetir su nombre.
+                                if let waited, waited.concept.id == concept.id {
+                                    MaturationText.waited(waited.age)
+                                        .font(.footnote)
+                                        .foregroundStyle(Palette.ink)
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
                             }
@@ -155,6 +175,31 @@ struct CraftDistance: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Qué tan lejos estaban"))
         .accessibilityValue(Self.sentence(distance))
+    }
+}
+
+/// El tiempo como ingrediente (flag `time_ingredient`): el gancho cruzó un hallazgo viejo con uno reciente. Lo dice el
+/// cuervo, que guarda herramientas y vuelve a ellas: la ramita esperó y ahora sirvió.
+struct CraftWaited: View {
+    let concept: Concept
+    let age: Maturation.Age
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Space.s2) {
+            Twig()
+                .frame(width: 18)
+                .padding(.top, 1)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(concept.title)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Palette.ink)
+                MaturationText.waited(age)
+                    .font(.footnote)
+                    .foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

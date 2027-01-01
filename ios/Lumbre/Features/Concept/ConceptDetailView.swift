@@ -194,6 +194,10 @@ struct ConceptDetailView: View {
     private func metadata(_ concept: Concept) -> some View {
         VStack(alignment: .leading, spacing: Space.s1) {
             Text("Guardado el \(concept.createdAt.formatted(date: .long, time: .omitted))")
+            if FeatureFlag.timeIngredient.isEnabled, let age = Maturation.age(of: concept.createdAt) {
+                // El tiempo como ingrediente: una idea que madura no es una idea vieja.
+                Label { MaturationText.detail(age) } icon: { BrandIcon(.sprig) }
+            }
             if concept.distilled {
                 Label { Text("Conceptualizado por Lumbre") } icon: { BrandIcon(.crow) }
             }

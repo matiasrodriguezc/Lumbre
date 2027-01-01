@@ -53,6 +53,14 @@ public enum MockData {
         Date.now.addingTimeInterval(-days * 86_400)
     }
 
+    /// El tiempo como ingrediente: `-mockOldFinds` hace que algunos hallazgos lleven meses o años en la Colección (y que
+    /// el gancho de hoy cruce uno de hace 14 meses con uno de ayer).
+    static let mockOldFinds = ProcessInfo.processInfo.arguments.contains("-mockOldFinds")
+
+    static func aged(_ days: Double, old: Double) -> Date {
+        daysAgo(mockOldFinds ? old : days)
+    }
+
     public static let concepts: [Concept] = [
         Concept(category: category("marketing"), title: t("Escasez intencional", "Intentional scarcity"),
                 thesis: t("Limitar la oferta sube el valor percibido y la atención.", "Limiting supply raises perceived value and attention."),
@@ -71,17 +79,17 @@ public enum MockData {
         Concept(category: category("tecnologia"), title: "Code review",
                 thesis: t("Revisar cambios en pares reduce errores y reparte el conocimiento del código.", "Reviewing changes in pairs cuts bugs and spreads knowledge of the code."),
                 sourceType: .selection, sourceTitle: "Engineering practices",
-                excerpt: "Code review is the single biggest thing you can do to improve your code.", createdAt: daysAgo(3)),
+                excerpt: "Code review is the single biggest thing you can do to improve your code.", createdAt: aged(3, old: 430)),
         Concept(category: category("cocina"), title: t("Fermentación lenta", "Slow fermentation"),
                 thesis: t("El tiempo transforma ingredientes simples en sabores complejos sin agregar nada.", "Time turns simple ingredients into complex flavors without adding anything."),
-                sourceType: .screenshot, createdAt: daysAgo(5)),
+                sourceType: .screenshot, createdAt: aged(5, old: 200)),
         Concept(category: category("historia"), title: t("Ruinas como archivo", "Ruins as an archive"),
                 thesis: t("Lo que queda de una ciudad cuenta cómo vivía la gente mejor que sus documentos.", "What remains of a city tells how people lived better than its records do."),
                 sourceType: .link, sourceURL: URL(string: "https://example.com/pompeya"),
                 sourceTitle: t("Pompeya, capa por capa", "Pompeii, layer by layer"), createdAt: daysAgo(8)),
         Concept(category: category("economia"), title: t("Interés compuesto", "Compound interest"),
                 thesis: t("Pequeñas ganancias que se reinvierten crecen de forma exponencial con el tiempo.", "Small gains that get reinvested grow exponentially over time."),
-                sourceType: .scan, createdAt: daysAgo(12)),
+                sourceType: .scan, createdAt: aged(12, old: 800)),
         Concept(category: category("biologia"), title: t("Micorrizas", "Mycorrhizae"),
                 thesis: t("Los hongos conectan las raíces de un bosque y reparten nutrientes entre árboles.", "Fungi link a forest’s roots and share nutrients between trees."),
                 status: .draft, distilled: true, confidence: .medium,
