@@ -45,6 +45,8 @@ Este documento se arma fuente por fuente: cada material leído suma principios y
 | 3 | Playlist de YouTube: resto de los temas (127 videos) | Transcripciones automáticas completas. Notas en `fuentes/playlist/notas/` (C1 a C7b) y en el apunte de Notion. Bloques: artistas, ciencia, técnicas, hábitos, motivación, gusto, IA (dos bloques), marca y storytelling, portfolio | Procesado. Los 2 videos sin subtítulos (018 y 120) se transcribieron con Whisper, así que están los 191 |
 | 4 | Video sobre por qué las cosas se ven bien (estética y marcas: Porsche, Lamborghini, Starbucks, Tesla, Rolls-Royce, Apple, Rolex) | Transcripción compartida el 2026-12-31 | Procesado. Reglas en `design/system/README.md`, "Por qué se ve bien"; implicancias abajo, en "Desde el video sobre estética" |
 | 5 | Video sobre la dirección de arte del lujo silencioso (Loro Piana, The Row, Brunello Cucinelli, Bottega Veneta); canal sin identificar, no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Gusto, estética y cultura») | Procesado. Implicancias abajo, en "Desde el video sobre el lujo silencioso" |
+| 6 | Entrevista a Levi Knox, marketing de Ultra, en el podcast Sweat Equity (ángulos, fórmula *core three*, creadores y embudos); no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde la entrevista a Levi Knox sobre los ángulos de Ultra". Los segmentos auspiciados no se toman |
+| 7 | Video de Omar (agencia Orrow Labs) sobre la fórmula de anuncios premium; no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde el video sobre la fórmula de anuncios premium". Cierra con una venta de sus servicios |
 
 Las fuentes de la playlist son sobre todo de publicidad, branding, moda y redes, y casi todos los autores venden cursos. Lo que viene de ahí se usa como criterio de oficio, no como evidencia. El bloque de ciencia (C2) separa en sus notas lo que tiene estudios detrás de lo que es opinión.
 
@@ -365,6 +367,37 @@ Un video sobre cómo las marcas de lujo que no usan el logo (Loro Piana, The Row
 | L4 | Del halo a la entrada: las piezas espectaculares de pasarela no son lo que se vende; hacen que valga la pena comprar la entrada | Piezas únicas y ambiciosas de muestra (un gancho impreso en gran formato, un "Tu año en ganchos" anual) que hagan valer la entrada: el gancho diario gratis y Pro | Marketing y una pieza anual |
 
 **Lo que no se toma:** el precio alto como señal y la exclusividad. Tampoco el misterio de fundadores famosos: el aura de Lumbre es la del cuervo, no la de una persona.
+
+## Desde la entrevista a Levi Knox sobre los ángulos de Ultra (2026-12-31)
+
+Una entrevista del podcast Sweat Equity a Levi Knox, a cargo del marketing de Ultra (bolsitas sin nicotina que, según él, llegaron a 100 millones de dólares de facturación anualizada en menos de un año). Antes pasó por la agencia Tube Science, donde escaló Freshly, y por Laundry Sauce. Su tesis: un anuncio no es el mensaje que la marca quiere que se entienda, sino lo que la gente quiere que el producto haga por ella, reconstruido desde las palabras de clientes reales. De ahí salen la fórmula *core three* (lo que usás hoy, una situación concreta y por qué el producto lo reemplaza mejor ahí), los ángulos que se multiplican en avatares y formatos, los creadores como estrategas creativos y un embudo por ángulo. Es práctica de marketing de performance con cifras autodeclaradas; los segmentos auspiciados (Social Snowball, Tribe) no se toman. Lo que sigue son propuestas, no decisiones.
+
+**Lo que confirma.** Que el gancho diario es material nuevo todos los días: Meta castiga las imágenes repetidas, y cada gancho es una imagen distinta.
+
+| # | Idea de la entrevista | Qué implica para la app (propuesta) | Dónde quedaría |
+|---|---|---|---|
+| K1 | El mensaje sale de los clientes: si uno dice que el producto lo ayudó con algo, se amplifica por él (en Laundry Sauce, "ahora me gusta lavar la ropa" pasó a ser la misión) | Minar las palabras de los propios usuarios ("¿Qué pasó?", "¡Picó!", lo que escriben al guardar y en la encuesta de la beta) para encontrar ángulos, sin leer el contenido de las notas: solo lo que el usuario comparte o responde | Encuesta de la beta, reseñas de las tiendas y marketing |
+| K2 | *Core three*: lo que usás hoy + una situación + por qué el producto es mejor ahí, repetido en unas seis situaciones | Una serie de anuncios con Lumbre como reemplazo de cuatro cosas, cada una en una situación concreta: el cementerio de notas del celular, la página en blanco, el scroll buscando inspiración y las ideas genéricas de un chatbot | Marketing (anuncios y capturas) |
+| K3 | Meta castiga el material reutilizado; el truco es conseguir más imágenes nuevas por la misma plata o menos | Cada gancho es una imagen nueva: la app produce material creativo fresco sin fin para redes y anuncios, con el permiso del usuario cuando sea su gancho | Marketing y redes |
+| K4 | Los ángulos se vuelven embudos: una landing por ángulo que hace leer el caso de uso antes de comprar | Una landing por ángulo en el sitio web, que cuenta la situación antes de los botones de las tiendas | Sitio web |
+| K5 | El seguimiento poscompra cierra el círculo con el motivo original ("¿qué tal te fue en el gimnasio?") y suma otros usos para no perder retención | La primera semana de Pro vuelve sobre el motivo que la vendió (el disparador del paywall) y después muestra los otros usos | Primera semana de Pro (detrás de flag) |
+| K6 | Empezar por lo orgánico: comentarios, interacción y veces que se comparte dicen qué funcionaría pagado | Probar ángulos en publicaciones orgánicas del cuervo antes de pautar | Redes |
+
+**Lo que no se toma:** los anuncios con formato de falso podcast y los creadores con guardapolvo de laboratorio, que simulan una autoridad que no existe. Tampoco cuentas descartables (*burner accounts*) que se hagan pasar por usuarios reales, ni nada que presente un anuncio como otra cosa.
+
+## Desde el video sobre la fórmula de anuncios premium (2026-12-31)
+
+Un video de Omar, fundador de la agencia de crecimiento Orrow Labs, sobre cómo atraer compradores con plata. Dice que el comprador premium tiene radar para el engaño y la desesperación y, con opciones infinitas, elige la marca que menos lo necesita. Propone tres pilares: geometría espacial (las marcas baratas le tienen miedo al vacío; lo premium luce el espacio en blanco, la tipografía editorial y una paleta contenida), señales de entorno (el mismo producto vale más sobre madera sin tratar con luz de mañana que sobre cuarzo barato con luz de oficina) y restricción de conducta (sin descuentos fuertes ni urgencia agresiva). Analiza anuncios de Momentous y Hills. Es opinión de oficio y cierra con una venta de sus servicios. Lo que sigue son propuestas, no decisiones.
+
+**Lo que confirma.** Las reglas de Lumbre ya coinciden: espacio negativo, paleta contenida con un solo color (el rosa sobre negro) y Fraunces como tipografía editorial.
+
+| # | Idea del video | Qué implica para la app (propuesta) | Dónde quedaría |
+|---|---|---|---|
+| F1 | Restricción de conducta: los descuentos fuertes y la urgencia dicen que la marca necesita la plata más de lo que el cliente necesita el producto | Nada de descuentos ni cuentas regresivas de urgencia en el paywall | Paywall |
+| F2 | Las marcas premium pueden esperar al cliente correcto | La app no persigue a la gente: sin avisos insistentes ni recordatorios de "te lo estás perdiendo". Coincide con "volver sin culpa" | Notificaciones y estados de regreso |
+| F3 | Señales de entorno: materiales orgánicos y luz natural, no sintéticos | Fotografía con luz natural y materiales reales en marketing, capturas y web | Dirección de arte (lista de fotos) |
+
+**Lo que no se toma:** los descuentos fuertes y la urgencia, ni siquiera en lanzamientos. Tampoco el precio alto como señal: Lumbre toma la calma, no la exclusividad.
 
 ## Huecos pendientes
 
