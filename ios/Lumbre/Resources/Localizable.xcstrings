@@ -3793,6 +3793,17 @@
         }
       }
     },
+    "Elegido por %@" : {
+      "comment" : "Flag guest_curators (Curadores invitados): el mes lo eligió alguien de afuera. Tarjeta de Hoy y hoja. %@ es el nombre del curador; debajo va su línea entre comillas. [hoy.crow.curated_by]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Picked by %@"
+          }
+        }
+      }
+    },
     "Elegir" : {
       "comment" : "Nombre del nivel 3. [oficio.level.choose]",
       "localizations" : {
@@ -4718,6 +4729,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This month I gathered six twigs from other worlds. In case one fits with yours."
+          }
+        }
+      }
+    },
+    "Este mes las ramitas no las elegí yo. Por si alguna encaja con las tuyas." : {
+      "comment" : "Flag guest_curators (Curadores invitados): el mes lo eligió alguien de afuera. Habla el cuervo, en la tarjeta de Hoy. [hoy.crow.lead_curated]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month I didn't pick the twigs. In case one fits with yours."
           }
         }
       }

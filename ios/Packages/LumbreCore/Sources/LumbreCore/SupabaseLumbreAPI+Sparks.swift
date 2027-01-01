@@ -81,7 +81,9 @@ extension SupabaseLumbreAPI {
         try await perform {
             let locale = CrowCollection.locale
             let data = try await client.from("crow_collections")
-                .select("month,items")
+                // Todas las columnas: así los curadores invitados llegan cuando la base tiene la migración, y si todavía no
+                // la tiene, la app sigue andando sin ellos.
+                .select("*")
                 .eq("locale", value: locale)
                 .lte("month", value: CrowCollection.monthKey(for: .now))
                 .order("month", ascending: false)

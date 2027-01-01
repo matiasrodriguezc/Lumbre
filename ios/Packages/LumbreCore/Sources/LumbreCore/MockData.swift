@@ -107,13 +107,22 @@ public enum MockData {
         distancePercentile: 72
     )
 
+    /// Curadores invitados (flag `guest_curators`): `-mockCurator` le pone a la colección del mes un curador de PRUEBA.
+    /// Ficticio y marcado como tal: no es una persona real ni un curador acordado.
+    static var mockCurator: CrowCurator? {
+        guard ProcessInfo.processInfo.arguments.contains("-mockCurator") else { return nil }
+        return CrowCurator(name: t("Curadora de prueba", "Test curator"),
+                           note: t("(Ejemplo) Elegí seis cosas que me hicieron mirar dos veces.", "(Sample) I picked six things that made me look twice."))
+    }
+
     /// Lo que juntó el cuervo (flag `crow_collection`), con los hallazgos de enero y febrero de 2027 de la migración:
     /// la del mes (abierta, se puede guardar) y la del mes pasado (cerrada, para leer).
     public static var crowCollections: [CrowCollection] {
         let calendar = Calendar.current
         let previous = calendar.date(byAdding: .month, value: -1, to: .now) ?? .now
         return [
-            CrowCollection(month: CrowCollection.monthKey(for: .now), locale: isEnglish ? "en" : "es", finds: crowFinds),
+            CrowCollection(month: CrowCollection.monthKey(for: .now), locale: isEnglish ? "en" : "es", finds: crowFinds,
+                           curator: mockCurator),
             CrowCollection(month: CrowCollection.monthKey(for: previous), locale: isEnglish ? "en" : "es", finds: crowFindsPast),
         ]
     }

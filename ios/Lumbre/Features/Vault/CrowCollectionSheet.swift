@@ -115,6 +115,9 @@ struct CrowCollectionPage: View {
                     .lumbreDisplay(.title2)
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
+                if let curator = CrowCuratorLine.curator(of: collection) {
+                    CrowCuratorLine(curator: curator, font: .subheadline)
+                }
                 Text(isOpen ? "Seis hallazgos de arte, ciencia y cultura. Guardá los que quieras cruzar con los tuyos."
                             : "Seis hallazgos de arte, ciencia y cultura.")
                     .font(.subheadline)
@@ -263,10 +266,19 @@ struct CrowCollectionCard: View {
                     .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("Este mes junté seis ramitas de otros mundos. Por si alguna encaja con las tuyas.")
-                    .font(.footnote)
-                    .foregroundStyle(Palette.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
+                if let curator = CrowCuratorLine.curator(of: collection) {
+                    // Curadores invitados: este mes las ramitas las eligió alguien de afuera, y se dice.
+                    Text("Este mes las ramitas no las elegí yo. Por si alguna encaja con las tuyas.")
+                        .font(.footnote)
+                        .foregroundStyle(Palette.inkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    CrowCuratorLine(curator: curator, font: .footnote)
+                } else {
+                    Text("Este mes junté seis ramitas de otros mundos. Por si alguna encaja con las tuyas.")
+                        .font(.footnote)
+                        .foregroundStyle(Palette.inkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 HStack(spacing: Space.s3) {
                     Button("Ahora no", action: onClose)
                         .buttonStyle(.lumbre(.ghost, fullWidth: true))
@@ -279,6 +291,30 @@ struct CrowCollectionCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
         .accessibilityElement(children: .contain)
+    }
+}
+
+/// Curadores invitados (flag `guest_curators`): "Elegido por …" y la línea de quien eligió, en su voz (entre comillas:
+/// no es el cuervo el que habla). Sin curador no se muestra nada.
+struct CrowCuratorLine: View {
+    let curator: CrowCurator
+    let font: Font
+
+    static func curator(of collection: CrowCollection) -> CrowCurator? {
+        FeatureFlag.guestCurators.isEnabled ? collection.curator : nil
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Elegido por \(curator.name)")
+                .font(font.weight(.semibold))
+                .foregroundStyle(Palette.ink)
+            Text(verbatim: "“\(curator.note)”")
+                .font(font)
+                .foregroundStyle(Palette.inkMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
