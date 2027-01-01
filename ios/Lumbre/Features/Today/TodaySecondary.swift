@@ -69,7 +69,7 @@ extension TodayView {
             if let crowCollection {
                 CrowCollectionCard(collection: crowCollection, onOpen: {
                     Analytics.track(.secondaryCardAction(kind: "crow_collection", action: "opened"))
-                    crowCollectionSheet = crowCollection
+                    crowCollectionSheet = [crowCollection]
                 }, onClose: {
                     Analytics.track(.secondaryCardAction(kind: "crow_collection", action: "dismissed"))
                     withAnimation { self.crowCollection = nil }
@@ -133,7 +133,8 @@ extension TodayView {
 
     func loadCrowCollection() async {
         guard FeatureFlag.crowCollection.isEnabled, crowCollectionSheet == nil else { return }
-        let loaded = (try? await api.crowCollection()) ?? nil
+        // Solo la del mes, que es la que se puede guardar; las pasadas quedan en la Colección.
+        let loaded = ((try? await api.crowCollections()) ?? []).first { $0.isOpen() }
         // Ya vista este mes: no hace falta tenerla (la Colección la pide aparte).
         crowCollection = loaded?.id == crowCollectionMonth && secondaryShown != .crowCollection ? nil : loaded
     }

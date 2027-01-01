@@ -167,9 +167,9 @@ public final class MockLumbreAPI: LumbreAPI {
         return await store.tasteEcho()
     }
 
-    public func crowCollection() async throws -> CrowCollection? {
+    public func crowCollections() async throws -> [CrowCollection] {
         try await wait()
-        return MockData.crowCollection
+        return MockData.crowCollections
     }
 
     /// Los guardados del momento más los del año de prueba; con `fewYearHooks`, solo dos (el estado tranquilo).
@@ -260,6 +260,10 @@ public final class MockLumbreAPI: LumbreAPI {
 
     public func capture(_ request: CaptureRequest) async throws -> CaptureResult {
         try await Task.sleep(for: request.distill ? latency * 4 : latency)
+        // Como el servidor: de una colección que no es la del mes no se guarda.
+        if let find = request.crowFind, find.month != CrowCollection.monthKey(for: .now) {
+            throw LumbreAPIError.crowCollectionClosed
+        }
         return try await store.capture(request)
     }
 

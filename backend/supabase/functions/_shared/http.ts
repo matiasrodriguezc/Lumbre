@@ -19,6 +19,7 @@ export const errorStatus = {
   ai_consent_required: 403,
   not_found: 404,
   not_enough_concepts: 409,
+  crow_collection_closed: 409,
   needs_thesis: 422,
   quota_exceeded: 429,
   import_limit: 429,

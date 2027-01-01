@@ -72,7 +72,8 @@ public protocol LumbreAPI: Sendable {
     func tasteEcho() async throws -> [TasteTerm]
     /// Lo que juntó el cuervo (flag `crow_collection`): la colección del último mes que ya empezó, en el idioma de la app.
     /// Nil si todavía no hay ninguna.
-    func crowCollection() async throws -> CrowCollection?
+    /// Lo que juntó el cuervo: la del mes primero y después las pasadas, que quedan para leer.
+    func crowCollections() async throws -> [CrowCollection]
     /// Tu año en ganchos (flag `year_in_hooks`): los guardados del año y cuáles picaron, ya elegidos.
     func yearInHooks(year: Int) async throws -> YearInHooks
     /// Chispas anteriores, de la más nueva a la más vieja.
@@ -160,6 +161,8 @@ public enum LumbreAPIError: LocalizedError, Equatable {
     case emailInUse
     /// Ya importó todas las notas que permite su plan (`import_limit`).
     case importLimitReached
+    /// Lo que juntó el cuervo: la colección ya no es la del mes; queda para leer (`crow_collection_closed`).
+    case crowCollectionClosed
     case offline
     case unexpected
 
@@ -180,6 +183,7 @@ public enum LumbreAPIError: LocalizedError, Equatable {
         case "invalid_code": self = .invalidCode
         case "email_in_use": self = .emailInUse
         case "import_limit": self = .importLimitReached
+        case "crow_collection_closed": self = .crowCollectionClosed
         default: return nil
         }
     }
@@ -201,6 +205,7 @@ public enum LumbreAPIError: LocalizedError, Equatable {
         case .invalidCode: String(localized: "El código no es correcto o ya venció. Revisalo o pedí otro.", bundle: .module)
         case .emailInUse: String(localized: "Ya hay una cuenta con ese email. Entrá con esa cuenta.", bundle: .module)
         case .importLimitReached: String(localized: "Ya importaste las 50 notas del plan gratis. Con Pro importás todas las que quieras.", bundle: .module)
+        case .crowCollectionClosed: String(localized: "Esta colección ya cerró: queda para leer.", bundle: .module)
         case .offline: String(localized: "Sin conexión. Revisá tu señal y probá de nuevo.", bundle: .module)
         case .unexpected: String(localized: "Algo salió mal. Probá de nuevo.", bundle: .module)
         }
@@ -220,7 +225,7 @@ extension LumbreAPI {
     public func followupNotes() async throws -> [FollowupNote] { [] }
     public func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int { 1 }
     public func tasteEcho() async throws -> [TasteTerm] { [] }
-    public func crowCollection() async throws -> CrowCollection? { nil }
+    public func crowCollections() async throws -> [CrowCollection] { [] }
     public func yearInHooks(year: Int) async throws -> YearInHooks { YearInHooks(year: year, savedCount: 0, hooks: []) }
 
     /// Por defecto, ninguna idea con plan (dobles de los tests).

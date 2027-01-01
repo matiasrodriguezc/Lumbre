@@ -13,6 +13,10 @@
 // primera línea y `note_text`, la nota entera: si se pide destilar y tiene 30 palabras o más, se destila de ahí (con el
 // cupo y el consentimiento de siempre); si no, queda la tesis. capture_concept() descuenta la captura del día y además
 // el cupo 'import' (import_limit), que cuenta notas: si una nota da varios conceptos, se devuelve lo de más.
+//
+// Lo que juntó el cuervo: con `crow_find` se guarda ese hallazgo curado tal como está en crow_collections, sin
+// destilar, y solo durante su mes (en el huso de la persona). Las colecciones pasadas quedan para leer:
+// guardar de ahí es 409 crow_collection_closed.
 
 import { requireDeviceIntegrity } from "../_shared/attest/guard.ts";
 import { Analytics } from "../_shared/analytics.ts";
@@ -55,6 +59,30 @@ interface CaptureBody {
   distill?: unknown;
   import_source?: unknown;
   note_text?: unknown;
+  crow_find?: { month?: unknown; locale?: unknown; index?: unknown } | null;
+}
+
+interface CrowFindRef {
+  month: string;
+  locale: "es" | "en";
+  index: number;
+}
+
+interface CrowFind {
+  title: string;
+  thesis: string;
+  principle: string;
+  field: string;
+}
+
+function parseCrowFind(value: CaptureBody["crow_find"]): CrowFindRef | null {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== "object") throw new ApiError("invalid_request");
+  const { month, locale, index } = value;
+  if (typeof month !== "string" || !/^\d{4}-\d{2}-01$/.test(month)) throw new ApiError("invalid_request");
+  if (locale !== "es" && locale !== "en") throw new ApiError("invalid_request");
+  if (typeof index !== "number" || !Number.isInteger(index) || index < 0 || index > 5) throw new ApiError("invalid_request");
+  return { month, locale, index };
 }
 
 function optionalString(value: unknown, max: number, code: "invalid_thesis" | "invalid_source" | "invalid_request"): string | null {
@@ -99,6 +127,8 @@ function parse(body: CaptureBody, userId: string) {
     }
     importSource = body.import_source as (typeof IMPORT_SOURCES)[number];
   }
+  const crowFind = parseCrowFind(body.crow_find);
+  if (crowFind && (sourceType !== "text" || attachment || importSource)) throw new ApiError("invalid_request");
   // La nota completa solo llega al importar, y solo se usa para destilar (nunca se guarda entera).
   const noteText = importSource && typeof body.note_text === "string" ? body.note_text.trim().slice(0, 20000) || null : null;
 
@@ -112,9 +142,10 @@ function parse(body: CaptureBody, userId: string) {
     excerpt: typeof body.excerpt === "string" ? body.excerpt.trim().slice(0, 500) || null : null,
     localAssetId: optionalString(body.local_asset_id, 200, "invalid_request"),
     attachment,
-    distill: body.distill === true,
+    distill: body.distill === true && !crowFind,
     importSource,
     noteText,
+    crowFind,
   };
 }
 
@@ -154,6 +185,23 @@ async function saveConcept(user: UserContext, input: Input, thesis: string) {
   return row;
 }
 
+/**
+ * El hallazgo curado, solo si su colección es la del mes de la persona. Una pasada (o una que todavía no empezó) queda
+ * cerrada: se lee, no se guarda.
+ */
+async function openCrowFind(userId: string, ref: CrowFindRef): Promise<CrowFind> {
+  const [clock] = await rpc<Array<{ local_date: string }>>(admin(), "user_clock", { p_user: userId });
+  const today = clock?.local_date ?? new Date().toISOString().slice(0, 10);
+  if (ref.month !== `${today.slice(0, 7)}-01`) throw new ApiError("crow_collection_closed");
+  const { data, error } = await admin().from("crow_collections").select("items")
+    .eq("month", ref.month).eq("locale", ref.locale).limit(1);
+  if (error) throw dbError(error);
+  const items = (data as Array<{ items: CrowFind[] }> | null)?.[0]?.items;
+  const find = Array.isArray(items) ? items[ref.index] : undefined;
+  if (!find || typeof find.thesis !== "string" || typeof find.title !== "string") throw new ApiError("not_found");
+  return find;
+}
+
 async function savedToday(userId: string): Promise<number> {
   const [clock] = await rpc<Array<{ local_date: string; timezone: string }>>(admin(), "user_clock", { p_user: userId });
   if (!clock) return 0;
@@ -163,7 +211,12 @@ async function savedToday(userId: string): Promise<number> {
 Deno.serve(handler("capture", async (req) => {
   const user = await requireUser(req);
   await requireDeviceIntegrity(req, "capture", user.id);
-  const input = parse(await readJson<CaptureBody>(req), user.id);
+  const parsed = parse(await readJson<CaptureBody>(req), user.id);
+  // Un hallazgo curado se guarda como está en la base: lo que mande la app no cuenta.
+  const crowFind = parsed.crowFind ? await openCrowFind(user.id, parsed.crowFind) : null;
+  const input = crowFind
+    ? { ...parsed, thesis: crowFind.thesis, category: crowFind.field.slice(0, 40), sourceTitle: crowFind.title, distill: false }
+    : parsed;
   const analytics = new Analytics();
 
   try {
@@ -236,7 +289,16 @@ Deno.serve(handler("capture", async (req) => {
     const saved: Array<{ concept_id: string; category_id: string; category_created: boolean }> = [];
     try {
       if (distilled.length === 0) {
-        saved.push(await saveConcept(user, input, input.thesis!));
+        const row = await saveConcept(user, input, input.thesis!);
+        saved.push(row);
+        if (crowFind) {
+          // Con su título y su principio, antes del embedding.
+          const { error } = await admin().from("concepts").update({
+            title: crowFind.title,
+            principle: crowFind.principle || null,
+          }).eq("id", row.concept_id);
+          if (error) throw dbError(error);
+        }
       } else {
         for (const concept of distilled) {
           let row;

@@ -56,6 +56,17 @@
         }
       }
     },
+    "Esta colección ya cerró: queda para leer." : {
+      "comment" : "Error crow_collection_closed (catálogo de LumbreCore). [hoy.crow.closed_error]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This collection has closed: it stays here to read."
+          }
+        }
+      }
+    },
     "Esto es parte de Lumbre Pro." : {
       "comment" : "[errores.api.pro_only]",
       "localizations" : {

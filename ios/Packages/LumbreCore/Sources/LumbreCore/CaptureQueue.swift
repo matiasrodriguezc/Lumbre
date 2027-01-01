@@ -538,6 +538,7 @@ extension LumbreAPIError {
         case .invalidCode: "invalid_code"
         case .emailInUse: "email_in_use"
         case .importLimitReached: "import_limit"
+        case .crowCollectionClosed: "crow_collection_closed"
         case .offline: "offline"
         case .unexpected: "unexpected"
         }

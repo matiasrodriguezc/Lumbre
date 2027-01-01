@@ -54,9 +54,11 @@ enum SeedLibrary {
 
     /// El mismo camino para cualquier hallazgo curado (también Lo que juntó el cuervo): se captura como texto y
     /// después se le pone el título curado y, si lo trae, el principio.
+    /// Con `crowFind`, el servidor lo guarda como está en la colección, y solo durante su mes.
     static func saveCurated(title: String, thesis: String, category: String, principle: String? = nil,
-                            api: any LumbreAPI) async throws {
-        let result = try await api.capture(CaptureRequest(thesis: thesis, category: category, source: .text, sourceTitle: title))
+                            crowFind: CrowFindRef? = nil, api: any LumbreAPI) async throws {
+        let result = try await api.capture(CaptureRequest(thesis: thesis, category: category, source: .text, sourceTitle: title,
+                                                          crowFind: crowFind))
         let current = result.concepts.first
         let needsTitle = current?.title != title
         let needsPrinciple = principle != nil && current?.principle != principle

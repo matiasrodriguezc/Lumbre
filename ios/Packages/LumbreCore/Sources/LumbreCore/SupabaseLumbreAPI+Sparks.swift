@@ -77,16 +77,17 @@ extension SupabaseLumbreAPI {
         }
     }
 
-    public func crowCollection() async throws -> CrowCollection? {
+    public func crowCollections() async throws -> [CrowCollection] {
         try await perform {
+            let locale = CrowCollection.locale
             let data = try await client.from("crow_collections")
                 .select("month,items")
-                .eq("locale", value: CrowCollection.locale)
+                .eq("locale", value: locale)
                 .lte("month", value: CrowCollection.monthKey(for: .now))
                 .order("month", ascending: false)
-                .limit(1)
+                .limit(24)
                 .execute().data
-            return try decode([CrowCollectionDTO].self, data).first?.model
+            return try decode([CrowCollectionDTO].self, data).map { $0.model(locale: locale) }
         }
     }
 

@@ -3127,17 +3127,6 @@
         }
       }
     },
-    "El mes que viene, otras seis." : {
-      "comment" : "Pie de la hoja. [hoy.crow.next]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next month, six more."
-          }
-        }
-      }
-    },
     "El milkshake de Christensen" : {
       "comment" : "[biblioteca.business.6.title]",
       "localizations" : {
@@ -3937,6 +3926,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This category has no discoveries"
+          }
+        }
+      }
+    },
+    "Esta fue la colección de %@. Queda para leer." : {
+      "comment" : "Colección de un mes pasado: sin Guardar. [hoy.crow.closed]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This was %@'s collection. It stays here to read."
           }
         }
       }
@@ -6542,6 +6542,17 @@
         }
       }
     },
+    "Meses anteriores" : {
+      "comment" : "Al pie de la colección del mes: las pasadas, para leer. [hoy.crow.archive]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earlier months"
+          }
+        }
+      }
+    },
     "Mi año en ganchos. Hacé tu gancho en Lumbre: %@" : {
       "comment" : "Texto que acompaña a la historia. %@ es el link de la tienda. [perfil.year.share_message]",
       "localizations" : {
@@ -8572,6 +8583,17 @@
         }
       }
     },
+    "Queda hasta fin de %@." : {
+      "comment" : "Cada colección es un drop: se guarda durante su mes. %@ es el mes (enero). Sin cuenta regresiva ni urgencia. [hoy.crow.until]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open until the end of %@."
+          }
+        }
+      }
+    },
     "Quitar adjunto" : {
       "comment" : "[capturar.remove_attachment]",
       "localizations" : {
@@ -9058,6 +9080,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're going with %@"
+          }
+        }
+      }
+    },
+    "Seis hallazgos de arte, ciencia y cultura." : {
+      "comment" : "Debajo del título de una colección pasada (sin Guardar). [hoy.crow.intro_closed]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Six discoveries from art, science and culture."
           }
         }
       }

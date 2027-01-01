@@ -2,50 +2,44 @@ import LumbreCore
 import LumbreDesign
 import SwiftUI
 
-/// Lo que juntó el cuervo (flag `crow_collection`): seis hallazgos curados del mes, de arte, ciencia y cultura. Cada uno
-/// se guarda en la Colección por el mismo camino que la biblioteca de ejemplos, con su título, su principio y su campo.
+/// Lo que juntó el cuervo (flag `crow_collection`): seis hallazgos curados por mes, de arte, ciencia y cultura. Cada
+/// colección es un drop: durante su mes, cada uno se guarda en la Colección por el mismo camino que la biblioteca de
+/// ejemplos (el servidor lo guarda como está en la base); después queda en el archivo, para leer.
 struct CrowCollectionSheet: View {
-    let collection: CrowCollection
+    /// La del mes primero, si hay; después las pasadas. La hoja las vuelve a pedir para tener el archivo completo.
+    let collections: [CrowCollection]
     /// `today` o `vault`: de dónde se abrió.
     let entry: String
 
-    @Environment(AppModel.self) private var appModel
     @Environment(\.api) private var api
     @Environment(\.dismiss) private var dismiss
-    /// Los que ya están en la Colección (por título) o se guardaron ahora.
-    @State private var saved: Set<CrowFind.ID> = []
-    @State private var saving: CrowFind.ID?
-    @State private var saveError: String?
+    @State private var loaded: [CrowCollection]?
+
+    private var all: [CrowCollection] { loaded ?? collections }
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Space.s4) {
-                    header
-                    VStack(spacing: 0) {
-                        ForEach(Array(collection.finds.enumerated()), id: \.element.id) { offset, find in
-                            row(find, position: offset + 1)
-                        }
-                    }
-                    if let saveError {
-                        ActionNotice(text: "\(saveError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
-                    }
-                    Text("El mes que viene, otras seis.")
-                        .font(.footnote)
-                        .foregroundStyle(Palette.inkMuted)
-                        .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.top, Space.s2)
+            Group {
+                if let first = all.first {
+                    CrowCollectionPage(collection: first, archive: Array(all.dropFirst()))
+                } else {
+                    CrowLoader(width: 56)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .accessibilityLabel(Text("Cargando"))
                 }
-                .padding(.horizontal, Space.s4)
-                .padding(.bottom, Space.s8)
             }
             .background(Palette.surface)
-            .navigationTitle(Text(verbatim: ""))
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: CrowCollection.self) { collection in
+                CrowCollectionPage(collection: collection, archive: [])
+                    .background(Palette.surface)
+                    .brandBackButton()
+            }
             .toolbar {
                 SheetCloseToolbarItem { dismiss() }
             }
-            .task { await loadSaved() }
+            .task {
+                if let fresh = try? await api.crowCollections(), !fresh.isEmpty { loaded = fresh }
+            }
             .onAppear {
                 Analytics.screen("crow_collection")
                 Analytics.track(.crowCollectionOpened(entry: entry))
@@ -54,10 +48,63 @@ struct CrowCollectionSheet: View {
         .presentationDetents([.large])
     }
 
+    /// "Enero", "January": el mes de la colección, en el idioma de la app.
+    static func monthName(_ collection: CrowCollection) -> String? {
+        guard let name = monthInSentence(collection) else { return nil }
+        return name.prefix(1).uppercased() + name.dropFirst()
+    }
+
+    /// "enero", "January": para el medio de una frase.
+    static func monthInSentence(_ collection: CrowCollection) -> String? {
+        collection.date?.formatted(.dateTime.month(.wide))
+    }
+}
+
+/// Una colección: la del mes, con Guardar; una pasada, para leer.
+struct CrowCollectionPage: View {
+    let collection: CrowCollection
+    /// Las de meses anteriores, al pie de la del mes.
+    let archive: [CrowCollection]
+
+    @Environment(AppModel.self) private var appModel
+    @Environment(\.api) private var api
+    /// Los que ya están en la Colección (por título) o se guardaron ahora.
+    @State private var saved: Set<CrowFind.ID> = []
+    @State private var saving: CrowFind.ID?
+    @State private var saveError: String?
+    /// El servidor dijo que cerró (se abrió a fin de mes y pasó la medianoche): queda para leer.
+    @State private var closedNow = false
+
+    private var isOpen: Bool { collection.isOpen() && !closedNow }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.s4) {
+                header
+                VStack(spacing: 0) {
+                    ForEach(Array(collection.finds.enumerated()), id: \.element.id) { offset, find in
+                        row(find, index: offset)
+                    }
+                }
+                if let saveError {
+                    ActionNotice(text: "\(saveError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
+                }
+                if !archive.isEmpty {
+                    archiveList
+                }
+            }
+            .padding(.horizontal, Space.s4)
+            .padding(.bottom, Space.s8)
+        }
+        .navigationTitle(Text(verbatim: ""))
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: collection.id) { await loadSaved() }
+    }
+
     private var header: some View {
         HStack(alignment: .top, spacing: Space.s3) {
             VStack(alignment: .leading, spacing: Space.s2) {
-                if let month = Self.monthName(collection) {
+                if let month = CrowCollectionSheet.monthName(collection) {
                     Text(month)
                         .font(.caption.weight(.medium))
                         .textCase(.uppercase)
@@ -68,10 +115,19 @@ struct CrowCollectionSheet: View {
                     .lumbreDisplay(.title2)
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("Seis hallazgos de arte, ciencia y cultura. Guardá los que quieras cruzar con los tuyos.")
+                Text(isOpen ? "Seis hallazgos de arte, ciencia y cultura. Guardá los que quieras cruzar con los tuyos."
+                            : "Seis hallazgos de arte, ciencia y cultura.")
                     .font(.subheadline)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
+                // Cuánto queda, dicho con calma: sin cuenta regresiva.
+                if let month = CrowCollectionSheet.monthInSentence(collection) {
+                    Text(isOpen ? "Queda hasta fin de \(month)." : "Esta fue la colección de \(month). Queda para leer.")
+                        .font(.footnote)
+                        .foregroundStyle(Palette.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, Space.s1)
+                }
             }
             Spacer(minLength: 0)
             TwigPile(count: collection.finds.count)
@@ -81,7 +137,7 @@ struct CrowCollectionSheet: View {
         .padding(.top, Space.s2)
     }
 
-    private func row(_ find: CrowFind, position: Int) -> some View {
+    private func row(_ find: CrowFind, index: Int) -> some View {
         let isSaved = saved.contains(find.id)
         return DiscoveryRow(title: find.title, thesis: find.thesis, category: find.field, thesisLineLimit: nil) {
             VStack(alignment: .leading, spacing: Space.s1) {
@@ -96,39 +152,58 @@ struct CrowCollectionSheet: View {
                         .italic()
                         .foregroundStyle(Palette.inkMuted)
                 }
-                Group {
-                    if isSaved {
-                        HStack(spacing: Space.s1) {
-                            BrandIcon(.twig)
-                            Text("En tu Colección")
-                        }
-                        .font(.footnote.weight(.medium))
-                        .foregroundStyle(Palette.inkMuted)
-                        .frame(minHeight: 44)
-                    } else {
-                        Button {
-                            Task { await save(find, position: position) }
-                        } label: {
-                            if saving == find.id {
-                                CrowLoader(width: 26, ink: Palette.ink)
-                                    .accessibilityLabel(Text("Guardando"))
-                            } else {
-                                Text("Guardar")
-                            }
-                        }
-                        .buttonStyle(.lumbre(.secondary))
-                        .lumbreBusy(saving == find.id)
-                        .disabled(saving != nil)
+                if isSaved {
+                    HStack(spacing: Space.s1) {
+                        BrandIcon(.twig)
+                        Text("En tu Colección")
                     }
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(Palette.inkMuted)
+                    .frame(minHeight: 44)
+                    .padding(.top, Space.s1)
+                    .accessibilityHidden(true)
+                } else if isOpen {
+                    Button {
+                        Task { await save(find, index: index) }
+                    } label: {
+                        if saving == find.id {
+                            CrowLoader(width: 26, ink: Palette.ink)
+                                .accessibilityLabel(Text("Guardando"))
+                        } else {
+                            Text("Guardar")
+                        }
+                    }
+                    .buttonStyle(.lumbre(.secondary))
+                    .lumbreBusy(saving == find.id)
+                    .disabled(saving != nil)
+                    .padding(.top, Space.s1)
+                    .accessibilityHidden(true)
                 }
-                .padding(.top, Space.s1)
-                .accessibilityHidden(true)
             }
         }
         .accessibilityValue(isSaved ? Text("En tu Colección") : Text(verbatim: ""))
-        .modifier(SaveActionModifier(enabled: !isSaved && saving == nil) {
-            Task { await save(find, position: position) }
+        .modifier(SaveActionModifier(enabled: isOpen && !isSaved && saving == nil) {
+            Task { await save(find, index: index) }
         })
+    }
+
+    /// Los meses anteriores: se leen, no se guardan.
+    private var archiveList: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Meses anteriores")
+                .lumbreSectionTitle()
+                .foregroundStyle(Palette.ink)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.top, Space.s6)
+                .padding(.bottom, Space.s2)
+            ForEach(archive) { past in
+                NavigationLink(value: past) {
+                    QuietLinkLabel(LocalizedStringKey(CrowCollectionSheet.monthName(past) ?? past.id),
+                                   value: past.date.map { Text(verbatim: $0.formatted(.dateTime.year())) })
+                }
+                .buttonStyle(.plain)
+            }
+        }
     }
 
     private func loadSaved() async {
@@ -137,28 +212,23 @@ struct CrowCollectionSheet: View {
         saved.formUnion(collection.finds.filter { titles.contains($0.title) }.map(\.id))
     }
 
-    private func save(_ find: CrowFind, position: Int) async {
-        guard saving == nil, !saved.contains(find.id) else { return }
+    private func save(_ find: CrowFind, index: Int) async {
+        guard isOpen, saving == nil, !saved.contains(find.id) else { return }
         saving = find.id
         saveError = nil
         defer { saving = nil }
         do {
             try await SeedLibrary.saveCurated(title: find.title, thesis: find.thesis, category: find.field,
-                                              principle: find.principle, api: api)
+                                              principle: find.principle, crowFind: collection.reference(to: index), api: api)
             withAnimation { _ = saved.insert(find.id) }
-            Analytics.track(.crowFindSaved(position: position))
+            Analytics.track(.crowFindSaved(position: index + 1))
             appModel.dataChanged()
             appModel.showToast(String(localized: "Hallazgo guardado"), after: .zero)
+        } catch LumbreAPIError.crowCollectionClosed {
+            withAnimation { closedNow = true }
         } catch {
             saveError = error.localizedDescription
         }
-    }
-
-    /// "Enero", "January": el mes de la colección, en el idioma de la app.
-    static func monthName(_ collection: CrowCollection) -> String? {
-        guard let date = collection.date else { return nil }
-        let name = date.formatted(.dateTime.month(.wide))
-        return name.prefix(1).uppercased() + name.dropFirst()
     }
 }
 
@@ -214,7 +284,7 @@ struct CrowCollectionCard: View {
 
 #if DEBUG
 #Preview("Lo que juntó el cuervo") {
-    CrowCollectionSheet(collection: MockData.crowCollection, entry: "preview")
+    CrowCollectionSheet(collections: MockData.crowCollections, entry: "preview")
         .environment(AppModel())
 }
 #endif

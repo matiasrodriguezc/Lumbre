@@ -130,8 +130,10 @@ struct CaptureBody: Encodable, Sendable {
     /// `markdown` o `apple_notes` si viene de importar notas; si no, no va.
     let importSource: String?
     let noteText: String?
+    let crowFind: CrowFindRef?
 
     init(_ request: CaptureRequest, attachment: Attachment?) {
+        crowFind = request.crowFind
         thesis = request.thesis?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
         category = request.category.trimmingCharacters(in: .whitespacesAndNewlines)
         sourceType = request.source.sourceType.rawValue

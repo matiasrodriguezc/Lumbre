@@ -6,7 +6,7 @@ import Testing
     static let errors: [LumbreAPIError] = [
         .quotaExceeded, .tooManyCategories, .invalidThesis, .invalidCategory, .invalidSource, .needsThesis,
         .proRequired, .notEnoughConcepts, .tooManyProjects, .accountRequired, .invalidEmail, .invalidCode,
-        .emailInUse, .offline, .unexpected,
+        .emailInUse, .crowCollectionClosed, .offline, .unexpected,
     ]
 
     /// Los errores salen del catálogo de LumbreCore (`bundle: .module`), que viaja en la app y en cada extensión:

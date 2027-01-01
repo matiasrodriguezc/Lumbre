@@ -35,8 +35,8 @@ struct VaultView: View {
     @State private var bridge: BridgeTopics?
     @State private var trackedBridge: BridgeTopics.ID?
     /// Lo que juntó el cuervo (flag `crow_collection`): una fila callada arriba de la lista.
-    @State private var crowCollection: CrowCollection?
-    @State private var crowCollectionSheet: CrowCollection?
+    @State private var crowCollections: [CrowCollection] = []
+    @State private var isShowingCrowCollection = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -114,8 +114,8 @@ struct VaultView: View {
         .sheet(isPresented: $showCategories) {
             CategoryManagerView(concepts: concepts)
         }
-        .sheet(item: $crowCollectionSheet) { collection in
-            CrowCollectionSheet(collection: collection, entry: "vault")
+        .sheet(isPresented: $isShowingCrowCollection) {
+            CrowCollectionSheet(collections: crowCollections, entry: "vault")
         }
     }
 
@@ -161,12 +161,12 @@ struct VaultView: View {
         } else if concepts.isEmpty && loadError == nil {
             emptyVault
         } else {
-            if let crowCollection, selectedCategoryID == nil, period == .all {
+            if let latest = crowCollections.first, selectedCategoryID == nil, period == .all {
                 Button {
-                    crowCollectionSheet = crowCollection
+                    isShowingCrowCollection = true
                 } label: {
                     QuietLinkLabel("Lo que juntó el cuervo",
-                                   value: CrowCollectionSheet.monthName(crowCollection).map { Text(verbatim: $0) })
+                                   value: CrowCollectionSheet.monthName(latest).map { Text(verbatim: $0) })
                 }
                 .buttonStyle(.plain)
             }
@@ -362,15 +362,15 @@ struct VaultView: View {
     /// Si falla, no hay fila: no es un error para la persona.
     private func loadCrowCollection() async {
         guard FeatureFlag.crowCollection.isEnabled else {
-            crowCollection = nil
+            crowCollections = []
             return
         }
         do {
-            crowCollection = try await api.crowCollection()
+            crowCollections = try await api.crowCollections()
         } catch is CancellationError {
             return
         } catch {
-            crowCollection = nil
+            crowCollections = []
         }
     }
 

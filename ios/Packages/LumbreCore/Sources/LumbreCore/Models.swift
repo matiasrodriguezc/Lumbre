@@ -313,8 +313,11 @@ public struct CaptureRequest: Sendable, Equatable {
     public var importSource: ImportSource?
     /// La nota importada entera (hasta `NoteImport.noteTextLimit`): de ahí se conceptualiza. La tesis es su título.
     public var noteText: String?
+    /// Lo que juntó el cuervo: el hallazgo curado que se guarda (solo texto y sin conceptualizar).
+    public var crowFind: CrowFindRef?
 
-    public init(thesis: String?, category: String, source: CaptureSource, sourceTitle: String? = nil, excerpt: String? = nil, localAssetID: String? = nil, distill: Bool = false, importSource: ImportSource? = nil, noteText: String? = nil) {
+    public init(thesis: String?, category: String, source: CaptureSource, sourceTitle: String? = nil, excerpt: String? = nil, localAssetID: String? = nil, distill: Bool = false, importSource: ImportSource? = nil, noteText: String? = nil, crowFind: CrowFindRef? = nil) {
+        self.crowFind = crowFind
         self.thesis = thesis
         self.category = category
         self.source = source

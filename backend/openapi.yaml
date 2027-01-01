@@ -51,6 +51,10 @@ paths:
            Cuenta para las capturas del día (429 `quota_exceeded`: la app la deja en la cola para el día siguiente) y
            además, en free y como invitado, para el cupo `import` de 50 notas en total (429 `import_limit`). Si el cupo
            se acaba a mitad de una nota que dio varios conceptos, responde 200 con los que se guardaron.
+        6. Con `crow_find` (Lo que juntó el cuervo): guarda ese hallazgo curado tal como está en `crow_collections`
+           (título, tesis, principio y campo como categoría; lo que mande la app en `thesis` y `category` no cuenta) y
+           sin destilar. Solo durante su mes, en el huso de la persona: una colección pasada queda para leer y guardar
+           de ahí responde 409 `crow_collection_closed`. Si el hallazgo no existe, 404 `not_found`.
       requestBody:
         required: true
         content:
@@ -85,6 +89,14 @@ paths:
                   description: |
                     Solo con `import_source`: la nota entera, en texto plano. Se usa para destilar (si tiene 30 palabras
                     o más y se pide `distill`) y no se guarda. `thesis` es su título o su primera línea.
+                crow_find:
+                  type: object
+                  required: [month, locale, index]
+                  description: Un hallazgo de Lo que juntó el cuervo. Solo con `source_type` text.
+                  properties:
+                    month: { type: string, format: date, description: "Primer día del mes de la colección (2027-01-01)" }
+                    locale: { type: string, enum: [es, en] }
+                    index: { type: integer, minimum: 0, maximum: 5 }
       responses:
         '200':
           description: Guardado
@@ -105,6 +117,12 @@ paths:
                     enum: [none, high, medium, quota_exceeded, unavailable, consent_required]
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Error' }
+        '404':
+          description: El hallazgo de `crow_find` no existe (`not_found`)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '409':
+          description: La colección de `crow_find` no es la del mes (`crow_collection_closed`)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
         '422':
           description: No se pudo sacar una idea y no hay `thesis` (`needs_thesis`)
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
@@ -505,7 +523,7 @@ components:
           description: |
             not_authenticated (401) · invalid_thesis · invalid_category · invalid_source · invalid_request (400) ·
             pro_required (402) · account_required · attestation_failed · ai_consent_required (403) · not_found (404) ·
-            not_enough_concepts (409) · needs_thesis (422) · quota_exceeded · import_limit · too_many_categories ·
+            not_enough_concepts (409) · crow_collection_closed (409) · needs_thesis (422) · quota_exceeded · import_limit · too_many_categories ·
             too_many_projects · rate_limited (429) · ai_unavailable (503) · internal (500).
             Es un string abierto (la app trata un código desconocido como error genérico).
       x-error-codes:
@@ -520,6 +538,7 @@ components:
         ai_consent_required: 403
         not_found: 404
         not_enough_concepts: 409
+        crow_collection_closed: 409
         needs_thesis: 422
         quota_exceeded: 429
         import_limit: 429

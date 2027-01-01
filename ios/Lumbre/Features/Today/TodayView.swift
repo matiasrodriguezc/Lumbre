@@ -50,7 +50,7 @@ struct TodayView: View {
     @State var taste: [TasteTerm] = []
     /// Lo que juntó el cuervo (flag `crow_collection`): la colección del mes, y el mes en que se mostró la tarjeta.
     @State var crowCollection: CrowCollection?
-    @State var crowCollectionSheet: CrowCollection?
+    @State var crowCollectionSheet: [CrowCollection]?
     @AppStorage("crowCollection.month") var crowCollectionMonth = ""
     /// Tu año en ganchos (flag `year_in_hooks`): en temporada, una vez por año; el año en que ya se mostró.
     @State var yearInHooks: YearInHooks?
@@ -107,10 +107,10 @@ struct TodayView: View {
             }) {
                 YearInHooksSheet(entry: "today")
             }
-            .sheet(item: $crowCollectionSheet, onDismiss: {
+            .sheet(isPresented: Binding(get: { crowCollectionSheet != nil }, set: { if !$0 { crowCollectionSheet = nil } }), onDismiss: {
                 withAnimation { crowCollection = nil }
-            }) { collection in
-                CrowCollectionSheet(collection: collection, entry: "today")
+            }) {
+                CrowCollectionSheet(collections: crowCollectionSheet ?? [], entry: "today")
             }
         }
     }

@@ -6,14 +6,28 @@ import Foundation
 public struct CrowCollection: Hashable, Sendable, Identifiable {
     /// El primer día del mes, como lo guarda la base (`2027-01-01`).
     public let month: String
+    /// `es` o `en`: va en el pedido al guardar uno.
+    public let locale: String
     public let finds: [CrowFind]
 
     /// `2027-01`: una vez por mes en Hoy se recuerda con esto.
     public var id: String { String(month.prefix(7)) }
 
-    public init(month: String, finds: [CrowFind]) {
+    public init(month: String, locale: String = CrowCollection.locale, finds: [CrowFind]) {
         self.month = month
+        self.locale = locale
         self.finds = finds
+    }
+
+    /// Cada colección es un drop: se guarda durante su mes; después queda para leer. El servidor lo hace cumplir
+    /// (`crow_collection_closed`).
+    public func isOpen(on date: Date = .now, calendar: Calendar = .current) -> Bool {
+        month == Self.monthKey(for: date, calendar: calendar)
+    }
+
+    /// Lo que va en el pedido de captura para guardar el hallazgo `index`.
+    public func reference(to index: Int) -> CrowFindRef {
+        CrowFindRef(month: month, locale: locale, index: index)
     }
 
     /// El mes como fecha (el día 1, a mediodía para que ningún huso lo corra de mes).
@@ -59,6 +73,20 @@ public struct CrowFind: Hashable, Sendable, Identifiable {
     }
 }
 
+/// Un hallazgo de una colección en el pedido de captura (`crow_find`): el servidor lo guarda tal como está en la base
+/// y solo si la colección es la del mes.
+public struct CrowFindRef: Codable, Hashable, Sendable {
+    public let month: String
+    public let locale: String
+    public let index: Int
+
+    public init(month: String, locale: String, index: Int) {
+        self.month = month
+        self.locale = locale
+        self.index = index
+    }
+}
+
 /// Fila de `crow_collections`.
 struct CrowCollectionDTO: Decodable, Sendable {
     struct Item: Decodable, Sendable {
@@ -72,8 +100,8 @@ struct CrowCollectionDTO: Decodable, Sendable {
     let month: String
     let items: [Item]
 
-    var model: CrowCollection {
-        CrowCollection(month: month, finds: items.map {
+    func model(locale: String) -> CrowCollection {
+        CrowCollection(month: month, locale: locale, finds: items.map {
             CrowFind(title: $0.title, thesis: $0.thesis, principle: $0.principle, field: $0.field, source: $0.source)
         })
     }

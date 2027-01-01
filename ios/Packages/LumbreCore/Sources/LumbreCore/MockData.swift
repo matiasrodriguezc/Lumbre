@@ -99,8 +99,51 @@ public enum MockData {
         distancePercentile: 72
     )
 
-    /// Lo que juntó el cuervo (flag `crow_collection`): enero de 2027, igual que la migración.
-    public static let crowCollection = CrowCollection(month: "2027-01-01", finds: [
+    /// Lo que juntó el cuervo (flag `crow_collection`), con los hallazgos de enero y febrero de 2027 de la migración:
+    /// la del mes (abierta, se puede guardar) y la del mes pasado (cerrada, para leer).
+    public static var crowCollections: [CrowCollection] {
+        let calendar = Calendar.current
+        let previous = calendar.date(byAdding: .month, value: -1, to: .now) ?? .now
+        return [
+            CrowCollection(month: CrowCollection.monthKey(for: .now), locale: isEnglish ? "en" : "es", finds: crowFinds),
+            CrowCollection(month: CrowCollection.monthKey(for: previous), locale: isEnglish ? "en" : "es", finds: crowFindsPast),
+        ]
+    }
+
+    static let crowFindsPast: [CrowFind] = [
+        CrowFind(title: t("Los diques de los castores", "Beaver dams"),
+                 thesis: t("Los castores construyen diques que inundan parte del valle y crean lagunas y humedales que después usan muchas otras especies.",
+                           "Beavers build dams that flood part of the valley and create ponds and wetlands that many other species then use."),
+                 principle: t("Quien cambia el lugar cambia lo que puede vivir en él.", "Whoever changes the place changes what can live in it."),
+                 field: t("Naturaleza", "Nature"), source: nil),
+        CrowFind(title: t("Las dos salas de Semmelweis", "Semmelweis's two wards"),
+                 thesis: t("En el hospital de Viena, Ignaz Semmelweis vio que en la sala atendida por médicos morían muchas más madres que en la de parteras. Hizo lavar las manos con cloro antes de atender y las muertes bajaron.",
+                           "At the Vienna hospital, Ignaz Semmelweis saw that far more mothers died in the ward run by doctors than in the one run by midwives. He had hands washed with chlorine before each delivery and deaths fell."),
+                 principle: t("Comparar dos casos casi iguales deja ver la diferencia que importa.", "Comparing two nearly identical cases reveals the difference that matters."),
+                 field: t("Medicina", "Medicine"), source: t("Ignaz Semmelweis, 1847", "Ignaz Semmelweis, 1847")),
+        CrowFind(title: t("Los recortes de Matisse", "Matisse's cut-outs"),
+                 thesis: t("Ya mayor, y con dificultades para pintar de pie después de una operación, Henri Matisse empezó a recortar papeles pintados con gouache y a componer sus obras con ellos.",
+                           "Late in life, and finding it hard to paint standing up after an operation, Henri Matisse began cutting out papers painted with gouache and composing his works with them."),
+                 principle: t("Cuando la herramienta de siempre se vuelve difícil, una más simple puede abrir otra obra.", "When the usual tool gets hard, a simpler one can open new work."),
+                 field: t("Arte", "Art"), source: t("Henri Matisse", "Henri Matisse")),
+        CrowFind(title: t("La cuerda que frena la línea", "The cord that stops the line"),
+                 thesis: t("En las fábricas de Toyota cualquier operario puede tirar de una cuerda, el andon, para frenar la línea cuando ve un problema.",
+                           "In Toyota's factories any worker can pull a cord, the andon, to stop the line when they see a problem."),
+                 principle: t("Si cualquiera puede frenar, los problemas aparecen temprano.", "If anyone can stop the line, problems surface early."),
+                 field: t("Industria", "Industry"), source: t("Sistema de producción de Toyota", "Toyota Production System")),
+        CrowFind(title: t("Las Variaciones Goldberg", "The Goldberg Variations"),
+                 thesis: t("En las Variaciones Goldberg, Bach escribe treinta variaciones sobre el bajo de un aria, y al final el aria vuelve tal cual.",
+                           "In the Goldberg Variations, Bach writes thirty variations over the bass line of an aria, and at the end the aria returns unchanged."),
+                 principle: t("Una base fija deja variar todo lo demás.", "A fixed base lets everything else vary."),
+                 field: t("Música", "Music"), source: t("Johann Sebastian Bach", "Johann Sebastian Bach")),
+        CrowFind(title: t("Diecisiete sonidos", "Seventeen sounds"),
+                 thesis: t("El haiku japonés se escribe en diecisiete sonidos, repartidos en tres tramos de cinco, siete y cinco.",
+                           "The Japanese haiku is written in seventeen sounds, split into three stretches of five, seven and five."),
+                 principle: t("Un límite estricto obliga a quedarse con lo esencial.", "A strict limit forces you to keep only the essential."),
+                 field: t("Literatura", "Literature"), source: nil),
+    ]
+
+    static let crowFinds: [CrowFind] = [
         CrowFind(title: t("El atajo de las hormigas", "The ants' shortcut"),
                  thesis: t("Las hormigas dejan un rastro de feromonas al ir y volver de la comida. Por el camino más corto van y vuelven más rápido, ese rastro se refuerza antes y la colonia termina usándolo.",
                            "Ants leave a pheromone trail as they go to food and back. On the shortest path they make the round trip faster, that trail gets reinforced sooner and the colony ends up using it."),
@@ -131,7 +174,7 @@ public enum MockData {
                            "The dome of the Pantheon in Rome has an open oculus at the top, with no glass, and the circle of sunlight that comes in travels across the interior through the day."),
                  principle: t("Un hueco bien puesto ordena todo el espacio.", "One well-placed opening organizes the whole space."),
                  field: t("Arquitectura", "Architecture"), source: t("Panteón de Roma", "Pantheon, Rome")),
-    ])
+    ]
 
     public static let project = Project(name: t("Canal de YouTube", "YouTube channel"), createdAt: daysAgo(4))
     /// El problema del proyecto con `-mockAim` (paso 99).
