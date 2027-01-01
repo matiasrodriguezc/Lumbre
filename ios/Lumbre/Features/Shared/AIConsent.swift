@@ -57,8 +57,9 @@ struct AIConsentNeededView: View {
                     .lumbreSectionTitle()
                     .foregroundStyle(Palette.ink)
             } icon: {
-                Image(systemName: "lock.shield")
-                    .foregroundStyle(Palette.infoText)
+                // Auditoría E7: la cabeza del cuervo, en vez del candado del sistema.
+                BrandIcon(.crow)
+                    .foregroundStyle(Palette.ink)
             }
             .accessibilityAddTraits(.isHeader)
             Text(message)

@@ -225,10 +225,9 @@ struct AIConsentSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.s4) {
-                    Image(systemName: "lock.shield")
-                        .font(.largeTitle)
-                        .foregroundStyle(Palette.infoText)
-                        .accessibilityHidden(true)
+                    // Auditoría E7: el cuervo que mira, en vez del candado del sistema. Es el único rosa de la hoja.
+                    Crow(.tilt)
+                        .frame(width: 64)
                     Text("Tus ideas y la IA")
                         .lumbreDisplay(.title1)
                         .foregroundStyle(Palette.ink)
@@ -238,9 +237,10 @@ struct AIConsentSheet: View {
                         .foregroundStyle(Palette.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     VStack(alignment: .leading, spacing: Space.s3) {
-                        point("Solo se manda lo necesario para cada gancho: tus ideas y tu perfil creativo.", symbol: "text.quote")
-                        point("Podés cambiar esto cuando quieras en Perfil > Privacidad.", symbol: "slider.horizontal.3")
-                        point("Si no aceptás, podés guardar ideas igual, pero los ganchos y la conceptualización necesitan este permiso.", symbol: "info.circle")
+                        point("Solo se manda lo necesario para cada gancho: tus ideas y tu perfil creativo.", icon: .twig)
+                        // Auditoría E4: la ruta que existe.
+                        point("Podés cambiar esto cuando quieras en Perfil › Cuenta y privacidad.", icon: .feather)
+                        point("Si no aceptás, podés guardar ideas igual, pero los ganchos y la conceptualización necesitan este permiso.", icon: .hook)
                     }
                     Button("Leer la política de privacidad") { openURL(LegalLinks.privacy) }
                         .font(.callout.weight(.medium))
@@ -268,14 +268,14 @@ struct AIConsentSheet: View {
         .interactiveDismissDisabled()
     }
 
-    private func point(_ text: LocalizedStringKey, symbol: String) -> some View {
+    private func point(_ text: LocalizedStringKey, icon: BrandIcon.Kind) -> some View {
         Label {
             Text(text)
                 .font(.callout)
                 .foregroundStyle(Palette.inkMuted)
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
-            Image(systemName: symbol)
+            BrandIcon(icon)
                 .foregroundStyle(Palette.inkMuted)
         }
     }

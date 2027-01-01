@@ -67,11 +67,12 @@ extension Spark {
         }
     }
 
-    var statusSymbol: String {
+    /// La pieza de marca al lado de la fecha o del estado (auditoría E7: nada de SF Symbols donde hay pieza propia).
+    var statusIcon: BrandIcon.Kind {
         switch status {
-        case .saved: "bookmark.fill"
-        case .discarded: "hand.thumbsdown"
-        case .pending, .revealed: "sparkles"
+        case .saved: .hook
+        case .discarded: .pass
+        case .pending, .revealed: .twig
         }
     }
 
@@ -142,6 +143,10 @@ struct ActionNotice: View {
             if symbol == "checkmark.circle.fill" {
                 Label { Text(text) } icon: { BrandIcon(.hook) }
                     .foregroundStyle(Palette.ink)
+            } else if symbol == "exclamationmark.triangle.fill" {
+                // Auditoría E7: un error es la ramita partida, no el triángulo del sistema. La palabra la dice el texto.
+                Label { Text(text) } icon: { BrandIcon(.snapped) }
+                    .foregroundStyle(color)
             } else {
                 Label(text, systemImage: symbol)
                     .foregroundStyle(color)

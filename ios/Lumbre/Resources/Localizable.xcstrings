@@ -164,9 +164,39 @@
       "comment" : "[onboarding.library.picked]",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld picked"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld picked"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld picked"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld elegido"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld elegidos"
+                }
+              }
+            }
           }
         }
       }
@@ -677,6 +707,17 @@
         }
       }
     },
+    "Administrar" : {
+      "comment" : "Fila de Lumbre Pro en la raíz de Perfil para quien ya es Pro (auditoría E5, flag simpler_profile). [perfil.quiet.manage]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage"
+          }
+        }
+      }
+    },
     "Administrar suscripción" : {
       "comment" : "[comun.manage_subscription]",
       "localizations" : {
@@ -1073,17 +1114,6 @@
         }
       }
     },
-    "Borrador · " : {
-      "comment" : "[red.draft_prefix]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Draft · "
-          }
-        }
-      }
-    },
     "Borrador. Lumbre no estaba del todo seguro de esta idea: confirmala o corregila." : {
       "comment" : "[neurona.draft_notice]",
       "localizations" : {
@@ -1245,6 +1275,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Find someone who solved something similar in another field and borrow just one thing."
+          }
+        }
+      }
+    },
+    "Cada mañana, el gancho se talla para el proyecto que tenés en la mira." : {
+      "comment" : "Encabezado de la lista de proyectos con la mira (auditoría E18). [circuitos.aim_header]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each morning, the hook is carved for the project you have in your sights."
           }
         }
       }
@@ -2657,13 +2698,13 @@
         }
       }
     },
-    "Editar la tesis" : {
+    "Editar la idea" : {
       "comment" : "[importar.preview.edit_thesis]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Edit thesis"
+            "value" : "Edit the idea"
           }
         }
       }
@@ -2917,17 +2958,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The crow doesn't carve its hook just anywhere: it takes it from the knot where two twigs meet. Lumbre does the same. Every morning it brings together two discoveries from different worlds and shows you the idea that comes out of the cross: your hook of the day."
-          }
-        }
-      }
-    },
-    "El cuervo talla el gancho de cada mañana para el proyecto que tiene en la mira." : {
-      "comment" : "Encabezado de la lista de Proyectos con proyectos en la mira (paso 99). [circuitos.aim_header]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The crow carves each morning's hook for the project it has in its sights."
           }
         }
       }
@@ -4379,6 +4409,17 @@
         }
       }
     },
+    "Guardar gancho" : {
+      "comment" : "Guarda un gancho. Mismo nombre que el aviso \"Gancho guardado\" (auditoría E2). [comun.save_idea]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save hook"
+          }
+        }
+      }
+    },
     "Guardar hallazgo" : {
       "comment" : "[capturar.save]",
       "localizations" : {
@@ -4397,17 +4438,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save discovery and continue"
-          }
-        }
-      }
-    },
-    "Guardar idea" : {
-      "comment" : "Guarda un gancho (la idea que salió). [comun.save_idea]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save idea"
           }
         }
       }
@@ -5417,6 +5447,28 @@
         }
       }
     },
+    "La idea en una oración" : {
+      "comment" : "Campo de la idea del hallazgo en una frase. Antes \"Tesis\" (auditoría E16). [comun.thesis]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The idea in one sentence"
+          }
+        }
+      }
+    },
+    "La idea puede tener hasta 600 caracteres." : {
+      "comment" : "[neurona.thesis_limit]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The idea can be up to 600 characters."
+          }
+        }
+      }
+    },
     "La mira cambia. El gancho nuevo llega mañana." : {
       "comment" : "Auditoría L1: aviso después de cambiar la mira cuando ya se usaron los 3 cambios del día; el gancho de hoy queda. [reveal.aim_limit]",
       "localizations" : {
@@ -5523,17 +5575,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The iceberg theory"
-          }
-        }
-      }
-    },
-    "La tesis puede tener hasta 600 caracteres." : {
-      "comment" : "[neurona.thesis_limit]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The thesis can be up to 600 characters."
           }
         }
       }
@@ -6358,6 +6399,17 @@
         }
       }
     },
+    "Mirala con una lente" : {
+      "comment" : "Chip que abre el menú de lentes, después de la primera respuesta (auditoría E17, flag quiet_planner_intro). [planificador.lens_menu]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See it through a lens"
+          }
+        }
+      }
+    },
     "Modelo de negocio" : {
       "comment" : "[planificador.lens.business_model]",
       "localizations" : {
@@ -6563,6 +6615,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "None"
+          }
+        }
+      }
+    },
+    "Ningún hallazgo coincide" : {
+      "comment" : "Combinar con…: el filtro no encontró nada. [comun.nothing_here]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No discoveries match"
           }
         }
       }
@@ -7436,6 +7499,17 @@
         }
       }
     },
+    "Para no perder tus ideas" : {
+      "comment" : "Al lado de \"Crear cuenta\" en la raíz de Perfil, para el invitado (auditoría E3, flag simpler_profile). [perfil.quiet.create_account_detail]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So you don't lose your ideas"
+          }
+        }
+      }
+    },
     "Para planificar este gancho y los que vengan, pasate a Lumbre Pro." : {
       "comment" : "Paso 103: prueba del planificador en free. [planificador.trial.used_body_untitled]",
       "localizations" : {
@@ -7794,13 +7868,13 @@
         }
       }
     },
-    "Podés cambiar esto cuando quieras en Perfil > Privacidad." : {
-      "comment" : "[onboarding.consent.change]",
+    "Podés cambiar esto cuando quieras en Perfil › Cuenta y privacidad." : {
+      "comment" : "La ruta real (auditoría E4). [onboarding.consent.change]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can change this anytime in Profile > Privacy."
+            "value" : "You can change this anytime in Profile › Account and privacy."
           }
         }
       }
@@ -8586,24 +8660,13 @@
         }
       }
     },
-    "Saltar" : {
-      "comment" : "[onboarding.story.skip]",
+    "Saltear" : {
+      "comment" : "Una sola palabra para saltear en todo el onboarding (auditoría E16). [onboarding.story.skip]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skip"
-          }
-        }
-      }
-    },
-    "Saltear por ahora" : {
-      "comment" : "[onboarding.seeds.skip]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip for now"
           }
         }
       }
@@ -9535,17 +9598,6 @@
         }
       }
     },
-    "Tesis" : {
-      "comment" : "La idea del hallazgo en una frase. [comun.thesis]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thesis"
-          }
-        }
-      }
-    },
     "Texto" : {
       "comment" : "Tipo de captura y tipo de fuente en la Colección. [capturar.kind.text]",
       "localizations" : {
@@ -9656,13 +9708,13 @@
         }
       }
     },
-    "Tocá una nota para sacarla o volver a sumarla. Mantenela apretada para editar su tesis." : {
+    "Tocá una nota para sacarla o volver a sumarla. Mantenela apretada para editar su idea." : {
       "comment" : "[importar.preview.hint]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap a note to leave it out or add it back. Touch and hold to edit its thesis."
+            "value" : "Tap a note to leave it out or add it back. Touch and hold to edit its idea."
           }
         }
       }
@@ -9894,17 +9946,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bring all your notes"
-          }
-        }
-      }
-    },
-    "Tres cuartos, de a uno" : {
-      "comment" : "[planificador.disney.title]",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Three rooms, one at a time"
           }
         }
       }
@@ -10235,6 +10276,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "One notification a day, when your hook is ready. Nothing else."
+          }
+        }
+      }
+    },
+    "Un cuarto por vez" : {
+      "comment" : "[planificador.disney.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One room at a time"
           }
         }
       }

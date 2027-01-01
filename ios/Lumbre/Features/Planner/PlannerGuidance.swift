@@ -77,12 +77,32 @@ extension PlannerView {
     /// sin el método. En los cuartos no aparecen, para no sacar a la persona del método (el servidor igual no lo avanza).
     /// Con el método y el hilo vacío, están en la intro (`lensIntro`).
     var composerLenses: [PlannerLens] {
-        guard usesLenses else { return [] }
+        guard usesLenses, !quietIntro else { return [] }
         switch currentRoom {
         case nil: return messages.isEmpty ? [] : PlannerLens.offered
         case .plan: return PlannerLens.offered
         case .dreamer, .realist, .instinct, .critic: return []
         }
+    }
+
+    /// Auditoría E17 (flag `quiet_planner_intro`): el planificador vacío muestra solo el Soñador y el botón, y las
+    /// lentes recién aparecen después de la primera respuesta, juntas en un chip con su menú.
+    var quietIntro: Bool { FeatureFlag.quietPlannerIntro.isEnabled }
+
+    /// El chip "Mirala con una lente": después de la primera respuesta y fuera de "Tu opinión", que va sin atajos.
+    var showsLensMenu: Bool {
+        usesLenses && quietIntro && messages.contains { $0.role == .assistant } && currentRoom != .instinct
+    }
+
+    var lensMenu: some View {
+        Menu {
+            ForEach(PlannerLens.offered, id: \.self) { lens in
+                Button(lens.title) { send(lens.prompt, lens: lens) }
+            }
+        } label: {
+            LumbreChip(String(localized: "Mirala con una lente"), variant: .select)
+        }
+        .disabled(isStreaming || isLoading)
     }
 
     var lensIntro: some View {
@@ -119,13 +139,21 @@ extension PlannerView {
 
     var disneyIntro: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            Text("Tres cuartos, de a uno")
+            // Auditoría E17: el título decía "Tres cuartos" y listaba cinco.
+            Text("Un cuarto por vez")
                 .lumbreDisplay(.title2)
                 .foregroundStyle(Palette.ink)
-            Text("Vamos a pasar este gancho por el método de Walt Disney. No se entra al cuarto siguiente hasta terminar el actual.")
-                .font(.callout)
-                .foregroundStyle(Palette.inkMuted)
-            if usesV3 {
+            if quietIntro {
+                // Solo el primer cuarto: los demás aparecen arriba, en los escalones, cuando llega su turno.
+                roomLine("Soñador", usesV3
+                         ? "Cómo se ve si funciona por completo. Después, más grande, y dos versiones opuestas."
+                         : "Cómo se ve si funciona por completo, sin presupuesto ni reglas. Y después, más grande.")
+            } else {
+                Text("Vamos a pasar este gancho por el método de Walt Disney. No se entra al cuarto siguiente hasta terminar el actual.")
+                    .font(.callout)
+                    .foregroundStyle(Palette.inkMuted)
+            }
+            if !quietIntro && usesV3 {
                 VStack(alignment: .leading, spacing: 0) {
                     roomLine("Soñador", "Cómo se ve si funciona por completo. Después, más grande, y dos versiones opuestas.")
                     roomLine("Realista", "Lo primero que tiene que pasar y lo que podés hacer esta semana.")
@@ -133,7 +161,7 @@ extension PlannerView {
                     roomLine("Crítico", "Tres preguntas, de a una. Pregunta, no dictamina.")
                     roomLine("Síntesis", "El sueño, el plan en cinco pasos, los tres agujeros, tu instinto y el cuarto que salteás.")
                 }
-            } else {
+            } else if !quietIntro {
                 VStack(alignment: .leading, spacing: 0) {
                     roomLine("Soñador", "Cómo se ve si funciona por completo, sin presupuesto ni reglas. Y después, más grande.")
                     roomLine("Realista", "Los pasos, la gente, la plata y lo primero que tiene que pasar.")
@@ -141,20 +169,17 @@ extension PlannerView {
                     roomLine("Síntesis", "El sueño en una frase, el plan en cinco pasos, los tres agujeros y el cuarto que salteás.")
                 }
             }
-            Button {
+            // Sin el punto rosa (auditoría E15): el rosa no va en los botones.
+            Button("Entrar al cuarto del Soñador") {
                 send(String(localized: "Empecemos por el Soñador."))
-            } label: {
-                Label {
-                    Text("Entrar al cuarto del Soñador")
-                } icon: {
-                    Circle().fill(Palette.spark).frame(width: 10, height: 10)
-                }
             }
             .buttonStyle(.lumbre(.primary, fullWidth: true))
             .disabled(isLoading)
-            Text("Cada respuesta usa una consulta del planificador.")
-                .font(.footnote)
-                .foregroundStyle(Palette.inkMuted)
+            if !quietIntro {
+                Text("Cada respuesta usa una consulta del planificador.")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.inkMuted)
+            }
         }
         .padding(.vertical, Space.s2)
     }

@@ -51,13 +51,10 @@ struct PrinciplesEditor: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if let onCancel {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") {
-                        releaseKeyboard()
-                        onCancel()
-                    }
+                SheetCloseToolbarItem {
+                    releaseKeyboard()
+                    onCancel()
                 }
-                .withoutGlass()
             }
             ToolbarItem(placement: .confirmationAction) {
                 if isSaving {

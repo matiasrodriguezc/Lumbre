@@ -137,13 +137,7 @@ struct ProjectFormSheet: View {
             }
             .background(Palette.surface)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        BrandIcon(.cross)
-                            .accessibilityLabel(Text("Cancelar"))
-                    }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
             }
             .onChange(of: hasProblem) { _, has in
                 if has && wantsAimWithoutProblem {
@@ -255,13 +249,7 @@ struct StuckSheet: View {
             }
             .background(Palette.surface)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        BrandIcon(.cross)
-                            .accessibilityLabel(Text("Cerrar"))
-                    }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
             }
             .disabled(isWorking)
         }

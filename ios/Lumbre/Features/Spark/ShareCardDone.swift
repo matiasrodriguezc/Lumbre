@@ -161,10 +161,7 @@ struct DoneShareSheet: View {
             .navigationTitle("Contáselo a alguien")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar") { dismiss() }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
             }
             .onAppear { Analytics.screen("done_card") }
             .task(id: format) {

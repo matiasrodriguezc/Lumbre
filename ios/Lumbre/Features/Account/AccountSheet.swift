@@ -62,12 +62,7 @@ struct AccountSheet: View {
             .safeAreaInset(edge: .bottom) { footer }
             .background(Palette.surface)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar", systemImage: "xmark") { dismiss() }
-                        .labelStyle(.iconOnly)
-                        .disabled(isWorking)
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem(isDisabled: isWorking) { dismiss() }
             }
         }
         .presentationDetents([.large])

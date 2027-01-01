@@ -86,7 +86,7 @@ private struct DraftCard: View {
 
             if isEditing {
                 field("Título", text: $title, lines: 1...2)
-                field("Tesis", text: $thesis, lines: 2...6)
+                field("La idea en una oración", text: $thesis, lines: 2...6)
             } else {
                 Text(current.title)
                     .font(.headline)
@@ -149,7 +149,7 @@ private struct DraftCard: View {
         Button {
             resolve(action: "confirmed", update: ConceptUpdate(confirm: true))
         } label: {
-            if isWorking { CrowLoader(width: 28) } else { Text("Confirmar") }
+            if isWorking { CrowLoader(width: 28).accessibilityLabel(Text("Cargando")) } else { Text("Confirmar") }
         }
         .buttonStyle(.lumbre(isOnly ? .primary : .secondary, fullWidth: true))
         Button("Editar") {
@@ -232,8 +232,10 @@ struct CaptureResultsView: View {
                 Text("Salieron de lo que capturaste. Ya están en tu colección.")
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
-                ForEach(concepts) { concept in
-                    ConceptCard(concept)
+                VStack(spacing: 0) {
+                    ForEach(concepts) { concept in
+                        DiscoveryRow(concept)
+                    }
                 }
             }
             .padding(Space.s4)

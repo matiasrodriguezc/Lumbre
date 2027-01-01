@@ -8,7 +8,7 @@ struct SparkRow: View {
     /// Dentro de un proyecto no repite dónde está guardada: muestra la fecha.
     var showsProject = true
 
-    /// Un nodo de la rama: el gancho por hacer es el contador del cuervo; los hechos, plumas (grises si no sirvieron).
+    /// Un nodo de la rama: el gancho por hacer es la cabeza del cuervo, sin el rosa; los hechos, plumas (grises si no sirvieron).
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(spark.isPending ? String(localized: "Gancho por hacer") : spark.title)
@@ -22,7 +22,8 @@ struct SparkRow: View {
         .padding(.vertical, Space.s2)
         .axonRow(spacing: 0) {
             if spark.isPending {
-                MiniNeuron(isLit: true)
+                // La cabeza despierta, con el ojo calado: el rosa de Hoy es el del cuervo grande (auditoría E15).
+                CrowCounter(isAwake: true, eyeLit: false)
             } else {
                 // Paso 95i: cada gancho de la lista es una pluma; la que no sirvió queda gris.
                 Feather(color: spark.status == .discarded ? Palette.borderStrong : Palette.ink)

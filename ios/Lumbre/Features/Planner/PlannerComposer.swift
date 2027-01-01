@@ -98,6 +98,9 @@ extension PlannerView {
                 .disabled(isStreaming || isLoading)
                 .accessibilityLabel(Text("Lente: \(lens.title)"))
             }
+            if showsLensMenu {
+                lensMenu
+            }
         }
     }
 

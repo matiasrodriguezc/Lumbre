@@ -113,8 +113,8 @@ struct ProjectDetailView: View {
                     }
                 } label: {
                     BrandIcon(.sprig)
-                        .accessibilityLabel(Text("Más acciones"))
                 }
+                .accessibilityLabel(Text("Más acciones"))
             }
             .withoutGlass()
         }

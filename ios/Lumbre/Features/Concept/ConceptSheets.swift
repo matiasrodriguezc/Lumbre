@@ -31,9 +31,9 @@ struct ConceptEditSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.s4) {
                     field("Título", text: $title, lines: 1...3)
-                    field("Tesis", text: $thesis, lines: 3...10)
+                    field("La idea en una oración", text: $thesis, lines: 3...10)
                     if thesis.count > CaptureForm.thesisLimit {
-                        Label("La tesis puede tener hasta 600 caracteres.", systemImage: "exclamationmark.circle")
+                        Label("La idea puede tener hasta 600 caracteres.", systemImage: "exclamationmark.circle")
                             .font(.footnote)
                             .foregroundStyle(Palette.danger)
                     }
@@ -63,10 +63,7 @@ struct ConceptEditSheet: View {
             .navigationTitle("Editar hallazgo")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {
                         CrowLoader(width: 28)
@@ -141,33 +138,30 @@ struct CombinePickerSheet: View {
         NavigationStack {
             Group {
                 if let concepts {
+                    // Auditoría E13: la lista lisa de la app, con la fila del hallazgo (E1), sin tarjetas.
                     List(visible(concepts)) { concept in
                         Button {
                             combine(with: concept)
                         } label: {
-                            HStack(spacing: Space.s3) {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(concept.title)
-                                        .font(.body.weight(.medium))
-                                        .foregroundStyle(Palette.ink)
-                                    Label(concept.categoryName, systemImage: concept.categorySymbol)
-                                        .font(.footnote)
-                                        .foregroundStyle(Palette.inkMuted)
+                            DiscoveryRow(concept, thesisLineLimit: 1)
+                                .overlay(alignment: .trailing) {
+                                    if requesting == concept.id {
+                                        CrowLoader(width: 24).background(Palette.surface)
+                                    }
                                 }
-                                Spacer(minLength: 0)
-                                if requesting == concept.id { CrowLoader(width: 24) }
-                            }
-                            .frame(minHeight: 44)
-                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .listRowBackground(Palette.surfaceAlt)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                        .listRowInsets(EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4))
                     }
+                    .listStyle(.plain)
                     .scrollContentBackground(.hidden)
                     .overlay {
                         if visible(concepts).isEmpty {
-                            ContentUnavailableView("Nada por acá", systemImage: "magnifyingglass",
-                                                   description: Text("Probá con otras palabras."))
+                            // Auditoría E6: el cuervo, como en el resto de los vacíos.
+                            EmptyStateView("Ningún hallazgo coincide", message: "Probá con otras palabras.",
+                                           systemImage: "magnifyingglass", illustration: .emptyVault)
                         }
                     }
                 } else {
@@ -179,10 +173,7 @@ struct CombinePickerSheet: View {
             .navigationTitle("Combinar con…")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
             }
             .disabled(requesting != nil)
             .task {

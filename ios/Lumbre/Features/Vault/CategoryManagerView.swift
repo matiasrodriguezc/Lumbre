@@ -21,27 +21,27 @@ struct CategoryManagerView: View {
         NavigationStack {
             List {
                 if !isLoading && categories.isEmpty {
-                    ContentUnavailableView(
-                        "Todavía no tenés categorías",
-                        systemImage: "tag",
-                        description: Text("Se crean a medida que guardás hallazgos.")
-                    )
-                    .listRowBackground(Color.clear)
+                    // Auditoría E6: el cuervo, como en el resto de los vacíos.
+                    EmptyStateView("Todavía no tenés categorías", message: "Se crean a medida que guardás hallazgos.",
+                                   systemImage: "tag", illustration: .emptyVault)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                 }
+                // Auditoría E13: la lista lisa de la app, sin tarjetas.
                 ForEach(categories) { category in
                     row(category)
                 }
-                .listRowBackground(Palette.surfaceAlt)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s2))
             }
+            .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .background(Palette.surface)
             .navigationTitle("Categorías")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Listo") { dismiss() }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
             }
             .task { await load() }
             .alert("Renombrar categoría", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
@@ -78,13 +78,9 @@ struct CategoryManagerView: View {
 
     private func row(_ category: LumbreCore.Category) -> some View {
         HStack(spacing: Space.s3) {
-            Image(systemName: category.symbol)
-                .foregroundStyle(Palette.inkMuted)
-                .frame(width: 24)
-                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(category.name)
-                    .font(.body)
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Palette.ink)
                 Text(count(of: category) == 1 ? "1 hallazgo" : "\(count(of: category)) hallazgos")
                     .font(.footnote)
@@ -101,6 +97,8 @@ struct CategoryManagerView: View {
             }
             .accessibilityLabel(Text("Opciones de \(category.name)"))
         }
+        .padding(.vertical, Space.s1)
+        .overlay(alignment: .bottom) { Rectangle().fill(Palette.border).frame(height: 1) }
         .accessibilityElement(children: .combine)
         .swipeActions {
             deleteButton(category)

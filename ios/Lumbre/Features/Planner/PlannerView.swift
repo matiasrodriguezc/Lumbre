@@ -79,17 +79,14 @@ struct PlannerView: View {
                 PrinciplesEditor(source: "prompt") { isWritingPrinciples = false }
             }
         }
-        .confirmationDialog(
-            "Reportar esta respuesta",
-            isPresented: Binding(get: { reportingMessage != nil }, set: { if !$0 { reportingMessage = nil } }),
-            titleVisibility: .visible,
-            presenting: reportingMessage
-        ) { message in
-            ForEach(ReportReason.allCases, id: \.self) { reason in
-                Button(reason.label) { report(message, reason: reason) }
+        // Auditoría E8: la hoja chica de la marca, como reportar un gancho.
+        .sheet(item: $reportingMessage) { message in
+            ReportSheet(title: "Reportar esta respuesta") { reason in
+                reportingMessage = nil
+                report(message, reason: reason)
+            } onCancel: {
+                reportingMessage = nil
             }
-        } message: { _ in
-            Text("Lo revisamos y ajustamos lo que genera Lumbre.")
         }
     }
 
@@ -108,7 +105,7 @@ struct PlannerView: View {
                         CrowLoader().frame(maxWidth: .infinity).padding(.top, Space.s8)
                     } else if messages.isEmpty && pending == nil {
                         disneyIntro
-                        if usesLenses { lensIntro }
+                        if usesLenses && !quietIntro { lensIntro }
                     }
                     ForEach(messages) { message in
                         bubble(for: message)

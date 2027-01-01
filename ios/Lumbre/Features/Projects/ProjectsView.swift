@@ -95,6 +95,9 @@ struct ProjectsView: View {
                             NavigationLink(value: ProjectRoute.detail(project)) { EmptyView() }
                                 .opacity(0)
                         }
+                        // Auditoría E25: VoiceOver la lee como botón y la abre.
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityAction { path.append(ProjectRoute.detail(project)) }
                     }
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
@@ -124,17 +127,30 @@ struct ProjectsView: View {
                     }
                 }
                 Button(action: startCreating) {
-                    Text("+ Nuevo proyecto")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Palette.ink)
-                        .padding(.vertical, Space.s2)
+                    VStack(alignment: .leading, spacing: Space.s1) {
+                        Text("+ Nuevo proyecto")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Palette.ink)
+                        if showsFreeHint {
+                            // Auditoría E18: antes de que el botón abra el paywall, se dice por qué.
+                            Text("Con el plan gratis tenés un proyecto. Con Pro, todos los que quieras.")
+                                .font(.footnote)
+                                .foregroundStyle(Palette.inkMuted)
+                                .multilineTextAlignment(.leading)
+                        }
+                    }
+                    .padding(.vertical, Space.s2)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
                 .listRowInsets(EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4))
             } header: {
                 if aimOn {
-                    Text("El cuervo talla el gancho de cada mañana para el proyecto que tiene en la mira.")
+                    // Auditoría E18: "que tiene en la mira" no decía quién.
+                    Text("Cada mañana, el gancho se talla para el proyecto que tenés en la mira.")
                         .font(.footnote)
                         .foregroundStyle(Palette.inkMuted)
                         .textCase(nil)
@@ -143,10 +159,10 @@ struct ProjectsView: View {
             }
             if let actionError {
                 Section {
-                    Label(actionError, systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(Palette.danger)
+                    ActionNotice(text: "\(actionError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
                 }
-                .listRowBackground(Palette.surface)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             }
         }
         .scrollContentBackground(.hidden)
@@ -162,6 +178,11 @@ struct ProjectsView: View {
                 .buttonStyle(.lumbre(.secondary))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// Free con su proyecto ya creado: "+ Nuevo proyecto" lleva a Pro, y la línea lo avisa (flag `free_project_hint`).
+    private var showsFreeHint: Bool {
+        FeatureFlag.freeProjectHint.isEnabled && !appModel.isPro && !projects.isEmpty
     }
 
     private func subtitle(_ project: Project) -> String {

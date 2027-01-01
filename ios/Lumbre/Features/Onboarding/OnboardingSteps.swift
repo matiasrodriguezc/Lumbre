@@ -31,7 +31,7 @@ struct SeedsStepView: View {
     var body: some View {
         OnboardingScaffold(step: .seeds, title: "Tus primeros hallazgos", subtitle: "Algo que leíste, viste o pensaste. Cada idea que guardás es un hallazgo, y con estos sale tu primer gancho.") {
             VStack(alignment: .leading, spacing: Space.s4) {
-                Label("Mejor si son de temas distintos: así se conectan mundos lejanos. Podés dictarlas con el micrófono del teclado.", systemImage: "lightbulb")
+                Label { Text("Mejor si son de temas distintos: así se conectan mundos lejanos. Podés dictarlas con el micrófono del teclado.") } icon: { BrandIcon(.twig) }
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
                 // Cada hallazgo suma una ramita a la pila (paso 95e).
@@ -43,7 +43,7 @@ struct SeedsStepView: View {
             }
         } footer: {
             if model.filledSeedCount == 0 {
-                Button("Saltear por ahora") { model.complete(.seeds) }
+                Button("Saltear") { model.complete(.seeds) }
                     .buttonStyle(.lumbre(.secondary, fullWidth: true))
                 Text("Podés guardar tus primeros hallazgos cuando quieras, desde Capturar.")
                     .font(.footnote)
@@ -258,7 +258,7 @@ struct PushStepView: View {
         OnboardingScaffold(step: .push, title: "¿Te avisamos cuando esté listo?", subtitle: "Un aviso por día, cuando sale tu gancho. Nada más.") {
             VStack(alignment: .leading, spacing: Space.s4) {
                 notificationPreview
-                Label("Si preferís sin avisos, el gancho te espera igual en Hoy.", systemImage: "sparkles")
+                Label { Text("Si preferís sin avisos, el gancho te espera igual en Hoy.") } icon: { BrandIcon(.hook) }
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
             }
@@ -305,9 +305,10 @@ struct PushStepView: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
             : AnyLayout(HStackLayout())
         return layout {
-            Image(systemName: "bell.badge")
-                .font(.title3)
-                .foregroundStyle(Palette.infoText)
+            // El aviso lleva el cuervo de la app, no la campana del sistema (auditoría E7).
+            LumbreMark()
+                .padding(5)
+                .foregroundStyle(Palette.ink)
                 .frame(width: iconBox, height: iconBox)
                 .background(Palette.surfaceAlt, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
                 // Encabeza lo que lee VoiceOver; el resto del aviso se lee entero.

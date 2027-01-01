@@ -75,8 +75,8 @@ struct VaultView: View {
                             }
                         } label: {
                             BrandIcon(.sprig)
-                                .accessibilityLabel(Text("Más"))
                         }
+                        .accessibilityLabel(Text("Más"))
                     }
                     .withoutGlass()
                 }
@@ -214,10 +214,7 @@ struct VaultView: View {
     private func conceptLink(_ concept: Concept, entry: String) -> some View {
         NavigationLink(value: VaultRoute.concept(concept.id, preview: concept, entry: entry)) {
             // La ramita: cada hallazgo es una (universo del cuervo).
-            QuietRow(concept.title, subtitle: concept.thesis, trailing: concept.category?.name) {
-                Twig()
-                    .frame(width: 30)
-            }
+            DiscoveryRow(concept)
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("Abre el hallazgo"))

@@ -100,11 +100,17 @@ struct ProfileView: View {
 
     // MARK: Pantallas más simples (paso 95h)
 
+    /// Auditoría E3 y E5 (flag `simpler_profile`): la suscripción solo acá, "Crear cuenta" a la vista para el
+    /// invitado y la privacidad dentro de "Cuenta y privacidad", sin otra pantalla.
+    private var simpler: Bool { FeatureFlag.simplerProfile.isEnabled }
+
     @ViewBuilder
     private var quietContent: some View {
         if let profile = appModel.profile {
             quietHeader(profile)
-            if !profile.isPro {
+            if simpler {
+                rootAccountRows(profile)
+            } else if !profile.isPro {
                 Section {
                     Button {
                         appModel.presentPaywall(trigger: "settings")
@@ -141,6 +147,36 @@ struct ProfileView: View {
         }
     }
 
+    /// Debajo del cuervo: crear la cuenta si es invitado, y Pro (conocerlo o administrarlo), una sola vez en todo Perfil.
+    private func rootAccountRows(_ profile: Profile) -> some View {
+        Section {
+            if profile.isGuest {
+                Button { isShowingAccount = true } label: {
+                    QuietLinkLabel("Crear cuenta", value: Text("Para no perder tus ideas"))
+                }
+                .buttonStyle(.plain)
+                .onAppear { Analytics.track(.accountPromptShown(trigger: "profile")) }
+            }
+            if profile.isPro {
+                Button { isManagingSubscription = true } label: {
+                    QuietLinkLabel("Lumbre Pro", value: Text("Administrar"))
+                }
+                .buttonStyle(.plain)
+            } else {
+                Button {
+                    appModel.presentPaywall(trigger: "settings")
+                } label: {
+                    QuietLinkLabel("Lumbre Pro", value: Text("Conocer"))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        // Cada fila trae su propio borde y su aire: sin el margen de la lista quedan juntas, como las de abajo.
+        .listRowInsets(EdgeInsets(top: 0, leading: Space.s4, bottom: 0, trailing: Space.s4))
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+    }
+
     /// Arriba: el cuervo (con el ala abierta si sos Pro), el plan y el email.
     private func quietHeader(_ profile: Profile) -> some View {
         Section {
@@ -175,7 +211,21 @@ struct ProfileView: View {
     @ViewBuilder
     private var accountScreen: some View {
         List {
-            if let profile = appModel.profile {
+            if let profile = appModel.profile, simpler {
+                if let email = profile.email, !profile.isGuest {
+                    Section {
+                        LabeledContent("Email", value: email)
+                    } header: {
+                        quietSectionTitle("Cuenta")
+                    }
+                    .listRowBackground(Color.clear)
+                }
+                creditsSection
+                appearanceSection
+                flatPrivacySection
+                sessionSection(profile)
+                versionFooter
+            } else if let profile = appModel.profile {
                 if profile.isGuest {
                     guestAccountSection
                 } else if let email = profile.email {
@@ -389,6 +439,29 @@ struct ProfileView: View {
         .listRowBackground(Color.clear)
     }
 
+    /// Con `simpler_profile`: el permiso de IA, exportar y los documentos, sin la pantalla "Privacidad y datos".
+    private var flatPrivacySection: some View {
+        Section {
+            AIConsentToggle()
+            AIConsentToggle.explanation
+                .font(.footnote)
+                .foregroundStyle(Palette.inkMuted)
+                .listRowSeparator(.hidden, edges: .top)
+            ExportDataRow()
+            Button { openURL(LegalLinks.privacy) } label: {
+                Text("Política de privacidad")
+            }
+            .foregroundStyle(Palette.ink)
+            Button { openURL(LegalLinks.terms) } label: {
+                Text("Términos y condiciones")
+            }
+            .foregroundStyle(Palette.ink)
+        } header: {
+            quietSectionTitle("Privacidad")
+        }
+        .listRowBackground(Color.clear)
+    }
+
     // MARK: Sesión
 
     private func sessionSection(_ profile: Profile) -> some View {
@@ -399,11 +472,14 @@ struct ProfileView: View {
                 HStack {
                     Label("Cerrar sesión", systemImage: "rectangle.portrait.and.arrow.right")
                     Spacer()
-                    if isWorking { CrowLoader(width: 24) }
+                    if isWorking { CrowLoader(width: 24).accessibilityLabel(Text("Cargando")) }
                 }
             }
             .foregroundStyle(Palette.ink)
             .disabled(isWorking)
+            if simpler {
+                DeleteAccountRow()
+            }
         }
         .labelStyle(.titleOnly)
         .listRowBackground(Color.clear)
@@ -524,16 +600,15 @@ private struct CreditRow: View {
     let credit: Credit
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.s2) {
-            LabeledContent {
-                Text("\(credit.remaining) de \(credit.max)")
-                    .monospacedDigit()
-            } label: {
-                Text(title)
-            }
-            ProgressView(value: Double(credit.remaining), total: Double(max(credit.max, 1)))
-                .tint(Palette.infoText)
-                .accessibilityHidden(true)
+        // Auditoría E9: lo que queda, en tres ramitas que se llenan como las del contador, en vez de la barra del sistema.
+        HStack(spacing: Space.s3) {
+            Text(title)
+                .foregroundStyle(Palette.ink)
+            Spacer(minLength: Space.s2)
+            Text("\(credit.remaining) de \(credit.max)")
+                .monospacedDigit()
+                .foregroundStyle(Palette.inkMuted)
+            TwigMeter(fraction: Double(credit.remaining) / Double(max(credit.max, 1)))
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
@@ -608,7 +683,7 @@ private struct CreditsSection<Header: View>: View {
                     Label {
                         Text("No pudimos cargar tus cupos. Tocá para reintentar.")
                     } icon: {
-                        Image(systemName: "exclamationmark.triangle")
+                        BrandIcon(.snapped)
                             .foregroundStyle(Palette.warning)
                     }
                 }

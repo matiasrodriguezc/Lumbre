@@ -109,14 +109,7 @@ struct CaptureSheet: View {
         .navigationTitle("Nuevo hallazgo")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button { close() } label: {
-                    // La cruz fina de la marca, como en el reveal y en la hoja de guardar (paso 95l).
-                    BrandIcon(.cross).accessibilityLabel(Text("Cancelar"))
-                }
-                .disabled(isSaving)
-            }
-            .withoutGlass()
+            SheetCloseToolbarItem(isDisabled: isSaving) { close() }
         }
         .onChange(of: form.kind) { _, kind in
             dictation.stop()
@@ -138,6 +131,16 @@ struct CaptureSheet: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(form.kind == kind ? Palette.ink : Palette.inkMuted)
                         .frame(minHeight: 44)
+                        // Auditoría E23: el elegido no se distingue solo por el color; lleva el filete corto debajo,
+                        // como los botones terciarios de la marca.
+                        .overlay(alignment: .bottom) {
+                            if form.kind == kind {
+                                Capsule()
+                                    .fill(Palette.ink)
+                                    .frame(width: 16, height: 2)
+                                    .offset(y: -6)
+                            }
+                        }
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(form.kind == kind ? .isSelected : [])

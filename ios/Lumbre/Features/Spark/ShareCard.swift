@@ -261,10 +261,7 @@ struct ShareCardSheet: View {
             .navigationTitle("Tarjeta para compartir")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar") { dismiss() }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
             }
             .onAppear { Analytics.screen("share_card") }
             .task(id: format) {

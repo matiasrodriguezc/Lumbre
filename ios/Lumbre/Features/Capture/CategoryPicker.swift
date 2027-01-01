@@ -104,10 +104,7 @@ struct CategoryChangeSheet: View {
             .navigationTitle("Cambiar categoría")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {
                         CrowLoader(width: 28)

@@ -45,13 +45,11 @@ extension SourceType {
     }
 }
 
-extension ConceptCard {
-    /// Tarjeta de un concepto de la bóveda. Los borradores lo dicen en la línea de la fuente.
-    init(_ concept: Concept) {
-        let source = concept.isDraft
-            ? Text("Borrador · ") + concept.sourceLine
-            : concept.sourceLine
-        self.init(category: concept.categoryName, categorySymbol: concept.categorySymbol, title: concept.title, thesis: concept.thesis, source: source)
+extension DiscoveryRow where Accessory == EmptyView {
+    /// La fila de un hallazgo de la colección (auditoría E1): la misma en Colección, en el detalle del gancho y al
+    /// terminar de capturar.
+    init(_ concept: Concept, thesisLineLimit: Int? = 2) {
+        self.init(title: concept.title, thesis: concept.thesis, category: concept.category?.name, thesisLineLimit: thesisLineLimit)
     }
 }
 

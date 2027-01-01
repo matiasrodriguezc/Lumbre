@@ -57,3 +57,37 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
         viewControllers.count > 1
     }
 }
+
+// MARK: Cerrar una hoja (auditoría E10)
+
+/// Cerrar una hoja sin confirmar nada: la cruz fina de la marca, siempre arriba a la izquierda. "Listo" queda solo
+/// para confirmar lo que se hizo. La etiqueta va en el botón (no en el ícono, que VoiceOver no lee).
+struct SheetCloseButton: View {
+    var label: LocalizedStringKey = "Cerrar"
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            BrandIcon(.cross)
+                .foregroundStyle(Palette.ink)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(Text(label))
+    }
+}
+
+/// La cruz de marca en la barra de una hoja, sin el vidrio del sistema.
+struct SheetCloseToolbarItem: ToolbarContent {
+    var label: LocalizedStringKey = "Cerrar"
+    var isDisabled = false
+    let action: () -> Void
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            SheetCloseButton(label: label, action: action)
+                .disabled(isDisabled)
+        }
+        .withoutGlass()
+    }
+}

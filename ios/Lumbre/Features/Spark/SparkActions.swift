@@ -54,12 +54,14 @@ struct SparkActions: View {
             requestChoseOption = true
             sendFeedback(reason)
         })
-        .confirmationDialog("Reportar este gancho", isPresented: $isAskingReport, titleVisibility: .visible) {
-            ForEach(ReportReason.allCases, id: \.self) { reason in
-                Button(reason.label) { report(reason) }
+        // Auditoría E8: la misma hoja chica de la marca que "¿Por qué no te sirve?", no el diálogo del sistema.
+        .sheet(isPresented: $isAskingReport) {
+            ReportSheet(title: "Reportar este gancho") { reason in
+                isAskingReport = false
+                report(reason)
+            } onCancel: {
+                isAskingReport = false
             }
-        } message: {
-            Text("Lo revisamos y ajustamos lo que genera Lumbre.")
         }
         .onChange(of: request) { _, request in
             if let request { perform(request.action) }
@@ -93,9 +95,9 @@ struct SparkActions: View {
     }
 
     /// Una sola acción principal según el estado, y lo demás abajo:
-    /// - sin guardar: Guardar idea; abajo Planificar, Compartir y el menú;
+    /// - sin guardar: Guardar gancho; abajo Planificar, Compartir y el menú;
     /// - guardada: la línea "Guardado en … · Cambiar" y Planificar (el paso siguiente); abajo Compartir y el menú;
-    /// - descartada: Guardar idea igual; abajo Compartir y el menú.
+    /// - descartada: Guardar gancho igual; abajo Compartir y el menú.
     /// "No me sirve", Reportar y Exportar van en el menú: son acciones de una vez, no del día a día.
     @ViewBuilder
     private var buttons: some View {
@@ -158,7 +160,7 @@ struct SparkActions: View {
 
     private var saveButton: some View {
         Button(action: startSaving) {
-            Label { Text("Guardar idea") } icon: { BrandIcon(.hook) }
+            Label { Text("Guardar gancho") } icon: { BrandIcon(.hook) }
         }
         .buttonStyle(.lumbre(.primary, fullWidth: true))
         .labelStyle(ActionLabelStyle())
@@ -393,10 +395,10 @@ private struct FeedbackPrompt: ViewModifier {
 private struct FeedbackSheet: View {
     let onChoose: (SparkFeedback) -> Void
     let onCancel: () -> Void
-    @State private var height: CGFloat = 420
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.s5) {
+        BrandChoiceSheet(title: "¿Por qué no te sirve?", message: "Con esto elegimos mejor los próximos ganchos.",
+                         options: SparkFeedback.offered, label: \.label, onChoose: onChoose, onCancel: onCancel) {
             // El cuervo ladea la cabeza hacia la ramita que se le cayó. Sin rosa: el de la pantalla es el del gancho.
             HStack(alignment: .bottom, spacing: -Space.s1) {
                 // La ramita en el suelo, delante del pico.
@@ -407,21 +409,62 @@ private struct FeedbackSheet: View {
                 SadCrow()
                     .frame(height: 58)
             }
-            .padding(.top, Space.s2)
+        }
+    }
+}
+
+/// Reportar un gancho o una respuesta del planificador (auditoría E8): la hoja chica de la marca, con el cuervo
+/// atento y la ramita partida. Cerrar sin elegir es cancelar.
+struct ReportSheet: View {
+    let title: LocalizedStringKey
+    let onChoose: (ReportReason) -> Void
+    let onCancel: () -> Void
+
+    var body: some View {
+        BrandChoiceSheet(title: title, message: "Lo revisamos y ajustamos lo que genera Lumbre.",
+                         options: ReportReason.allCases, label: \.label, onChoose: onChoose, onCancel: onCancel) {
+            HStack(alignment: .bottom, spacing: Space.s1) {
+                // La ramita rota a los pies del cuervo: algo no salió bien.
+                BrandIcon(.snapped, scale: 1.6)
+                    .foregroundStyle(Palette.inkMuted)
+                // Sin rosa: la hoja sale encima del gancho, que ya tiene el suyo.
+                CrowPose(headAngle: -11, eyeLit: false)
+                    .frame(height: 58)
+            }
+        }
+    }
+}
+
+/// Una hoja chica de la marca para elegir una opción (paso 95i, auditoría E8): un dibujo del cuervo, el título en
+/// serif, una línea de contexto, las opciones como filas de texto y "Ahora no". Sin íconos del sistema.
+struct BrandChoiceSheet<Option: Hashable, Art: View>: View {
+    let title: LocalizedStringKey
+    let message: LocalizedStringKey
+    let options: [Option]
+    let label: (Option) -> LocalizedStringKey
+    let onChoose: (Option) -> Void
+    let onCancel: () -> Void
+    @ViewBuilder let art: () -> Art
+    @State private var height: CGFloat = 420
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s5) {
+            art()
+                .padding(.top, Space.s2)
             VStack(alignment: .leading, spacing: Space.s1) {
-                Text("¿Por qué no te sirve?")
+                Text(title)
                     .lumbreDisplay(.title2)
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("Con esto elegimos mejor los próximos ganchos.")
+                Text(message)
                     .font(.callout)
                     .foregroundStyle(Palette.inkMuted)
             }
             VStack(spacing: 0) {
-                ForEach(Array(SparkFeedback.offered.enumerated()), id: \.element) { index, reason in
+                ForEach(Array(options.enumerated()), id: \.element) { index, option in
                     if index > 0 { Divider().overlay(Palette.border) }
-                    Button { onChoose(reason) } label: {
-                        Text(reason.label)
+                    Button { onChoose(option) } label: {
+                        Text(label(option))
                             .font(.body)
                             .foregroundStyle(Palette.ink)
                             .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
@@ -433,7 +476,7 @@ private struct FeedbackSheet: View {
             Button("Ahora no", action: onCancel)
                 .font(.callout.weight(.medium))
                 .foregroundStyle(Palette.inkMuted)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 44)
         }
         .padding(.horizontal, Space.s6)
         .padding(.top, Space.s4)

@@ -49,7 +49,7 @@ struct HowItWorksCard: Identifiable {
     ]
 }
 
-/// Las tarjetas, una por página, con "Saltar" arriba y "Siguiente" o "Entendido" abajo.
+/// Las tarjetas, una por página, con "Saltear" arriba y "Siguiente" o "Entendido" abajo.
 /// `onClose` recibe cuántas tarjetas vio y si la salteó.
 struct HowItWorksPager: View {
     var cards = HowItWorksCard.all
@@ -62,7 +62,7 @@ struct HowItWorksPager: View {
         VStack(spacing: 0) {
             HStack {
                 Spacer()
-                Button("Saltar") { onClose(seen, true) }
+                Button("Saltear") { onClose(seen, true) }
                     .font(.body)
                     .foregroundStyle(Palette.inkMuted)
                     .opacity(isLast ? 0 : 1)

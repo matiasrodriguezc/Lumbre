@@ -111,7 +111,7 @@ struct WeeklySummaryCard: View {
                                 .multilineTextAlignment(.leading)
                             Spacer(minLength: 0)
                             if choosing == item.sparkID {
-                                CrowLoader(width: 24)
+                                CrowLoader(width: 24).accessibilityLabel(Text("Cargando"))
                             } else {
                                 BrandIcon(.sprig, scale: 0.8)
                                     .foregroundStyle(Palette.inkMuted)
@@ -150,7 +150,7 @@ struct WeeklySummaryCard: View {
         Button {
             follow(chosen)
         } label: {
-            if isFollowing { CrowLoader(width: 24) } else { Text("Sigo con este") }
+            if isFollowing { CrowLoader(width: 24).accessibilityLabel(Text("Cargando")) } else { Text("Sigo con este") }
         }
         .buttonStyle(.lumbre(.secondary, fullWidth: true))
         .disabled(isFollowing)
@@ -334,10 +334,7 @@ struct WeeklySummaryView: View {
         .navigationTitle("Tu semana")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Listo") { dismiss() }
-            }
-            .withoutGlass()
+            SheetCloseToolbarItem { dismiss() }
         }
     }
 
@@ -551,7 +548,7 @@ struct FollowupCard: View {
                 Button {
                     saveNote(answered)
                 } label: {
-                    if isSavingNote { CrowLoader(width: 24) } else { Text("Anotar") }
+                    if isSavingNote { CrowLoader(width: 24).accessibilityLabel(Text("Cargando")) } else { Text("Anotar") }
                 }
                 .buttonStyle(.lumbre(.secondary, fullWidth: true))
                 .disabled(FollowupNote.clean(note) == nil && reason == nil)
@@ -589,7 +586,7 @@ struct FollowupCard: View {
     @ViewBuilder
     private func label(_ text: LocalizedStringKey, for answer: FollowupAnswer) -> some View {
         if busy == answer {
-            CrowLoader(width: 28)
+            CrowLoader(width: 28).accessibilityLabel(Text("Cargando"))
         } else {
             Text(text)
         }

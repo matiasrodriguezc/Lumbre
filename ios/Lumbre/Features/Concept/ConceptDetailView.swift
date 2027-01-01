@@ -97,18 +97,14 @@ struct ConceptDetailView: View {
                 // Editar es escribir: la pluma, sola, al lado de la ramita con brotes (paso 95l).
                 Button { isEditing = true } label: {
                     BrandIcon(.feather)
-                        .accessibilityLabel(Text("Editar"))
                 }
+                .accessibilityLabel(Text("Editar"))
                 .disabled(isWorking)
             }
             .withoutGlass()
             ToolbarItem(placement: .topBarTrailing) {
+                // La categoría se cambia tocando el chip de arriba (auditoría E20): el menú no la repite.
                 Menu {
-                    Button {
-                        isChangingCategory = true
-                    } label: {
-                        Label("Cambiar categoría", systemImage: "tag")
-                    }
                     Button(role: .destructive) {
                         confirmDelete = true
                     } label: {
@@ -116,8 +112,8 @@ struct ConceptDetailView: View {
                     }
                 } label: {
                     BrandIcon(.sprig)
-                        .accessibilityLabel(Text("Más"))
                 }
+                .accessibilityLabel(Text("Más"))
                 .disabled(isWorking)
             }
             .withoutGlass()
@@ -302,7 +298,7 @@ struct ConceptDetailView: View {
                         .foregroundStyle(Palette.inkMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
-                    VStack(spacing: Space.s2) {
+                    VStack(alignment: .leading, spacing: 0) {
                         ForEach(sparks) { spark in
                             sparkRow(spark)
                         }
@@ -316,29 +312,12 @@ struct ConceptDetailView: View {
         }
     }
 
+    /// La misma fila de gancho que en Hoy y en los proyectos (auditoría E12).
     private func sparkRow(_ spark: Spark) -> some View {
         Button {
             appModel.open(.spark(spark.id))
         } label: {
-            HStack(spacing: Space.s3) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(spark.title)
-                        .font(.headline)
-                        .foregroundStyle(Palette.ink)
-                        .multilineTextAlignment(.leading)
-                    Text(spark.createdAt, format: .relative(presentation: .named))
-                        .font(.footnote)
-                        .foregroundStyle(Palette.inkMuted)
-                }
-                Spacer(minLength: 0)
-                BrandIcon(.forward, scale: 0.8)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Palette.inkMuted)
-                    .accessibilityHidden(true)
-            }
-            .padding(Space.s3)
-            .frame(minHeight: 44)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+            SparkRow(spark: spark)
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("Abre el gancho"))
@@ -366,12 +345,9 @@ struct ConceptDetailView: View {
 
     private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Space.s2) {
-            // Paso 95l: en versalitas como los títulos de sección de Perfil y de la hoja de guardar.
+            // Auditoría E11: en serif, como los títulos de sección del resto de la app.
             Text(title)
-                .font(.caption.weight(.semibold))
-                .textCase(.uppercase)
-                .tracking(1.2)
-                .foregroundStyle(Palette.inkMuted)
+                .lumbreSectionTitle()
                 .accessibilityAddTraits(.isHeader)
             content()
         }

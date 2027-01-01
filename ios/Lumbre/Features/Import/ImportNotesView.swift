@@ -88,8 +88,8 @@ struct ImportNotesView: View {
                 errorMessage = ErrorContent(error).message
             }
         }
-        .alert("Editar la tesis", isPresented: Binding(get: { editingNote != nil }, set: { if !$0 { editingNote = nil } })) {
-            TextField("Tesis", text: $editedThesis, axis: .vertical)
+        .alert("Editar la idea", isPresented: Binding(get: { editingNote != nil }, set: { if !$0 { editingNote = nil } })) {
+            TextField("La idea en una oración", text: $editedThesis, axis: .vertical)
             Button("Cancelar", role: .cancel) {}
             Button("Guardar") {
                 if let editingNote { batch?.setThesis(editedThesis, for: editingNote.id) }
@@ -128,15 +128,9 @@ struct ImportNotesView: View {
     private var toolbar: some ToolbarContent {
         switch step {
         case .choose, .reading:
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cancelar") { dismiss() }
-            }
-            .withoutGlass()
+            SheetCloseToolbarItem { dismiss() }
         case .preview:
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cancelar") { dismiss() }
-            }
-            .withoutGlass()
+            SheetCloseToolbarItem { dismiss() }
             ToolbarItem(placement: .topBarTrailing) {
                 if let batch {
                     let all = batch.selected.count == batch.notes.count
@@ -178,7 +172,7 @@ struct ImportNotesView: View {
             } footer: {
                 Text("Cada nota entra como un hallazgo. Las largas las conceptualiza Lumbre si le diste el permiso y te quedan conceptualizaciones; las demás entran con su primera línea, que podés editar antes.")
             }
-            .listRowBackground(Palette.surfaceAlt)
+            .listRowBackground(Color.clear)
 
             Section {
                 VStack(alignment: .leading, spacing: Space.s2) {
@@ -206,8 +200,11 @@ struct ImportNotesView: View {
                 }
                 .foregroundStyle(Palette.infoText)
             }
-            .listRowBackground(Palette.surfaceAlt)
+            .listRowBackground(Color.clear)
         }
+        // Auditoría E13: la lista lisa de la app (como Perfil), sin tarjetas.
+        .listStyle(.grouped)
+        .scrollContentBackground(.hidden)
     }
 
     private func sourceButton(_ title: LocalizedStringKey, detail: LocalizedStringKey, systemImage: String, action: @escaping () -> Void) -> some View {
@@ -262,6 +259,8 @@ struct ImportNotesView: View {
                     groupSection(group, batch: batch)
                 }
             }
+            .listStyle(.grouped)
+            .scrollContentBackground(.hidden)
             .safeAreaInset(edge: .bottom) { importBar(batch) }
         }
     }
@@ -272,7 +271,7 @@ struct ImportNotesView: View {
                 Text(batch.notes.count == 1 ? "1 nota para importar" : "\(batch.notes.count) notas para importar")
                     .font(.headline)
                     .foregroundStyle(Palette.ink)
-                Text("Tocá una nota para sacarla o volver a sumarla. Mantenela apretada para editar su tesis.")
+                Text("Tocá una nota para sacarla o volver a sumarla. Mantenela apretada para editar su idea.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -291,7 +290,7 @@ struct ImportNotesView: View {
             }
             .padding(.vertical, Space.s1)
         }
-        .listRowBackground(Palette.surfaceAlt)
+        .listRowBackground(Color.clear)
     }
 
     @ViewBuilder
@@ -334,7 +333,7 @@ struct ImportNotesView: View {
         } header: {
             Text("Notas largas").lumbreSectionTitle()
         }
-        .listRowBackground(Palette.surfaceAlt)
+        .listRowBackground(Color.clear)
     }
 
     private func groupSection(_ group: ImportBatch.Group, batch: ImportBatch) -> some View {
@@ -371,7 +370,7 @@ struct ImportNotesView: View {
                 .accessibilityLabel(Text("Opciones de \(group.category)"))
             }
         }
-        .listRowBackground(Palette.surfaceAlt)
+        .listRowBackground(Color.clear)
     }
 
     private func noteRow(_ note: ImportNote, batch: ImportBatch) -> some View {
@@ -399,7 +398,7 @@ struct ImportNotesView: View {
                     if distilled || batch.alreadyImported.contains(note.id) {
                         HStack(spacing: Space.s2) {
                             if distilled {
-                                Label("Lumbre la conceptualiza", systemImage: "sparkles")
+                                Label { Text("Lumbre la conceptualiza") } icon: { BrandIcon(.crow, scale: 0.8) }
                             }
                             if batch.alreadyImported.contains(note.id) {
                                 Label("Ya importada", systemImage: "checkmark")
@@ -417,12 +416,12 @@ struct ImportNotesView: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityHint(Text(isSelected ? "Tocá para no importarla" : "Tocá para importarla"))
-        .accessibilityAction(named: Text("Editar la tesis")) { edit(note, batch: batch) }
+        .accessibilityAction(named: Text("Editar la idea")) { edit(note, batch: batch) }
         .contextMenu {
             Button {
                 edit(note, batch: batch)
             } label: {
-                Label("Editar la tesis", systemImage: "pencil")
+                Label("Editar la idea", systemImage: "pencil")
             }
         }
     }

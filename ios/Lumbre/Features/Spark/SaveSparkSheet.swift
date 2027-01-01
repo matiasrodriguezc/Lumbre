@@ -2,7 +2,7 @@ import LumbreCore
 import LumbreDesign
 import SwiftUI
 
-/// "Guardar idea": sin proyecto, en uno existente o en uno nuevo. Si la chispa ya estaba guardada, la mueve.
+/// "Guardar gancho": sin proyecto, en uno existente o en uno nuevo. Si la chispa ya estaba guardada, la mueve.
 struct SaveSparkSheet: View {
     let spark: Spark
     let onSaved: (Project.ID?, String?) -> Void
@@ -33,7 +33,7 @@ struct SaveSparkSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.s6) {
-                    Text(spark.status == .saved ? "Mover gancho" : "Guardar idea")
+                    Text(spark.status == .saved ? "Mover gancho" : "Guardar gancho")
                         .lumbreDisplay(.title1)
                         .foregroundStyle(Palette.ink)
                     VStack(alignment: .leading, spacing: 0) {
@@ -80,13 +80,7 @@ struct SaveSparkSheet: View {
             }
             .background(Palette.surface)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        BrandIcon(.cross)
-                            .accessibilityLabel(Text("Cancelar"))
-                    }
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem { dismiss() }
             }
             .disabled(isWorking)
             .task { await load() }

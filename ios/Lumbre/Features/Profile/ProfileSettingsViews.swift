@@ -32,7 +32,7 @@ struct CreativeProfilesEditor: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 if isSaving {
-                    CrowLoader(width: 28)
+                    CrowLoader(width: 28).accessibilityLabel(Text("Cargando"))
                 } else {
                     Button("Guardar") { Task { await save() } }
                         .disabled((selection.isEmpty && trimmedRole.isEmpty) || !hasChanges)
@@ -74,54 +74,29 @@ struct CreativeProfilesEditor: View {
 
 // MARK: - Privacidad y datos
 
-/// Consentimiento para IA, exportar los datos y borrar la cuenta (obligatorio en ambas tiendas).
+/// Consentimiento para IA, exportar los datos y borrar la cuenta (obligatorio en ambas tiendas). Sin el flag
+/// `simpler_profile`, en su propia pantalla; con el flag, las mismas filas van directo en "Cuenta y privacidad".
 struct PrivacyView: View {
-    @Environment(AppModel.self) private var appModel
-    @Environment(\.api) private var api
-    @AppStorage("aiConsent") private var aiConsent: Bool?
-    @State private var exportFile: JSONFile?
-    @State private var isExporting = false
-    @State private var isDeleting = false
-    @State private var errorMessage: String?
-
     var body: some View {
         List {
             Section {
-                Toggle("Ganchos y conceptualización con IA", isOn: Binding(
-                    get: { aiConsent ?? false },
-                    set: { granted in AIConsent.record(granted, api: api) }
-                ))
+                AIConsentToggle()
             } footer: {
-                Text("Para conceptualizar tus ideas y hacer los ganchos, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se hacen ganchos, y el planificador no responde.")
+                AIConsentToggle.explanation
             }
             .listRowBackground(Color.clear)
 
             Section {
-                Button {
-                    Task { await export() }
-                } label: {
-                    HStack {
-                        Label("Exportar mis datos", systemImage: "square.and.arrow.up")
-                        Spacer()
-                        if isExporting { CrowLoader(width: 24) }
-                    }
-                }
-                .foregroundStyle(Palette.ink)
-                .disabled(isExporting)
+                ExportDataRow()
             } footer: {
-                Text("Un archivo JSON con tu perfil, categorías, hallazgos, ganchos, proyectos y conversaciones del planificador.")
+                ExportDataRow.explanation
             }
             .listRowBackground(Color.clear)
 
             Section {
-                Button(role: .destructive) {
-                    isDeleting = true
-                } label: {
-                    Label("Borrar cuenta", systemImage: "trash")
-                        .foregroundStyle(Palette.danger)
-                }
+                DeleteAccountRow()
             } footer: {
-                Text("Borra tu cuenta y todo lo que guardaste. No se puede deshacer.")
+                DeleteAccountRow.explanation
             }
             .listRowBackground(Color.clear)
         }
@@ -132,14 +107,51 @@ struct PrivacyView: View {
         .navigationTitle("Privacidad y datos")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { Analytics.screen("privacy") }
+    }
+}
+
+/// El permiso para mandar las ideas a la IA.
+struct AIConsentToggle: View {
+    @Environment(\.api) private var api
+    @AppStorage("aiConsent") private var aiConsent: Bool?
+
+    static let explanation = Text("Para conceptualizar tus ideas y hacer los ganchos, Lumbre manda el texto de tus ideas y tu perfil creativo a Claude, una IA de Anthropic. Sin este permiso podés guardar hallazgos, pero no se conceptualizan ni se hacen ganchos, y el planificador no responde.")
+
+    var body: some View {
+        Toggle("Ganchos y conceptualización con IA", isOn: Binding(
+            get: { aiConsent ?? false },
+            set: { granted in AIConsent.record(granted, api: api) }
+        ))
+    }
+}
+
+/// Exportar los datos a un JSON. La fila lleva su propio exportador y su aviso de error.
+struct ExportDataRow: View {
+    @Environment(\.api) private var api
+    @State private var exportFile: JSONFile?
+    @State private var isExporting = false
+    @State private var errorMessage: String?
+
+    static let explanation = Text("Un archivo JSON con tu perfil, categorías, hallazgos, ganchos, proyectos y conversaciones del planificador.")
+
+    var body: some View {
+        Button {
+            Task { await export() }
+        } label: {
+            HStack {
+                Label("Exportar mis datos", systemImage: "square.and.arrow.up")
+                    .labelStyle(.titleOnly)
+                Spacer()
+                if isExporting { CrowLoader(width: 24).accessibilityLabel(Text("Cargando")) }
+            }
+        }
+        .foregroundStyle(Palette.ink)
+        .disabled(isExporting)
         .fileExporter(isPresented: Binding(get: { exportFile != nil }, set: { if !$0 { exportFile = nil } }),
                       document: exportFile, contentType: .json, defaultFilename: exportFilename) { result in
             if case .failure(let error) = result {
                 errorMessage = error.localizedDescription
             }
-        }
-        .sheet(isPresented: $isDeleting) {
-            DeleteAccountSheet()
         }
         .alert("Algo salió mal", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("Entendido", role: .cancel) {}
@@ -160,6 +172,26 @@ struct PrivacyView: View {
         } catch {
             Analytics.track(.errorShown(screen: "privacy", code: "export_failed"))
             errorMessage = ErrorContent(error).message
+        }
+    }
+}
+
+/// Borrar la cuenta: abre la confirmación fuerte.
+struct DeleteAccountRow: View {
+    @State private var isDeleting = false
+
+    static let explanation = Text("Borra tu cuenta y todo lo que guardaste. No se puede deshacer.")
+
+    var body: some View {
+        Button(role: .destructive) {
+            isDeleting = true
+        } label: {
+            Label("Borrar cuenta", systemImage: "trash")
+                .labelStyle(.titleOnly)
+                .foregroundStyle(Palette.danger)
+        }
+        .sheet(isPresented: $isDeleting) {
+            DeleteAccountSheet()
         }
     }
 }
@@ -209,7 +241,7 @@ struct DeleteAccountSheet: View {
                         Text("Esto no se puede deshacer")
                             .font(.headline)
                     } icon: {
-                        Image(systemName: "exclamationmark.triangle.fill")
+                        BrandIcon(.snapped)
                             .foregroundStyle(Palette.danger)
                     }
                     .foregroundStyle(Palette.ink)
@@ -261,7 +293,7 @@ struct DeleteAccountSheet: View {
                 } label: {
                     HStack(spacing: Space.s2) {
                         if isDeleting {
-                            CrowLoader(width: 24)
+                            CrowLoader(width: 24).accessibilityLabel(Text("Cargando"))
                         } else {
                             Image(systemName: "trash")
                         }
@@ -284,11 +316,7 @@ struct DeleteAccountSheet: View {
             .manageSubscriptionsSheet(isPresented: $showsManageSubscription)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
-                        .disabled(isDeleting)
-                }
-                .withoutGlass()
+                SheetCloseToolbarItem(isDisabled: isDeleting) { dismiss() }
             }
         }
         .presentationDetents([.large])

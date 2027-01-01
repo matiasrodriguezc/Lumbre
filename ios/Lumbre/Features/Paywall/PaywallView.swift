@@ -87,11 +87,7 @@ struct PaywallView: View {
         }
         .neuralBackground()
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cerrar", systemImage: "xmark") { dismiss() }
-                    .labelStyle(.iconOnly)
-            }
-            .withoutGlass()
+            SheetCloseToolbarItem { dismiss() }
         }
     }
 
@@ -181,7 +177,7 @@ struct PaywallView: View {
                 Label {
                     Text(loadError.localizedDescription)
                 } icon: {
-                    Image(systemName: "exclamationmark.triangle")
+                    BrandIcon(.snapped)
                         .foregroundStyle(Palette.warning)
                 }
                 .font(.callout)

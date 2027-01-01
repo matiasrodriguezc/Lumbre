@@ -41,7 +41,7 @@ struct SparkDetailView: View {
             Label {
                 spark.statusLine
             } icon: {
-                Image(systemName: spark.statusSymbol)
+                BrandIcon(spark.statusIcon, scale: 0.8)
             }
             .font(.footnote.weight(.medium))
             .foregroundStyle(Palette.inkMuted)
@@ -56,8 +56,10 @@ struct SparkDetailView: View {
                 .lumbreSectionTitle()
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-            SparkConceptCard(concept: spark.conceptA)
-            SparkConceptCard(concept: spark.conceptB)
+            VStack(spacing: 0) {
+                SparkConceptRow(concept: spark.conceptA)
+                SparkConceptRow(concept: spark.conceptB)
+            }
         }
     }
 
@@ -77,88 +79,35 @@ struct SparkDetailView: View {
     }
 }
 
-/// Concepto completo dentro del detalle: tesis, principio si lo hay y fuente con link. Abre su detalle en la Bóveda.
-struct SparkConceptCard: View {
+/// Un hallazgo del gancho, entero: la misma fila que en Colección (auditoría E1), con la idea completa y el principio
+/// si lo hay. Toda la fila abre el hallazgo; la fuente y su link están en el detalle del hallazgo.
+struct SparkConceptRow: View {
     let concept: Concept
 
     @Environment(AppModel.self) private var appModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.s3) {
-            Button {
-                Analytics.track(.conceptOpened(entry: "spark_detail"))
-                appModel.open(.concept(concept.id))
-            } label: {
-                summary
-            }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
-            .accessibilityHint("Abre el hallazgo en tu colección")
-
-            source
-        }
-        .padding(Space.s4)
-        .background {
-            RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
-                .fill(Palette.surface)
-                .lumbreShadow(.elevCard)
-        }
-    }
-
-    private var summary: some View {
-        VStack(alignment: .leading, spacing: Space.s2) {
-            HStack(alignment: .top) {
-                LumbreChip(concept.categoryName)
-                Spacer(minLength: 0)
-                BrandIcon(.forward, scale: 0.8)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Palette.inkMuted)
-                    .accessibilityHidden(true)
-            }
-            Text(concept.title)
-                .font(.headline)
-                .foregroundStyle(Palette.ink)
-            Text(concept.thesis)
-                .font(.callout)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            if let principle = concept.principle {
-                principleView(principle)
+        Button {
+            Analytics.track(.conceptOpened(entry: "spark_detail"))
+            appModel.open(.concept(concept.id))
+        } label: {
+            DiscoveryRow(title: concept.title, thesis: concept.thesis, category: concept.category?.name, thesisLineLimit: nil) {
+                if let principle = concept.principle, !principle.isEmpty {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Principio")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Palette.inkMuted)
+                        Text(principle)
+                            .font(.footnote)
+                            .foregroundStyle(Palette.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.top, Space.s1)
+                }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .multilineTextAlignment(.leading)
-        .contentShape(Rectangle())
-    }
-
-    private func principleView(_ principle: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text("Principio")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Palette.inkMuted)
-            Text(principle)
-                .font(.callout)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.top, Space.s1)
-    }
-
-    @ViewBuilder
-    private var source: some View {
-        if let url = concept.sourceURL {
-            Link(destination: url) {
-                Label(concept.sourceTitle ?? url.host() ?? url.absoluteString, systemImage: "link")
-                    .font(.footnote.weight(.medium))
-                    .labelStyle(.quietIcon)
-                    .foregroundStyle(Palette.infoText)
-                    .multilineTextAlignment(.leading)
-            }
-        } else {
-            concept.sourceLine
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Palette.inkMuted)
-        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Abre el hallazgo en tu colección")
     }
 }
 
