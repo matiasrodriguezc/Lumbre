@@ -47,6 +47,7 @@ Este documento se arma fuente por fuente: cada material leído suma principios y
 | 5 | Video sobre la dirección de arte del lujo silencioso (Loro Piana, The Row, Brunello Cucinelli, Bottega Veneta); canal sin identificar, no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Gusto, estética y cultura») | Procesado. Implicancias abajo, en "Desde el video sobre el lujo silencioso" |
 | 6 | Entrevista a Levi Knox, marketing de Ultra, en el podcast Sweat Equity (ángulos, fórmula *core three*, creadores y embudos); no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde la entrevista a Levi Knox sobre los ángulos de Ultra". Los segmentos auspiciados no se toman |
 | 7 | Video de Omar (agencia Orrow Labs) sobre la fórmula de anuncios premium; no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde el video sobre la fórmula de anuncios premium". Cierra con una venta de sus servicios |
+| 8 | Video sobre por qué algunas marcas se sienten premium (exclusividad, identificación y storytelling), probablemente de Omar (agencia Orrow Labs); no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde el video sobre exclusividad, identidad e historia". El autor no está confirmado; cierra con una venta de sus servicios |
 
 Las fuentes de la playlist son sobre todo de publicidad, branding, moda y redes, y casi todos los autores venden cursos. Lo que viene de ahí se usa como criterio de oficio, no como evidencia. El bloque de ciencia (C2) separa en sus notas lo que tiene estudios detrás de lo que es opinión.
 
@@ -398,6 +399,24 @@ Un video de Omar, fundador de la agencia de crecimiento Orrow Labs, sobre cómo 
 | F3 | Señales de entorno: materiales orgánicos y luz natural, no sintéticos | Fotografía con luz natural y materiales reales en marketing, capturas y web | Dirección de arte (lista de fotos) |
 
 **Lo que no se toma:** los descuentos fuertes y la urgencia, ni siquiera en lanzamientos. Tampoco el precio alto como señal: Lumbre toma la calma, no la exclusividad.
+
+## Desde el video sobre exclusividad, identidad e historia (2026-12-31)
+
+Un video sobre por qué algunas marcas se sienten premium, probablemente de Omar, de Orrow Labs: el autor dice haber escalado más de 50 tiendas de e-commerce en 5 años y cuenta como cliente a Slate Swim, una marca de trajes de baño premium, pero no se presenta por nombre. Sostiene que marcas de industrias muy distintas (Nike, Ralph Lauren, Lululemon, autos alemanes, ropa italiana, café de alta gama) cobran más por tres principios: exclusividad (una narrativa que eleva el producto por encima de su función, no escasez; Packard frente a Ford y Chevrolet, y el "It's toasted" de Lucky Strike, contado con una escena de ficción de Mad Men basada en un eslogan real de 1917), identificación (el producto como espejo de quién cree ser el cliente; Chanel N.° 5) y storytelling (una historia atada a quien el cliente aspira a ser; Nespresso con George Clooney). En redes pone de ejemplo el club Sweatlife de Lululemon y los drops de Represent, y propone un proceso: mapa psicológico por segmento, una pauta que no sale del vector de marketing de la marca y métricas de historia además del ROAS. Es opinión de oficio y cierra con una venta de sus servicios. Lo que sigue son propuestas, no decisiones.
+
+**Lo que confirma.** Que la pieza mensual "Lo que juntó el cuervo" (L3) ya tiene forma de drop, y que el oficio visible de "Cómo se talló" (L2) es la misma jugada que Packard: mostrar cómo está hecho.
+
+| # | Idea del video | Qué implica para la app (propuesta) | Dónde quedaría |
+|---|---|---|---|
+| E1 | Exclusividad por ángulo: encontrar en qué es mejor el producto desde un lugar que nadie usó (el "toasted") | El "toasted" de Lumbre: las ideas salen de lo que guardaste, no de internet ni de un chatbot. Como ángulo central del marketing | Marketing y sitio web |
+| E2 | Identificación: la marca vende un reflejo de quién cree ser el cliente y el producto es el puente | Pintar la identidad aspiracional de alguien que nota cosas y conecta lo lejano, como el cuervo que fabrica sus herramientas, en vez de listar funciones | Marketing, capturas y onboarding |
+| E3 | Exclusividad como club, no como descuento (Sweatlife de Lululemon) | Una experiencia o club para los primeros usuarios (acceso temprano, conversación con el equipo), sin cupos falsos | Beta y lanzamiento |
+| E4 | Drops: lanzamientos con ritmo propio (Represent) | "Lo que juntó el cuervo" se comunica como un drop mensual, con fecha y voz propia, sin faltante fabricado | App y redes |
+| E5 | Minidocumentales de 15 a 30 segundos con gente real, y storytelling del fundador | Minidocumentales de usuarios reales contando un gancho que les sirvió, con su permiso, y construcción en público contada por el fundador | Redes |
+| E6 | La pauta no sale del vector de la marca: un espectro de variación definido, con no a lo que no es de la marca | Escribir el vector y el espectro de variación de los anuncios antes de pautar, junto a los ángulos de K2 | Marketing (anuncios) |
+| E7 | Optimizar por métricas de historia y valor de marca, no solo por ROAS | Medir tasa de gancho, retención del video y cohortes de retención de la app, además de instalaciones y conversiones a Pro | Analítica (PostHog) y anuncios |
+
+**Lo que no se toma:** la escasez fingida (cupos, stock o "últimos lugares" inventados), aunque el video ponga los drops como ejemplo: se toma el ritmo, no el faltante. Tampoco depender de una celebridad como Clooney: la encarnación de la historia es el cuervo y la gente que usa la app. Ni los descuentos en ráfaga, que el propio video muestra cómo manchan una marca.
 
 ## Huecos pendientes
 
