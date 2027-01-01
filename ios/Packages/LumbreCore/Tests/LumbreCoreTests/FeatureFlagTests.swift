@@ -44,4 +44,15 @@ import Testing
         #expect(done.name == "done_card_created")
         #expect(done.properties["format"] == .string("story"))
     }
+
+    /// Experiencia y marca (auditoría E3, E5, E17 y E18): flags con los nombres de PostHog, prendidos por defecto.
+    @Test func experienceFlags() {
+        let flags: [(FeatureFlag, String)] = [
+            (.simplerProfile, "simpler_profile"), (.quietPlannerIntro, "quiet_planner_intro"), (.freeProjectHint, "free_project_hint"),
+        ]
+        for (flag, name) in flags {
+            #expect(FeatureFlag(rawValue: name) == flag)
+            #expect(flag.defaultValue)
+        }
+    }
 }

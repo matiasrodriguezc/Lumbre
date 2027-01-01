@@ -460,6 +460,15 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     case followupNotes = "followup_notes"
     /// Auditoría P11: una vez por mes, la palabra que más se repite en lo que te gustó al guardar (`taste_echo`).
     case tasteEcho = "taste_echo"
+    /// Auditoría E3 y E5: Perfil con la suscripción solo en la raíz, "Crear cuenta" a la vista para el invitado y
+    /// "Cuenta y privacidad" en una sola pantalla, sin la subpantalla "Privacidad y datos".
+    case simplerProfile = "simpler_profile"
+    /// Auditoría E17: el planificador vacío muestra solo el Soñador y el botón; las lentes aparecen después de la
+    /// primera respuesta, en un solo chip "Mirala con una lente".
+    case quietPlannerIntro = "quiet_planner_intro"
+    /// Auditoría E18: en free, con el proyecto ya creado, una línea avisa que el plan gratis tiene uno antes de que
+    /// "+ Nuevo proyecto" abra el paywall.
+    case freeProjectHint = "free_project_hint"
 
     public var defaultValue: Bool { true }
 
