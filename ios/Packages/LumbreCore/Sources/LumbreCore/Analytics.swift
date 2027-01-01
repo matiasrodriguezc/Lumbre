@@ -54,6 +54,9 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// (`position` empieza en 1).
     case crowCollectionOpened(entry: String)
     case crowFindSaved(position: Int)
+    /// Tu año en ganchos: `entry` es `profile` o `today`; al compartir, el formato (`story`, `print`) y cuántos ganchos.
+    case yearInHooksOpened(entry: String)
+    case yearInHooksShared(format: String, hooks: Int)
     // Bóveda
     case vaultSearched(words: Int, results: Int)
     case vaultFiltered(domain: String)
@@ -139,6 +142,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .craftOpened: "craft_opened"
         case .crowCollectionOpened: "crow_collection_opened"
         case .crowFindSaved: "crow_find_saved"
+        case .yearInHooksOpened: "year_in_hooks_opened"
+        case .yearInHooksShared: "year_in_hooks_shared"
         case .vaultSearched: "vault_searched"
         case .vaultFiltered: "vault_filtered"
         case .bridgeTopicsShown: "bridge_topics_shown"
@@ -242,6 +247,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["entry": .string(entry)]
         case let .crowFindSaved(position):
             ["position": .int(position)]
+        case let .yearInHooksOpened(entry):
+            ["entry": .string(entry)]
+        case let .yearInHooksShared(format, hooks):
+            ["format": .string(format), "hooks": .int(hooks)]
         case let .sparkShared(activityType):
             ["activity_type": activityType.map(AnalyticsValue.string) ?? .null]
         case let .aiContentReported(object, reason):
@@ -490,6 +499,8 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Lo que juntó el cuervo: seis hallazgos curados por mes (arte, ciencia, cultura) en una hoja, desde una tarjeta de
     /// Hoy (una vez por mes) y una fila de Colección. Guardar uno lo suma a la Colección con su título.
     case crowCollection = "crow_collection"
+    /// Tu año en ganchos: la pieza con los mejores ganchos del año, desde Perfil y, en temporada, en Hoy.
+    case yearInHooks = "year_in_hooks"
 
     public var defaultValue: Bool { true }
 

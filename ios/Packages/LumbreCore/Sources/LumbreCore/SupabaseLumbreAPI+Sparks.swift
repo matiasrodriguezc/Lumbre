@@ -90,6 +90,34 @@ extension SupabaseLumbreAPI {
         }
     }
 
+    /// Los guardados del año (por `saved_at`, en el huso de la persona) y cuáles tuvieron un "Sí, hice algo".
+    public func yearInHooks(year: Int) async throws -> YearInHooks {
+        try await perform {
+            guard let bounds = YearInHooks.bounds(of: year) else { return YearInHooks(year: year, savedCount: 0, hooks: []) }
+            let data = try await client.from("sparks")
+                .select(QueryColumns.spark)
+                .eq("status", value: SparkStatus.saved.rawValue)
+                .gte("saved_at", value: bounds.start.ISO8601Format())
+                .lt("saved_at", value: bounds.end.ISO8601Format())
+                .order("saved_at", ascending: false)
+                .limit(500)
+                .execute().data
+            let saved = try decode([SparkDTO].self, data).map(\.model)
+            guard saved.count >= YearInHooks.minimumSaved else { return YearInHooks.make(year: year, saved: saved, done: []) }
+            struct DoneRow: Decodable { let spark_id: UUID }
+            // Son pocas (una o dos preguntas por idea con plan) y la RLS deja ver solo las propias: se cruzan acá, sin
+            // mandar cientos de ids en la URL.
+            let doneData = try await client.from("idea_followups")
+                .select("spark_id")
+                .eq("answer", value: "done")
+                .gte("answered_at", value: bounds.start.ISO8601Format())
+                .execute().data
+            let savedIDs = Set(saved.map(\.id))
+            let done = Set(try decode([DoneRow].self, doneData).map(\.spark_id)).intersection(savedIDs)
+            return YearInHooks.make(year: year, saved: saved, done: done)
+        }
+    }
+
     public func revealSpark(id: Spark.ID) async throws {
         try await perform {
             // Solo una pendiente pasa a vista: si ya se guardó o descartó, no se toca.

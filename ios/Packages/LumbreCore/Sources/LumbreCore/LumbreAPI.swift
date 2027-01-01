@@ -73,6 +73,8 @@ public protocol LumbreAPI: Sendable {
     /// Lo que juntó el cuervo (flag `crow_collection`): la colección del último mes que ya empezó, en el idioma de la app.
     /// Nil si todavía no hay ninguna.
     func crowCollection() async throws -> CrowCollection?
+    /// Tu año en ganchos (flag `year_in_hooks`): los guardados del año y cuáles picaron, ya elegidos.
+    func yearInHooks(year: Int) async throws -> YearInHooks
     /// Chispas anteriores, de la más nueva a la más vieja.
     func recentSparks() async throws -> [Spark]
     func spark(id: Spark.ID) async throws -> Spark
@@ -219,6 +221,7 @@ extension LumbreAPI {
     public func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int { 1 }
     public func tasteEcho() async throws -> [TasteTerm] { [] }
     public func crowCollection() async throws -> CrowCollection? { nil }
+    public func yearInHooks(year: Int) async throws -> YearInHooks { YearInHooks(year: year, savedCount: 0, hooks: []) }
 
     /// Por defecto, ninguna idea con plan (dobles de los tests).
     public func plannedIdeasCount() async throws -> Int { 0 }

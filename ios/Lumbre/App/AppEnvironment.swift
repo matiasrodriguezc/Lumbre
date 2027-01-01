@@ -86,13 +86,15 @@ enum AppEnvironment {
         let choices = arguments.contains("-mockChoices") ? 2 : 0
         // `-mockAimLimit` (con `-mockAim`): ya se usaron los 3 cambios de mira del día; el próximo muestra el aviso.
         let aimChanges = arguments.contains("-mockAimLimit") ? 3 : 0
+        // `-mockFewHooks`: solo dos ganchos guardados en el año (Tu año en ganchos muestra el estado tranquilo).
+        let fewHooks = arguments.contains("-mockFewHooks")
         if arguments.contains("-mockPro") {
             return MockLumbreAPI(plan: .pro, runwayDays: runway, missedSparks: missed, plannedIdeas: planned, weekly: weekly, firstSpark: firstSpark,
-                                 aim: aim, taste: taste, weeklyChoices: choices, aimChangesUsed: aimChanges)
+                                 aim: aim, taste: taste, weeklyChoices: choices, aimChangesUsed: aimChanges, fewYearHooks: fewHooks)
         }
         if arguments.contains("-mock") {
             return MockLumbreAPI(runwayDays: runway, missedSparks: missed, plannedIdeas: planned, weekly: weekly, firstSpark: firstSpark, aim: aim,
-                                 taste: taste, weeklyChoices: choices, aimChangesUsed: aimChanges)
+                                 taste: taste, weeklyChoices: choices, aimChangesUsed: aimChanges, fewYearHooks: fewHooks)
         }
         return nil
     }

@@ -17,6 +17,7 @@ struct ProfileView: View {
     @State private var pushStatus: UNAuthorizationStatus?
     @State private var isShowingAccount = false
     @State private var isShowingHowItWorks = false
+    @State private var isShowingYear = false
     @State private var isConfirmingSignOut = false
     @State private var isManagingSubscription = false
     @State private var path: [ProfileDestination] = []
@@ -60,6 +61,9 @@ struct ProfileView: View {
             }
             .sheet(isPresented: $isShowingHowItWorks) {
                 HowItWorksSheet()
+            }
+            .sheet(isPresented: $isShowingYear) {
+                YearInHooksSheet(entry: "profile")
             }
             .manageSubscriptionsSheet(isPresented: $isManagingSubscription)
             .confirmationDialog("¿Cerrar sesión?", isPresented: $isConfirmingSignOut, titleVisibility: .visible) {
@@ -126,6 +130,20 @@ struct ProfileView: View {
             Section {
                 profileLink(.account) {
                     Text("Cuenta y privacidad").foregroundStyle(Palette.ink)
+                }
+                if FeatureFlag.yearInHooks.isEnabled {
+                    Button { isShowingYear = true } label: {
+                        HStack(spacing: Space.s3) {
+                            Text("Tu año en ganchos")
+                            Spacer(minLength: 0)
+                            Text(verbatim: String(YearInHooks.year(for: .now)))
+                                .foregroundStyle(Palette.inkMuted)
+                            QuietChevron()
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Palette.ink)
                 }
                 Button { isShowingHowItWorks = true } label: {
                     HStack(spacing: Space.s3) {

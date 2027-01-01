@@ -52,6 +52,10 @@ struct TodayView: View {
     @State var crowCollection: CrowCollection?
     @State var crowCollectionSheet: CrowCollection?
     @AppStorage("crowCollection.month") var crowCollectionMonth = ""
+    /// Tu año en ganchos (flag `year_in_hooks`): en temporada, una vez por año; el año en que ya se mostró.
+    @State var yearInHooks: YearInHooks?
+    @State var isShowingYear = false
+    @AppStorage("yearInHooks.shown") var yearInHooksShown = 0
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -98,6 +102,11 @@ struct TodayView: View {
             }
             .environment(\.todayVisits, visits)
             .onChange(of: appModel.pendingRoute, initial: true) { consumeRoute() }
+            .sheet(isPresented: $isShowingYear, onDismiss: {
+                withAnimation { yearInHooks = nil }
+            }) {
+                YearInHooksSheet(entry: "today")
+            }
             .sheet(item: $crowCollectionSheet, onDismiss: {
                 withAnimation { crowCollection = nil }
             }) { collection in
@@ -384,6 +393,7 @@ struct TodayView: View {
             await loadWeekly()
             await loadTaste()
             await loadCrowCollection()
+            await loadYearInHooks()
             await loadHasWidget()
             secondaryReady = true
         } catch {

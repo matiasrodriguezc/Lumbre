@@ -7,6 +7,7 @@ import Foundation
 public final class MockLumbreAPI: LumbreAPI {
     private let latency: Duration
     private let store: MockStore
+    private let fewYearHooks: Bool
 
     /// - Parameter onboarded: false arranca como un invitado nuevo, sin bóveda, para probar el onboarding.
     /// `plan` pisa el plan del perfil de prueba (por ejemplo, `.pro` para probar el planificador).
@@ -16,8 +17,9 @@ public final class MockLumbreAPI: LumbreAPI {
     /// `firstSpark`: solo el gancho de hoy, sin anteriores, para ver la segunda chance del primer gancho (paso 104).
     public init(latency: Duration = .milliseconds(350), onboarded: Bool = true, plan: Plan? = nil, runwayDays: Int? = nil, missedSparks: Bool = false,
                 plannedIdeas: Int = 0, weekly: Bool = false, firstSpark: Bool = false, aim: Bool = false, taste: Bool = false,
-                weeklyChoices: Int = 0, aimChangesUsed: Int = 0) {
+                weeklyChoices: Int = 0, aimChangesUsed: Int = 0, fewYearHooks: Bool = false) {
         self.latency = latency
+        self.fewYearHooks = fewYearHooks
         store = MockStore(onboarded: onboarded, plan: plan, runwayDays: runwayDays, missedSparks: missedSparks, plannedIdeas: plannedIdeas,
                           weekly: weekly, firstSpark: firstSpark, aim: aim, taste: taste, weeklyChoices: weeklyChoices,
                           aimChangesUsed: aimChangesUsed)
@@ -168,6 +170,15 @@ public final class MockLumbreAPI: LumbreAPI {
     public func crowCollection() async throws -> CrowCollection? {
         try await wait()
         return MockData.crowCollection
+    }
+
+    /// Los guardados del momento más los del año de prueba; con `fewYearHooks`, solo dos (el estado tranquilo).
+    public func yearInHooks(year: Int) async throws -> YearInHooks {
+        try await wait()
+        let current = await store.sparks.filter { $0.status == .saved }
+        if fewYearHooks { return YearInHooks.make(year: year, saved: Array(current.prefix(2)), done: []) }
+        let saved = current + MockData.yearSparks.filter { spark in !current.contains { $0.id == spark.id } }
+        return YearInHooks.make(year: year, saved: saved, done: MockData.yearDoneSparkIDs)
     }
 
     public func bridgeTopics() async throws -> BridgeTopics? {

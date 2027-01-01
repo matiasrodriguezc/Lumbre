@@ -196,6 +196,32 @@ public enum MockData {
         createdAt: daysAgo(3)
     )
 
+    /// Ganchos guardados a lo largo del año, para Tu año en ganchos: uno picó y otro se guardó para el proyecto en la mira.
+    public static let yearSparks: [Spark] = [
+        yearSpark("e0000000-0000-0000-0000-000000000001", concepts[7], concepts[3], t("Micorrizas × code review", "Mycorrhizae × code review"),
+                  t("Que cada revisión deje algo para el equipo, no solo para el cambio. Por ejemplo, una nota corta que queda en la guía cada vez que un PR enseña algo.", "Let every review leave something for the team, not just for the change. For example, a short note added to the guide whenever a PR teaches something."), days: 40),
+        yearSpark("e0000000-0000-0000-0000-000000000002", concepts[1], concepts[4], t("Onda verde × fermentación", "Green wave × fermentation"),
+                  t("Darle a cada etapa su tiempo justo para que la siguiente no espere. Por ejemplo, un calendario de publicación donde cada pieza reposa un día antes de pasar a la otra.", "Give each stage just the right time so the next one never waits. For example, a publishing calendar where each piece rests a day before moving on."), days: 75,
+                  aimed: true),
+        yearSpark("e0000000-0000-0000-0000-000000000003", concepts[6], concepts[5], t("Interés compuesto × ruinas", "Compound interest × ruins"),
+                  t("Lo que se deja a la vista cada año se vuelve una capa que cuenta la historia. Por ejemplo, un archivo anual donde nada se borra, solo se suma.", "What you leave in sight each year becomes a layer that tells the story. For example, a yearly archive where nothing is deleted, only added."), days: 130),
+        yearSpark("e0000000-0000-0000-0000-000000000004", concepts[2], concepts[7], t("Ciclones × micorrizas", "Cyclones × mycorrhizae"),
+                  t("Separar lo que sirve sin frenar el flujo. Por ejemplo, una bandeja de entrada que se ordena sola por cuánto pesa cada mensaje.", "Separate what's useful without stopping the flow. For example, an inbox that sorts itself by how much each message weighs."), days: 190),
+        yearSpark("e0000000-0000-0000-0000-000000000005", concepts[0], concepts[6], t("Escasez × interés compuesto", "Scarcity × compound interest"),
+                  t("Poco, pero que rinda cada vez más. Por ejemplo, una sola clase por mes que retoma la anterior.", "Little, but paying off more each time. For example, a single class a month that picks up the last one."), days: 240),
+        yearSpark("e0000000-0000-0000-0000-000000000006", concepts[5], concepts[1], t("Ruinas × onda verde", "Ruins × green wave"),
+                  t("Recorrer un lugar al ritmo en que se fue armando. Por ejemplo, una visita guiada que avanza por épocas, sin frenar.", "Walk a place at the pace it was built. For example, a guided tour that moves through eras without stopping."), days: 300),
+    ]
+
+    /// Los que tuvieron "Sí, hice algo" (¡Picó!).
+    public static let yearDoneSparkIDs: Set<Spark.ID> = [UUID(uuidString: "e0000000-0000-0000-0000-000000000003")!]
+
+    private static func yearSpark(_ id: String, _ a: Concept, _ b: Concept, _ title: String, _ body: String, days: Double,
+                                  aimed: Bool = false) -> Spark {
+        Spark(id: UUID(uuidString: id)!, conceptA: a, conceptB: b, title: title, body: body, mode: .extra, status: .saved,
+              aimedProject: aimed ? project.ref : nil, createdAt: daysAgo(days))
+    }
+
     /// Diarias de días anteriores que nunca se abrieron (`-mockMissed`): cuatro, para ver que el repaso muestra tres.
     public static let missedSparks: [Spark] = [
         missed(concepts[0], concepts[4], t("Escasez × fermentación", "Scarcity × fermentation"),

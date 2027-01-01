@@ -1741,6 +1741,17 @@
         }
       }
     },
+    "Compartir PDF" : {
+      "comment" : "[perfil.year.share_pdf]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share PDF"
+          }
+        }
+      }
+    },
     "Compartir imagen" : {
       "comment" : "[chispa.share.image]",
       "localizations" : {
@@ -5392,6 +5403,17 @@
         }
       }
     },
+    "Junté tus mejores ganchos de %@ en una pieza para guardar o imprimir." : {
+      "comment" : "Tarjeta de Hoy, una vez por año. %@ es el año. [perfil.year.card]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I gathered your best hooks of %@ into one piece to keep or print."
+          }
+        }
+      }
+    },
     "Kahneman encontró que juzgamos una experiencia por su momento más intenso y por cómo terminó, no por el promedio." : {
       "comment" : "[biblioteca.psychology.3.thesis]",
       "localizations" : {
@@ -6399,6 +6421,17 @@
         }
       }
     },
+    "Lumbre-tu-año.png" : {
+      "comment" : "Nombre del archivo de la historia. [perfil.year.filename]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumbre-your-year.png"
+          }
+        }
+      }
+    },
     "Mandar otro código" : {
       "comment" : "[cuenta.resend]",
       "localizations" : {
@@ -6505,6 +6538,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Monthly"
+          }
+        }
+      }
+    },
+    "Mi año en ganchos. Hacé tu gancho en Lumbre: %@" : {
+      "comment" : "Texto que acompaña a la historia. %@ es el link de la tienda. [perfil.year.share_message]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My year in hooks. Make your hook in Lumbre: %@"
           }
         }
       }
@@ -7649,6 +7693,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "For today"
+          }
+        }
+      }
+    },
+    "Para imprimir" : {
+      "comment" : "Formato A4, se comparte como PDF. [perfil.year.print]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For printing"
           }
         }
       }
@@ -9939,6 +9994,17 @@
         }
       }
     },
+    "Todavía estoy juntando ramitas. Cuando guardes tres ganchos, acá va a estar tu año." : {
+      "comment" : "Habla el cuervo. Menos de tres ganchos guardados en el año. [perfil.year.waiting]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I'm still gathering twigs. Once you've saved three hooks, your year will be here."
+          }
+        }
+      }
+    },
     "Todavía hay pocos hallazgos para cruzar. Guardá algunos más y volvé." : {
       "comment" : "[circuitos.stuck_few]",
       "localizations" : {
@@ -10155,6 +10221,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Three questions, one at a time. It asks; it doesn't rule."
+          }
+        }
+      }
+    },
+    "Tu año en ganchos" : {
+      "comment" : "Flag year_in_hooks. Fila de Perfil, título de la hoja, tarjeta de Hoy (15/12 al 31/1) y encabezado de la pieza. [perfil.year.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your year in hooks"
+          }
+        }
+      }
+    },
+    "Tu año en ganchos, %@: %@" : {
+      "comment" : "VoiceOver de la vista previa: el año y los títulos de los ganchos. [perfil.year.a11y]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your year in hooks, %@: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tu año en ganchos, %1$@: %2$@"
           }
         }
       }
@@ -10760,6 +10854,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "See your collection"
+          }
+        }
+      }
+    },
+    "Verla" : {
+      "comment" : "Abre la pieza desde la tarjeta de Hoy. [perfil.year.open]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See it"
           }
         }
       }

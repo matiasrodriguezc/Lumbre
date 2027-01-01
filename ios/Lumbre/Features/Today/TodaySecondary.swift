@@ -4,13 +4,14 @@ import SwiftUI
 import WidgetKit
 
 /// Las tarjetas que pueden ir debajo del gancho, en orden de prioridad (auditoría P4, flag `one_secondary_card`):
-/// el repaso, la pregunta de seguimiento, lo que juntó el cuervo, Tu semana, los temas puente, la invitación al widget (G6)
+/// el repaso, la pregunta de seguimiento, lo que juntó el cuervo, Tu año en ganchos (en temporada), Tu semana, los temas puente, la invitación al widget (G6)
 /// y tu gusto (P11).
 /// Hoy muestra una sola por visita.
 enum TodaySecondaryKind: String {
     case catchUp = "catch_up"
     case followup
     case crowCollection = "crow_collection"
+    case yearInHooks = "year_in_hooks"
     case weekly
     case bridge
     case widget
@@ -24,6 +25,7 @@ extension TodayView {
         if !missed.isEmpty { kinds.append(.catchUp) }
         if followup != nil { kinds.append(.followup) }
         if showsCrowCollection { kinds.append(.crowCollection) }
+        if showsYearInHooks { kinds.append(.yearInHooks) }
         // Ya elegida en otra visita, Tu semana deja lugar a las demás.
         if let weekly, weekly.chosenSparkID == nil || weeklyChosenThisVisit { kinds.append(.weekly) }
         if bridge != nil, today.needsMoreConcepts, let hero = hero(in: today), !hero.isPending { kinds.append(.bridge) }
@@ -53,6 +55,7 @@ extension TodayView {
         Analytics.track(.secondaryCardShown(kind: kind.rawValue))
         if kind == .taste { tasteEchoMonth = Self.currentMonth }
         if kind == .crowCollection, let crowCollection { crowCollectionMonth = crowCollection.id }
+        if kind == .yearInHooks, let yearInHooks { yearInHooksShown = yearInHooks.year }
     }
 
     @ViewBuilder
@@ -70,6 +73,16 @@ extension TodayView {
                 }, onClose: {
                     Analytics.track(.secondaryCardAction(kind: "crow_collection", action: "dismissed"))
                     withAnimation { self.crowCollection = nil }
+                })
+            }
+        case .yearInHooks:
+            if let yearInHooks {
+                YearInHooksCard(year: yearInHooks.year, onOpen: {
+                    Analytics.track(.secondaryCardAction(kind: "year_in_hooks", action: "opened"))
+                    isShowingYear = true
+                }, onClose: {
+                    Analytics.track(.secondaryCardAction(kind: "year_in_hooks", action: "dismissed"))
+                    withAnimation { self.yearInHooks = nil }
                 })
             }
         case .weekly:
@@ -123,6 +136,21 @@ extension TodayView {
         let loaded = (try? await api.crowCollection()) ?? nil
         // Ya vista este mes: no hace falta tenerla (la Colección la pide aparte).
         crowCollection = loaded?.id == crowCollectionMonth && secondaryShown != .crowCollection ? nil : loaded
+    }
+
+    // MARK: Tu año en ganchos
+
+    /// Del 15 de diciembre al 31 de enero, una vez por año, y solo con tres ganchos guardados o más.
+    var showsYearInHooks: Bool {
+        guard FeatureFlag.yearInHooks.isEnabled, let yearInHooks, yearInHooks.hasEnough else { return false }
+        return yearInHooksShown != yearInHooks.year || secondaryShown == .yearInHooks
+    }
+
+    func loadYearInHooks() async {
+        let year = YearInHooks.year(for: .now)
+        guard FeatureFlag.yearInHooks.isEnabled, YearInHooks.isSeason(.now), yearInHooksShown != year || secondaryShown == .yearInHooks,
+              !isShowingYear else { return }
+        yearInHooks = try? await api.yearInHooks(year: year)
     }
 
     // MARK: Widget (G6)
