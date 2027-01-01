@@ -78,6 +78,15 @@ public protocol LumbreAPI: Sendable {
     func yearInHooks(year: Int) async throws -> YearInHooks
     /// El oficio (flag `craft_levels`): lo que la persona ya hizo, para abrir las lecciones (`craft_progress()`).
     func craftProgress() async throws -> CraftProgress
+    /// Hacé gancho con alguien (flag `shared_hook`): el link para pasar un hallazgo. Solo viajan su título y su principio.
+    func createSharedHookInvite(conceptID: Concept.ID, name: String?) async throws -> SharedHookInvite
+    /// Lo que ve quien abre el link antes de aceptar: el título y el nombre.
+    func sharedHookPreview(token: String) async throws -> SharedHookPreview
+    /// Elige uno de sus hallazgos y se hace el gancho entre los dos (se cobra a quien lo completa).
+    func acceptSharedHook(token: String, conceptID: Concept.ID, name: String?) async throws -> SharedHook
+    /// Los ganchos con alguien: listos y los links que esperan.
+    func sharedHooks() async throws -> [SharedHook]
+    func reportSharedHook(id: SharedHook.ID, reason: ReportReason, note: String?) async throws
     /// Chispas anteriores, de la más nueva a la más vieja.
     func recentSparks() async throws -> [Spark]
     func spark(id: Spark.ID) async throws -> Spark
@@ -230,6 +239,11 @@ extension LumbreAPI {
     public func crowCollections() async throws -> [CrowCollection] { [] }
     public func yearInHooks(year: Int) async throws -> YearInHooks { YearInHooks(year: year, savedCount: 0, hooks: []) }
     public func craftProgress() async throws -> CraftProgress { .empty }
+    public func createSharedHookInvite(conceptID: Concept.ID, name: String?) async throws -> SharedHookInvite { throw LumbreAPIError.unexpected }
+    public func sharedHookPreview(token: String) async throws -> SharedHookPreview { throw LumbreAPIError.unexpected }
+    public func acceptSharedHook(token: String, conceptID: Concept.ID, name: String?) async throws -> SharedHook { throw LumbreAPIError.unexpected }
+    public func sharedHooks() async throws -> [SharedHook] { [] }
+    public func reportSharedHook(id: SharedHook.ID, reason: ReportReason, note: String?) async throws {}
 
     /// Por defecto, ninguna idea con plan (dobles de los tests).
     public func plannedIdeasCount() async throws -> Int { 0 }

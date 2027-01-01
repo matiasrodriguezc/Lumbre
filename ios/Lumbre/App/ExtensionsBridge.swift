@@ -22,6 +22,9 @@ struct ExtensionsBridge: ViewModifier {
     /// Solo Debug: El oficio (`-open craft`) y una lección (`-open lesson`, con `-lesson <id>`).
     @State private var debugCraft = false
     @State private var debugLesson: CraftLesson?
+    /// Solo Debug: Hacé gancho con alguien desde un hallazgo (`-open invite`) y la lista (`-open together`).
+    @State private var debugInvite: Concept?
+    @State private var debugTogether = false
 
     func body(content: Content) -> some View {
         content
@@ -72,7 +75,12 @@ struct ExtensionsBridge: ViewModifier {
             .sheet(isPresented: $debugDone) { DoneShareSheet(sparkTitle: MockData.recentSparks[0].title) }
             .sheet(isPresented: $debugCraft) { DebugCraftSheet() }
             .sheet(item: $debugLesson) { CraftLessonSheet(lesson: $0) }
+            .sheet(item: $debugInvite) { SharedHookInviteSheet(concept: $0) }
+            .sheet(isPresented: $debugTogether) {
+                NavigationStack { SharedHooksView().sharedHookDestinations() }
+            }
             #endif
+            .sharedHookInbox()
     }
 
     #if DEBUG
@@ -90,6 +98,10 @@ struct ExtensionsBridge: ViewModifier {
         case "done": debugDone = true
         case "craft": debugCraft = true
         case "lesson": debugLesson = CraftLesson(rawValue: UserDefaults.standard.string(forKey: "lesson") ?? "") ?? .distantFields
+        // El lado de quien recibe el link: `-token` elige el caso (MockSharedHooks: open, expired, taken).
+        case "hookWith": SharedHookInbox.shared.receive(UserDefaults.standard.string(forKey: "token") ?? "mockOpenToken0001")
+        case "invite": debugInvite = MockData.concepts[2]
+        case "together": debugTogether = true
         case "review": ReviewPrompt.picked()
         case "consent": appModel.presentAIConsent()
         case "import": appModel.presentImport()
@@ -141,6 +153,7 @@ struct ExtensionsBridge: ViewModifier {
         case .today: appModel.open(.today)
         case .spark(let id, let entry): appModel.open(.spark(id, entry: entry ?? "app"))
         case .capture(let entry): appModel.open(.capture(entry: entry))
+        case .sharedHook(let token): SharedHookInbox.shared.receive(token)
         }
     }
 

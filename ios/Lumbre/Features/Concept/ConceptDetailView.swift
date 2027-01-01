@@ -19,6 +19,8 @@ struct ConceptDetailView: View {
     @State private var isEditing = false
     @State private var isChangingCategory = false
     @State private var isPickingPartner = false
+    /// Hacé gancho con alguien (flag `shared_hook`).
+    @State private var isSharingHook = false
     @State private var confirmDelete = false
     @State private var errorMessage: String?
     @State private var tracked = false
@@ -78,6 +80,9 @@ struct ConceptDetailView: View {
                 appModel.open(.spark(spark.id))
             }
         }
+        .sheet(isPresented: $isSharingHook) {
+            if let concept { SharedHookInviteSheet(concept: concept) }
+        }
         .confirmationDialog("¿Borrar este hallazgo?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Borrar hallazgo", role: .destructive) { delete() }
         } message: {
@@ -105,6 +110,9 @@ struct ConceptDetailView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 // La categoría se cambia tocando el chip de arriba (auditoría E20): el menú no la repite.
                 Menu {
+                    if sharesHooks {
+                        Button("Hacé gancho con alguien") { isSharingHook = true }
+                    }
                     Button(role: .destructive) {
                         confirmDelete = true
                     } label: {
@@ -139,6 +147,9 @@ struct ConceptDetailView: View {
                 sourceSection(concept)
                 sparksSection
                 combineButton
+                if sharesHooks {
+                    sharedHookButton
+                }
             }
             .foregroundStyle(Palette.ink)
             .padding(.horizontal, Space.s4)
@@ -321,6 +332,26 @@ struct ConceptDetailView: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("Abre el gancho"))
+    }
+
+    /// Un borrador todavía no se comparte: primero se confirma.
+    private var sharesHooks: Bool {
+        FeatureFlag.sharedHook.isEnabled && concept.map { !$0.isDraft } == true
+    }
+
+    private var sharedHookButton: some View {
+        VStack(alignment: .leading, spacing: Space.s2) {
+            Button {
+                isSharingHook = true
+            } label: {
+                Label { Text("Hacé gancho con alguien") } icon: { BrandIcon(.hook) }
+            }
+            .buttonStyle(.lumbre(.secondary, fullWidth: true))
+            Text("Pasale este hallazgo a alguien y cruzalo con uno suyo. Solo viajan el título y el principio.")
+                .font(.footnote)
+                .foregroundStyle(Palette.inkMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private var combineButton: some View {

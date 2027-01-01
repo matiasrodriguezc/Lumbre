@@ -60,6 +60,17 @@
         }
       }
     },
+    "%@ te pasó un hallazgo para cruzarlo con uno tuyo." : {
+      "comment" : "[con_alguien.accept.from_name]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ passed you a discovery to cross with one of yours."
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "comment" : "Tipo de fuente · fecha relativa (\"De un link · hace 2 días\"). [red.source_line]",
       "localizations" : {
@@ -197,6 +208,17 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld esperando" : {
+      "comment" : "[con_alguien.projects.waiting_many]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld waiting"
           }
         }
       }
@@ -373,6 +395,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 capture goes in tomorrow: you've hit today's limit"
+          }
+        }
+      }
+    },
+    "1 esperando" : {
+      "comment" : "[con_alguien.projects.waiting_one]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 waiting"
           }
         }
       }
@@ -883,6 +916,17 @@
         }
       }
     },
+    "Ando en grupos chicos, casi siempre de tres o cuatro. Pasale este hallazgo a alguien: lo cruza con uno suyo y sale un gancho de los dos." : {
+      "comment" : "[con_alguien.invite.crow]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I live in small groups, usually three or four of us. Pass this discovery to someone: they cross it with one of theirs and you both get a hook."
+          }
+        }
+      }
+    },
     "Anne Lamott defiende escribir primeros borradores malos a propósito, porque sin ellos no hay material para corregir." : {
       "comment" : "[biblioteca.writing.2.thesis]",
       "localizations" : {
@@ -1378,6 +1422,17 @@
         }
       }
     },
+    "Cada uno ve solo el título y el principio del hallazgo del otro. Nada más de su Colección." : {
+      "comment" : "[con_alguien.hook.privacy]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each of you sees only the title and principle of the other's discovery. Nothing else from their Collection."
+          }
+        }
+      }
+    },
     "Cambiar" : {
       "comment" : "Cambia el proyecto elegido al guardar el gancho. [chispa.save.change_project]",
       "localizations" : {
@@ -1840,6 +1895,34 @@
         }
       }
     },
+    "Con %@" : {
+      "comment" : "[con_alguien.hook.with_name]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With %@"
+          }
+        }
+      }
+    },
+    "Con %@ · %@" : {
+      "comment" : "[con_alguien.list.row_name]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With %1$@ · %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Con %1$@ · %2$@"
+          }
+        }
+      }
+    },
     "Con Lumbre Pro elegís qué hallazgos se conectan." : {
       "comment" : "[neurona.combine_pro]",
       "localizations" : {
@@ -1858,6 +1941,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "With Pro"
+          }
+        }
+      }
+    },
+    "Con alguien" : {
+      "comment" : "[con_alguien.hook.with_someone]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With someone"
+          }
+        }
+      }
+    },
+    "Con alguien · %@" : {
+      "comment" : "[con_alguien.list.row_someone]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With someone · %@"
           }
         }
       }
@@ -2291,6 +2396,17 @@
         }
       }
     },
+    "Crear el link" : {
+      "comment" : "[con_alguien.invite.create]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create the link"
+          }
+        }
+      }
+    },
     "Crear otro proyecto con Pro" : {
       "comment" : "[chispa.save.create_pro]",
       "localizations" : {
@@ -2364,6 +2480,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Critique by asking"
+          }
+        }
+      }
+    },
+    "Cruzando «%@» con el tuyo…" : {
+      "comment" : "[con_alguien.accept.making]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crossing “%@” with yours…"
           }
         }
       }
@@ -2599,6 +2726,17 @@
         }
       }
     },
+    "Cómo te conocen" : {
+      "comment" : "[con_alguien.name.placeholder]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What people call you"
+          }
+        }
+      }
+    },
     "Dan Ariely mostró que agregar una suscripción que casi nadie elegiría cambiaba cuál de las otras opciones compraba la gente." : {
       "comment" : "[biblioteca.business.3.thesis]",
       "localizations" : {
@@ -2727,6 +2865,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep just the part that matters to you"
+          }
+        }
+      }
+    },
+    "Del tuyo viajan solo el título y el principio. Tus notas, la fuente y el resto de tu Colección, no." : {
+      "comment" : "[con_alguien.accept.privacy]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From yours, only the title and principle travel. Not your notes, the source or the rest of your Collection."
           }
         }
       }
@@ -3281,6 +3430,28 @@
         }
       }
     },
+    "El de %@" : {
+      "comment" : "[con_alguien.accept.their_name]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@'s"
+          }
+        }
+      }
+    },
+    "El de la otra persona" : {
+      "comment" : "[con_alguien.hook.other]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The other person's"
+          }
+        }
+      }
+    },
     "El dictado no está disponible" : {
       "comment" : "[capturar.dictate.unavailable]",
       "localizations" : {
@@ -3523,6 +3694,17 @@
         }
       }
     },
+    "El que te pasaron" : {
+      "comment" : "[con_alguien.accept.theirs]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The one you got"
+          }
+        }
+      }
+    },
     "El sueño en una frase, el plan en cinco pasos, los tres agujeros y el cuarto que salteás." : {
       "comment" : "[planificador.room.synthesis_desc]",
       "localizations" : {
@@ -3541,6 +3723,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The dream, the plan in five steps, the three holes, your instinct and the room you skip."
+          }
+        }
+      }
+    },
+    "El tuyo" : {
+      "comment" : "[con_alguien.hook.yours]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yours"
           }
         }
       }
@@ -3739,6 +3932,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose a category"
+          }
+        }
+      }
+    },
+    "Elegí uno de los tuyos" : {
+      "comment" : "[con_alguien.accept.pick]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick one of yours"
           }
         }
       }
@@ -4315,6 +4519,39 @@
         }
       }
     },
+    "Este link es tuyo. Mandáselo a alguien para que lo cruce con uno de sus hallazgos." : {
+      "comment" : "[con_alguien.accept.own]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This link is yours. Send it to someone so they can cross it with one of their discoveries."
+          }
+        }
+      }
+    },
+    "Este link venció: duran %lld días. Pedile uno nuevo a quien te lo pasó." : {
+      "comment" : "[con_alguien.accept.expired]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This link expired: they last %lld days. Ask whoever sent it for a new one."
+          }
+        }
+      }
+    },
+    "Este link ya lo usó otra persona. Cada link hace un solo gancho." : {
+      "comment" : "[con_alguien.accept.taken]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone else already used this link. Each link makes a single hook."
+          }
+        }
+      }
+    },
     "Este mes" : {
       "comment" : "[red.period.month]",
       "localizations" : {
@@ -4601,6 +4838,17 @@
         }
       }
     },
+    "Gancho hecho" : {
+      "comment" : "[con_alguien.accept.made]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hook made"
+          }
+        }
+      }
+    },
     "Gancho por hacer" : {
       "comment" : "[hoy.pending_a11y]",
       "localizations" : {
@@ -4636,6 +4884,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hooks it appears in"
+          }
+        }
+      }
+    },
+    "Ganchos entre un hallazgo tuyo y uno de otra persona. Cada uno ve solo el título y el principio del otro." : {
+      "comment" : "[con_alguien.list.intro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hooks between a discovery of yours and one of someone else's. Each of you sees only the other's title and principle."
           }
         }
       }
@@ -5204,6 +5463,17 @@
         }
       }
     },
+    "Hacé gancho con alguien" : {
+      "comment" : "[con_alguien.invite.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hook with someone"
+          }
+        }
+      }
+    },
     "Hacé la peor versión posible, rápido. Después mirá qué le cambiarías." : {
       "comment" : "[circuitos.prompt_worst]",
       "localizations" : {
@@ -5233,6 +5503,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Make your hook"
+          }
+        }
+      }
+    },
+    "Hagamos un gancho en Lumbre: cruzá uno de tus hallazgos con uno mío." : {
+      "comment" : "[con_alguien.invite.share_intro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let's make a hook in Lumbre: cross one of your discoveries with one of mine."
           }
         }
       }
@@ -6679,6 +6960,17 @@
         }
       }
     },
+    "Lo que va a ver" : {
+      "comment" : "[con_alguien.invite.preview_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What they'll see"
+          }
+        }
+      }
+    },
     "Lo revisamos y ajustamos lo que genera Lumbre." : {
       "comment" : "[comun.report_detail]",
       "localizations" : {
@@ -6712,6 +7004,17 @@
         }
       }
     },
+    "Lo ve solo la otra persona, y solo en este gancho. Vacío, no ve ningún nombre." : {
+      "comment" : "[con_alguien.name.hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the other person sees it, and only on this hook. Leave it empty and they see no name."
+          }
+        }
+      }
+    },
     "Los cocineros prueban la comida durante toda la cocción y ajustan sal, ácido o fuego antes de servir, no después." : {
       "comment" : "[biblioteca.cooking.2.thesis]",
       "localizations" : {
@@ -6719,6 +7022,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cooks taste the food all through cooking and adjust salt, acid or heat before serving, not after."
+          }
+        }
+      }
+    },
+    "Los cuervos de Nueva Caledonia andan en grupos de 2 a 30, casi siempre chicos, que parecen familias (Kenward y otros, 2004)." : {
+      "comment" : "[con_alguien.invite.crow_source]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Caledonian crows move in groups of 2 to 30, almost always small ones that look like families (Kenward et al., 2004)."
           }
         }
       }
@@ -7022,6 +7336,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Send me a link, a photo or a PDF: I'll read it and keep it as a discovery."
+          }
+        }
+      }
+    },
+    "Mandar el link" : {
+      "comment" : "[con_alguien.invite.send]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the link"
           }
         }
       }
@@ -7626,6 +7951,17 @@
         }
       }
     },
+    "No pudimos abrir este link. Probá de nuevo en un rato." : {
+      "comment" : "[con_alguien.accept.failed]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't open this link. Try again in a while."
+          }
+        }
+      }
+    },
     "No pudimos armar la imagen. Probá de nuevo." : {
       "comment" : "[chispa.share.failed]",
       "localizations" : {
@@ -7798,6 +8134,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't complete it"
+          }
+        }
+      }
+    },
+    "No se pudo enviar el reporte. Probá de nuevo." : {
+      "comment" : "[con_alguien.hook.report_failed]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The report couldn't be sent. Try again."
           }
         }
       }
@@ -8352,6 +8699,17 @@
         }
       }
     },
+    "Para hacer gancho con alguien necesitás una cuenta: así el gancho queda guardado para los dos." : {
+      "comment" : "[con_alguien.invite.guest]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To hook with someone you need an account, so the hook is saved for both of you."
+          }
+        }
+      }
+    },
     "Para historias" : {
       "comment" : "Selector de formato en la hoja de la tarjeta para compartir. No usar \"Historia\" a secas: choca con la categoría Historia, que en inglés es History. [widget.share_story]",
       "localizations" : {
@@ -8502,6 +8860,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Looks like a link. Save it as a link so the source is kept."
+          }
+        }
+      }
+    },
+    "Pasale este hallazgo a alguien y cruzalo con uno suyo. Solo viajan el título y el principio." : {
+      "comment" : "[con_alguien.concept.button_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pass this discovery to someone and cross it with one of theirs. Only the title and principle travel."
           }
         }
       }
@@ -9359,6 +9728,17 @@
         }
       }
     },
+    "Queda en Proyectos › Con alguien, para los dos." : {
+      "comment" : "[con_alguien.accept.saved_for_both]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It stays in Projects › With someone, for both of you."
+          }
+        }
+      }
+    },
     "Queda guardado, sin proyecto" : {
       "comment" : "[chispa.save.no_circuit_body]",
       "localizations" : {
@@ -9465,6 +9845,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Realist"
+          }
+        }
+      }
+    },
+    "Reenviar" : {
+      "comment" : "[con_alguien.list.resend]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resend"
+          }
+        }
+      }
+    },
+    "Reenviar el link de %@" : {
+      "comment" : "[con_alguien.list.resend_a11y]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resend the link for %@"
           }
         }
       }
@@ -10355,6 +10757,17 @@
         }
       }
     },
+    "Solo viajan el título y el principio de este hallazgo. Tus notas, la fuente y el resto de tu Colección, no. Antes de aceptar, la otra persona ve solo el título." : {
+      "comment" : "[con_alguien.invite.privacy]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only this discovery's title and principle travel. Not your notes, the source or the rest of your Collection. Before accepting, the other person sees only the title."
+          }
+        }
+      }
+    },
     "Soltar sin drama" : {
       "comment" : "[oficio.let_go.title]",
       "localizations" : {
@@ -10406,6 +10819,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Its discovery is left without a category. It isn't deleted."
+          }
+        }
+      }
+    },
+    "Su principio lo ves en el gancho." : {
+      "comment" : "[con_alguien.accept.principle_later]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You'll see its principle in the hook."
           }
         }
       }
@@ -10605,6 +11029,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "We sent a 6-digit code to %@. Type it here or tap the link in the email on this phone."
+          }
+        }
+      }
+    },
+    "Te pasaron un hallazgo para cruzarlo con uno tuyo." : {
+      "comment" : "[con_alguien.accept.from_someone]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone passed you a discovery to cross with one of yours."
           }
         }
       }
@@ -11089,6 +11524,17 @@
         }
       }
     },
+    "Todavía no hiciste ganchos con nadie. Abrí un hallazgo y tocá «Hacé gancho con alguien»." : {
+      "comment" : "[con_alguien.list.empty]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't hooked with anyone yet. Open a discovery and tap “Hook with someone”."
+          }
+        }
+      }
+    },
     "Todavía no se conectó con otro hallazgo. Cuando aparezca en un gancho, lo vas a ver acá." : {
       "comment" : "[neurona.no_sparks]",
       "localizations" : {
@@ -11129,6 +11575,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No categories yet: they're created as you save discoveries."
+          }
+        }
+      }
+    },
+    "Todavía no tenés hallazgos. Guardá uno y volvé a abrir el link." : {
+      "comment" : "[con_alguien.accept.empty]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You don't have any discoveries yet. Save one and open the link again."
           }
         }
       }
@@ -11410,6 +11867,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your taste"
+          }
+        }
+      }
+    },
+    "Tu hallazgo" : {
+      "comment" : "[con_alguien.invite.your_discovery]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your discovery"
+          }
+        }
+      }
+    },
+    "Tu nombre (opcional)" : {
+      "comment" : "[con_alguien.name.label]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your name (optional)"
           }
         }
       }
@@ -11942,6 +12421,28 @@
         }
       }
     },
+    "Vence el %@" : {
+      "comment" : "[con_alguien.list.expires]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expires on %@"
+          }
+        }
+      }
+    },
+    "Vence el %@ y lo usa una sola persona. El gancho queda en Proyectos › Con alguien, para los dos." : {
+      "comment" : "[con_alguien.invite.expires]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It expires on %@ and only one person can use it. The hook stays in Projects › With someone, for both of you."
+          }
+        }
+      }
+    },
     "Ver Lumbre Pro" : {
       "comment" : "[comun.see_pro]",
       "localizations" : {
@@ -12158,6 +12659,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "It's ready"
+          }
+        }
+      }
+    },
+    "Ya hiciste este gancho. Está en Proyectos › Con alguien." : {
+      "comment" : "[con_alguien.accept.joined]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You already made this hook. It's in Projects › With someone."
           }
         }
       }
@@ -12643,6 +13155,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Have you sent me a link?"
+          }
+        }
+      }
+    },
+    "¿No tenés Lumbre? Bajala y después abrí el link:" : {
+      "comment" : "[con_alguien.invite.share_store]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't have Lumbre? Get it, then open the link:"
           }
         }
       }

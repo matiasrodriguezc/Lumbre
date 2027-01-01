@@ -407,6 +407,61 @@ paths:
           description: Sin cupo `concept_edit` del día (`quota_exceeded`)
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
 
+  /shared-hook:
+    post:
+      summary: Hacé gancho con alguien — un gancho entre un hallazgo tuyo y uno de otra persona
+      description: |
+        Una sola función con `action`:
+        - `create` { concept_id, name? }: el link para pasar un hallazgo. Copia solo su título y su principio. Descuenta
+          `shared_hook_invite` (free 5 por día, Pro 10). Invitado: 403 `account_required`. Vence a los 7 días.
+        - `preview` { token }: lo que ve quien abre el link: el título y el nombre (si lo dejó). Nunca el principio, las
+          notas ni ids. `state`: open, expired, taken, own o joined (con `hook_id`). También para invitados.
+        - `accept` { token, concept_id, name? }: elige uno de sus hallazgos; el gancho sale por writeSpark con los dos
+          títulos y principios, y descuenta `shared_hook` a quien lo completa (free 3 por semana, Pro 10 por día). Una
+          sola persona lo toma (`claim_shared_hook`, bloquea la fila). Si la IA falla, libera el link y devuelve el cupo.
+        - `list`: los ganchos con alguien de la persona (listos y esperando; los vencidos sin respuesta no).
+        - `report` { id, reason, note? }: reporte del contenido de IA (content_reports.shared_hook_id).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [create, preview, accept, list, report] }
+                concept_id: { type: string, format: uuid }
+                name: { type: string, maxLength: 24, description: Opcional. Con qué nombre firma en este gancho. }
+                token: { type: string, pattern: '^[A-Za-z0-9_-]{16,64}$' }
+                id: { type: string, format: uuid }
+                reason: { type: string, enum: [offensive, dangerous, wrong, other] }
+                note: { type: string, maxLength: 500 }
+      responses:
+        '200':
+          description: |
+            Según la acción: `{ invite: { id, token, expires_at } }`, `{ preview: { title, name, expires_at, state,
+            hook_id } }`, `{ hook: SharedHook }`, `{ hooks: [SharedHook] }` o `{ ok: true }`. SharedHook: id, role
+            (inviter | invitee), status (ready | waiting), title, body, mine y theirs ({ title, principle, name } o null),
+            token (solo para quien invitó, mientras espera), created_at, accepted_at, expires_at.
+          content:
+            application/json:
+              schema: { type: object }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409':
+          description: El link ya lo tomó otra persona (`shared_hook_taken`) o es tuyo (`shared_hook_own`)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '410':
+          description: El link venció (`shared_hook_expired`)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '429':
+          description: Sin cupo `shared_hook_invite` o `shared_hook` (`quota_exceeded`)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '503':
+          description: La IA no respondió (`ai_unavailable`); el link queda libre y se devuelve el cupo
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
   /dev-plan:
     post:
       summary: Solo desarrollo local — cambia el plan del usuario sin pasar por la tienda
@@ -523,7 +578,7 @@ components:
           description: |
             not_authenticated (401) · invalid_thesis · invalid_category · invalid_source · invalid_request (400) ·
             pro_required (402) · account_required · attestation_failed · ai_consent_required (403) · not_found (404) ·
-            not_enough_concepts (409) · crow_collection_closed (409) · needs_thesis (422) · quota_exceeded · import_limit · too_many_categories ·
+            not_enough_concepts (409) · crow_collection_closed · shared_hook_taken · shared_hook_own (409) · shared_hook_expired (410) · needs_thesis (422) · quota_exceeded · import_limit · too_many_categories ·
             too_many_projects · rate_limited (429) · ai_unavailable (503) · internal (500).
             Es un string abierto (la app trata un código desconocido como error genérico).
       x-error-codes:
@@ -539,6 +594,9 @@ components:
         not_found: 404
         not_enough_concepts: 409
         crow_collection_closed: 409
+        shared_hook_taken: 409
+        shared_hook_own: 409
+        shared_hook_expired: 410
         needs_thesis: 422
         quota_exceeded: 429
         import_limit: 429

@@ -62,6 +62,13 @@ public enum AnalyticsEvent: Sendable, Equatable {
     case craftPathOpened(entry: String, unlocked: Int)
     case craftLessonOpened(lesson: String, entry: String)
     case craftExerciseTapped(lesson: String, place: String)
+    /// Hacé gancho con alguien (flag `shared_hook`): se creó el link (`with_name`: si firmó con un nombre), se abrió un
+    /// link (`state`: open, expired, taken, own o joined), se hizo el gancho y se abrió uno desde "Con alguien" (`role`).
+    /// Nunca títulos, principios ni nombres.
+    case sharedHookInviteCreated(withName: Bool)
+    case sharedHookLinkOpened(state: String)
+    case sharedHookMade(withName: Bool)
+    case sharedHookOpened(role: String)
     // Bóveda
     case vaultSearched(words: Int, results: Int)
     case vaultFiltered(domain: String)
@@ -152,6 +159,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .craftPathOpened: "craft_path_opened"
         case .craftLessonOpened: "craft_lesson_opened"
         case .craftExerciseTapped: "craft_exercise_tapped"
+        case .sharedHookInviteCreated: "shared_hook_invite_created"
+        case .sharedHookLinkOpened: "shared_hook_link_opened"
+        case .sharedHookMade: "shared_hook_made"
+        case .sharedHookOpened: "shared_hook_opened"
         case .vaultSearched: "vault_searched"
         case .vaultFiltered: "vault_filtered"
         case .bridgeTopicsShown: "bridge_topics_shown"
@@ -265,6 +276,12 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["lesson": .string(lesson), "entry": .string(entry)]
         case let .craftExerciseTapped(lesson, place):
             ["lesson": .string(lesson), "place": .string(place)]
+        case let .sharedHookInviteCreated(withName), let .sharedHookMade(withName):
+            ["with_name": .bool(withName)]
+        case let .sharedHookLinkOpened(state):
+            ["state": .string(state)]
+        case let .sharedHookOpened(role):
+            ["role": .string(role)]
         case let .sparkShared(activityType):
             ["activity_type": activityType.map(AnalyticsValue.string) ?? .null]
         case let .aiContentReported(object, reason):
@@ -520,6 +537,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// El oficio, por niveles: diez lecciones cortas que se abren haciendo, en Perfil, y una tarjeta de Hoy cuando se abre
     /// una nueva (una vez por lección).
     case craftLevels = "craft_levels"
+    /// Hacé gancho con alguien: desde un hallazgo se pasa un link; quien lo abre elige uno de los suyos y sale un gancho
+    /// entre los dos. Solo viajan los títulos y principios. Los ganchos quedan en Proyectos › Con alguien.
+    case sharedHook = "shared_hook"
     /// Paywall sin urgencias (`docs/diseno-app.md` F1): sin "Ahorrás X %" ni nada que empuje. Apagado vuelve el badge.
     case calmPaywall = "calm_paywall"
     /// Pro cierra el ciclo (`docs/diseno-app.md` K5): la primera semana de Pro, Hoy vuelve sobre el motivo que la vendió

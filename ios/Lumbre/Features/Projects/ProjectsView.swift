@@ -20,6 +20,8 @@ struct ProjectsView: View {
     @State private var editor: ProjectEditor?
     @State private var deleting: Project?
     @State private var actionError: String?
+    /// Con alguien (flag `shared_hook`): la fila aparece cuando hay al menos un gancho o un link esperando.
+    @State private var sharedHooks: [SharedHook] = []
     /// Proyectos en la mira (paso 99).
     private var aimOn: Bool { FeatureFlag.projectAim.isEnabled }
     /// El de la mira primero.
@@ -32,7 +34,7 @@ struct ProjectsView: View {
                     ScrollView { LoadErrorView(error: loadError) { Task { await load() } } }
                 } else if isLoading && projects.isEmpty {
                     ScrollView { CrowLoadingScreen() }
-                } else if !isLoading && projects.isEmpty {
+                } else if !isLoading && projects.isEmpty && sharedHooks.isEmpty {
                     emptyState
                 } else {
                     list
@@ -51,6 +53,7 @@ struct ProjectsView: View {
                 .brandBackButton()
             }
             .sparkDestinations()
+            .sharedHookDestinations()
             .task(id: dataVersion) { await load() }
             .crowRefreshable { await load() }
             // Con "tirar para actualizar" el rebote hace falta aunque el contenido entre.
@@ -157,6 +160,11 @@ struct ProjectsView: View {
                         .padding(.bottom, Space.s2)
                 }
             }
+            if FeatureFlag.sharedHook.isEnabled && !sharedHooks.isEmpty {
+                Section {
+                    togetherRow
+                }
+            }
             if let actionError {
                 Section {
                     ActionNotice(text: "\(actionError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
@@ -211,7 +219,34 @@ struct ProjectsView: View {
         }
     }
 
+    /// Una sola fila tranquila: los ganchos con alguien no compiten con los proyectos.
+    private var togetherRow: some View {
+        let ready = sharedHooks.filter(\.isReady).count
+        let waiting = sharedHooks.filter { $0.status == .waiting }.count
+        var parts: [String] = []
+        if ready > 0 { parts.append(ready == 1 ? String(localized: "1 gancho") : String(localized: "\(ready) ganchos")) }
+        if waiting > 0 { parts.append(waiting == 1 ? String(localized: "1 esperando") : String(localized: "\(waiting) esperando")) }
+        return QuietRow(String(localized: "Con alguien"), subtitle: parts.joined(separator: " · ")) {
+            BrandIcon(.hook)
+                .foregroundStyle(Palette.ink)
+                .frame(width: 28)
+                .accessibilityHidden(true)
+        }
+        .background {
+            NavigationLink(value: SharedHookRoute.list) { EmptyView() }
+                .opacity(0)
+        }
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { path.append(SharedHookRoute.list) }
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+        .listRowInsets(EdgeInsets(top: Space.s4, leading: Space.s4, bottom: 0, trailing: Space.s4))
+    }
+
     private func load() async {
+        if FeatureFlag.sharedHook.isEnabled, let hooks = try? await api.sharedHooks() {
+            sharedHooks = hooks
+        }
         do {
             let before = projects.count
             projects = try await api.projects()

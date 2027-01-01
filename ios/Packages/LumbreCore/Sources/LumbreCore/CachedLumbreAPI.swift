@@ -145,6 +145,17 @@ public struct CachedLumbreAPI: LumbreAPI {
     public func crowCollections() async throws -> [CrowCollection] { try await base.crowCollections() }
     public func yearInHooks(year: Int) async throws -> YearInHooks { try await base.yearInHooks(year: year) }
     public func craftProgress() async throws -> CraftProgress { try await base.craftProgress() }
+    public func createSharedHookInvite(conceptID: Concept.ID, name: String?) async throws -> SharedHookInvite {
+        try await base.createSharedHookInvite(conceptID: conceptID, name: name)
+    }
+    public func sharedHookPreview(token: String) async throws -> SharedHookPreview { try await base.sharedHookPreview(token: token) }
+    public func acceptSharedHook(token: String, conceptID: Concept.ID, name: String?) async throws -> SharedHook {
+        try await base.acceptSharedHook(token: token, conceptID: conceptID, name: name)
+    }
+    public func sharedHooks() async throws -> [SharedHook] { try await base.sharedHooks() }
+    public func reportSharedHook(id: SharedHook.ID, reason: ReportReason, note: String?) async throws {
+        try await base.reportSharedHook(id: id, reason: reason, note: note)
+    }
     public func saveSpark(id: Spark.ID, projectID: Project.ID?) async throws { try await base.saveSpark(id: id, projectID: projectID) }
     public func sendFeedback(sparkID: Spark.ID, feedback: SparkFeedback) async throws { try await base.sendFeedback(sparkID: sparkID, feedback: feedback) }
     public func requestSpark(pick: (Concept.ID, Concept.ID)?) async throws -> Spark { try await base.requestSpark(pick: pick) }

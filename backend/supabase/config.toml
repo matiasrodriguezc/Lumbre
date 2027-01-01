@@ -428,6 +428,9 @@ verify_jwt = true
 [functions.concept]
 verify_jwt = true
 
+[functions.shared-hook]
+verify_jwt = true
+
 [functions.dev-plan]
 verify_jwt = true
 

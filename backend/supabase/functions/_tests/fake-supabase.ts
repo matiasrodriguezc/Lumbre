@@ -369,6 +369,10 @@ export const PLAN_LIMITS: Array<{ plan: string; kind: string; period: string; ma
   { plan: "guest", kind: "concept_edit", period: "day", max_count: 30 },
   { plan: "free", kind: "concept_edit", period: "day", max_count: 30 },
   { plan: "pro", kind: "concept_edit", period: "day", max_count: 30 },
+  { plan: "free", kind: "shared_hook_invite", period: "day", max_count: 5 },
+  { plan: "pro", kind: "shared_hook_invite", period: "day", max_count: 10 },
+  { plan: "free", kind: "shared_hook", period: "week", max_count: 3 },
+  { plan: "pro", kind: "shared_hook", period: "day", max_count: 10 },
 ];
 
 function consume(db: FakeSupabase, userId: string, kind: string): boolean {
@@ -470,6 +474,26 @@ function installStandardRpcs(db: FakeSupabase) {
       .sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 3).map((s) => s.status as string);
     if (!retryClaimAllowed(statuses, db.used(p_user, "first_retry"))) return false;
     return consume(db, p_user, "first_retry");
+  });
+
+  // claim_shared_hook(): la regla de la migración en un solo paso (como el `for update` de la base).
+  r.set("claim_shared_hook", (a) => {
+    const row = db.table("shared_hooks").find((h) => h.token === a.p_token);
+    if (!row) return "not_found";
+    if (row.inviter_id === a.p_user) return "own";
+    const fresh = row.claimed_at && Date.parse(row.claimed_at) > Date.now() - 2 * 60_000;
+    if (row.status === "ready" || (row.status === "generating" && fresh)) return "taken";
+    if (Date.parse(row.expires_at) <= Date.now()) return "expired";
+    Object.assign(row, {
+      status: "generating",
+      invitee_id: a.p_user,
+      invitee_concept_id: a.p_concept,
+      invitee_title: a.p_title,
+      invitee_principle: a.p_principle,
+      invitee_name: a.p_name,
+      claimed_at: new Date().toISOString(),
+    });
+    return "claimed";
   });
 
   r.set("capture_concept", (a, ctx) => {

@@ -12,6 +12,8 @@ public enum LumbreDeepLink: Hashable, Sendable {
     case today
     case spark(UUID, entry: String? = nil)
     case capture(entry: String)
+    /// Hacé gancho con alguien: el link que pasa una persona (`lumbre://hook-with/<token>`).
+    case sharedHook(String)
 
     public static let scheme = "lumbre"
 
@@ -39,6 +41,9 @@ public enum LumbreDeepLink: Hashable, Sendable {
             let entry = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first { $0.name == "entry" }?.value
             self = .capture(entry: Self.cleanEntry(entry))
+        case "hook-with", "gancho-con":
+            guard parts.count > 1, SharedHookLink.isValidToken(parts[1]) else { return nil }
+            self = .sharedHook(parts[1])
         default:
             return nil
         }
@@ -57,6 +62,9 @@ public enum LumbreDeepLink: Hashable, Sendable {
         case .capture(let entry):
             components.host = "capture"
             components.queryItems = [URLQueryItem(name: "entry", value: entry)]
+        case .sharedHook(let token):
+            components.host = "hook-with"
+            components.path = "/" + token
         }
         return components.url!
     }
@@ -81,6 +89,7 @@ public enum LumbreDeepLink: Hashable, Sendable {
         case .today: .today
         case .spark(let id, _): .spark(id, entry: "widget")
         case .capture: .capture(entry: "widget")
+        case .sharedHook: .today
         }
         var components = URLComponents(url: link.url, resolvingAgainstBaseURL: false)!
         components.queryItems = [URLQueryItem(name: "entry", value: "widget"), URLQueryItem(name: "size", value: size)]
@@ -98,7 +107,7 @@ public enum LumbreDeepLink: Hashable, Sendable {
         switch LumbreDeepLink(url: url) {
         case .spark: return WidgetTap(action: "open_spark", size: size)
         case .capture: return WidgetTap(action: "capture", size: size)
-        case .today, nil: return nil
+        case .today, .sharedHook, nil: return nil
         }
     }
 
