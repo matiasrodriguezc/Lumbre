@@ -6,10 +6,12 @@ Uso, desde cualquier carpeta:
   python3 design/anuncios/generar.py --lang en            # inglés
   python3 design/anuncios/generar.py --lang todos --solo comercios-liquen,posts-con-silencio
   python3 design/anuncios/generar.py --formato historia
+  python3 design/anuncios/generar.py --variante textura   # dirección de arte: textura, escala, surreal o todas
   python3 design/anuncios/generar.py --og                 # además, web/assets/img/og-<página>.png (1200×630)
   python3 design/anuncios/generar.py --revisar            # solo revisa los textos, no genera nada
 
-Salida: design/anuncios/salida/<lang>-<nn>-<id>-<formato>.png. Necesita Google Chrome (sin ventana), como
+Salida: design/anuncios/salida/<lang>-<nn>-<id>-<formato>[-<variante>].png. Sin --variante, cada gancho usa la de su
+campo "variante" en el JSON, o la base (la horquilla entre los dos hallazgos). Necesita Google Chrome (sin ventana), como
 design/tiendas/componer.sh. Sin dependencias de Python fuera de la biblioteca estándar.
 Reglas de los textos y dirección de arte: docs/marketing/angulos.md.
 """
@@ -85,9 +87,12 @@ def escribir_datos(datos):
     (SALIDA / "_datos.js").write_text(js, encoding="utf-8")
 
 
-def capturar(indice, formato, lang, destino):
+VARIANTES = ["base", "textura", "escala", "surreal"]
+
+
+def capturar(indice, formato, lang, destino, variante="base"):
     ancho, alto = TAMANOS[formato]
-    url = f"file://{AQUI}/plantilla.html?i={indice}&formato={formato}&lang={lang}"
+    url = f"file://{AQUI}/plantilla.html?i={indice}&formato={formato}&lang={lang}&variante={variante}"
     subprocess.run(
         [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
          "--allow-file-access-from-files", f"--window-size={ancho},{alto}", "--virtual-time-budget=3000",
@@ -103,6 +108,7 @@ def main():
     p.add_argument("--lang", default="es", choices=["es", "en", "todos"])
     p.add_argument("--formato", default="feed,historia", help="feed, historia o los dos separados por coma")
     p.add_argument("--solo", default="", help="ids o números (desde 1) separados por coma")
+    p.add_argument("--variante", default="", help="base, textura, escala, surreal o todas (default: la del JSON o base)")
     p.add_argument("--og", action="store_true", help="también las imágenes og de las páginas por ángulo de web/")
     p.add_argument("--revisar", action="store_true", help="solo revisar los textos")
     args = p.parse_args()
@@ -126,9 +132,17 @@ def main():
     for i, gancho in enumerate(datos["ganchos"]):
         if elegidos and gancho["id"] not in elegidos and str(i + 1) not in elegidos:
             continue
+        if args.variante == "todas":
+            variantes = VARIANTES
+        else:
+            variantes = [args.variante or gancho.get("variante") or "base"]
+            if variantes[0] not in VARIANTES:
+                sys.exit(f"Variante desconocida: {variantes[0]} (hay {', '.join(VARIANTES)})")
         for lang in langs:
             for formato in formatos:
-                capturar(i, formato, lang, SALIDA / f"{lang}-{i + 1:02d}-{gancho['id']}-{formato}.png")
+                for variante in variantes:
+                    sufijo = "" if variante == "base" else f"-{variante}"
+                    capturar(i, formato, lang, SALIDA / f"{lang}-{i + 1:02d}-{gancho['id']}-{formato}{sufijo}.png", variante)
         if args.og and gancho.get("pagina"):
             capturar(i, "og", "es", RAIZ / "web/assets/img" / f"og-{gancho['pagina']}.png")
 
