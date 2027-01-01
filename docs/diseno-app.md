@@ -49,6 +49,7 @@ Este documento se arma fuente por fuente: cada material leído suma principios y
 | 7 | Video de Omar (agencia Orrow Labs) sobre la fórmula de anuncios premium; no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde el video sobre la fórmula de anuncios premium". Cierra con una venta de sus servicios |
 | 8 | Video sobre por qué algunas marcas se sienten premium (exclusividad, identificación y storytelling), probablemente de Omar (agencia Orrow Labs); no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde el video sobre exclusividad, identidad e historia". El autor no está confirmado; cierra con una venta de sus servicios |
 | 9 | Video *The psychology of luxury branding*, probablemente del mismo canal que el del lujo silencioso; no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Gusto, estética y cultura») | Procesado. Implicancias abajo, en "Desde el video sobre la psicología del lujo". El autor no está confirmado; los datos de ventas vienen del auspiciante (Particle) |
+| 10 | Video sobre Skylrk, Rhode y el squad (ADN visual de las marcas de Justin y Hailey Bieber y contenido con trama), probablemente del mismo canal que el del lujo silencioso; no está en la playlist | Transcripción compartida el 2026-12-31. Notas en el apunte de Notion («Notas por fuente», grupo «Marca, contenido y storytelling») | Procesado. Implicancias abajo, en "Desde el video sobre el ADN visual y los squads". El autor no está confirmado; el segmento auspiciado (Particle) no se toma |
 
 Las fuentes de la playlist son sobre todo de publicidad, branding, moda y redes, y casi todos los autores venden cursos. Lo que viene de ahí se usa como criterio de oficio, no como evidencia. El bloque de ciencia (C2) separa en sus notas lo que tiene estudios detrás de lo que es opinión.
 
@@ -434,6 +435,23 @@ Un video sobre por qué se compra lujo, probablemente del mismo canal que el del
 | U5 | La curaduría pasa por creadores | Curadores invitados para "Lo que juntó el cuervo", con la voz del cuervo presentándolos | App y redes |
 
 **Lo que no se toma:** el arbitraje entre apariencia y procedencia (macetas de aspecto europeo hechas en Indonesia), que puede engañar sobre el origen. Tampoco la señal de "soy mejor" ni el consumo conspicuo: el lujo de Lumbre es el entendimiento, no el derroche. Los datos del auspiciante no se citan como evidencia.
+
+## Desde el video sobre el ADN visual y los squads (2026-12-31)
+
+Un video sobre las marcas de Justin y Hailey Bieber, probablemente del mismo canal que el del lujo silencioso. Su lectura: una carrera en las artes da marcas personales, y de ahí salen marcas de consumo (Skylrk, ropa y accesorios; Rhode, belleza) cuya dirección de arte extiende la identidad del fundador, con colaboraciones cruzadas entre todas. Skylrk arma un ADN visual (color y tratamiento de foto con grano, ruido y desenfoque) planeado como hilo conductor entre drops; Rhode repite un manual masivo: minimalismo sensorial, comida como gancho, musas en el momento justo, escala y proporción. Sin fama, la atención arriba del embudo sale del styling con creadores, el UGC pautado o el contenido explicativo sobre el oficio. Y el contenido de hoy suma valor, entretenimiento y trama: el squad, la marca pensada como una serie con personajes, sets recurrentes y eventos. Es opinión de oficio, analizando las marcas desde afuera; el segmento auspiciado (Particle) no se toma. Lo que sigue son propuestas, no decisiones.
+
+**Lo que confirma.** El universo del cuervo ya es un ADN visual (gris, negro y un solo rosa; ramita y pluma), y "Lo que juntó el cuervo" ya es un drop con ritmo mensual. El análisis de Rhode coincide con 147 de la playlist.
+
+| # | Idea del video | Qué implica para la app (propuesta) | Dónde quedaría |
+|---|---|---|---|
+| G1 | ADN visual como hilo conductor entre drops, planeado a un año | Un tratamiento fijo (el cuervo tallando, ramita y pluma, gris y un solo rosa, grano y luz constantes) para todos los drops mensuales y los anuncios del año | Dirección de arte y redes |
+| G2 | El producto es el héroe; la gente aparece poco | El gancho como protagonista de los anuncios y de las capturas | Marketing y capturas |
+| G3 | Atención arriba del embudo sin fama: contenido explicativo sobre el oficio | Piezas explicativas sacadas del apunte de creatividad (de dónde salen las ideas, idea stacking, el cuervo real con sus fuentes) y construcción en público del fundador | Redes y sitio web |
+| G4 | El ABC de la dirección de arte: sensorialidad, proporción y escala, surrealismo y casting | En los anuncios, texturas que se sienten (plumas, madera), ramitas o ganchos sobredimensionados y un toque de surrealismo | Anuncios (dirección de arte) |
+| G5 | La marca como serie: elenco, sets recurrentes y eventos | Personajes (el fundador, creadores amigos, el cuervo), sets que vuelven y eventos propios: el drop mensual, Primera bandada y Tu año en ganchos | Plan de contenido |
+| G6 | El squad: hacer contenido con amigos; los productos en colaboración unen universos | "Hacé gancho con alguien" como mecánica de squad. Pendiente de decisión del usuario | A decidir |
+
+**Lo que no se toma:** depender de la fama de una persona para la atención, ni el contenido de reality con la vida privada (quién sale con quién): la trama de Lumbre la ponen el cuervo, el oficio y la gente que la usa, con su permiso. Tampoco las musas del momento elegidas por moda.
 
 ## Huecos pendientes
 
