@@ -14,11 +14,16 @@ export const config = {
   // Valores por defecto de los flags de la web. Con PostHog, se pisan con los flags web_waitlist, web_demo_spark,
   // web_setting (el escenario: los lugares donde aparecen los hallazgos y la franja del monte) y web_angles (las páginas
   // por ángulo para anuncios: notas.html, contenido.html y negocio.html; ver docs/marketing/angulos.md).
+  // web_bandada cambia el cierre de la fila por "Sumate a la primera bandada" (qué incluye, sin descuentos ni cupos).
+  // web_bandada_credits muestra la casilla "Quiero mi nombre en los créditos" y el nombre opcional: queda apagado hasta
+  // que /waitlist guarde esos datos (hoy los ignora; ver docs/marketing/angulos.md, "Primera bandada").
   // El servidor tiene además sus propios interruptores en app_config (web_waitlist_enabled, web_demo_enabled).
   flags: {
     web_waitlist: true,
     web_demo_spark: true,
     web_setting: true,
     web_angles: true,
+    web_bandada: true,
+    web_bandada_credits: false,
   },
 };

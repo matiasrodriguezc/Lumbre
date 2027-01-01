@@ -169,7 +169,8 @@ export function setStatus(el, kind, text) {
 export function busy(button, on, label) {
   button.disabled = on;
   button.setAttribute("aria-busy", on ? "true" : "false");
-  const target = button.querySelector("[data-label]") ?? button;
+  // Con dos textos según un flag (data-flag / data-flag-off), cambia el que se ve.
+  const target = button.querySelector("[data-label]") ?? [...button.children].find((el) => el.tagName === "SPAN" && !el.hidden) ?? button;
   if (on) {
     button.dataset.idle = target.textContent;
     target.textContent = label;

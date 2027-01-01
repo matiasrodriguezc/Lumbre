@@ -17,10 +17,22 @@ function validEmail(input) {
 // ---------------------------------------------------------------
 // Fila
 // ---------------------------------------------------------------
+
+/** Créditos de la primera bandada: solo si la casilla se ve y está marcada. El nombre es opcional (hasta 60 caracteres). */
+function creditsPayload(box, name) {
+  if (!box || box.closest("[hidden]") || !box.checked) return {};
+  return { credits: { opt_in: true, name: name?.value.trim().slice(0, 60) || null } };
+}
+
 for (const form of document.querySelectorAll("[data-join]")) {
   const status = form.parentElement.querySelector("[data-status]");
   const email = form.elements.email;
   email.addEventListener("input", () => email.removeAttribute("aria-invalid"));
+
+  // Primera bandada: el nombre para los créditos solo aparece si marcás la casilla (flag web_bandada_credits).
+  const credits = form.querySelector("[data-credits]");
+  const creditsName = form.querySelector("[data-credits-name]");
+  credits?.addEventListener("change", () => { creditsName.hidden = !credits.checked; });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -43,6 +55,7 @@ for (const form of document.querySelectorAll("[data-join]")) {
       utm,
       website: form.elements.website.value,
       elapsed_ms: elapsedMs(),
+      ...creditsPayload(credits, form.elements.credits_name),
     });
     busy(button, false);
     if (ok && data.status === "joined") {
@@ -53,6 +66,7 @@ for (const form of document.querySelectorAll("[data-join]")) {
     if (ok) {
       setStatus(status, "ok", t("join.check_email"));
       form.reset();
+      if (creditsName) creditsName.hidden = true;
       return;
     }
     setStatus(status, "error", errorText(data.error));

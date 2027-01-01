@@ -191,6 +191,18 @@ section { padding: clamp(56px, 9vw, 96px) 0 0; }
 .closing { padding-bottom: clamp(56px, 9vw, 96px); }
 .closing__box { display: grid; gap: var(--space-4); }
 
+/* Primera bandada: lo que incluye anotarse antes del lanzamiento. Una línea tranquila por cosa, sin íconos ni rosa. */
+.bandada { list-style: none; margin: 0; padding: 0; max-width: 56ch; border-top: 1px solid var(--border); }
+.bandada li { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); color: var(--ink-muted); font-size: 17px; line-height: 24px; }
+.bandada b { color: var(--ink); font-weight: 600; }
+.credits { flex-basis: 100%; display: grid; gap: var(--space-3); margin-top: var(--space-1); }
+.check { display: inline-flex; gap: var(--space-2); align-items: center; font: 500 15px/20px var(--font-text); color: var(--ink); cursor: pointer; min-height: 44px; }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); flex: none; }
+.check input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.credits__name { max-width: 420px; }
+.join .credits__name .input { flex: none; }
+.credits__name .privacy-note { margin-top: 0; }
+
 footer { border-top: 1px solid var(--border); padding: var(--space-6) 0 var(--space-10); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center; justify-content: space-between; }
 footer p { margin: 0; }

@@ -53,6 +53,7 @@
               </form>
               <p class="status" data-status role="status" aria-live="polite" hidden></p>
               <p class="privacy-note">Solo te pedimos el email, para avisarte cuando Lumbre esté lista y contarte tu puesto en la fila. Nada más. <a href="privacidad.html">Privacidad</a></p>
+              <p class="privacy-note" data-flag="web_bandada">Si te anotás antes del lanzamiento, sos parte de la primera bandada. <a href="#bandada">Qué incluye</a></p>
               <p class="privacy-note" data-ref-note hidden>Llegaste con una invitación: si te anotás y confirmás tu email, quien te invitó sube en la fila.</p>
             </div>
             <p class="privacy-note" data-flag-off="web_waitlist" hidden>La fila abre en unos días. Volvé pronto.</p>
@@ -162,16 +163,31 @@
          de Nueva Caledonia, no un dato del cuervo. -->
     <div class="monte" data-flag="web_setting"><img src="assets/img/escena-monte.svg" alt="" width="1200" height="240" loading="lazy" decoding="async"></div>
 
-    <section class="closing" aria-labelledby="cierre-title" data-flag="web_waitlist">
+    <section class="closing" id="bandada" aria-labelledby="cierre-title" data-flag="web_waitlist">
       <div class="wrap">
         <div class="closing__box">
-          <h2 id="cierre-title">Anotate en la fila</h2>
-          <p class="lead">Llegamos primero a iPhone y después a Android. Cuando te anotes vas a tener tu link: cada persona que se anote con él te sube puestos.</p>
+          <h2 id="cierre-title"><span data-flag-off="web_bandada" hidden>Anotate en la fila</span><span data-flag="web_bandada">Sumate a la primera bandada</span></h2>
+          <p class="lead" data-flag-off="web_bandada" hidden>Llegamos primero a iPhone y después a Android. Cuando te anotes vas a tener tu link: cada persona que se anote con él te sube puestos.</p>
+          <p class="lead" data-flag="web_bandada">Quien se anota antes del lanzamiento es parte de la primera bandada. No es un descuento: es estar desde el principio.</p>
+          <ul class="bandada" data-flag="web_bandada">
+            <li><b>Tu nombre en los créditos.</b> En la app, si querés que esté.</li>
+            <li><b>Acceso temprano.</b> Probás lo nuevo antes de que salga para todos y nos decís qué falta.</li>
+            <li><b>Un canal directo.</b> Le escribís a quien hace Lumbre y te contesta él.</li>
+          </ul>
+          <p class="privacy-note" data-flag="web_bandada">Llegamos primero a iPhone y después a Android. Cuando te anotes vas a tener tu link: cada persona que se anote con él te sube puestos en la fila.</p>
           <form class="join" data-join novalidate>
             <label class="sr-only" for="join-email-2">Tu email</label>
             <input class="input" id="join-email-2" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Tu email" required maxlength="254">
             <div class="hp" aria-hidden="true"><label>No completar <input name="website" tabindex="-1" autocomplete="off"></label></div>
-            <button class="btn btn--primary" type="submit">Anotarme en la fila</button>
+            <button class="btn btn--primary" type="submit"><span data-flag-off="web_bandada" hidden>Anotarme en la fila</span><span data-flag="web_bandada">Sumarme</span></button>
+            <div class="credits" data-flag="web_bandada_credits" hidden>
+              <label class="check"><input type="checkbox" name="credits" value="1" data-credits aria-controls="credits-name-2-field"> Quiero mi nombre en los créditos</label>
+              <div class="field credits__name" id="credits-name-2-field" data-credits-name hidden>
+                <label for="credits-name-2">Cómo querés aparecer <span class="muted">(opcional)</span></label>
+                <input class="input" id="credits-name-2" name="credits_name" type="text" autocomplete="name" maxlength="60" placeholder="Tu nombre o como te conocen" aria-describedby="credits-name-2-note">
+                <p class="privacy-note" id="credits-name-2-note">Tu nombre se usa solo para los créditos y lo podés sacar cuando quieras. Si lo dejás vacío, antes de publicarlos te preguntamos cómo querés aparecer.</p>
+              </div>
+            </div>
           </form>
           <p class="status" data-status role="status" aria-live="polite" hidden></p>
         </div>

@@ -352,6 +352,23 @@ Cada ángulo fuerte tiene su página en `web/`, que hace leer la situación ante
 
 **Cerrar el círculo después del alta (K5, propuesta):** el mail de bienvenida y el primer gancho de quien llegó por un ángulo vuelven sobre ese motivo ("Llegaste por tus notas viejas: importalas y mañana te llega el primer gancho con ellas") y recién después muestran los otros usos. Necesita guardar el ángulo de origen en la cuenta, que hoy no existe; queda para decidir junto con la primera semana de Pro.
 
+### Primera bandada
+
+Quien se anota antes del lanzamiento es parte de la primera bandada: una experiencia, no un descuento. El cierre de la fila (home y las tres páginas) la presenta con tres cosas, una línea tranquila cada una:
+
+- **Tu nombre en los créditos**, en la app, si querés (opt-in).
+- **Acceso temprano** a lo nuevo, para probarlo antes y decir qué falta.
+- **Un canal directo** con quien hace Lumbre.
+
+Nada de cuentas regresivas, cupos ("quedan N lugares") ni escasez inventada. Va detrás del flag `web_bandada`. La casilla "Quiero mi nombre en los créditos" y el nombre opcional van detrás de `web_bandada_credits`, **apagado** hasta que `/waitlist` los guarde: hoy la web ya los manda como `credits: { opt_in: true, name }` y el servidor los ignora. Para prenderlo hace falta, en `backend/`:
+
+1. Migración: `waitlist.credits_opt_in boolean not null default false` y `waitlist.credits_name text` (hasta 60 caracteres, `check (char_length(credits_name) <= 60)`), y dos parámetros nuevos en `waitlist_join` (`p_credits_opt_in boolean default false`, `p_credits_name text default null`) que se guardan solo en el alta nueva.
+2. `_web/waitlist.ts`: `JoinInput.credits`, limpiar el nombre con `shortText(name, 60)` y pasarlo a la RPC; no loguearlo ni mandarlo a analytics (como mucho `credits_opt_in` en `waitlist_joined`).
+3. `waitlist/index.ts`: pasar `body.credits` en `join`, y en la página de la fila (`status`) dejar sacarse de los créditos o cambiar el nombre.
+4. `web/privacidad.html`: sumar el nombre para los créditos a "Qué guardamos" (se usa solo para eso y se borra con el resto al salir de la fila). Ojo: la política dice que la fila se guarda hasta el lanzamiento, así que los nombres de los créditos tienen que pasar a la app antes de borrarla, y eso también va en el texto.
+
+Los créditos en la app y el canal directo (un mail que responde el fundador, o un grupo) son compromisos: prenderlos solo cuando existan.
+
 ---
 
 ## 11. Creadores como estrategas creativos
