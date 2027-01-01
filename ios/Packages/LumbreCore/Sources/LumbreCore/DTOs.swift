@@ -126,6 +126,8 @@ struct SparkDTO: Codable, Sendable {
     let createdAt: Date
     let conceptA: ConceptDTO
     let conceptB: ConceptDTO
+    /// "Cómo se talló" (flag `craft_story`): nil en los viejos y en los elegidos a mano.
+    let distancePercentile: Int?
 
     init(_ model: Spark) {
         id = model.id
@@ -144,6 +146,7 @@ struct SparkDTO: Codable, Sendable {
         createdAt = model.createdAt
         conceptA = ConceptDTO(model.conceptA)
         conceptB = ConceptDTO(model.conceptB)
+        distancePercentile = model.distancePercentile
     }
 
     var model: Spark {
@@ -160,7 +163,8 @@ struct SparkDTO: Codable, Sendable {
             projectName: projectName ?? project?.name,
             aimedProject: aimedProject ?? aimedProjectId.map { ProjectRef(id: $0, name: aimed?.name ?? "") },
             scheduledFor: scheduledFor,
-            createdAt: createdAt
+            createdAt: createdAt,
+            distancePercentile: distancePercentile
         )
     }
 }

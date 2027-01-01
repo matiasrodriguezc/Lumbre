@@ -431,7 +431,19 @@
         {"id": "chispa.save.change_project", "es": "Cambiar", "en": "Change", "note": "Cambia el proyecto elegido al guardar el gancho."},
         {"id": "chispa.save.create_and_save", "es": "Crear y guardar", "en": "Create and save"},
         {"id": "chispa.save.create_pro", "es": "Crear otro proyecto con Pro", "en": "Create another project with Pro"},
-        {"id": "chispa.save.current", "es": "Acá está", "en": "It's here", "note": "Etiqueta del proyecto donde ya está guardada la idea."}
+        {"id": "chispa.save.current", "es": "Acá está", "en": "It's here", "note": "Etiqueta del proyecto donde ya está guardada la idea."},
+        {"id": "chispa.craft.title", "es": "Cómo se talló", "en": "How it was carved", "note": "Flag craft_story. Sección del detalle del gancho (reemplaza a \"Los dos hallazgos\") y pliegue callado debajo del cuerpo en el reveal."},
+        {"id": "chispa.craft.took", "es": "Lo que tomó", "en": "What it took", "note": "Encima del principio de cada hallazgo en Cómo se talló."},
+        {"id": "chispa.craft.distance_title", "es": "Qué tan lejos estaban", "en": "How far apart they were", "note": "Sale del percentil de distancia que guardó el emparejamiento, entre los pares de la colección de la persona."},
+        {"id": "chispa.craft.near", "es": "Cerca", "en": "Close", "note": "Extremo izquierdo del suelo con las dos ramitas. En versalitas por estilo."},
+        {"id": "chispa.craft.far", "es": "Lejos", "en": "Far", "note": "Extremo derecho del suelo con las dos ramitas. En versalitas por estilo."},
+        {"id": "chispa.craft.closest", "es": "De los pares más cercanos de tu colección.", "en": "Among the closest pairs in your collection.", "note": "Percentil menor a 15."},
+        {"id": "chispa.craft.farthest", "es": "De los pares más lejanos de tu colección.", "en": "Among the farthest pairs in your collection.", "note": "Percentil 85 o más."},
+        {"id": "chispa.craft.tenths", "es": "Más lejos que %lld de cada 10 pares de tu colección.", "en": "Farther apart than %lld in 10 pairs in your collection.", "note": "%lld va de 2 a 8."},
+        {"id": "chispa.craft.crow", "es": "Yo solo junté las ramitas y tallé el nudo. La idea sale de lo que guardaste vos.", "en": "I only brought the twigs together and carved the knot. The idea comes from what you saved.", "note": "Habla el cuervo, en primera persona: el gancho sale de lo que guardó la persona, la IA no pensó por ella."},
+        {"id": "chispa.craft.fold_hint", "es": "Muestra de dónde salió el gancho", "en": "Shows where the hook came from", "note": "Pista de VoiceOver del pliegue del reveal."},
+        {"id": "chispa.craft.open", "es": "Abierto", "en": "Expanded", "note": "Valor de VoiceOver del pliegue."},
+        {"id": "chispa.craft.closed", "es": "Cerrado", "en": "Collapsed", "note": "Valor de VoiceOver del pliegue."}
       ]
     },
     {

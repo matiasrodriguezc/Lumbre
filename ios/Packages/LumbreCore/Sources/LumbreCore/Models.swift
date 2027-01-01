@@ -407,9 +407,13 @@ public struct Spark: Identifiable, Hashable, Sendable {
     /// Día local en que se muestra (solo las diarias).
     public let scheduledFor: Date?
     public let createdAt: Date
+    /// Qué tan lejos estaban los dos hallazgos entre los pares de su colección (`sparks.distance_percentile`, 0 a 100),
+    /// como lo guardó el emparejamiento. Nil en los elegidos a mano y en los que no lo guardaron.
+    public let distancePercentile: Int?
 
-    public init(id: UUID = UUID(), conceptA: Concept, conceptB: Concept, title: String, body: String, mode: SparkMode = .daily, status: SparkStatus = .revealed, feedback: SparkFeedback? = nil, projectID: UUID? = nil, projectName: String? = nil, aimedProject: ProjectRef? = nil, scheduledFor: Date? = nil, createdAt: Date) {
+    public init(id: UUID = UUID(), conceptA: Concept, conceptB: Concept, title: String, body: String, mode: SparkMode = .daily, status: SparkStatus = .revealed, feedback: SparkFeedback? = nil, projectID: UUID? = nil, projectName: String? = nil, aimedProject: ProjectRef? = nil, scheduledFor: Date? = nil, createdAt: Date, distancePercentile: Int? = nil) {
         self.id = id
+        self.distancePercentile = distancePercentile.map { min(max($0, 0), 100) }
         self.aimedProject = aimedProject
         self.conceptA = conceptA
         self.conceptB = conceptB

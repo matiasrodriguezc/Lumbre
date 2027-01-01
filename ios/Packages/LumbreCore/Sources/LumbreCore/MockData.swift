@@ -95,7 +95,8 @@ public enum MockData {
         body: t("Un trabajo que sale rápido le abre paso al siguiente del mismo autor, como una onda verde. Por ejemplo, en un equipo de software, el PR que se aprueba en una hora deja al próximo con revisión prioritaria.", "Work that moves fast clears the way for the same author’s next piece, like a green wave. For example, on a software team, a PR approved within an hour gives the next one priority review."),
         status: .pending,
         scheduledFor: Calendar.current.startOfDay(for: .now),
-        createdAt: .now
+        createdAt: .now,
+        distancePercentile: 72
     )
 
     public static let project = Project(name: t("Canal de YouTube", "YouTube channel"), createdAt: daysAgo(4))
@@ -136,7 +137,8 @@ public enum MockData {
             projectID: project.id,
             projectName: project.name,
             scheduledFor: Calendar.current.startOfDay(for: daysAgo(1)),
-            createdAt: daysAgo(1)
+            createdAt: daysAgo(1),
+            distancePercentile: 12
         ),
         Spark(
             conceptA: concepts[4],

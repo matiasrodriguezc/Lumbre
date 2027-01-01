@@ -13,7 +13,7 @@ enum QueryColumns {
     static let concept = "id,title,thesis,principle,status,distilled,confidence,source_type,source_url,source_title,excerpt,from_library,origin_spark_id,origin_lo,origin_hi,created_at,"
         + "category:categories!concepts_category_same_user(\(category))"
     // Dos claves van de sparks a projects (paso 99): cada embed nombra la suya.
-    static let spark = "id,title,body,mode,status,feedback,project_id,scheduled_for,created_at,project:projects!sparks_project_same_user(name),"
+    static let spark = "id,title,body,mode,status,feedback,project_id,scheduled_for,created_at,distance_percentile,project:projects!sparks_project_same_user(name),"
         + "aimed_project_id,aimed:projects!sparks_aimed_project_fkey(name),"
         + "concept_a:concepts!sparks_concept_lo_fkey(\(concept)),concept_b:concepts!sparks_concept_hi_fkey(\(concept))"
     static let project = "id,name,created_at,problem,audience,constraints,aimed_at,sparks!sparks_project_same_user(count)"

@@ -487,6 +487,17 @@
         }
       }
     },
+    "Abierto" : {
+      "comment" : "Valor de VoiceOver del pliegue. [chispa.craft.open]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expanded"
+          }
+        }
+      }
+    },
     "Abre Lumbre con estas notas para elegir cuáles suman hallazgos a tu colección." : {
       "comment" : "[importar.intent.description]",
       "localizations" : {
@@ -1554,6 +1565,28 @@
         }
       }
     },
+    "Cerca" : {
+      "comment" : "Extremo izquierdo del suelo con las dos ramitas. En versalitas por estilo. [chispa.craft.near]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Cerrado" : {
+      "comment" : "Valor de VoiceOver del pliegue. [chispa.craft.closed]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collapsed"
+          }
+        }
+      }
+    },
     "Cerrar" : {
       "comment" : "[comun.close]",
       "localizations" : {
@@ -2379,6 +2412,17 @@
         }
       }
     },
+    "Cómo se talló" : {
+      "comment" : "Flag craft_story. Sección del detalle del gancho (reemplaza a \"Los dos hallazgos\") y pliegue callado debajo del cuerpo en el reveal. [chispa.craft.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How it was carved"
+          }
+        }
+      }
+    },
     "Cómo se ve si funciona por completo, sin presupuesto ni reglas. Y después, más grande." : {
       "comment" : "[planificador.room.dreamer_desc]",
       "localizations" : {
@@ -2430,6 +2474,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "From what you noted"
+          }
+        }
+      }
+    },
+    "De los pares más cercanos de tu colección." : {
+      "comment" : "Percentil menor a 15. [chispa.craft.closest]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Among the closest pairs in your collection."
+          }
+        }
+      }
+    },
+    "De los pares más lejanos de tu colección." : {
+      "comment" : "Percentil 85 o más. [chispa.craft.farthest]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Among the farthest pairs in your collection."
           }
         }
       }
@@ -5722,6 +5788,17 @@
         }
       }
     },
+    "Lejos" : {
+      "comment" : "Extremo derecho del suelo con las dos ramitas. En versalitas por estilo. [chispa.craft.far]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Far"
+          }
+        }
+      }
+    },
     "Lente: %@" : {
       "comment" : "Sobre la respuesta de una lente y en la etiqueta de VoiceOver del atajo. [planificador.lens.label]",
       "localizations" : {
@@ -5960,6 +6037,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What you say is transcribed on your phone"
+          }
+        }
+      }
+    },
+    "Lo que tomó" : {
+      "comment" : "Encima del principio de cada hallazgo en Cómo se talló. [chispa.craft.took]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What it took"
           }
         }
       }
@@ -6498,6 +6586,17 @@
         }
       }
     },
+    "Muestra de dónde salió el gancho" : {
+      "comment" : "Pista de VoiceOver del pliegue del reveal. [chispa.craft.fold_hint]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows where the hook came from"
+          }
+        }
+      }
+    },
     "Más" : {
       "comment" : "[comun.more]",
       "localizations" : {
@@ -6538,6 +6637,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Even bigger"
+          }
+        }
+      }
+    },
+    "Más lejos que %lld de cada 10 pares de tu colección." : {
+      "comment" : "%lld va de 2 a 8. [chispa.craft.tenths]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farther apart than %lld in 10 pairs in your collection."
           }
         }
       }
@@ -8392,6 +8502,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What's off the table"
+          }
+        }
+      }
+    },
+    "Qué tan lejos estaban" : {
+      "comment" : "Sale del percentil de distancia que guardó el emparejamiento, entre los pares de la colección de la persona. [chispa.craft.distance_title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How far apart they were"
           }
         }
       }
@@ -10760,6 +10881,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You’ve used your trial"
+          }
+        }
+      }
+    },
+    "Yo solo junté las ramitas y tallé el nudo. La idea sale de lo que guardaste vos." : {
+      "comment" : "Habla el cuervo, en primera persona: el gancho sale de lo que guardó la persona, la IA no pensó por ella. [chispa.craft.crow]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I only brought the twigs together and carved the knot. The idea comes from what you saved."
           }
         }
       }

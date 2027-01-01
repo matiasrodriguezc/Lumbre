@@ -51,14 +51,19 @@ struct SparkDetailView: View {
             SparkActions(spark: spark, showsExport: true) { self.spark = $0 }
         }
 
-        VStack(alignment: .leading, spacing: Space.s3) {
-            Text("Los dos hallazgos")
-                .lumbreSectionTitle()
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            VStack(spacing: 0) {
-                SparkConceptRow(concept: spark.conceptA)
-                SparkConceptRow(concept: spark.conceptB)
+        if FeatureFlag.craftStory.isEnabled {
+            // "Cómo se talló" reemplaza a "Los dos hallazgos": las mismas filas, con el oficio alrededor.
+            CraftStorySection(spark: spark)
+        } else {
+            VStack(alignment: .leading, spacing: Space.s3) {
+                Text("Los dos hallazgos")
+                    .lumbreSectionTitle()
+                    .foregroundStyle(Palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                VStack(spacing: 0) {
+                    SparkConceptRow(concept: spark.conceptA)
+                    SparkConceptRow(concept: spark.conceptB)
+                }
             }
         }
     }
@@ -83,6 +88,8 @@ struct SparkDetailView: View {
 /// si lo hay. Toda la fila abre el hallazgo; la fuente y su link están en el detalle del hallazgo.
 struct SparkConceptRow: View {
     let concept: Concept
+    /// "Principio"; en "Cómo se talló", "Lo que tomó".
+    var principleLabel: LocalizedStringKey = "Principio"
 
     @Environment(AppModel.self) private var appModel
 
@@ -94,7 +101,7 @@ struct SparkConceptRow: View {
             DiscoveryRow(title: concept.title, thesis: concept.thesis, category: concept.category?.name, thesisLineLimit: nil) {
                 if let principle = concept.principle, !principle.isEmpty {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Principio")
+                        Text(principleLabel)
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(Palette.inkMuted)
                         Text(principle)

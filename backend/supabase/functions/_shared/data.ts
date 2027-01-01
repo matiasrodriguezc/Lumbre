@@ -15,7 +15,7 @@ export const CONCEPT_COLUMNS =
   `category:categories(id,name,domain:domains(${DOMAIN_COLUMNS}))`;
 // Dos claves van de sparks a projects (paso 99): cada embed nombra la suya.
 export const SPARK_COLUMNS =
-  `id,title,body,mode,status,feedback,project_id,scheduled_for,created_at,project:projects!sparks_project_same_user(name),` +
+  `id,title,body,mode,status,feedback,project_id,scheduled_for,created_at,distance_percentile,project:projects!sparks_project_same_user(name),` +
   `aimed_project_id,aimed:projects!sparks_aimed_project_fkey(name),` +
   `concept_a:concepts!sparks_concept_lo_fkey(${CONCEPT_COLUMNS}),concept_b:concepts!sparks_concept_hi_fkey(${CONCEPT_COLUMNS})`;
 

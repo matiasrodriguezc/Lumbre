@@ -598,6 +598,11 @@ components:
             - type: 'null'
         scheduled_for: { type: [string, 'null'], format: date }
         created_at: { type: string, format: date-time }
+        distance_percentile:
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 100
+          description: "Cómo se talló (flag craft_story): qué tan lejos estaban los dos hallazgos entre los pares de la colección, como lo guardó el emparejamiento. Null en los elegidos a mano."
         concept_a: { $ref: '#/components/schemas/Concept' }
         concept_b: { $ref: '#/components/schemas/Concept' }
 

@@ -182,6 +182,13 @@ struct SynapseRevealModal: View {
                     .accessibilityActions { swipeAccessibilityActions }
                     .offset(y: 8 * (1 - bodyText))
                     .opacity(bodyText)
+                if FeatureFlag.craftStory.isEnabled {
+                    // "Cómo se talló": un pliegue callado debajo del cuerpo, que no compite con el gancho.
+                    CraftStoryFold(spark: spark)
+                        .padding(.top, -Space.s2)
+                        .opacity(bodyText)
+                        .allowsHitTesting(isRevealed)
+                }
             }
             .accessibilityHidden(!isRevealed)
         }

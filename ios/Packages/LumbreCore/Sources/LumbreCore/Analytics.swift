@@ -48,6 +48,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// Se pidió la reseña de la App Store (flag `review_prompt`): `trigger` es `third_saved` o `pico`.
     case reviewRequested(trigger: String)
     case aiContentReported(object: String, reason: ReportReason)
+    /// "Cómo se talló" (flag `craft_story`): se abrió el pliegue del reveal (`reveal`) o se vio en el detalle (`detail`).
+    case craftOpened(context: String)
     // Bóveda
     case vaultSearched(words: Int, results: Int)
     case vaultFiltered(domain: String)
@@ -130,6 +132,7 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .doneCardCreated: "done_card_created"
         case .reviewRequested: "review_requested"
         case .aiContentReported: "ai_content_reported"
+        case .craftOpened: "craft_opened"
         case .vaultSearched: "vault_searched"
         case .vaultFiltered: "vault_filtered"
         case .bridgeTopicsShown: "bridge_topics_shown"
@@ -227,6 +230,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["format": .string(format)]
         case let .reviewRequested(trigger):
             ["trigger": .string(trigger)]
+        case let .craftOpened(context):
+            ["context": .string(context)]
         case let .sparkShared(activityType):
             ["activity_type": activityType.map(AnalyticsValue.string) ?? .null]
         case let .aiContentReported(object, reason):
@@ -469,6 +474,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// Auditoría E18: en free, con el proyecto ya creado, una línea avisa que el plan gratis tiene uno antes de que
     /// "+ Nuevo proyecto" abra el paywall.
     case freeProjectHint = "free_project_hint"
+    /// "Cómo se talló": en el detalle del gancho (y en un pliegue del reveal), las dos ramitas, lo que tomó de cada
+    /// hallazgo, qué tan lejos estaban y una línea del cuervo: la idea sale de lo que guardaste vos.
+    case craftStory = "craft_story"
 
     public var defaultValue: Bool { true }
 
