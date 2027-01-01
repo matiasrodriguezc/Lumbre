@@ -105,24 +105,47 @@ extension PlannerView {
     }
 
     var modePicker: some View {
-        let layout = isLargeText
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.s2))
-            : AnyLayout(HStackLayout(spacing: Space.s2))
-        return layout {
-            modeOption(.quick, title: "Rápido")
-            // En la prueba de free no hay plan profundo.
-            if !inTrial {
-                modeOption(.deep, title: "Plan profundo")
+        Group {
+            if isLargeText {
+                VStack(alignment: .leading, spacing: Space.s2) {
+                    modeOptions
+                    quotaLabel(alignment: .leading)
+                }
+            } else {
+                // Los modos van siempre en una línea cada uno: si el saldo no entra al lado, baja debajo en vez de
+                // partir "Plan profundo" en dos renglones.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Space.s2) {
+                        modeOptions
+                        Spacer(minLength: Space.s2)
+                        quotaLabel(alignment: .trailing)
+                    }
+                    VStack(alignment: .leading, spacing: Space.s1) {
+                        HStack(spacing: Space.s2) { modeOptions }
+                        quotaLabel(alignment: .leading)
+                    }
+                }
             }
-            if !isLargeText {
-                Spacer(minLength: Space.s2)
-            }
-            if let quota = quotaText {
-                quota
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(Palette.inkMuted)
-                    .multilineTextAlignment(isLargeText ? .leading : .trailing)
-            }
+        }
+    }
+
+    @ViewBuilder
+    private var modeOptions: some View {
+        modeOption(.quick, title: "Rápido")
+        // En la prueba de free no hay plan profundo.
+        if !inTrial {
+            modeOption(.deep, title: "Plan profundo")
+        }
+    }
+
+    @ViewBuilder
+    private func quotaLabel(alignment: TextAlignment) -> some View {
+        if let quota = quotaText {
+            quota
+                .font(.caption.weight(.medium))
+                .foregroundStyle(Palette.inkMuted)
+                .multilineTextAlignment(alignment)
+                .fixedSize(horizontal: isLargeText ? false : true, vertical: false)
         }
     }
 
@@ -143,6 +166,8 @@ extension PlannerView {
                 }
             }
             .font(.footnote.weight(.semibold))
+            .lineLimit(isLargeText ? nil : 1)
+            .fixedSize(horizontal: !isLargeText, vertical: false)
             .foregroundStyle(selected ? (option == .deep ? Palette.proText : Palette.ink) : Palette.inkMuted)
             .padding(.horizontal, Space.s3)
             .padding(.vertical, 6)

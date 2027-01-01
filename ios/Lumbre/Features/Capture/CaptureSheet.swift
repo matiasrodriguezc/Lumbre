@@ -283,7 +283,8 @@ struct CaptureSheet: View {
             }
         }
         .buttonStyle(.lumbre(.primary, fullWidth: true))
-        .disabled(!form.canSave(canDistill: access.canDistill) || isSaving || dictation.isListening)
+        .disabled(!form.canSave(canDistill: access.canDistill) || dictation.isListening)
+        .lumbreBusy(isSaving)
         .accessibilityLabel(isSaving ? Text("Guardando") : Text("Guardar hallazgo"))
     }
 

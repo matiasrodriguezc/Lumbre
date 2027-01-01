@@ -42,13 +42,15 @@ private struct CrowRefreshable: ViewModifier {
 /// Espera larga: el cuervo picotea en lugar del indicador del sistema.
 struct CrowLoader: View {
     var width: CGFloat = 60
-    /// Sobre un botón negro o de Pro: el cuervo en el color del texto del botón.
+    /// Para forzar un color. Sin él toma el del entorno: tinta, o el color del texto dentro de un botón de la marca.
     var ink: Color? = nil
 
     var body: some View {
-        ImpulseLoader()
-            .frame(width: width)
-            .environment(\.crowInk, ink ?? Palette.ink)
+        if let ink {
+            ImpulseLoader().frame(width: width).environment(\.crowInk, ink)
+        } else {
+            ImpulseLoader().frame(width: width)
+        }
     }
 }
 

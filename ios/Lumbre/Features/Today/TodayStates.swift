@@ -116,7 +116,7 @@ extension TodayView {
                     }
                 }
                 .buttonStyle(.lumbre(.primary, fullWidth: true))
-                .disabled(isRequestingExtra)
+                .lumbreBusy(isRequestingExtra)
                 .padding(.top, Space.s4)
             }
             if let extraError {

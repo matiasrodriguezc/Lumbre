@@ -153,7 +153,7 @@ struct WeeklySummaryCard: View {
             if isFollowing { CrowLoader(width: 24).accessibilityLabel(Text("Cargando")) } else { Text("Sigo con este") }
         }
         .buttonStyle(.lumbre(.secondary, fullWidth: true))
-        .disabled(isFollowing)
+        .lumbreBusy(isFollowing)
 
         let same = chosen.sparkID == summary.recommendation.sparkID
         recommendation(intro: same ? String(localized: "Lumbre también eligió este:")

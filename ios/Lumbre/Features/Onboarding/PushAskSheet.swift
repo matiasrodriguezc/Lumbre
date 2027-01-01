@@ -67,6 +67,7 @@ struct PushAskSheet: View {
                     }
                 }
                 .buttonStyle(.lumbre(.primary, fullWidth: true))
+                .lumbreBusy(isRequesting)
                 Button("Ahora no") {
                     Analytics.track(.pushPermissionResponded(granted: false, systemPromptShown: false))
                     dismiss()

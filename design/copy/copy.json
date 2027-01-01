@@ -63,7 +63,6 @@
         {"id": "comun.lumbre_pro", "es": "Lumbre Pro", "en": "Lumbre Pro"},
         {"id": "comun.guest", "es": "Invitado", "en": "Guest"},
         {"id": "comun.free", "es": "Gratis", "en": "Free", "note": "Nombre del plan gratis."},
-        {"id": "comun.try_free_7", "es": "Probar 7 días gratis", "en": "Try 7 days free"},
         {"id": "comun.manage_subscription", "es": "Administrar suscripción", "en": "Manage subscription"},
         {"id": "comun.privacy", "es": "Privacidad", "en": "Privacy"},
         {"id": "comun.privacy_data", "es": "Privacidad y datos", "en": "Privacy and data"},
@@ -249,7 +248,6 @@
         {"id": "cuenta.create.body", "es": "Tu colección queda a salvo aunque cambies o pierdas el teléfono. Todo lo que guardaste como invitado pasa a tu cuenta.", "en": "Your collection stays safe even if you change or lose your phone. Everything you saved as a guest moves to your account."},
         {"id": "cuenta.signin.body", "es": "Te mandamos un código a tu email, sin contraseñas. Si todavía no tenés cuenta, la creamos con ese email.", "en": "We'll email you a code, no passwords. If you don't have an account yet, we'll create one with that email."},
         {"id": "cuenta.email", "es": "Email", "en": "Email"},
-        {"id": "cuenta.soon_providers", "es": "Pronto también con Apple y Google.", "en": "Apple and Google sign-in coming soon."},
         {"id": "cuenta.code_sent_to", "es": "Te mandamos un código de 6 dígitos a %@. Escribilo acá o tocá el link del mail en este teléfono.", "en": "We sent a 6-digit code to %@. Type it here or tap the link in the email on this phone."},
         {"id": "cuenta.code", "es": "Código", "en": "Code"},
         {"id": "cuenta.code_a11y", "es": "Código de 6 dígitos", "en": "6-digit code"},
@@ -652,6 +650,7 @@
         {"id": "red.period.empty_month", "es": "Este mes no guardaste hallazgos", "en": "You haven't saved discoveries this month"},
         {"id": "red.period.empty_year", "es": "Este año no guardaste hallazgos", "en": "You haven't saved discoveries this year"},
         {"id": "red.period.empty_body", "es": "Elegí otro período o mirá todos los hallazgos.", "en": "Pick another period or see all discoveries."},
+        {"id": "red.no_results", "es": "Nada por acá", "en": "Nothing here", "note": "Título de la búsqueda de Colección sin resultados."},
         {"id": "red.no_results_semantic", "es": "Probá con otras palabras: la búsqueda entiende ideas, no solo coincidencias.", "en": "Try other words: search understands ideas, not just matches."},
         {"id": "red.no_results_filtered", "es": "Probá con otras palabras o sacá el filtro de categoría.", "en": "Try other words or remove the category filter."},
         {"id": "red.searching", "es": "Buscando ideas parecidas…", "en": "Looking for similar ideas…"},
@@ -820,7 +819,7 @@
         {"id": "perfil.delete.word", "es": "BORRAR", "en": "DELETE", "note": "Palabra que hay que escribir para confirmar. Única excepción a sentence case."},
         {"id": "perfil.delete.cant_undo", "es": "Esto no se puede deshacer", "en": "This can't be undone"},
         {"id": "perfil.delete.what", "es": "Se borran tu cuenta, tus hallazgos, ganchos, proyectos y conversaciones del planificador, en todos tus dispositivos.", "en": "Your account, discoveries, hooks, projects and planner conversations are deleted, on all your devices."},
-        {"id": "perfil.delete.subscription", "es": "Borrar la cuenta no cancela tu suscripción a Pro. Cancelala en Ajustes > tu nombre > Suscripciones.", "en": "Deleting your account doesn't cancel your Pro subscription. Cancel it in Settings > your name > Subscriptions.", "android": {"es": "Borrar la cuenta no cancela tu suscripción a Pro. Cancelala en Google Play > Pagos y suscripciones > Suscripciones.", "en": "Deleting your account doesn't cancel your Pro subscription. Cancel it in Google Play > Payments & subscriptions > Subscriptions."}},
+        {"id": "perfil.delete.subscription", "es": "Borrar la cuenta no cancela tu suscripción a Pro. Cancelala antes para que no se renueve.", "en": "Deleting your account doesn't cancel your Pro subscription. Cancel it first so it doesn't renew.", "note": "Junto al botón Administrar suscripción, para quien es Pro."},
         {"id": "perfil.delete.export_first", "es": "Si querés quedarte con una copia, exportá tus datos antes.", "en": "If you want to keep a copy, export your data first."},
         {"id": "perfil.delete.type_to_confirm", "es": "Para confirmar, escribí %@", "en": "To confirm, type %@"},
         {"id": "perfil.delete.word_a11y", "es": "Palabra de confirmación", "en": "Confirmation word"},
@@ -844,8 +843,7 @@
         {"id": "perfil.quiet.create_account_detail", "es": "Para no perder tus ideas", "en": "So you don't lose your ideas", "note": "Al lado de \"Crear cuenta\" en la raíz de Perfil, para el invitado (auditoría E3, flag simpler_profile)."},
         {"id": "perfil.pro_discover", "es": "Conocer Lumbre Pro", "en": "Discover Lumbre Pro"},
         {"id": "perfil.quiet.account", "es": "Cuenta y privacidad", "en": "Account and privacy", "note": "Pantallas más simples (paso 95h)."},
-        {"id": "perfil.quiet.lumbre", "es": "Lumbre", "en": "Lumbre", "note": "Pantallas más simples (paso 95h)."},
-        {"id": "perfil.delete.pro_note", "es": "Borrar la cuenta no cancela tu suscripción a Pro. Cancelala antes para que no se renueve.", "en": "Deleting your account doesn't cancel your Pro subscription. Cancel it first so it doesn't renew."}
+        {"id": "perfil.quiet.lumbre", "es": "Lumbre", "en": "Lumbre", "note": "Pantallas más simples (paso 95h)."}
       ]
     },
     {
@@ -938,8 +936,7 @@
         {"id": "errores.api.offline", "es": "Sin conexión. Revisá tu señal y probá de nuevo.", "en": "You're offline. Check your connection and try again.", "propuesta": {"es": "No hay conexión. Lo que escribiste sigue acá: probá de nuevo cuando vuelva.", "en": "There's no connection. What you wrote is still here: try again when you're back online.", "origen": "design/estados (offline.write_failed)"}},
         {"id": "errores.api.invalid_email", "es": "Revisá el email: no parece válido.", "en": "Check the email: it doesn't look valid."},
         {"id": "errores.api.invalid_code", "es": "El código no es correcto o ya venció. Revisalo o pedí otro.", "en": "The code is wrong or has expired. Check it or ask for a new one."},
-        {"id": "errores.api.email_in_use", "es": "Ya hay una cuenta con ese email. Entrá con esa cuenta.", "en": "There's already an account with that email. Sign in to that account."},
-        {"id": "errores.capture_cta", "es": "Capturar un hallazgo", "en": "Capture a discovery", "note": "Botón de la vista de error de carga."}
+        {"id": "errores.api.email_in_use", "es": "Ya hay una cuenta con ese email. Entrá con esa cuenta.", "en": "There's already an account with that email. Sign in to that account."}
       ]
     },
     {

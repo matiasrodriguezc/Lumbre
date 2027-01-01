@@ -300,7 +300,8 @@ struct PaywallView: View {
                 }
             }
             .buttonStyle(.lumbre(.pro, fullWidth: true))
-            .disabled(selectedOffer == nil || isPurchasing || isRestoring)
+            .disabled(selectedOffer == nil || isRestoring)
+            .lumbreBusy(isPurchasing)
 
             if let offer = selectedOffer {
                 ctaCaption(offer)

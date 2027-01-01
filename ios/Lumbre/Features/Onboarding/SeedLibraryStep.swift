@@ -42,6 +42,8 @@ struct SeedLibraryStepView: View {
                     .accessibilityHint(Text("Markdown, Obsidian o Apple Notes"))
                 }
             }
+            // Mientras se guardan, la lista queda quieta: un toque en el medio no cambia lo que se está guardando.
+            .disabled(model.isSavingSeeds)
         } footer: {
             if model.filledSeedCount == 0 {
                 Button("Saltear") { model.complete(.seeds) }
@@ -58,7 +60,7 @@ struct SeedLibraryStepView: View {
                     }
                 }
                 .buttonStyle(.lumbre(.primary, fullWidth: true))
-                .disabled(model.isSavingSeeds)
+                .lumbreBusy(model.isSavingSeeds)
             }
         }
         .alert("No se pudo guardar", isPresented: Binding(get: { saveError != nil }, set: { if !$0 { saveError = nil } })) {
@@ -252,6 +254,8 @@ struct SeedLibrarySheet: View {
                         canPickMore: picked.count < OnboardingModel.maxPicks,
                         onToggle: toggle
                     )
+                    // Mientras se guardan, la lista queda quieta.
+                    .disabled(isSaving)
                     if let saveError {
                         ActionNotice(text: "\(saveError)", symbol: "exclamationmark.triangle.fill", color: Palette.danger)
                     }
@@ -274,7 +278,8 @@ struct SeedLibrarySheet: View {
                     }
                 }
                 .buttonStyle(.lumbre(.primary, fullWidth: true))
-                .disabled(picked.isEmpty || isSaving)
+                .disabled(picked.isEmpty)
+                .lumbreBusy(isSaving)
                 .padding(.horizontal, Space.s4)
                 .padding(.top, Space.s3)
                 .padding(.bottom, Space.s2)

@@ -52,7 +52,7 @@ struct ProjectStepView: View {
                     }
                 }
                 .buttonStyle(.lumbre(.primary, fullWidth: true))
-                .disabled(model.isSavingProject || model.isFinishing)
+                .lumbreBusy(model.isSavingProject || model.isFinishing)
             } else {
                 Button {
                     model.complete(.project)
@@ -65,7 +65,7 @@ struct ProjectStepView: View {
                     }
                 }
                 .buttonStyle(.lumbre(.secondary, fullWidth: true))
-                .disabled(model.isFinishing)
+                .lumbreBusy(model.isFinishing)
                 Text("Lo podés sumar cuando quieras, desde Proyectos.")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkMuted)

@@ -61,7 +61,7 @@ struct SeedsStepView: View {
                     }
                 }
                 .buttonStyle(.lumbre(.primary, fullWidth: true))
-                .disabled(model.isSavingSeeds)
+                .lumbreBusy(model.isSavingSeeds)
             }
 
             if model.filledSeedCount > 0 && model.filledSeedCount < OnboardingModel.seedCount {
@@ -220,7 +220,7 @@ struct SparkHourStepView: View {
                 }
             }
             .buttonStyle(.lumbre(.primary, fullWidth: true))
-            .disabled(model.isFinishing)
+            .lumbreBusy(model.isFinishing)
         }
         .alert("No pudimos guardar tu perfil", isPresented: Binding(get: { finishError != nil }, set: { if !$0 { finishError = nil } })) {
             Button("Reintentar") { Task { await finish() } }
@@ -274,7 +274,7 @@ struct PushStepView: View {
                 }
             }
             .buttonStyle(.lumbre(.primary, fullWidth: true))
-            .disabled(isRequesting || model.isFinishing)
+            .lumbreBusy(isRequesting || model.isFinishing)
 
             Button("Ahora no") {
                 Task { await finish() }

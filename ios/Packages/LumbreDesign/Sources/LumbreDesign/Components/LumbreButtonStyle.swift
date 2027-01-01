@@ -16,6 +16,7 @@ public struct LumbreButtonStyle: ButtonStyle {
     let variant: Variant
     let fullWidth: Bool
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.lumbreButtonBusy) private var isBusy
 
     public init(_ variant: Variant, fullWidth: Bool = false) {
         self.variant = variant
@@ -37,8 +38,9 @@ public struct LumbreButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.8)
             .multilineTextAlignment(.center)
             .foregroundStyle(foreground)
-            // Un spinner adentro toma el color del texto: sobre negro, no desaparece.
+            // Un spinner adentro toma el color del texto: sobre negro, no desaparece. El cuervo que picotea, también.
             .tint(foreground)
+            .environment(\.crowInk, foreground)
             .padding(.horizontal, variant == .ghost ? Space.s2 : Space.s3)
             .padding(.vertical, Space.s3)
             .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: 48)
@@ -57,7 +59,8 @@ public struct LumbreButtonStyle: ButtonStyle {
                 }
             }
             .contentShape(shape)
-            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.4)
+            // Trabajando (`lumbreBusy`) queda igual que en reposo, con el cuervo a la vista: solo no se puede tocar.
+            .opacity(isEnabled || isBusy ? (configuration.isPressed ? 0.7 : 1) : 0.4)
             .scaleEffect(configuration.isPressed ? 0.985 : 1)
             .animation(.snappy(duration: 0.15), value: configuration.isPressed)
     }
@@ -80,6 +83,19 @@ private struct BrandButtonLabelStyle: LabelStyle {
             configuration.icon.imageScale(.small).font(.callout)
             configuration.title
         }
+    }
+}
+
+extension EnvironmentValues {
+    /// El botón está trabajando: se ve como en reposo (no en gris) con su cargador adentro, pero no se puede tocar.
+    @Entry var lumbreButtonBusy: Bool = false
+}
+
+public extension View {
+    /// Un botón de la marca que espera: queda deshabilitado sin apagarse, para que el cuervo que picotea se vea
+    /// entero sobre el negro. Para los otros motivos de deshabilitar (un campo vacío), `.disabled`.
+    func lumbreBusy(_ busy: Bool) -> some View {
+        disabled(busy).environment(\.lumbreButtonBusy, busy)
     }
 }
 

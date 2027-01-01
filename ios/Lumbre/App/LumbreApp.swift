@@ -6,6 +6,7 @@ import SwiftUI
 struct LumbreApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @AppStorage("theme") private var theme: ThemePreference = .light
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         LumbreAppearance.configure()
@@ -25,6 +26,10 @@ struct LumbreApp: App {
                 // Sin rebote cuando el contenido entra en la pantalla: no hay nada que scrollear.
                 // Las pantallas con "tirar para actualizar" lo vuelven a activar.
                 .scrollBounceBehavior(.basedOnSize)
+                // Al volver de otra app (Safari), las barras ya creadas pueden perder Fraunces: se les vuelve a poner.
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { LumbreAppearance.reapply() }
+                }
         }
     }
 

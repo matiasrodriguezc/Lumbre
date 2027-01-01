@@ -152,6 +152,7 @@ private struct DraftCard: View {
             if isWorking { CrowLoader(width: 28).accessibilityLabel(Text("Cargando")) } else { Text("Confirmar") }
         }
         .buttonStyle(.lumbre(isOnly ? .primary : .secondary, fullWidth: true))
+        .lumbreBusy(isWorking)
         Button("Editar") {
             title = current.title
             thesis = current.thesis

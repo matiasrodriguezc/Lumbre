@@ -27,6 +27,9 @@ public enum LumbreFont {
             let url = Bundle.module.url(forResource: "Fraunces", withExtension: "ttf"),
             let descriptors = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor]
         else { return nil }
+        // Registrada en el proceso: si UIKit rearma una fuente por su nombre (la barra de navegación al volver de
+        // otra app, por ejemplo), la encuentra en vez de caer en la del sistema.
+        CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
         return descriptors.first
     }()
 

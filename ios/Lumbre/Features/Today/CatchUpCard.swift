@@ -60,6 +60,7 @@ struct CatchUpCard: View {
                         label("Dejar pasar", busy: busyAction == .skip)
                     }
                     .buttonStyle(.lumbre(.secondary, fullWidth: true))
+                    .lumbreBusy(busyAction == .skip)
 
                     Button {
                         perform(.save, spark: spark, position: position)
@@ -68,6 +69,7 @@ struct CatchUpCard: View {
                     }
                     // Con una sola tarjeta secundaria, el único negro de Hoy es el gancho.
                     .buttonStyle(.lumbre(FeatureFlag.oneSecondaryCard.isEnabled ? .secondary : .primary, fullWidth: true))
+                    .lumbreBusy(busyAction == .save)
                 }
                 .disabled(busyAction != nil)
 

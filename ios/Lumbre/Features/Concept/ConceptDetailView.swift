@@ -222,7 +222,7 @@ struct ConceptDetailView: View {
             if isWorking { CrowLoader(width: 30, ink: Palette.onAccent) } else { Text("Confirmar") }
         }
         .buttonStyle(.lumbre(.primary, fullWidth: true))
-        .disabled(isWorking)
+        .lumbreBusy(isWorking)
         Button("Editar") { isEditing = true }
             .buttonStyle(.lumbre(.secondary, fullWidth: true))
     }

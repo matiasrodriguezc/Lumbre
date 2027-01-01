@@ -72,10 +72,13 @@ struct BridgeTopicsCard: View {
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
-                Image(systemName: copiedIndex == index ? "checkmark" : "magnifyingglass")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Palette.inkMuted)
-                    .accessibilityHidden(true)
+                // Piezas del cuervo, no símbolos del sistema: la ramita con brotes abre las opciones (buscar o copiar) y
+                // el gancho dice que quedó copiado. Los símbolos quedan adentro del menú.
+                Group {
+                    if copiedIndex == index { BrandIcon(.hook, scale: 0.8) } else { BrandIcon(.sprig, scale: 0.8) }
+                }
+                .foregroundStyle(Palette.inkMuted)
+                .accessibilityHidden(true)
             }
             .padding(.vertical, Space.s3)
             .frame(minHeight: 44)

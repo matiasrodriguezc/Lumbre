@@ -183,7 +183,8 @@ struct AccountSheet: View {
                 }
             }
             .buttonStyle(.lumbre(.primary, fullWidth: true))
-            .disabled(isWorking || (sentTo == nil ? email.trimmingCharacters(in: .whitespaces).isEmpty : EmailAccount.normalizedCode(code) == nil))
+            .disabled(sentTo == nil ? email.trimmingCharacters(in: .whitespaces).isEmpty : EmailAccount.normalizedCode(code) == nil)
+            .lumbreBusy(isWorking)
 
             if let continueAsGuestTitle, sentTo == nil {
                 Button(continueAsGuestTitle) {

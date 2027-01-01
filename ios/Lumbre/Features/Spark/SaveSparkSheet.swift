@@ -89,12 +89,12 @@ struct SaveSparkSheet: View {
         .presentationCornerRadius(Radius.lg)
     }
 
+    /// Títulos de sección en Fraunces, como "Anteriores" o "Tu gancho" (sin versalitas: los títulos nunca van así).
     private func sectionTitle(_ title: LocalizedStringKey) -> some View {
         Text(title)
-            .font(.caption.weight(.semibold))
-            .textCase(.uppercase)
-            .tracking(1.2)
-            .foregroundStyle(Palette.inkMuted)
+            .lumbreSectionTitle()
+            .foregroundStyle(Palette.ink)
+            .accessibilityAddTraits(.isHeader)
             .padding(.bottom, Space.s1)
     }
 

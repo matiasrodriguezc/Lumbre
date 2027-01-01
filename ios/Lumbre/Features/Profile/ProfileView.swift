@@ -466,17 +466,20 @@ struct ProfileView: View {
 
     private func sessionSection(_ profile: Profile) -> some View {
         Section {
-            Button {
-                isConfirmingSignOut = true
-            } label: {
-                HStack {
-                    Label("Cerrar sesión", systemImage: "rectangle.portrait.and.arrow.right")
-                    Spacer()
-                    if isWorking { CrowLoader(width: 24).accessibilityLabel(Text("Cargando")) }
+            // El invitado no cierra sesión (perdería todo): tiene "Crear cuenta" más arriba.
+            if !profile.isGuest {
+                Button {
+                    isConfirmingSignOut = true
+                } label: {
+                    HStack {
+                        Label("Cerrar sesión", systemImage: "rectangle.portrait.and.arrow.right")
+                        Spacer()
+                        if isWorking { CrowLoader(width: 24).accessibilityLabel(Text("Cargando")) }
+                    }
                 }
+                .foregroundStyle(Palette.ink)
+                .disabled(isWorking)
             }
-            .foregroundStyle(Palette.ink)
-            .disabled(isWorking)
             if simpler {
                 DeleteAccountRow()
             }

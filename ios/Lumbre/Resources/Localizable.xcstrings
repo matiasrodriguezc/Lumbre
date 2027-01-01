@@ -1181,7 +1181,7 @@
       }
     },
     "Borrar la cuenta no cancela tu suscripción a Pro. Cancelala antes para que no se renueve." : {
-      "comment" : "[perfil.delete.pro_note]",
+      "comment" : "Junto al botón Administrar suscripción, para quien es Pro. [perfil.delete.subscription]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6565,7 +6565,7 @@
       }
     },
     "Nada por acá" : {
-      "comment" : "[comun.nothing_here]",
+      "comment" : "Título de la búsqueda de Colección sin resultados. [red.no_results]",
       "localizations" : {
         "en" : {
           "stringUnit" : {
