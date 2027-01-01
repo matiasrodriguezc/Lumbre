@@ -128,7 +128,7 @@ Salen de `docs/auditoria-2026-12-31.md`; el estado de cada punto está ahí.
 - **Compartir:** la tarjeta lleva el gancho tallado con el cuervo, "¿Qué harías vos con esto?" y el link de la tienda (con `ct=` para medir); "¡Picó!" tiene su propia tarjeta. La reseña se pide una vez por versión, después del tercer gancho guardado o de "¡Picó!".
 - **Paywall por trigger:** titular y primer beneficio según desde dónde se abre; el planificador y el seguimiento primero, los 10 ganchos por día al final; "Lo gratis no cambia".
 - **Por qué se ve bien:** formas suaves que invitan, espacio vacío, rasgos de marca estables que cambian despacio y nada sin intención (`design/system/README.md`).
-- **Pendientes de decisión:** frase de posicionamiento, paywall suave el día 3, gancho extra solo por hallazgos con línea propia, soltar ganchos con motivo, referidos y "Hacé gancho con alguien", email de soporte y dominio, galería pública, y las esquinas de 3 pt de los botones de marca frente a la regla de formas suaves.
+- **Pendientes de decisión:** frase de posicionamiento, paywall suave el día 3, gancho extra solo por hallazgos con línea propia, soltar ganchos con motivo, referidos con premio (Hacé gancho con alguien ya está decidido, ver abajo), email de soporte y dominio, galería pública, y las esquinas de 3 pt de los botones de marca frente a la regla de formas suaves.
 
 ### Versión 1.1
 - ~~**Modo problema (Pro):**~~ reemplazado el 2026-12-31 por **Proyectos en la mira** (ver §3), que se adelanta y entra también en free.
@@ -162,6 +162,20 @@ Agregado el 2026-12-30, del diseño hecho a partir de Young y de 191 videos sobr
 - Modo de notas manuscritas.
 - iPad, Mac y web de lectura.
 - Lumbre para equipos.
+
+### Curaduría, oficio y marketing (decidido 2026-12-31)
+Salen de los videos de lujo silencioso, marcas premium, psicología del lujo, Ultra y los Bieber (fuentes en `docs/diseno-app.md` y en el apunte de Notion).
+- **Cómo se talló** (`craft_story`): en el detalle del gancho y en un pliegue del reveal, lo que tomó de cada hallazgo, qué tan lejos estaban y la línea del cuervo. Muestra el oficio y que la idea sale de lo que guardó la persona.
+- **Lo que juntó el cuervo** (`crow_collection`): seis hallazgos curados por mes (arte, ciencia, cultura), en la voz del cuervo. Es un drop: se guardan solo durante su mes (el servidor rechaza los pasados con `crow_collection_closed`) y después quedan para leer. Sin cuenta regresiva: la hoja dice hasta cuándo queda.
+- **Curadores invitados** (`guest_curators`): algunos meses la colección la elige una persona invitada, con su nombre y una nota. Se carga en `crow_collections.curator_name`/`curator_note`.
+- **Tu año en ganchos** (`year_in_hooks`): la pieza halo del año, en historia y lámina A4. En Perfil y, del 15/12 al 31/1, en Hoy.
+- **El tiempo como ingrediente** (`time_ingredient`): "Guardado hace N meses" pasados los 90 días y, en Cómo se talló, la ramita que esperó. Se dice en meses hasta los 24. Empujar al matcher hacia cruces viejo-nuevo queda pendiente.
+- **El oficio, por niveles** (`craft_levels`): diez lecciones cortas del material de creatividad en tres niveles (Juntar, Probar, Elegir), que se abren haciendo. El desbloqueo se calcula en el cliente con `craft_progress()`. Del cuervo solo se dice que tarda más de un año en hacer herramientas como un adulto, probando cerca de los suyos: no que los padres enseñen.
+- **Hacé gancho con alguien** (`shared_hook`, antes "Referidos" pendiente): desde un hallazgo se pasa un link (7 días); quien lo abre elige uno de los suyos y sale un gancho entre los dos. Paga quien lo completa, con `consume_credit()`. Solo viajan títulos y principios. Cuotas: free 5 links por día y 3 completados por semana; Pro 10 y 10 por día; invitados no. Vive en Proyectos › Con alguien, no en Hoy.
+- **Pro cierra el ciclo** (`pro_close_loop`): la primera semana de Pro, Hoy vuelve al motivo de la compra (días 2-3 y 6-7) y muestra otro uso (días 4-5). El motivo vive en el teléfono.
+- **Paywall sin urgencias** (`calm_paywall`): nunca descuentos, porcentajes de ahorro, "solo hoy", cuentas regresivas ni escasez. Un test revisa el copy de Pro contra esas palabras.
+- **Primera bandada** (`first_flock`, web `web_bandada`): quien se anota antes del lanzamiento tiene su nombre en los créditos (opcional, hasta 40 caracteres, moderable), acceso temprano a lo nuevo (`EarlyAccess.flockFirst`) y un canal directo con el fundador. Es una experiencia, no un descuento. `founding_member` lo marca el servidor con email confirmado en Auth y en la fila. La fila del mail queda oculta hasta que haya email de soporte.
+- **Marketing**: orgánico primero y pago después; ángulos por situación (`docs/marketing/angulos.md`), anuncios hechos con ganchos y un solo rosa en el nudo (`design/anuncios/`), páginas por ángulo (`web_angles`), escenario de quien junta hallazgos en la web y la tienda (`web_setting`) y contenido explicativo (`docs/marketing/contenido-explicativo.md`). Nada de podcasts falsos, expertos inventados, escasez ni descuentos fuertes. "Lumbre como serie" no se hace.
 
 ### Recorte si falta tiempo (en este orden)
 Grafo, proyectos con tablero, exports a terceros. El modo problema salió de esta lista el 2026-12-30. No se tocan: onboarding, captura, chispa diaria con push, bóveda, paywall + planificador y la tarjeta para compartir.

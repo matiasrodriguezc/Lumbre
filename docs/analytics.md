@@ -238,6 +238,33 @@ Para las suscripciones se usa la integración nativa de RevenueCat con PostHog e
 
 En la web el `distinct_id` es el id de la fila de la waitlist, nunca el email.
 
+La fila de la waitlist acepta `credits: { opt_in, name }` (Primera bandada, flag `web_bandada_credits`). `waitlist_joined` no lleva el nombre. Las páginas por ángulo (`notas`, `contenido`, `negocio`, flag `web_angles`) guardan `utm_campaign = angulo-<página>` si el anuncio llega sin campaña.
+
+### Curaduría, oficio y con alguien (2026-12-31)
+
+| Evento | Fuente | Propiedades | Cuándo |
+|---|---|---|---|
+| `craft_opened` | A | `context`: `reveal`, `detail` | Se abre "Cómo se talló" (flag `craft_story`) |
+| `crow_collection_opened` | A | `entry`: `today`, `vault` | Se abre Lo que juntó el cuervo (flag `crow_collection`) |
+| `crow_find_saved` | A | `position` (desde 1) | Guarda un hallazgo de la colección del mes |
+| `year_in_hooks_opened` | A | `entry`: `profile`, `today` | Abre Tu año en ganchos (flag `year_in_hooks`) |
+| `year_in_hooks_shared` | A | `format`: `story`, `print`; `hooks` | Comparte la historia o la lámina |
+| `first_flock_credits_opened` | A | — | Abre los créditos de la primera bandada desde Perfil (flag `first_flock`) |
+| `first_flock_mail_opened` | A | — | Toca "Escribile a Matías" (solo miembros, con email de soporte cargado) |
+| `craft_path_opened` | A | `entry`: `profile`; `unlocked` | Abre el camino de El oficio (flag `craft_levels`) |
+| `craft_lesson_opened` | A | `lesson`, `entry`: `path`, `today` | Abre una lección |
+| `craft_exercise_tapped` | A | `lesson`, `place`: `capture`, `collection`, `today`, `planner`, `principles` | Toca el ejercicio de una lección |
+| `shared_hook_invite_created` | A | `with_name` | Crea el link de Hacé gancho con alguien (flag `shared_hook`) |
+| `shared_hook_invited` | S | `plan`, `with_name` | El servidor guardó el link |
+| `shared_hook_link_opened` | A | `state`: `open`, `expired`, `taken`, `own`, `joined` | Abre un link de otra persona |
+| `shared_hook_made` | A/S | `with_name` (A); `plan`, `with_name`, `model` (S) | Se hizo el gancho entre los dos |
+| `shared_hook_completed` | S | — | A nombre de quien invitó, cuando otra persona completa su link |
+| `shared_hook_opened` | A | `role`: `inviter`, `invitee` | Abre un gancho desde Proyectos › Con alguien |
+
+Nunca viajan títulos, principios ni nombres. La primera semana de Pro (flag `pro_close_loop`) usa `secondary_card_action` con `kind: pro_week`; el motivo de compra ya sale en `purchase_started`.
+
+Flags nuevos: `craft_story`, `crow_collection`, `year_in_hooks`, `craft_levels`, `shared_hook`, `pro_close_loop`, `calm_paywall`, `first_flock`, `time_ingredient` (primero para la bandada, `EarlyAccess.flockFirst`), `guest_curators`; en la web `web_setting`, `web_angles`, `web_bandada`, `web_bandada_credits`.
+
 ## 6. Nombres de pantalla
 
 `onboarding_welcome`, `onboarding_story`, `how_it_works`, `onboarding_profile`, `onboarding_seeds`, `onboarding_spark_hour`, `onboarding_push`, `today`, `spark_detail`, `earn_extra`, `share_card`, `capture`, `capture_distilling`, `capture_review`, `vault`, `concept_detail`, `projects`, `project_detail`, `planner`, `paywall`, `profile`, `settings`, `subscription`, `privacy`.
