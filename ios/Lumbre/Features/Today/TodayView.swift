@@ -48,6 +48,10 @@ struct TodayView: View {
     /// Tu gusto (P11): el mes en que se mostró por última vez.
     @AppStorage("tasteEcho.month") var tasteEchoMonth = ""
     @State var taste: [TasteTerm] = []
+    /// Lo que juntó el cuervo (flag `crow_collection`): la colección del mes, y el mes en que se mostró la tarjeta.
+    @State var crowCollection: CrowCollection?
+    @State var crowCollectionSheet: CrowCollection?
+    @AppStorage("crowCollection.month") var crowCollectionMonth = ""
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -94,6 +98,11 @@ struct TodayView: View {
             }
             .environment(\.todayVisits, visits)
             .onChange(of: appModel.pendingRoute, initial: true) { consumeRoute() }
+            .sheet(item: $crowCollectionSheet, onDismiss: {
+                withAnimation { crowCollection = nil }
+            }) { collection in
+                CrowCollectionSheet(collection: collection, entry: "today")
+            }
         }
     }
 
@@ -374,6 +383,7 @@ struct TodayView: View {
             await loadBridge(loaded)
             await loadWeekly()
             await loadTaste()
+            await loadCrowCollection()
             await loadHasWidget()
             secondaryReady = true
         } catch {

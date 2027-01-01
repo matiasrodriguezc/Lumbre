@@ -70,6 +70,9 @@ public protocol LumbreAPI: Sendable {
     func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int
     /// Las palabras que más se repiten en "¿Qué te gustó?" (auditoría P11), sin IA. Vacío si no hay ninguna 3 veces.
     func tasteEcho() async throws -> [TasteTerm]
+    /// Lo que juntó el cuervo (flag `crow_collection`): la colección del último mes que ya empezó, en el idioma de la app.
+    /// Nil si todavía no hay ninguna.
+    func crowCollection() async throws -> CrowCollection?
     /// Chispas anteriores, de la más nueva a la más vieja.
     func recentSparks() async throws -> [Spark]
     func spark(id: Spark.ID) async throws -> Spark
@@ -215,6 +218,7 @@ extension LumbreAPI {
     public func followupNotes() async throws -> [FollowupNote] { [] }
     public func chooseWeeklySpark(summaryID: WeeklySummary.ID, sparkID: Spark.ID) async throws -> Int { 1 }
     public func tasteEcho() async throws -> [TasteTerm] { [] }
+    public func crowCollection() async throws -> CrowCollection? { nil }
 
     /// Por defecto, ninguna idea con plan (dobles de los tests).
     public func plannedIdeasCount() async throws -> Int { 0 }

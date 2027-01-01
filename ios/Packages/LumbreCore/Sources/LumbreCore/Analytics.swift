@@ -50,6 +50,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
     case aiContentReported(object: String, reason: ReportReason)
     /// "Cómo se talló" (flag `craft_story`): se abrió el pliegue del reveal (`reveal`) o se vio en el detalle (`detail`).
     case craftOpened(context: String)
+    /// Lo que juntó el cuervo (flag `crow_collection`): se abrió la hoja desde `today` o `vault`, y se guardó uno
+    /// (`position` empieza en 1).
+    case crowCollectionOpened(entry: String)
+    case crowFindSaved(position: Int)
     // Bóveda
     case vaultSearched(words: Int, results: Int)
     case vaultFiltered(domain: String)
@@ -133,6 +137,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .reviewRequested: "review_requested"
         case .aiContentReported: "ai_content_reported"
         case .craftOpened: "craft_opened"
+        case .crowCollectionOpened: "crow_collection_opened"
+        case .crowFindSaved: "crow_find_saved"
         case .vaultSearched: "vault_searched"
         case .vaultFiltered: "vault_filtered"
         case .bridgeTopicsShown: "bridge_topics_shown"
@@ -232,6 +238,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["trigger": .string(trigger)]
         case let .craftOpened(context):
             ["context": .string(context)]
+        case let .crowCollectionOpened(entry):
+            ["entry": .string(entry)]
+        case let .crowFindSaved(position):
+            ["position": .int(position)]
         case let .sparkShared(activityType):
             ["activity_type": activityType.map(AnalyticsValue.string) ?? .null]
         case let .aiContentReported(object, reason):
@@ -477,6 +487,9 @@ public enum FeatureFlag: String, Sendable, CaseIterable {
     /// "Cómo se talló": en el detalle del gancho (y en un pliegue del reveal), las dos ramitas, lo que tomó de cada
     /// hallazgo, qué tan lejos estaban y una línea del cuervo: la idea sale de lo que guardaste vos.
     case craftStory = "craft_story"
+    /// Lo que juntó el cuervo: seis hallazgos curados por mes (arte, ciencia, cultura) en una hoja, desde una tarjeta de
+    /// Hoy (una vez por mes) y una fila de Colección. Guardar uno lo suma a la Colección con su título.
+    case crowCollection = "crow_collection"
 
     public var defaultValue: Bool { true }
 

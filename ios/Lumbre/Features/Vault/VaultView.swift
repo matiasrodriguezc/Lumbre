@@ -34,6 +34,9 @@ struct VaultView: View {
     /// Temas puente de la semana (Pro, flag `bridge_topics`).
     @State private var bridge: BridgeTopics?
     @State private var trackedBridge: BridgeTopics.ID?
+    /// Lo que juntó el cuervo (flag `crow_collection`): una fila callada arriba de la lista.
+    @State private var crowCollection: CrowCollection?
+    @State private var crowCollectionSheet: CrowCollection?
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -111,6 +114,9 @@ struct VaultView: View {
         .sheet(isPresented: $showCategories) {
             CategoryManagerView(concepts: concepts)
         }
+        .sheet(item: $crowCollectionSheet) { collection in
+            CrowCollectionSheet(collection: collection, entry: "vault")
+        }
     }
 
     // MARK: - Contenido
@@ -155,6 +161,15 @@ struct VaultView: View {
         } else if concepts.isEmpty && loadError == nil {
             emptyVault
         } else {
+            if let crowCollection, selectedCategoryID == nil, period == .all {
+                Button {
+                    crowCollectionSheet = crowCollection
+                } label: {
+                    QuietLinkLabel("Lo que juntó el cuervo",
+                                   value: CrowCollectionSheet.monthName(crowCollection).map { Text(verbatim: $0) })
+                }
+                .buttonStyle(.plain)
+            }
             if let bridge, selectedCategoryID == nil, period == .all {
                 BridgeTopicsCard(bridge: bridge, screen: "vault")
                     .onAppear { BridgeTopicsCard.trackShown(bridge, screen: "vault", alreadyTracked: &trackedBridge) }
@@ -341,6 +356,22 @@ struct VaultView: View {
         isLoading = false
         if isSearchActive { await search(debounce: false) }
         await loadBridge()
+        await loadCrowCollection()
+    }
+
+    /// Si falla, no hay fila: no es un error para la persona.
+    private func loadCrowCollection() async {
+        guard FeatureFlag.crowCollection.isEnabled else {
+            crowCollection = nil
+            return
+        }
+        do {
+            crowCollection = try await api.crowCollection()
+        } catch is CancellationError {
+            return
+        } catch {
+            crowCollection = nil
+        }
     }
 
     /// Una vez por semana el servidor le pide los temas a la IA; las demás devuelve la misma sugerencia.

@@ -99,6 +99,40 @@ public enum MockData {
         distancePercentile: 72
     )
 
+    /// Lo que juntó el cuervo (flag `crow_collection`): enero de 2027, igual que la migración.
+    public static let crowCollection = CrowCollection(month: "2027-01-01", finds: [
+        CrowFind(title: t("El atajo de las hormigas", "The ants' shortcut"),
+                 thesis: t("Las hormigas dejan un rastro de feromonas al ir y volver de la comida. Por el camino más corto van y vuelven más rápido, ese rastro se refuerza antes y la colonia termina usándolo.",
+                           "Ants leave a pheromone trail as they go to food and back. On the shortest path they make the round trip faster, that trail gets reinforced sooner and the colony ends up using it."),
+                 principle: t("Lo que se usa más se refuerza, y lo más corto se usa más.", "What gets used more gets reinforced, and the shortest gets used most."),
+                 field: t("Naturaleza", "Nature"), source: nil),
+        CrowFind(title: t("4′33″ de John Cage", "John Cage's 4′33″"),
+                 thesis: t("En 4′33″, la obra de John Cage de 1952, el intérprete no toca ninguna nota: la música es lo que suena en la sala mientras tanto.",
+                           "In 4′33″, John Cage's 1952 piece, the performer plays no notes: the music is whatever sounds in the room in the meantime."),
+                 principle: t("Sacar lo que se espera hace escuchar lo que siempre estuvo.", "Removing what's expected makes you hear what was always there."),
+                 field: t("Música", "Music"), source: t("John Cage, 1952", "John Cage, 1952")),
+        CrowFind(title: t("El mapa del metro de Harry Beck", "Harry Beck's Tube map"),
+                 thesis: t("En 1931 Harry Beck dibujó el mapa del metro de Londres sin respetar las distancias reales: solo líneas rectas, ángulos fijos y el orden de las estaciones.",
+                           "In 1931 Harry Beck drew the London Underground map without keeping real distances: only straight lines, fixed angles and the order of the stations."),
+                 principle: t("Para orientarse importa el orden de las conexiones, no la distancia real.", "To find your way, the order of the connections matters, not the real distance."),
+                 field: t("Diseño", "Design"), source: t("Harry Beck, 1931", "Harry Beck, 1931")),
+        CrowFind(title: t("La placa olvidada de Fleming", "Fleming's forgotten plate"),
+                 thesis: t("En 1928 Alexander Fleming encontró una placa de bacterias contaminada por un hongo y, en vez de tirarla, notó que alrededor del hongo las bacterias no crecían. De ahí salió la penicilina.",
+                           "In 1928 Alexander Fleming found a bacteria plate contaminated by a mold and, instead of throwing it out, noticed that no bacteria grew around the mold. Penicillin came from there."),
+                 principle: t("Un error mirado con atención puede ser el hallazgo.", "A mistake looked at closely can be the discovery."),
+                 field: t("Ciencia", "Science"), source: t("Alexander Fleming, 1928", "Alexander Fleming, 1928")),
+        CrowFind(title: t("Sherezade deja la historia por la mitad", "Scheherazade stops halfway"),
+                 thesis: t("En Las mil y una noches, Sherezade le cuenta al rey una historia cada noche y la deja sin terminar; él la mantiene con vida para saber cómo sigue.",
+                           "In One Thousand and One Nights, Scheherazade tells the king a story each night and leaves it unfinished; he keeps her alive to find out what happens next."),
+                 principle: t("Lo que queda sin terminar hace que el otro vuelva.", "What's left unfinished brings the other person back."),
+                 field: t("Literatura", "Literature"), source: t("Las mil y una noches", "One Thousand and One Nights")),
+        CrowFind(title: t("El óculo del Panteón", "The Pantheon's oculus"),
+                 thesis: t("La cúpula del Panteón de Roma tiene en lo alto un óculo abierto, sin vidrio, y el círculo de sol que entra recorre el interior a lo largo del día.",
+                           "The dome of the Pantheon in Rome has an open oculus at the top, with no glass, and the circle of sunlight that comes in travels across the interior through the day."),
+                 principle: t("Un hueco bien puesto ordena todo el espacio.", "One well-placed opening organizes the whole space."),
+                 field: t("Arquitectura", "Architecture"), source: t("Panteón de Roma", "Pantheon, Rome")),
+    ])
+
     public static let project = Project(name: t("Canal de YouTube", "YouTube channel"), createdAt: daysAgo(4))
     /// El problema del proyecto con `-mockAim` (paso 99).
     public static let projectProblem = t("Que los videos se vean hasta el final", "Get people to watch the videos to the end")

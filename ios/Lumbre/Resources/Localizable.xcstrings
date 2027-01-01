@@ -3116,6 +3116,17 @@
         }
       }
     },
+    "El mes que viene, otras seis." : {
+      "comment" : "Pie de la hoja. [hoy.crow.next]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next month, six more."
+          }
+        }
+      }
+    },
     "El milkshake de Christensen" : {
       "comment" : "[biblioteca.business.6.title]",
       "localizations" : {
@@ -3611,6 +3622,17 @@
         }
       }
     },
+    "En tu Colección" : {
+      "comment" : "En lugar del botón Guardar cuando ya está guardado. [hoy.crow.saved]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In your Collection"
+          }
+        }
+      }
+    },
     "En una escena de diálogo la cámara se queda de un lado de una línea imaginaria para que el público no pierda quién mira a quién." : {
       "comment" : "[biblioteca.writing.6.thesis]",
       "localizations" : {
@@ -3970,6 +3992,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This month"
+          }
+        }
+      }
+    },
+    "Este mes junté seis ramitas de otros mundos. Por si alguna encaja con las tuyas." : {
+      "comment" : "Habla el cuervo, en primera persona. [hoy.crow.lead]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month I gathered six twigs from other worlds. In case one fits with yours."
           }
         }
       }
@@ -4471,6 +4504,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save changes"
+          }
+        }
+      }
+    },
+    "Guardar en la Colección" : {
+      "comment" : "Acción de VoiceOver de cada fila. [hoy.crow.save_action]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to Collection"
           }
         }
       }
@@ -6037,6 +6081,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What you say is transcribed on your phone"
+          }
+        }
+      }
+    },
+    "Lo que juntó el cuervo" : {
+      "comment" : "Flag crow_collection. Seis hallazgos curados por mes (crow_collections). Tarjeta secundaria de Hoy, una vez por mes; también título de la hoja y fila de la Colección. [hoy.crow.title]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the crow gathered"
           }
         }
       }
@@ -8154,6 +8209,17 @@
         }
       }
     },
+    "Principio: %@" : {
+      "comment" : "Debajo de cada hallazgo curado: va al hallazgo al guardarlo. [hoy.crow.principle]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principle: %@"
+          }
+        }
+      }
+    },
     "Privacidad" : {
       "comment" : "[comun.privacy]",
       "localizations" : {
@@ -8937,6 +9003,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're going with %@"
+          }
+        }
+      }
+    },
+    "Seis hallazgos de arte, ciencia y cultura. Guardá los que quieras cruzar con los tuyos." : {
+      "comment" : "Debajo del título de la hoja. [hoy.crow.intro]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Six discoveries from art, science and culture. Save the ones you want to cross with yours."
           }
         }
       }
@@ -10650,6 +10727,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "See the original hook"
+          }
+        }
+      }
+    },
+    "Ver las seis" : {
+      "comment" : "Abre la hoja con los seis hallazgos del mes. [hoy.crow.open]",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See all six"
           }
         }
       }

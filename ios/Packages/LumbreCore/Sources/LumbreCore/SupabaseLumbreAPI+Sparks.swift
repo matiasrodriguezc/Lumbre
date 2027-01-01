@@ -77,6 +77,19 @@ extension SupabaseLumbreAPI {
         }
     }
 
+    public func crowCollection() async throws -> CrowCollection? {
+        try await perform {
+            let data = try await client.from("crow_collections")
+                .select("month,items")
+                .eq("locale", value: CrowCollection.locale)
+                .lte("month", value: CrowCollection.monthKey(for: .now))
+                .order("month", ascending: false)
+                .limit(1)
+                .execute().data
+            return try decode([CrowCollectionDTO].self, data).first?.model
+        }
+    }
+
     public func revealSpark(id: Spark.ID) async throws {
         try await perform {
             // Solo una pendiente pasa a vista: si ya se guardó o descartó, no se toca.

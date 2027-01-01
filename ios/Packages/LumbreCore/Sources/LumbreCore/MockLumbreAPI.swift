@@ -165,6 +165,11 @@ public final class MockLumbreAPI: LumbreAPI {
         return await store.tasteEcho()
     }
 
+    public func crowCollection() async throws -> CrowCollection? {
+        try await wait()
+        return MockData.crowCollection
+    }
+
     public func bridgeTopics() async throws -> BridgeTopics? {
         try await wait()
         return await store.bridgeTopics()

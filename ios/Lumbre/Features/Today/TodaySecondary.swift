@@ -4,11 +4,13 @@ import SwiftUI
 import WidgetKit
 
 /// Las tarjetas que pueden ir debajo del gancho, en orden de prioridad (auditoría P4, flag `one_secondary_card`):
-/// el repaso, la pregunta de seguimiento, Tu semana, los temas puente, la invitación al widget (G6) y tu gusto (P11).
+/// el repaso, la pregunta de seguimiento, lo que juntó el cuervo, Tu semana, los temas puente, la invitación al widget (G6)
+/// y tu gusto (P11).
 /// Hoy muestra una sola por visita.
 enum TodaySecondaryKind: String {
     case catchUp = "catch_up"
     case followup
+    case crowCollection = "crow_collection"
     case weekly
     case bridge
     case widget
@@ -21,6 +23,7 @@ extension TodayView {
         var kinds: [TodaySecondaryKind] = []
         if !missed.isEmpty { kinds.append(.catchUp) }
         if followup != nil { kinds.append(.followup) }
+        if showsCrowCollection { kinds.append(.crowCollection) }
         // Ya elegida en otra visita, Tu semana deja lugar a las demás.
         if let weekly, weekly.chosenSparkID == nil || weeklyChosenThisVisit { kinds.append(.weekly) }
         if bridge != nil, today.needsMoreConcepts, let hero = hero(in: today), !hero.isPending { kinds.append(.bridge) }
@@ -49,6 +52,7 @@ extension TodayView {
         secondaryShown = kind
         Analytics.track(.secondaryCardShown(kind: kind.rawValue))
         if kind == .taste { tasteEchoMonth = Self.currentMonth }
+        if kind == .crowCollection, let crowCollection { crowCollectionMonth = crowCollection.id }
     }
 
     @ViewBuilder
@@ -58,6 +62,16 @@ extension TodayView {
             CatchUpCard(sparks: missed, total: catchUpTotal ?? missed.count) { updated in replaceRecent(updated) }
         case .followup:
             if let followup { followupCard(followup) }
+        case .crowCollection:
+            if let crowCollection {
+                CrowCollectionCard(collection: crowCollection, onOpen: {
+                    Analytics.track(.secondaryCardAction(kind: "crow_collection", action: "opened"))
+                    crowCollectionSheet = crowCollection
+                }, onClose: {
+                    Analytics.track(.secondaryCardAction(kind: "crow_collection", action: "dismissed"))
+                    withAnimation { self.crowCollection = nil }
+                })
+            }
         case .weekly:
             if let weekly { weeklyCard(weekly) }
         case .bridge:
@@ -94,6 +108,21 @@ extension TodayView {
                               self.weekly?.chosenSparkID = id
                           })
             .id(weekly.id)
+    }
+
+    // MARK: Lo que juntó el cuervo
+
+    /// Una vez por mes; la que se mostró en esta visita queda hasta que se cierra.
+    var showsCrowCollection: Bool {
+        guard FeatureFlag.crowCollection.isEnabled, let crowCollection else { return false }
+        return crowCollectionMonth != crowCollection.id || secondaryShown == .crowCollection
+    }
+
+    func loadCrowCollection() async {
+        guard FeatureFlag.crowCollection.isEnabled, crowCollectionSheet == nil else { return }
+        let loaded = (try? await api.crowCollection()) ?? nil
+        // Ya vista este mes: no hace falta tenerla (la Colección la pide aparte).
+        crowCollection = loaded?.id == crowCollectionMonth && secondaryShown != .crowCollection ? nil : loaded
     }
 
     // MARK: Widget (G6)

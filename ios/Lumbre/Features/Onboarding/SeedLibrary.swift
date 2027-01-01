@@ -49,9 +49,20 @@ enum SeedLibrary {
     /// Guarda un hallazgo de ejemplo en la Colección con su título curado. La captura arma el título con las primeras
     /// palabras de la idea (y a un invitado nadie se lo mejora), así que después se le pone el del ejemplo.
     static func save(_ seed: LibrarySeed, in field: LibraryField, api: any LumbreAPI) async throws {
-        let result = try await api.capture(CaptureRequest(thesis: seed.thesis, category: field.name, source: .text, sourceTitle: seed.title))
-        if result.concepts.first?.title != seed.title {
-            _ = try? await api.updateConcept(id: result.conceptID, ConceptUpdate(title: seed.title))
+        try await saveCurated(title: seed.title, thesis: seed.thesis, category: field.name, api: api)
+    }
+
+    /// El mismo camino para cualquier hallazgo curado (también Lo que juntó el cuervo): se captura como texto y
+    /// después se le pone el título curado y, si lo trae, el principio.
+    static func saveCurated(title: String, thesis: String, category: String, principle: String? = nil,
+                            api: any LumbreAPI) async throws {
+        let result = try await api.capture(CaptureRequest(thesis: thesis, category: category, source: .text, sourceTitle: title))
+        let current = result.concepts.first
+        let needsTitle = current?.title != title
+        let needsPrinciple = principle != nil && current?.principle != principle
+        if needsTitle || needsPrinciple {
+            _ = try? await api.updateConcept(id: result.conceptID, ConceptUpdate(title: needsTitle ? title : nil,
+                                                                                principle: needsPrinciple ? principle : nil))
         }
     }
 
